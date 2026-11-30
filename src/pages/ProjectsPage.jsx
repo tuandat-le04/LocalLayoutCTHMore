@@ -1,5 +1,5 @@
 import React, { useState } from 'react';
-import { projects } from '../data/projects.js';
+import { projects, getLocalizedProjects } from '../data/projects.js';
 import { ArrowUpRight, Building2, MapPin, Star, SlidersHorizontal, Check, Eye, RotateCcw } from 'lucide-react';
 import { useNavigation } from '../context/NavigationContext.jsx';
 import { useLanguage } from '../context/LanguageContext.jsx';
@@ -12,6 +12,8 @@ export default function ProjectsPage({ onOpenModal }) {
   const [selectedProject, setSelectedProject] = useState(null);
   const { navigate } = useNavigation();
   const { t, isEN } = useLanguage();
+
+  const projectList = getLocalizedProjects(isEN);
 
   const districtFilters = [
     { id: 'all', label: isEN ? 'All Districts' : 'Tất cả khu vực' },
@@ -38,20 +40,31 @@ export default function ProjectsPage({ onOpenModal }) {
     setSelectedBrand('all');
   };
 
+  const matchesDistrict = (itemDistrict, targetId) => {
+    if (targetId === 'all') return true;
+    const d = (itemDistrict || '').toLowerCase();
+    if (targetId === 'Quận 1') return d.includes('quận 1') || d.includes('district 1') || d === 'q.1' || d === 'q1';
+    if (targetId === 'Quận 3') return d.includes('quận 3') || d.includes('district 3') || d === 'q.3' || d === 'q3';
+    if (targetId === 'Bình Thạnh') return d.includes('bình thạnh') || d.includes('binh thanh');
+    if (targetId === 'Phú Nhuận') return d.includes('phú nhuận') || d.includes('phu nhuan');
+    if (targetId === 'Thảo Điền') return d.includes('thảo điền') || d.includes('thao dien');
+    return d.includes(targetId.toLowerCase());
+  };
+
   const getDistrictCount = (districtId) => {
-    if (districtId === 'all') return projects.length;
-    return projects.filter(p => p.district.includes(districtId)).length;
+    if (districtId === 'all') return projectList.length;
+    return projectList.filter(p => matchesDistrict(p.district, districtId)).length;
   };
 
   const getBrandCount = (brandId) => {
-    if (brandId === 'all') return projects.length;
-    return projects.filter(p => p.brand === brandId).length;
+    if (brandId === 'all') return projectList.length;
+    return projectList.filter(p => p.brand === brandId).length;
   };
 
   const activeBrandObj = brandFilters.find(b => b.id === selectedBrand);
 
-  const filteredProjects = projects.filter(p => {
-    const matchDistrict = selectedDistrict === 'all' || p.district.includes(selectedDistrict);
+  const filteredProjects = projectList.filter(p => {
+    const matchDistrict = matchesDistrict(p.district, selectedDistrict);
     const matchBrand = selectedBrand === 'all' || p.brand === selectedBrand;
     return matchDistrict && matchBrand;
   });
@@ -123,7 +136,7 @@ export default function ProjectsPage({ onOpenModal }) {
                 <span className="font-medium text-[#101C42]/70">{isEN ? 'Showing' : 'Hiển thị'}</span>
                 <strong className="font-bold text-[#101C42]">{filteredProjects.length}</strong>
                 <span className="text-[#101C42]/30">/</span>
-                <span className="text-[#101C42]/70">{projects.length} {isEN ? 'assets' : 'tài sản'}</span>
+                <span className="text-[#101C42]/70">{projectList.length} {isEN ? 'assets' : 'tài sản'}</span>
               </div>
 
               {isFiltered && (
@@ -253,7 +266,7 @@ export default function ProjectsPage({ onOpenModal }) {
               className="inline-flex items-center gap-2 px-6 py-2.5 bg-[#0F1A41] hover:bg-[#B9887B] text-white text-xs font-sans font-bold uppercase tracking-wider transition-colors cursor-pointer rounded-full"
             >
               <RotateCcw size={13} />
-              <span>{isEN ? `View all ${projects.length} properties` : `Xem tất cả ${projects.length} tài sản`}</span>
+              <span>{isEN ? `View all ${projectList.length} properties` : `Xem tất cả ${projectList.length} tài sản`}</span>
             </button>
           </div>
         ) : (

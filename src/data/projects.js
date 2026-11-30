@@ -412,3 +412,444 @@ export const projects = [
     }
   }
 ];
+
+export const projectsEN = [
+  {
+    id: 1,
+    slug: "cityhouse-vibe-city-oasis",
+    name: "CityHouse VIBE City Oasis",
+    brand: "VIBE",
+    district: "District 3",
+    fullAddress: "44B Ho Hao Hon / Nguyen Thi Minh Khai, Ban Co Ward, District 3, HCMC",
+    propertyType: "Luxury Serviced Residences",
+    propertyTypeCategory: "apartment",
+    scaleCategory: "30-50",
+    solutionType: "invest",
+    solutionLabel: "Investment & Project Development Advisory",
+    image: "https://cityhousemore.com/uploads/gallery/gallery-1782189975616-358643.webp",
+    interiorImage: "https://cityhousemore.com/uploads/gallery/gallery-1782189976085-753167.webp",
+    gallery: [
+      "https://cityhousemore.com/uploads/gallery/gallery-1782189975616-358643.webp",
+      "https://cityhousemore.com/uploads/gallery/gallery-1782189976085-753167.webp",
+      "https://cityhousemore.com/uploads/gallery/gallery-1782195171956-882833.webp",
+      "https://cityhousemore.com/uploads/gallery/gallery-1782195172539-438850.webp",
+      "https://cityhousemore.com/uploads/gallery/gallery-1782196352717-398720.webp"
+    ],
+    tag: "INTERNATIONAL EXPATS & URBAN BUSINESS",
+    accompanied: "PARTNERED SINCE 2019",
+    description: "Premium serviced residence complex nestled in a downtown verdant oasis, harmonizing contemporary tropical aesthetic with outstanding lodging occupancy yield.",
+    rooms: "45 Luxury Residences",
+    scale: "1,850 m² GFA",
+    occupancy: "94%",
+    agodaScore: "9.1/10",
+    reviewCount: "820+ verified reviews",
+    agodaUrl: "https://www.agoda.com/cityhouse-city-oasis/hotel/ho-chi-minh-city-vn.html",
+    model: "Comprehensive Turnkey Asset Stewardship & Operations",
+    role: "Architectural Advisory, Fit-Out Quality Supervision, Asset Yield Management",
+    result: "Average occupancy sustained at 94%, monthly lodging revenue reaching 1.8 billion VND, awarded Agoda Gold Circle Award.",
+    caseStudy: {
+      context: "A 480m² prime parcel in a major District 3 cul-de-sac, owned by a generational family aiming to create compounding multi-generational cash flow.",
+      problem: "Initial conventional residential schematics wasted wide corridor space, lacked lifestyle amenity courtyards, and struggled to command high-end rental rates.",
+      solution: "CityHouse More re-engineered the floor plan into 45 function-optimized studios and 1-bedroom suites, introducing a ground-floor tropical courtyard pool as a high-value visual anchor.",
+      scope: "Zoning & spatial planning, turnkey bespoke interior architecture, global OTA distribution connectivity, and 24/7 concierge and housekeeping operations.",
+      resultMetrics: [
+        { label: "Year-Round Occupancy", val: "94% sustained" },
+        { label: "Capital Payback (ROI)", val: "6.8 years" },
+        { label: "Agoda Review Score", val: "9.1/10 Exceptional" }
+      ],
+      ownerFeedback: "CityHouse More transformed ordinary urban land into a thriving, high-yielding hospitality haven. Our family enjoys total peace of mind with disciplined monthly financial statements."
+    }
+  },
+  {
+    id: 2,
+    slug: "cityhouse-tera-kim-nguyen",
+    name: "CityHouse TERA Kim Nguyen",
+    brand: "TERA",
+    district: "Binh Thanh",
+    fullAddress: "18A Phan Dang Luu, Ward 6, Binh Thanh, HCMC",
+    propertyType: "Long-Stay Corporate Serviced Residences",
+    propertyTypeCategory: "apartment",
+    scaleCategory: "30-50",
+    solutionType: "operation",
+    solutionLabel: "Operations Management & Distribution",
+    image: "https://cityhousemore.com/uploads/gallery/gallery-1782195854527-583048.webp",
+    interiorImage: "https://cityhousemore.com/uploads/gallery/gallery-1782195854670-640977.webp",
+    gallery: [
+      "https://cityhousemore.com/uploads/gallery/gallery-1782195854527-583048.webp",
+      "https://cityhousemore.com/uploads/gallery/gallery-1782195854670-640977.webp",
+      "https://cityhousemore.com/uploads/gallery/gallery-1782196352717-398720.webp",
+      "https://cityhousemore.com/uploads/gallery/gallery-1782196353358-771017.webp",
+      "https://cityhousemore.com/uploads/gallery/gallery-1782189975616-358643.webp"
+    ],
+    tag: "CORPORATE TRAVELERS & LONG-STAY SPECIALISTS",
+    accompanied: "PARTNERED SINCE 2017",
+    description: "International standard serviced apartments tailored for corporate travelers, expatriate executives, and long-term business consultants.",
+    rooms: "38 Fully-Furnished Residences",
+    scale: "1,420 m² GFA",
+    occupancy: "96%",
+    agodaScore: "9.2/10",
+    reviewCount: "640+ verified reviews",
+    agodaUrl: "https://www.agoda.com/cityhouse-kim-nguyen/hotel/ho-chi-minh-city-vn.html",
+    model: "Fixed Master Lease & Revenue Sharing Agreement",
+    role: "Operational Onboarding, Service Standardization, Revenue Management",
+    result: "Sustained 96%+ occupancy for 8 consecutive years with a 78% annual tenant lease renewal rate.",
+    caseStudy: {
+      context: "A 7-story property located at the strategic intersection connecting Binh Thanh and Phu Nhuan districts, owned by a private family investor.",
+      problem: "Prior to CityHouse onboarding, the owner managed individual tenancies directly, suffering 35% vacancy, utility leakage, and constant maintenance emergencies.",
+      solution: "Branded under TERA by CityHouse, structured a long-term master lease guaranteeing fixed monthly yields, and repositioned the asset for Japanese and tech corporate expats.",
+      scope: "Complete MEP technical overhaul, deployment of multilingual concierge staff, and automated cloud-based expense management.",
+      resultMetrics: [
+        { label: "Sustained Occupancy", val: "96% for 8 years" },
+        { label: "Guaranteed Rent Delivery", val: "100% on the 5th" },
+        { label: "Annual Lease Renewal", val: "78% renewal rate" }
+      ],
+      ownerFeedback: "I have entrusted CityHouse fully since 2017. No more late-night emergency maintenance calls; monthly cash flow arrives punctually like Swiss clockwork."
+    }
+  },
+  {
+    id: 3,
+    slug: "cityhouse-vibe-abora",
+    name: "CityHouse VIBE Abora",
+    brand: "VIBE",
+    district: "District 3",
+    fullAddress: "220/12 Nguyen Dinh Chieu, Vo Thi Sau Ward, District 3, HCMC",
+    propertyType: "Boutique Hotel & Serviced Suites",
+    propertyTypeCategory: "hotel",
+    scaleCategory: "under30",
+    solutionType: "renovate",
+    solutionLabel: "Renovation & Repositioning Advisory",
+    image: "https://cityhousemore.com/uploads/gallery/gallery-1782195171956-882833.webp",
+    interiorImage: "https://cityhousemore.com/uploads/gallery/gallery-1782195172539-438850.webp",
+    gallery: [
+      "https://cityhousemore.com/uploads/gallery/gallery-1782195171956-882833.webp",
+      "https://cityhousemore.com/uploads/gallery/gallery-1782195172539-438850.webp",
+      "https://cityhousemore.com/uploads/gallery/gallery-1782189975616-358643.webp",
+      "https://cityhousemore.com/uploads/gallery/gallery-1782197864346-660114.webp",
+      "https://cityhousemore.com/uploads/gallery/gallery-1782195854527-583048.webp"
+    ],
+    tag: "INTERNATIONAL EXPATS & URBAN TRAVELERS",
+    accompanied: "PARTNERED SINCE 2020",
+    description: "Centrally located hospitality asset with 1,080m² GFA, fully revitalized and rebranded, driving property market valuation up by over 105%.",
+    rooms: "27 Boutique Suites",
+    scale: "1,080 m² GFA",
+    occupancy: "92%",
+    agodaScore: "9.0/10",
+    reviewCount: "510+ verified reviews",
+    agodaUrl: "https://www.agoda.com/cityhouse-ariosa/hotel/ho-chi-minh-city-vn.html",
+    model: "Capital-Funded Renovation & Operations Partnership",
+    role: "FF&E Renovation Funding, Architectural Concept Design, Revenue Management",
+    result: "Average daily rate surged from 650,000 VND to 1,350,000 VND/night (+107%), and property asset appraisal doubled.",
+    caseStudy: {
+      context: "A mini-hotel originally built in 2012; outdated aesthetics led to severe guest attrition to modern boutique hotel chains.",
+      problem: "Revenue dropped 60% during market fluctuations; occupancy fell to 45%, leaving the owner facing an impending distressed liquidation.",
+      solution: "CityHouse proposed a cost-engineered retrofit: preserved primary structural walls and MEP routing while transforming all interiors with minimalist Mediterranean flair, rebranding as VIBE Abora.",
+      scope: "CityHouse co-invested renovation capital, assumed lodging legal licensing, trained on-site staff, and integrated the asset into global booking channels.",
+      resultMetrics: [
+        { label: "Room Rate Appreciation", val: "+107% post-retrofit" },
+        { label: "Occupancy Recovery", val: "From 45% to 92%" },
+        { label: "Asset Valuation", val: "+105% market value" }
+      ],
+      ownerFeedback: "From an obsolete property on the verge of liquidation, CityHouse resurrected my building into an architectural gem yielding more than double its former rental rates."
+    }
+  },
+  {
+    id: 4,
+    slug: "cityhouse-tera-villea",
+    name: "CityHouse TERA Villea",
+    brand: "TERA",
+    district: "Phu Nhuan",
+    fullAddress: "145 Nguyen Van Troi, Ward 11, Phu Nhuan, HCMC",
+    propertyType: "Corporate Serviced Residences",
+    propertyTypeCategory: "apartment",
+    scaleCategory: "30-50",
+    solutionType: "operation",
+    solutionLabel: "Comprehensive Asset Operations",
+    image: "https://cityhousemore.com/uploads/gallery/gallery-1782196352717-398720.webp",
+    interiorImage: "https://cityhousemore.com/uploads/gallery/gallery-1782196353358-771017.webp",
+    gallery: [
+      "https://cityhousemore.com/uploads/gallery/gallery-1782196352717-398720.webp",
+      "https://cityhousemore.com/uploads/gallery/gallery-1782196353358-771017.webp",
+      "https://cityhousemore.com/uploads/gallery/gallery-1782195854527-583048.webp",
+      "https://cityhousemore.com/uploads/gallery/gallery-1782195854670-640977.webp",
+      "https://cityhousemore.com/uploads/gallery/gallery-1782189975616-358643.webp"
+    ],
+    tag: "CORPORATE EXECUTIVES & LONG-STAY",
+    accompanied: "PARTNERED SINCE 2020",
+    description: "Contemporary urban residence optimized for business executives and international families, sustaining high year-round occupancy.",
+    rooms: "32 Serviced Residences",
+    scale: "1,260 m² GFA",
+    occupancy: "95%",
+    agodaScore: "9.0/10",
+    reviewCount: "430+ verified reviews",
+    agodaUrl: "https://www.agoda.com/cityhouse-villea/hotel/ho-chi-minh-city-vn.html",
+    model: "Operations Management & B2B Corporate Distribution",
+    role: "Housekeeping Management, MEP Maintenance, Corporate Guest Relations",
+    result: "Long-term multinational corporate leases constitute 82%, audited transparent accounting, vacancy maintained below 5%.",
+    caseStudy: {
+      context: "Prime frontage on Nguyen Van Troi arterial boulevard connecting Tan Son Nhat International Airport with District 1 downtown.",
+      problem: "The owner is an entrepreneur managing extensive multi-industry ventures, lacking dedicated staff to oversee hospitality operations.",
+      solution: "CityHouse More assumed full operational stewardship, integrating the property into the CityHouse Corporate Living network with 120+ corporate clients.",
+      scope: "Staffing deployment, preventive MEP maintenance, monthly audited financial statements, and expat residency registration compliance.",
+      resultMetrics: [
+        { label: "Corporate Lease Share", val: "82% annual contracts" },
+        { label: "Year-Round Occupancy", val: "95% average" },
+        { label: "Agoda Guest Rating", val: "9.0/10 Agoda" }
+      ],
+      ownerFeedback: "CityHouse More's meticulous financial reporting and professional hospitality standards give me total freedom to focus on my core enterprises."
+    }
+  },
+  {
+    id: 5,
+    slug: "cityhouse-nest-dc-urban-lumen",
+    name: "CityHouse NEST DC Urban Lumen",
+    brand: "NEST",
+    district: "District 1",
+    fullAddress: "12 Dang Dung, Tan Dinh Ward, District 1, HCMC",
+    propertyType: "Smart Urban Studio Residences",
+    propertyTypeCategory: "apartment",
+    scaleCategory: "over50",
+    solutionType: "invest",
+    solutionLabel: "Investment Advisory & Lifecycle Management",
+    image: "https://cityhousemore.com/uploads/gallery/gallery-1782197864346-660114.webp",
+    interiorImage: "https://cityhousemore.com/uploads/gallery/gallery-1782197864517-764256.webp",
+    gallery: [
+      "https://cityhousemore.com/uploads/gallery/gallery-1782197864346-660114.webp",
+      "https://cityhousemore.com/uploads/gallery/gallery-1782197864517-764256.webp",
+      "https://cityhousemore.com/uploads/gallery/gallery-1782202629485-507494.webp",
+      "https://cityhousemore.com/uploads/gallery/gallery-1782202629642-67015.webp",
+      "https://cityhousemore.com/uploads/gallery/gallery-1782189975616-358643.webp"
+    ],
+    tag: "INTERNATIONAL EXPATS & SPECIALISTS",
+    accompanied: "PARTNERED SINCE 2015",
+    description: "Cozy boutique studio residences optimizing every square meter with integrated digital IoT management for urban serviced living.",
+    rooms: "50 Smart Studios",
+    scale: "1,650 m² GFA",
+    occupancy: "93%",
+    agodaScore: "8.9/10",
+    reviewCount: "780+ verified reviews",
+    agodaUrl: "https://www.agoda.com/cityhouse-nest-dc/hotel/ho-chi-minh-city-vn.html",
+    model: "Comprehensive Asset Lifecycle Stewardship",
+    role: "Product Spatial Advisory, IoT Room Automation Integration",
+    result: "Operational labor overhead reduced by 40% via digital automation, sustaining 93%+ occupancy for a full decade.",
+    caseStudy: {
+      context: "Prime parcel in Tan Dinh, District 1, developed with the objective of creating compact yet ultra-functional serviced studios.",
+      problem: "Many owners fear compact units will deter guests and result in elevated per-unit management overhead.",
+      solution: "CityHouse More introduced the NEST Modular Concept: built-in storage platforms, concealed kitchenettes, and digital self check-in via mobile key.",
+      scope: "Turnkey interior architectural design, Cloud PMS software deployment, and dedicated operational team stewardship.",
+      resultMetrics: [
+        { label: "Optimal Unit Scale", val: "50 studios of 25m²" },
+        { label: "Labor Cost Reduction", val: "-40% via automation" },
+        { label: "Revenue per m² GFA", val: "32% above market" }
+      ],
+      ownerFeedback: "Despite compact unit sizes, we have never lacked guests. A 93% occupancy average over 10 years validates CityHouse’s forward-thinking vision."
+    }
+  },
+  {
+    id: 6,
+    slug: "cityhouse-nest-lighthouse-saigon",
+    name: "CityHouse NEST LightHouse Saigon",
+    brand: "NEST",
+    district: "District 1",
+    fullAddress: "85 Co Giang, Cau Ong Lanh Ward, District 1, HCMC",
+    propertyType: "Downtown Boutique Tourism Residence",
+    propertyTypeCategory: "apartment",
+    scaleCategory: "under30",
+    solutionType: "invest",
+    solutionLabel: "Investment & Operations Stewardship",
+    image: "https://cityhousemore.com/uploads/gallery/gallery-1782202629485-507494.webp",
+    interiorImage: "https://cityhousemore.com/uploads/gallery/gallery-1782202629642-67015.webp",
+    gallery: [
+      "https://cityhousemore.com/uploads/gallery/gallery-1782202629485-507494.webp",
+      "https://cityhousemore.com/uploads/gallery/gallery-1782202629642-67015.webp",
+      "https://cityhousemore.com/uploads/gallery/gallery-1782197864346-660114.webp",
+      "https://cityhousemore.com/uploads/gallery/gallery-1782203499079-253480.webp",
+      "https://cityhousemore.com/uploads/gallery/gallery-1782189975616-358643.webp"
+    ],
+    tag: "TOURISM & BUSINESS EXECUTIVES",
+    accompanied: "PARTNERED SINCE 2018",
+    description: "Coveted central location in District 1, a favorite among international travelers maintaining an outstanding 9.0/10 Agoda rating for 4 consecutive years.",
+    rooms: "28 Downtown Suites",
+    scale: "950 m² GFA",
+    occupancy: "97%",
+    agodaScore: "9.0/10",
+    reviewCount: "920+ verified reviews",
+    agodaUrl: "https://www.agoda.com/cityhouse-lighthouse-sg/hotel/ho-chi-minh-city-vn.html",
+    model: "Urban Hospitality Management Stewardship",
+    role: "Omnichannel Distribution Management, International Guest Concierge",
+    result: "Ranked among the Top 5 most booked accommodations in District 1 across global travel platforms.",
+    caseStudy: {
+      context: "A commercial shophouse adaptively reused into a boutique hospitality residence in the vibrant Co Giang - De Tham corridor.",
+      problem: "Aggressive competition from dozens of mini-hotels within the central tourist cluster.",
+      solution: "Distinct NEST brand positioning: prioritizing strict security, impeccable cleanliness, 5-star hotel mattresses, and heartfelt guest concierge.",
+      scope: "Turnkey distribution across Booking.com, Agoda, and Airbnb, complete housekeeping operations, and 24/7 incident maintenance.",
+      resultMetrics: [
+        { label: "Peak Occupancy Rate", val: "97% year-round" },
+        { label: "9+ Star Reviews", val: "Over 920 reviews" },
+        { label: "Peak Net Monthly Rev", val: "650 million VND/mo" }
+      ],
+      ownerFeedback: "Our family asset enjoys continuous full occupancy and tremendous prestige among international travelers thanks to CityHouse’s dedication."
+    }
+  },
+  {
+    id: 7,
+    slug: "cityhouse-nest-metro-thao-dien",
+    name: "CityHouse NEST Metro Thao Dien",
+    brand: "NEST",
+    district: "Thao Dien",
+    fullAddress: "38 Xuan Thuy, Thao Dien Ward, Thu Duc City, HCMC",
+    propertyType: "Serviced Residences & Co-Living Complex",
+    propertyTypeCategory: "complex",
+    scaleCategory: "30-50",
+    solutionType: "operation",
+    solutionLabel: "Hybrid Model Advisory & Asset Management",
+    image: "https://cityhousemore.com/uploads/gallery/gallery-1782203499079-253480.webp",
+    interiorImage: "https://cityhousemore.com/uploads/gallery/gallery-1782203499266-983125.webp",
+    gallery: [
+      "https://cityhousemore.com/uploads/gallery/gallery-1782203499079-253480.webp",
+      "https://cityhousemore.com/uploads/gallery/gallery-1782203499266-983125.webp",
+      "https://cityhousemore.com/uploads/gallery/gallery-1782189975616-358643.webp",
+      "https://cityhousemore.com/uploads/gallery/gallery-1782195171956-882833.webp",
+      "https://cityhousemore.com/uploads/gallery/gallery-1782196352717-398720.webp"
+    ],
+    tag: "INTERNATIONAL EXPATS & DIGITAL NOMADS",
+    accompanied: "PARTNERED SINCE 2025",
+    description: "New-build asset directly connected to Metro Line 1, pioneering a hybrid model merging co-living amenities with luxury serviced suites for global talent.",
+    rooms: "42 Studios & Executive Suites",
+    scale: "1,700 m² GFA",
+    occupancy: "95%",
+    agodaScore: "9.1/10",
+    reviewCount: "310+ verified reviews",
+    agodaUrl: "https://www.agoda.com/cityhouse-nest-metro-thao-dien/hotel/ho-chi-minh-city-vn.html",
+    model: "Strategic Partnership & Operational Management",
+    role: "Co-Living Spatial Advisory, Turnkey Hospitality Standardization",
+    result: "Achieved 100% full occupancy within 45 days of launch, ahead of Metro Line 1 opening.",
+    caseStudy: {
+      context: "Newly completed property along Xuan Thuy, Thao Dien's prime international dining and lifestyle corridor.",
+      problem: "Thao Dien has substantial rental supply; creating clear market differentiation was vital to capture premier international corporate expats.",
+      solution: "Engineered a Hybrid Living concept: private self-contained residences paired with community hubs (co-working lounge, rooftop terrace, gym) fostering an expat network.",
+      scope: "End-to-end pre-opening setup, staffing onboarding, and targeted advance booking campaigns.",
+      resultMetrics: [
+        { label: "Lease-Up Velocity", val: "100% in 45 days" },
+        { label: "Average Monthly Rate", val: "16 – 28M VND/unit" },
+        { label: "Expat Tenant Ratio", val: "91% global expats" }
+      ],
+      ownerFeedback: "The project reached its financial break-even point 4 months faster than projected thanks to CityHouse More’s structured positioning strategy."
+    }
+  },
+  {
+    id: 8,
+    slug: "cityhouse-soul-kabana",
+    name: "CityHouse SOUL Kabana",
+    brand: "SOUL",
+    district: "District 1",
+    fullAddress: "Cao Ba Nha, Cau Kho Ward, District 1, HCMC",
+    propertyType: "Boutique Residence Hotel",
+    propertyTypeCategory: "hotel",
+    scaleCategory: "under30",
+    solutionType: "operation",
+    solutionLabel: "Turnkey Asset Stewardship",
+    image: "https://cityhousemore.com/uploads/gallery/gallery-1786613499840-680885.png",
+    interiorImage: "https://cityhousemore.com/uploads/gallery/gallery-1786613499991-195423.png",
+    gallery: [
+      "https://cityhousemore.com/uploads/gallery/gallery-1786613499840-680885.png",
+      "https://cityhousemore.com/uploads/gallery/gallery-1786613499991-195423.png",
+      "https://cityhousemore.com/uploads/gallery/gallery-1786613500085-432975.png",
+      "https://cityhousemore.com/uploads/gallery/gallery-1786613500132-254784.png",
+      "https://cityhousemore.com/uploads/gallery/gallery-1786613500282-61951.JPG"
+    ],
+    tag: "SOUL · WELLNESS & URBAN HOSPITALITY",
+    accompanied: "PARTNERED SINCE 2021",
+    description: "A 17-key boutique hospitality asset developed with soulful identity, harmonizing guest well-being, operational efficiency, and long-term capital appreciation.",
+    rooms: "17 Boutique Suites",
+    scale: "850 m² GFA",
+    occupancy: "95%",
+    agodaScore: "9.1/10",
+    reviewCount: "480+ verified reviews",
+    agodaUrl: "https://www.agoda.com/cityhouse-soul-kabana/hotel/ho-chi-minh-city-vn.html",
+    model: "Turnkey Fiduciary Management & Operations",
+    role: "Heritage Retrofit Advisory, SOUL Brand Strategy, 5-Star Boutique Operations",
+    result: "Average occupancy sustained at 95%, ADR elevated to 1.5 - 2.2M VND/night, ranked among the most favored boutique hotels in District 1.",
+    caseStudy: {
+      context: "A classic heritage town residence in Cao Ba Nha - District 1 with distinctive architecture but outdated functionality.",
+      problem: "Traditional self-management suffered erratic occupancy, compressed yields, and rapid material wear.",
+      solution: "Bespoke renovation under SOUL branding: introducing natural timber textures, courtyard greenery, and 5-star linen standards to every guest suite.",
+      scope: "Zoning 17 en-suite boutique rooms, establishing 5-star quality controls, global OTA distribution, and attentive concierge services.",
+      resultMetrics: [
+        { label: "Year-Round Occupancy", val: "95% average" },
+        { label: "Average Daily Rate", val: "1.5 - 2.2M VND/night" },
+        { label: "Agoda Guest Rating", val: "9.1/10 Wonderful" }
+      ],
+      ownerFeedback: "CityHouse More revived this building into a soulful hospitality destination, generating stable cash flow 2.5 times higher than our previous operations."
+    }
+  },
+  {
+    id: 9,
+    slug: "cityhouse-mark-atelier-thao-dien",
+    name: "CityHouse MARK Atelier Thao Dien",
+    brand: "MARK",
+    district: "Thao Dien",
+    fullAddress: "Nguyen Van Huong, Thao Dien Ward, Thu Duc City, HCMC",
+    propertyType: "Ultra-Luxury Villas & Residences",
+    propertyTypeCategory: "apartment",
+    scaleCategory: "under30",
+    solutionType: "invest",
+    solutionLabel: "Private Wealth & Concierge Asset Stewardship",
+    image: "https://cityhousemore.com/uploads/gallery/gallery-1786613499840-680885.png",
+    interiorImage: "https://cityhousemore.com/uploads/gallery/gallery-1782197864517-764256.webp",
+    gallery: [
+      "https://cityhousemore.com/uploads/gallery/gallery-1786613499840-680885.png",
+      "https://cityhousemore.com/uploads/gallery/gallery-1782197864517-764256.webp",
+      "https://cityhousemore.com/uploads/gallery/gallery-1782197864346-660114.webp"
+    ],
+    tag: "ULTRA-LUXURY · CONCIERGE RESIDENCES",
+    accompanied: "PARTNERED SINCE 2022",
+    description: "The pinnacle of contemporary hospitality art, where refined minimalist architecture pairs with personalized private butler services for the discerning elite.",
+    rooms: "18 Luxury Suites & Penthouses",
+    scale: "2,100 m² GFA",
+    occupancy: "96%",
+    agodaScore: "9.3/10",
+    reviewCount: "260+ verified reviews",
+    agodaUrl: "https://www.agoda.com/atelier-thao-dien/hotel/ho-chi-minh-city-vn.html",
+    model: "High-Net-Worth Fiduciary Stewardship & Concierge Management",
+    role: "Ultra-Luxury FF&E Advisory, 24/7 Personalized Concierge Governance",
+    result: "Average occupancy sustained at 96%, achieving record rental rates in both short-stay and long-stay luxury segments in Thao Dien.",
+    caseStudy: {
+      context: "A luxury estate in the prestigious enclave of Thao Dien, curated for multinational CEOs, diplomats, and senior executives.",
+      problem: "Stringent security, total confidentiality, and international 5-star hotel operational protocols were essential prerequisites.",
+      solution: "Bespoke secluded architecture, dedicated acoustic isolation, high-grade air purification, and European-trained private butler staff.",
+      scope: "High-net-worth spatial advisory, recruitment and training of personal butler personnel, exclusive corporate and diplomatic leasing.",
+      resultMetrics: [
+        { label: "Occupancy Rate", val: "96% sustained" },
+        { label: "Agoda Verification", val: "9.3/10 Sovereign" },
+        { label: "Avg Lease Duration", val: "14 months/resident" }
+      ],
+      ownerFeedback: "CityHouse More elevated our family property into a genuine icon of ultra-luxury hospitality, delivering unparalleled prestige and outstanding cash yields."
+    }
+  }
+];
+
+export function getLocalizedProjects(isEN) {
+  return isEN ? projectsEN : projects;
+}
+
+export function getLocalizedProject(slugOrId, isEN) {
+  const list = isEN ? projectsEN : projects;
+  if (!slugOrId) return list[0];
+  if (typeof slugOrId === 'number') {
+    return list.find((p) => p.id === slugOrId) || list[0];
+  }
+  const normalizedSlug = String(slugOrId || '').toLowerCase();
+  return list.find((p) => {
+    if (p.id === Number(slugOrId)) return true;
+    if (p.slug === normalizedSlug) return true;
+    if (p.slug.includes(normalizedSlug) || normalizedSlug.includes(p.slug)) return true;
+    if (normalizedSlug.includes('atelier') && p.slug.includes('atelier')) return true;
+    if ((normalizedSlug.includes('abora') || normalizedSlug.includes('ariosa')) && p.slug.includes('abora')) return true;
+    if (normalizedSlug.includes('kim-nguyen') && p.slug.includes('kim-nguyen')) return true;
+    if (normalizedSlug.includes('oasis') && p.slug.includes('city-oasis')) return true;
+    if (normalizedSlug.includes('kabana') && p.slug.includes('kabana')) return true;
+    if (normalizedSlug.includes('lighthouse') && p.slug.includes('lighthouse')) return true;
+    if (normalizedSlug.includes('villea') && p.slug.includes('villea')) return true;
+    return false;
+  }) || list[0];
+}

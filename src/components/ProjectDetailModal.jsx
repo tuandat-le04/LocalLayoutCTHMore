@@ -1,6 +1,7 @@
 import React, { useState, useEffect } from 'react';
 import LuxuryIcon, { LuxuryCheckBadge } from './common/LuxuryIcon.jsx';
 import { useLanguage } from '../context/LanguageContext.jsx';
+import { getLocalizedProject } from '../data/projects.js';
 import {
   X,
   MapPin,
@@ -19,9 +20,11 @@ import {
   Check
 } from 'lucide-react';
 
-export default function ProjectDetailModal({ project, onClose, onConsult }) {
+export default function ProjectDetailModal({ project: rawProject, onClose, onConsult }) {
   const [activeImageTab, setActiveImageTab] = useState('exterior'); // 'exterior' | 'interior'
   const { isEN } = useLanguage();
+
+  const project = rawProject ? getLocalizedProject(rawProject.slug || rawProject.id, isEN) : null;
 
   useEffect(() => {
     if (!project) return;

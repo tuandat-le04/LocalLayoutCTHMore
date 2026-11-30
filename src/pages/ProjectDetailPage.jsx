@@ -1,5 +1,5 @@
 import React, { useState, useEffect } from 'react';
-import { projects } from '../data/projects.js';
+import { projects, getLocalizedProjects, getLocalizedProject } from '../data/projects.js';
 import { useNavigation } from '../context/NavigationContext.jsx';
 import { useLanguage } from '../context/LanguageContext.jsx';
 import LuxuryIcon, { LuxuryCheckBadge } from '../components/common/LuxuryIcon.jsx';
@@ -30,21 +30,8 @@ export default function ProjectDetailPage({ slug, onOpenModal }) {
   const { navigate } = useNavigation();
   const { isEN } = useLanguage();
 
-  // Find project by slug, fuzzy alias, or fallback to first
-  const normalizedSlug = (slug || '').toLowerCase();
-  const project = projects.find((p) => {
-    if (!normalizedSlug) return false;
-    if (p.slug === normalizedSlug) return true;
-    if (p.slug.includes(normalizedSlug) || normalizedSlug.includes(p.slug)) return true;
-    if (normalizedSlug.includes('atelier') && p.slug.includes('atelier')) return true;
-    if ((normalizedSlug.includes('abora') || normalizedSlug.includes('ariosa')) && p.slug.includes('abora')) return true;
-    if (normalizedSlug.includes('kim-nguyen') && p.slug.includes('kim-nguyen')) return true;
-    if (normalizedSlug.includes('oasis') && p.slug.includes('city-oasis')) return true;
-    if (normalizedSlug.includes('kabana') && p.slug.includes('kabana')) return true;
-    if (normalizedSlug.includes('lighthouse') && p.slug.includes('lighthouse')) return true;
-    if (normalizedSlug.includes('villea') && p.slug.includes('villea')) return true;
-    return false;
-  }) || projects[0];
+  // Find project by slug, fuzzy alias, or fallback to first with language support
+  const project = getLocalizedProject(slug, isEN);
 
   const [activeNav, setActiveNav] = useState('overview');
   const [lightboxOpen, setLightboxOpen] = useState(false);
@@ -105,7 +92,7 @@ export default function ProjectDetailPage({ slug, onOpenModal }) {
   };
 
   // Related projects (exclude current)
-  const relatedProjects = projects.filter((p) => p.id !== project.id).slice(0, 3);
+  const relatedProjects = getLocalizedProjects(isEN).filter((p) => p.id !== project.id).slice(0, 3);
 
   return (
     <div className="project-detail-page bg-[#FBFBFD] text-[#0F1A41] min-h-screen">
@@ -199,7 +186,7 @@ export default function ProjectDetailPage({ slug, onOpenModal }) {
                 >
                   <img
                     src={imgUrl}
-                    alt={`${project.name} - Ảnh ${actualIndex + 1}`}
+                    alt={`${project.name} - ${isEN ? 'Photo' : 'Ảnh'} ${actualIndex + 1}`}
                     className="w-full h-full object-cover transition-transform duration-700 group-hover:scale-105"
                   />
                   {isLast && remainingCount > 0 && (
@@ -820,7 +807,7 @@ export default function ProjectDetailPage({ slug, onOpenModal }) {
             </div>
             <div className="flex items-center gap-2">
               <MapPin size={14} className="text-[#B9887B]" />
-              <span>485B Nguyễn Đình Chiểu, P. Bàn Cờ, Q.3, TP.HCM</span>
+              <span>{isEN ? '485B Nguyen Dinh Chieu, Ban Co Ward, Dist. 3, HCMC' : '485B Nguyễn Đình Chiểu, P. Bàn Cờ, Q.3, TP.HCM'}</span>
             </div>
           </div>
         </div>
@@ -905,7 +892,7 @@ export default function ProjectDetailPage({ slug, onOpenModal }) {
           <button
             onClick={() => setLightboxOpen(false)}
             className="absolute top-4 right-4 p-2.5 text-white/70 hover:text-white hover:bg-white/10 rounded-full transition-colors cursor-pointer z-10"
-            aria-label="Đóng"
+            aria-label={isEN ? "Close" : "Đóng"}
           >
             <X size={26} />
           </button>
@@ -922,7 +909,7 @@ export default function ProjectDetailPage({ slug, onOpenModal }) {
               prevLightbox();
             }}
             className="absolute left-4 top-1/2 -translate-y-1/2 p-3 text-white/70 hover:text-white hover:bg-white/10 rounded-full transition-colors cursor-pointer z-10"
-            aria-label="Ảnh trước"
+            aria-label={isEN ? "Previous" : "Ảnh trước"}
           >
             <ChevronRight size={30} className="rotate-180" />
           </button>
@@ -934,7 +921,7 @@ export default function ProjectDetailPage({ slug, onOpenModal }) {
           >
             <img
               src={allImages[lightboxIndex]}
-              alt={`${project.name} - Phóng to ảnh ${lightboxIndex + 1}`}
+              alt={`${project.name} - ${isEN ? 'Enlarged photo' : 'Phóng to ảnh'} ${lightboxIndex + 1}`}
               className="max-w-full max-h-[85vh] object-contain rounded-lg shadow-2xl"
             />
           </div>
@@ -946,7 +933,7 @@ export default function ProjectDetailPage({ slug, onOpenModal }) {
               nextLightbox();
             }}
             className="absolute right-4 top-1/2 -translate-y-1/2 p-3 text-white/70 hover:text-white hover:bg-white/10 rounded-full transition-colors cursor-pointer z-10"
-            aria-label="Ảnh tiếp"
+            aria-label={isEN ? "Next" : "Ảnh tiếp"}
           >
             <ChevronRight size={30} />
           </button>
