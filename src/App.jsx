@@ -21,6 +21,7 @@ import TermsPage from './pages/TermsPage.jsx';
 import PrivacyPage from './pages/PrivacyPage.jsx';
 import ComplaintsPage from './pages/ComplaintsPage.jsx';
 import { NavigationProvider, useNavigation } from './context/NavigationContext.jsx';
+import { LanguageProvider, useLanguage } from './context/LanguageContext.jsx';
 
 class ErrorBoundary extends React.Component {
   constructor(props) {
@@ -178,8 +179,10 @@ function MainRouter() {
 
 export default function App() {
   return (
-    <NavigationProvider>
-      <MainRouter />
-    </NavigationProvider>
+    <LanguageProvider>
+      <NavigationProvider>
+        <MainRouter />
+      </NavigationProvider>
+    </LanguageProvider>
   );
 }

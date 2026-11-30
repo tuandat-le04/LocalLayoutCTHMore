@@ -1,48 +1,81 @@
 import React, { useState, useRef, useEffect } from 'react';
 import { ChevronDown, ChevronUp, Menu, X, Phone, Calendar, ChevronRight } from 'lucide-react';
 import { useNavigation } from '../context/NavigationContext.jsx';
-
-const CONSULTATION_SUB_LINKS = [
-  { href: '/giai-phap/dau-tu-phat-trien-du-an', label: 'TƯ VẤN ĐẦU TƯ', id: 'tu-van-dau-tu' },
-  { href: '/giai-phap/cai-tao-tai-dinh-vi', label: 'TƯ VẤN CẢI TẠO', id: 'tu-van-cai-tao' },
-  { href: '/giai-phap/khai-thac-van-hanh', label: 'TƯ VẤN MÔ HÌNH', id: 'tu-van-mo-hinh' },
-];
-
-const DESKTOP_NAV_LINKS = [
-  { href: '/giai-phap', label: 'GIẢI PHÁP' },
-  { href: '/dang-hoat-dong', label: 'DANH MỤC TÀI SẢN' },
-  { 
-    href: '/tu-van', 
-    label: 'TƯ VẤN', 
-    hasDropdown: true,
-    subLinks: CONSULTATION_SUB_LINKS 
-  },
-  { href: '/ve-he-thong', label: 'VỀ HỆ THỐNG' },
-  { href: '/goc-nhin', label: 'GÓC NHÌN' },
-  { href: '/careers', label: 'TUYỂN DỤNG' },
-];
-
-const MOBILE_NAV_LINKS = [
-  { href: '/giai-phap', label: 'GIẢI PHÁP', desc: 'Đầu tư · Cải tạo · Vận hành' },
-  { href: '/dang-hoat-dong', label: 'DANH MỤC TÀI SẢN', desc: 'Danh mục tài sản thực chiến' },
-  { 
-    href: '/tu-van', 
-    label: 'TƯ VẤN', 
-    hasDropdown: true,
-    desc: 'Đầu tư · Cải tạo · Mô hình',
-    subLinks: CONSULTATION_SUB_LINKS 
-  },
-  { href: '/ve-he-thong', label: 'VỀ HỆ THỐNG', desc: 'Quản lý gia sản vững bền' },
-  { href: '/goc-nhin', label: 'GÓC NHÌN', desc: 'Phân tích thị trường và Case study' },
-  { href: '/careers', label: 'TUYỂN DỤNG', desc: 'Cơ hội nghề nghiệp và Lộ trình' },
-];
+import { useLanguage } from '../context/LanguageContext.jsx';
 
 export default function Header({ menuOpen, setMenuOpen, onOpenModal }) {
   const { currentPath, navigate } = useNavigation();
+  const { lang, setLang, t, isEN } = useLanguage();
   const [dropdownOpen, setDropdownOpen] = useState(false);
   const [mobileDropdownOpen, setMobileDropdownOpen] = useState(true);
-  const [lang, setLang] = useState('vi'); // 'vi' or 'en'
   const dropdownTimerRef = useRef(null);
+
+  const consultationSubLinks = [
+    { 
+      href: '/giai-phap/dau-tu-phat-trien-du-an', 
+      label: isEN ? 'INVESTMENT ADVISORY' : 'TƯ VẤN ĐẦU TƯ', 
+      id: 'tu-van-dau-tu' 
+    },
+    { 
+      href: '/giai-phap/cai-tao-tai-dinh-vi', 
+      label: isEN ? 'RENOVATION ADVISORY' : 'TƯ VẤN CẢI TẠO', 
+      id: 'tu-van-cai-tao' 
+    },
+    { 
+      href: '/giai-phap/khai-thac-van-hanh', 
+      label: isEN ? 'OPERATIONS ADVISORY' : 'TƯ VẤN MÔ HÌNH', 
+      id: 'tu-van-mo-hinh' 
+    },
+  ];
+
+  const desktopNavLinks = [
+    { href: '/giai-phap', label: isEN ? 'SOLUTIONS' : 'GIẢI PHÁP' },
+    { href: '/dang-hoat-dong', label: isEN ? 'PORTFOLIO' : 'DANH MỤC TÀI SẢN' },
+    { 
+      href: '/tu-van', 
+      label: isEN ? 'ADVISORY' : 'TƯ VẤN', 
+      hasDropdown: true,
+      subLinks: consultationSubLinks 
+    },
+    { href: '/ve-he-thong', label: isEN ? 'ABOUT US' : 'VỀ HỆ THỐNG' },
+    { href: '/goc-nhin', label: isEN ? 'INSIGHTS' : 'GÓC NHÌN' },
+    { href: '/careers', label: isEN ? 'CAREERS' : 'TUYỂN DỤNG' },
+  ];
+
+  const mobileNavLinks = [
+    { 
+      href: '/giai-phap', 
+      label: isEN ? 'SOLUTIONS' : 'GIẢI PHÁP', 
+      desc: isEN ? 'Investment · Renovation · Operations' : 'Đầu tư · Cải tạo · Vận hành' 
+    },
+    { 
+      href: '/dang-hoat-dong', 
+      label: isEN ? 'PORTFOLIO' : 'DANH MỤC TÀI SẢN', 
+      desc: isEN ? 'Active Real-World Assets' : 'Danh mục tài sản thực chiến' 
+    },
+    { 
+      href: '/tu-van', 
+      label: isEN ? 'ADVISORY' : 'TƯ VẤN', 
+      hasDropdown: true,
+      desc: isEN ? 'Investment · Renovation · Model' : 'Đầu tư · Cải tạo · Mô hình',
+      subLinks: consultationSubLinks 
+    },
+    { 
+      href: '/ve-he-thong', 
+      label: isEN ? 'ABOUT US' : 'VỀ HỆ THỐNG', 
+      desc: isEN ? 'Sustainable Wealth Management' : 'Quản lý gia sản vững bền' 
+    },
+    { 
+      href: '/goc-nhin', 
+      label: isEN ? 'INSIGHTS' : 'GÓC NHÌN', 
+      desc: isEN ? 'Market Insights & Case Studies' : 'Phân tích thị trường và Case study' 
+    },
+    { 
+      href: '/careers', 
+      label: isEN ? 'CAREERS' : 'TUYỂN DỤNG', 
+      desc: isEN ? 'Career Opportunities & Pathways' : 'Cơ hội nghề nghiệp và Lộ trình' 
+    },
+  ];
 
   // Lock body scroll when mobile menu is open
   useEffect(() => {
@@ -139,7 +172,7 @@ export default function Header({ menuOpen, setMenuOpen, onOpenModal }) {
 
           {/* 2. Main Desktop Navigation Menu */}
           <nav className="hidden lg:flex items-center gap-6 xl:gap-8 mx-auto">
-            {DESKTOP_NAV_LINKS.map((link) => {
+            {desktopNavLinks.map((link) => {
               if (link.hasDropdown) {
                 const active = isLinkActive(link);
                 return (
@@ -259,16 +292,16 @@ export default function Header({ menuOpen, setMenuOpen, onOpenModal }) {
                 }
               }}
               className="px-4 sm:px-5 py-2 rounded-full border border-white/85 hover:border-white text-white font-bold text-[11px] sm:text-xs uppercase tracking-[0.14em] hover:bg-white/10 transition-all duration-300 shadow-sm cursor-pointer whitespace-nowrap"
-              aria-label="Liên hệ ngay"
+              aria-label={t('nav.contactCta', 'LIÊN HỆ NGAY')}
             >
-              LIÊN HỆ NGAY
+              {t('nav.contactCta', 'LIÊN HỆ NGAY')}
             </button>
 
             {/* Mobile Menu Hamburger Button */}
             <button
               className="lg:hidden p-2 text-white/90 hover:text-white transition-colors focus:outline-none cursor-pointer"
               onClick={() => setMenuOpen(!menuOpen)}
-              aria-label={menuOpen ? 'Đóng menu' : 'Mở menu'}
+              aria-label={menuOpen ? (isEN ? 'Close menu' : 'Đóng menu') : (isEN ? 'Open menu' : 'Mở menu')}
             >
               {menuOpen ? <X size={24} /> : <Menu size={24} />}
             </button>
@@ -281,11 +314,36 @@ export default function Header({ menuOpen, setMenuOpen, onOpenModal }) {
         <div className="mobile-nav-drawer text-white animate-fadeIn fixed inset-0 z-40 bg-[#0B1536] pt-24 px-6 pb-8 flex flex-col justify-between overflow-y-auto">
           {/* Drawer Menu Links */}
           <div className="flex flex-col gap-2 font-sans">
-            <div className="text-[10px] uppercase tracking-widest text-white/40 mb-2 font-bold">
-              DANH MỤC TRUY CẬP
+            <div className="flex items-center justify-between text-[10px] uppercase tracking-widest text-white/40 mb-2 font-bold">
+              <span>{t('nav.directory', 'DANH MỤC TRUY CẬP')}</span>
+              {/* Mobile Language Switcher */}
+              <div className="flex items-center bg-[#070D1E]/90 border border-white/20 rounded-full p-0.5">
+                <button
+                  type="button"
+                  onClick={() => setLang('vi')}
+                  className={`px-2.5 py-0.5 rounded-full text-[10px] font-bold tracking-wider transition-all duration-200 cursor-pointer ${
+                    lang === 'vi'
+                      ? 'bg-white text-[#0B1536]'
+                      : 'text-white/70 hover:text-white'
+                  }`}
+                >
+                  VI
+                </button>
+                <button
+                  type="button"
+                  onClick={() => setLang('en')}
+                  className={`px-2 py-0.5 rounded-full text-[10px] font-bold tracking-wider transition-all duration-200 cursor-pointer ${
+                    lang === 'en'
+                      ? 'bg-white text-[#0B1536]'
+                      : 'text-white/70 hover:text-white'
+                  }`}
+                >
+                  EN
+                </button>
+              </div>
             </div>
 
-            {MOBILE_NAV_LINKS.map((link) => {
+            {mobileNavLinks.map((link) => {
               if (link.hasDropdown) {
                 return (
                   <div key={link.label} className="flex flex-col rounded-lg border border-white/10 bg-white/[0.02] overflow-hidden">
@@ -361,7 +419,7 @@ export default function Header({ menuOpen, setMenuOpen, onOpenModal }) {
               }}
               className="w-full py-3.5 px-4 text-center font-bold text-xs uppercase tracking-wider text-white border border-white hover:bg-white/10 flex items-center justify-center gap-2 rounded-full cursor-pointer"
             >
-              <span>LIÊN HỆ NGAY</span>
+              <span>{t('nav.contactCta', 'LIÊN HỆ NGAY')}</span>
             </button>
 
             <a
@@ -369,7 +427,7 @@ export default function Header({ menuOpen, setMenuOpen, onOpenModal }) {
               className="w-full py-3 px-4 text-center font-bold text-xs uppercase tracking-wider text-white/80 flex items-center justify-center gap-2 rounded-full bg-white/5 border border-white/15 hover:border-white transition-colors"
             >
               <Phone size={14} className="text-white/80" />
-              <span>HOTLINE 24/7: 0878 253 545</span>
+              <span>{t('nav.hotline', 'HOTLINE 24/7: 0878 253 545')}</span>
             </a>
           </div>
         </div>

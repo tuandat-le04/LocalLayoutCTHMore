@@ -2,9 +2,11 @@ import React, { useState } from 'react';
 import { ArrowUp, Download, Calendar } from 'lucide-react';
 import LuxuryIcon, { LuxuryCheckBadge } from './common/LuxuryIcon.jsx';
 import { useNavigation } from '../context/NavigationContext.jsx';
+import { useLanguage } from '../context/LanguageContext.jsx';
 
 export default function Footer({ onOpenModal }) {
   const { navigate } = useNavigation();
+  const { t, isEN } = useLanguage();
   const [downloadSuccess, setDownloadSuccess] = useState(false);
 
   const scrollToTop = () => {
@@ -30,13 +32,13 @@ export default function Footer({ onOpenModal }) {
         <div className="max-w-5xl mx-auto flex flex-col md:flex-row items-center justify-between gap-6 text-center md:text-left">
           <div>
             <span className="text-[11px] font-sans font-bold uppercase tracking-[0.25em] text-[#B9887B] block mb-2">
-              KẾT NỐI VỚI CHUYÊN GIA QUẢN LÝ GIA SẢN
+              {t('footer.ctaPre', 'KẾT NỐI VỚI CHUYÊN GIA QUẢN LÝ GIA SẢN')}
             </span>
             <h3 className="font-serif text-2xl md:text-3xl font-bold text-white tracking-tight">
-              Bạn đang tìm cách nâng cao hiệu quả khai thác tài sản?
+              {t('footer.ctaTitle', 'Bạn đang tìm cách nâng cao hiệu quả khai thác tài sản?')}
             </h3>
             <p className="text-xs md:text-sm text-white/75 mt-1.5 max-w-xl font-normal">
-              Trao đổi với CityHouse ngay hôm nay để nhận báo cáo phân tích tiềm năng và lộ trình tối ưu dòng tiền hoàn toàn miễn phí.
+              {t('footer.ctaDesc', 'Trao đổi với CityHouse ngay hôm nay để nhận báo cáo phân tích tiềm năng và lộ trình tối ưu dòng tiền hoàn toàn miễn phí.')}
             </p>
           </div>
 
@@ -56,7 +58,7 @@ export default function Footer({ onOpenModal }) {
               }}
             >
               <Calendar size={15} className="text-white shrink-0" />
-              <span>ĐẶT LỊCH TƯ VẤN NGAY</span>
+              <span>{t('footer.bookConsult', 'ĐẶT LỊCH TƯ VẤN NGAY')}</span>
             </button>
 
             {/* Action 2: Tải hồ sơ năng lực PDF */}
@@ -71,12 +73,12 @@ export default function Footer({ onOpenModal }) {
               {downloadSuccess ? (
                 <>
                   <LuxuryCheckBadge size="xs" variant="copper" />
-                  <span>ĐÃ TẢI XUỐNG HỒ SƠ (PDF)</span>
+                  <span>{t('footer.downloaded', 'ĐÃ TẢI XUỐNG HỒ SƠ (PDF)')}</span>
                 </>
               ) : (
                 <>
                   <Download size={15} className="shrink-0" />
-                  <span>TẢI HỒ SƠ NĂNG LỰC</span>
+                  <span>{t('footer.downloadProfile', 'TẢI HỒ SƠ NĂNG LỰC')}</span>
                 </>
               )}
             </button>
@@ -101,25 +103,25 @@ export default function Footer({ onOpenModal }) {
             </a>
             
             <h4 className="font-sans font-bold text-sm uppercase tracking-wider text-white mb-2">
-              CÔNG TY TNHH CITYHOUSE MORE
+              {isEN ? 'CITYHOUSE MORE CO., LTD.' : 'CÔNG TY TNHH CITYHOUSE MORE'}
             </h4>
             
             <p className="text-xs text-white/70 leading-relaxed mb-5 max-w-sm font-normal">
-              Giải pháp toàn diện giúp bất động sản tạo dòng tiền hôm nay và bồi đắp giá trị bền vững qua nhiều thế hệ.
+              {t('footer.brandDesc', 'Giải pháp toàn diện giúp bất động sản tạo dòng tiền hôm nay và bồi đắp giá trị bền vững qua nhiều thế hệ.')}
             </p>
 
             <div className="flex flex-col gap-2.5 text-xs text-white/80 border-t border-white/10 pt-4 font-sans">
               <div className="flex items-start gap-2">
                 <LuxuryIcon name="mapPin" size={14} className="text-[#B9887B] shrink-0 mt-0.5" strokeWidth={1.35} />
-                <span className="leading-snug">485B Nguyễn Đình Chiểu, Phường Bàn Cờ, TP.HCM</span>
+                <span className="leading-snug">{isEN ? '485B Nguyen Dinh Chieu, Ban Co Ward, District 3, HCMC' : '485B Nguyễn Đình Chiểu, Phường Bàn Cờ, TP.HCM'}</span>
               </div>
               <div className="flex items-center gap-2">
-                <span className="text-[#B9887B] font-bold text-[11px] uppercase tracking-wider">MÃ SỐ THUẾ:</span>
+                <span className="text-[#B9887B] font-bold text-[11px] uppercase tracking-wider">{isEN ? 'TAX ID:' : 'MÃ SỐ THUẾ:'}</span>
                 <span className="font-mono text-white/90">0316749902</span>
               </div>
               <div className="flex items-center gap-2 mt-1">
                 <LuxuryIcon name="phone" size={14} className="text-[#B9887B] shrink-0" strokeWidth={1.35} />
-                <span>Tư vấn trực tiếp: <a href="tel:0878253545" className="font-bold text-white hover:text-[#B9887B]">0878 253 545</a></span>
+                <span>{isEN ? 'Direct Hotline:' : 'Tư vấn trực tiếp:'} <a href="tel:0878253545" className="font-bold text-white hover:text-[#B9887B]">0878 253 545</a></span>
               </div>
               <div className="flex items-center gap-2">
                 <LuxuryIcon name="mail" size={14} className="text-[#B9887B] shrink-0" strokeWidth={1.35} />
@@ -131,27 +133,27 @@ export default function Footer({ onOpenModal }) {
           {/* Column 2: Giải pháp (lg:col-span-2) */}
           <div className="lg:col-span-2">
             <h4 className="font-sans text-xs font-bold uppercase tracking-[0.18em] text-[#B9887B] mb-4">
-              GIẢI PHÁP
+              {isEN ? 'SOLUTIONS' : 'GIẢI PHÁP'}
             </h4>
             <ul className="flex flex-col gap-2.5 text-xs text-white/75 font-sans">
               <li>
                 <a href="/giai-phap/dau-tu-phat-trien-du-an" onClick={(e) => handleLink('/giai-phap/dau-tu-phat-trien-du-an', e)} className="hover:text-white transition-colors">
-                  Tư vấn Đầu tư
+                  {isEN ? 'Investment Advisory' : 'Tư vấn Đầu tư'}
                 </a>
               </li>
               <li>
                 <a href="/giai-phap/cai-tao-tai-dinh-vi" onClick={(e) => handleLink('/giai-phap/cai-tao-tai-dinh-vi', e)} className="hover:text-white transition-colors">
-                  Tư vấn Cải tạo
+                  {isEN ? 'Renovation Advisory' : 'Tư vấn Cải tạo'}
                 </a>
               </li>
               <li>
                 <a href="/giai-phap/khai-thac-van-hanh" onClick={(e) => handleLink('/giai-phap/khai-thac-van-hanh', e)} className="hover:text-white transition-colors">
-                  Tư vấn Mô hình
+                  {isEN ? 'Operations Advisory' : 'Tư vấn Mô hình'}
                 </a>
               </li>
               <li>
                 <a href="/contact" onClick={(e) => handleLink('/contact', e)} className="hover:text-white transition-colors">
-                  Đặt lịch tư vấn
+                  {isEN ? 'Schedule Advisory' : 'Đặt lịch tư vấn'}
                 </a>
               </li>
             </ul>
@@ -165,17 +167,17 @@ export default function Footer({ onOpenModal }) {
             <ul className="flex flex-col gap-2.5 text-xs text-white/75 font-sans">
               <li>
                 <a href="/ve-he-thong" onClick={(e) => handleLink('/ve-he-thong', e)} className="hover:text-white transition-colors">
-                  Về CityHouse
+                  {isEN ? 'About CityHouse' : 'Về CityHouse'}
                 </a>
               </li>
               <li>
                 <a href="/dang-hoat-dong" onClick={(e) => handleLink('/dang-hoat-dong', e)} className="hover:text-white transition-colors">
-                  Dự án đang hoạt động
+                  {isEN ? 'Active Portfolio' : 'Dự án đang hoạt động'}
                 </a>
               </li>
               <li>
                 <a href="/careers" onClick={(e) => handleLink('/careers', e)} className="hover:text-white transition-colors">
-                  Tuyển dụng
+                  {isEN ? 'Careers' : 'Tuyển dụng'}
                 </a>
               </li>
             </ul>
@@ -184,17 +186,17 @@ export default function Footer({ onOpenModal }) {
           {/* Column 4: Góc nhìn (lg:col-span-2) */}
           <div className="lg:col-span-2">
             <h4 className="font-sans text-xs font-bold uppercase tracking-[0.18em] text-[#B9887B] mb-4">
-              GÓC NHÌN
+              {isEN ? 'INSIGHTS' : 'GÓC NHÌN'}
             </h4>
             <ul className="flex flex-col gap-2.5 text-xs text-white/75 font-sans">
               <li>
                 <a href="/goc-nhin" onClick={(e) => handleLink('/goc-nhin', e)} className="hover:text-white transition-colors">
-                  Kiến thức và Cập nhật
+                  {isEN ? 'Knowledge & Research' : 'Kiến thức và Cập nhật'}
                 </a>
               </li>
               <li>
                 <a href="/goc-nhin" onClick={(e) => handleLink('/goc-nhin', e)} className="hover:text-white transition-colors">
-                  Thị trường
+                  {isEN ? 'Market Trends' : 'Thị trường'}
                 </a>
               </li>
               <li>
@@ -209,28 +211,28 @@ export default function Footer({ onOpenModal }) {
           <div className="lg:col-span-2">
             <h4 className="font-sans text-xs font-bold uppercase tracking-[0.18em] text-[#B9887B] mb-4">
               <a href="/ho-tro" onClick={(e) => handleLink('/ho-tro', e)} className="hover:text-white transition-colors">
-                HỖ TRỢ
+                {isEN ? 'SUPPORT' : 'HỖ TRỢ'}
               </a>
             </h4>
             <ul className="flex flex-col gap-2.5 text-xs text-white/75 font-sans">
               <li>
                 <a href="/ho-tro" onClick={(e) => handleLink('/ho-tro', e)} className="hover:text-white transition-colors">
-                  Trung tâm trợ giúp (FAQ)
+                  {isEN ? 'Help Center (FAQ)' : 'Trung tâm trợ giúp (FAQ)'}
                 </a>
               </li>
               <li>
                 <a href="/dieu-khoan-dieu-kien" onClick={(e) => handleLink('/dieu-khoan-dieu-kien', e)} className="hover:text-white transition-colors">
-                  Điều khoản và Điều kiện
+                  {isEN ? 'Terms & Conditions' : 'Điều khoản và Điều kiện'}
                 </a>
               </li>
               <li>
                 <a href="/chinh-sach-bao-mat" onClick={(e) => handleLink('/chinh-sach-bao-mat', e)} className="hover:text-white transition-colors">
-                  Chính sách bảo mật
+                  {isEN ? 'Privacy Policy' : 'Chính sách bảo mật'}
                 </a>
               </li>
               <li>
                 <a href="/khieu-nai" onClick={(e) => handleLink('/khieu-nai', e)} className="hover:text-white transition-colors">
-                  Gửi khiếu nại
+                  {isEN ? 'Complaints & Feedback' : 'Gửi khiếu nại'}
                 </a>
               </li>
             </ul>
@@ -242,7 +244,7 @@ export default function Footer({ onOpenModal }) {
       {/* ── 3. Footer Bottom Bar (Chuẩn theo cityhousemore.com) ── */}
       <div className="border-t border-white/10 py-6 px-6 max-w-7xl mx-auto flex flex-col sm:flex-row items-center justify-between gap-4 text-xs text-white/50 font-sans">
         <div>
-          © 2009–2026 CityHouse More, Inc. All rights reserved.
+          © 2009–2026 CityHouse More, Inc. {isEN ? 'All rights reserved.' : 'Bảo lưu mọi quyền.'}
         </div>
 
         <div className="flex items-center gap-6">
@@ -251,7 +253,7 @@ export default function Footer({ onOpenModal }) {
             onClick={(e) => handleLink('/chinh-sach-bao-mat', e)}
             className="hover:text-[#B9887B] transition-colors"
           >
-            Quyền riêng tư
+            {isEN ? 'Privacy Policy' : 'Quyền riêng tư'}
           </a>
 
           <a
@@ -259,16 +261,16 @@ export default function Footer({ onOpenModal }) {
             onClick={(e) => handleLink('/dieu-khoan-dieu-kien', e)}
             className="hover:text-[#B9887B] transition-colors"
           >
-            Điều khoản sử dụng
+            {isEN ? 'Terms of Use' : 'Điều khoản sử dụng'}
           </a>
 
           <button
             onClick={scrollToTop}
             className="flex items-center gap-1.5 hover:text-[#B9887B] text-white/70 transition-colors cursor-pointer"
-            title="Lên đầu trang"
-            aria-label="Lên đầu trang"
+            title={isEN ? 'Back to top' : 'Lên đầu trang'}
+            aria-label={isEN ? 'Back to top' : 'Lên đầu trang'}
           >
-            <span>Lên đầu trang</span>
+            <span>{isEN ? 'Back to top' : 'Lên đầu trang'}</span>
             <div className="w-6 h-6 rounded-full bg-white/10 hover:bg-[#B9887B] text-white flex items-center justify-center transition-colors">
               <ArrowUp size={12} />
             </div>

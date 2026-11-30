@@ -21,6 +21,7 @@ import {
   Sparkles
 } from 'lucide-react';
 import { useNavigation } from '../context/NavigationContext.jsx';
+import { useLanguage } from '../context/LanguageContext.jsx';
 
 const SUPPORT_CATEGORIES = [
   { id: 'all', label: 'Tất cả câu hỏi' },
@@ -28,6 +29,14 @@ const SUPPORT_CATEGORIES = [
   { id: 'resident', label: 'Dành cho Khách lưu trú' },
   { id: 'partner', label: 'Dành cho Đối tác & Nhà thầu' },
   { id: 'finance', label: 'Tài chính & Thanh toán' },
+];
+
+const SUPPORT_CATEGORIES_EN = [
+  { id: 'all', label: 'All FAQs' },
+  { id: 'owner', label: 'For Property Owners' },
+  { id: 'resident', label: 'For Residents & Guests' },
+  { id: 'partner', label: 'For Partners & Contractors' },
+  { id: 'finance', label: 'Finance & Invoicing' },
 ];
 
 const FAQS = [
@@ -85,6 +94,7 @@ const FAQS = [
 
 export default function SupportPage({ onOpenModal }) {
   const { navigate } = useNavigation();
+  const { isEN } = useLanguage();
   const [activeCategory, setActiveCategory] = useState('all');
   const [searchQuery, setSearchQuery] = useState('');
   const [openFaqIndex, setOpenFaqIndex] = useState(0);
@@ -96,6 +106,8 @@ export default function SupportPage({ onOpenModal }) {
     subject: '',
     message: ''
   });
+
+  const categoryList = isEN ? SUPPORT_CATEGORIES_EN : SUPPORT_CATEGORIES;
 
   const filteredFaqs = FAQS.filter(faq => {
     const matchCat = activeCategory === 'all' || faq.category === activeCategory;
@@ -122,21 +134,25 @@ export default function SupportPage({ onOpenModal }) {
         <div className="max-w-6xl mx-auto px-6 relative z-10 pt-28 pb-16">
           <p className="text-[11px] font-bold tracking-[0.25em] text-[#B9887B] uppercase mb-4 flex items-center gap-2">
             <span className="w-1.5 h-1.5 rotate-45 bg-[#B9887B]"></span>
-            TRUNG TÂM TRỢ GIÚP & HỖ TRỢ — CITYHOUSE MORE
+            {isEN ? 'HELP CENTER & FIDUCIARY SUPPORT — CITYHOUSE MORE' : 'TRUNG TÂM TRỢ GIÚP & HỖ TRỢ — CITYHOUSE MORE'}
           </p>
           <h1 className="font-serif text-3xl sm:text-4xl md:text-5xl text-white leading-[1.2] font-normal mb-5">
-            Chúng tôi luôn sẵn sàng<br />
-            <span className="text-[#B9887B] font-serif italic">đồng hành và hỗ trợ bạn</span>
+            {isEN ? 'We Are Always Dedicated' : 'Chúng tôi luôn sẵn sàng'}<br />
+            <span className="text-[#B9887B] font-serif italic">
+              {isEN ? 'to Accompanying Your Stewardship' : 'đồng hành và hỗ trợ bạn'}
+            </span>
           </h1>
           <p className="lead text-sm sm:text-base md:text-lg text-[#F4EFEA]/80 max-w-2xl leading-relaxed font-normal mb-8">
-            Tìm kiếm nhanh câu trả lời cho các thắc mắc về vận hành tài sản, quy chuẩn lưu trú, chính sách hợp tác hoặc liên hệ trực tiếp với bộ phận chăm sóc chuyên biệt của CityHouse More.
+            {isEN
+              ? 'Find prompt answers regarding property operations, hospitality standards, master lease partnerships, or connect directly with CityHouse More dedicated concierge.'
+              : 'Tìm kiếm nhanh câu trả lời cho các thắc mắc về vận hành tài sản, quy chuẩn lưu trú, chính sách hợp tác hoặc liên hệ trực tiếp với bộ phận chăm sóc chuyên biệt của CityHouse More.'}
           </p>
 
           {/* Quick Search Bar */}
           <div className="max-w-xl relative">
             <input
               type="text"
-              placeholder="Nhập từ khóa tìm kiếm (Ví dụ: dòng tiền, check-in, hợp đồng, hoàn hủy...)"
+              placeholder={isEN ? "Search keyword (e.g., cash flow, check-in, contract, refund...)" : "Nhập từ khóa tìm kiếm (Ví dụ: dòng tiền, check-in, hợp đồng, hoàn hủy...)"}
               value={searchQuery}
               onChange={(e) => setSearchQuery(e.target.value)}
               className="w-full bg-white/10 backdrop-blur-md border border-white/20 text-white placeholder-white/50 px-5 py-4 pl-12 rounded-xl text-sm focus:outline-none focus:border-[#B9887B] focus:bg-white/15 transition-all shadow-lg"
@@ -147,7 +163,7 @@ export default function SupportPage({ onOpenModal }) {
                 onClick={() => setSearchQuery('')}
                 className="absolute right-4 top-1/2 -translate-y-1/2 text-xs text-white/60 hover:text-white"
               >
-                Xóa
+                {isEN ? 'Clear' : 'Xóa'}
               </button>
             )}
           </div>
@@ -171,14 +187,16 @@ export default function SupportPage({ onOpenModal }) {
                 <FileText size={22} />
               </div>
               <h3 className="font-serif text-xl font-semibold text-[#0F1A41] mb-2 group-hover:text-[#B9887B] transition-colors">
-                Điều khoản & Điều kiện
+                {isEN ? 'Terms & Conditions' : 'Điều khoản & Điều kiện'}
               </h3>
               <p className="text-xs text-[#0F1A41]/70 leading-relaxed">
-                Quy định về phạm vi áp dụng, tiêu chuẩn vận hành, nghĩa vụ hợp tác của Chủ tài sản và Khách hàng.
+                {isEN
+                  ? 'Operational benchmarks, rights and fiduciary obligations of property owners and corporate residents.'
+                  : 'Quy định về phạm vi áp dụng, tiêu chuẩn vận hành, nghĩa vụ hợp tác của Chủ tài sản và Khách hàng.'}
               </p>
             </div>
             <div className="mt-5 pt-4 border-t border-[#0F1A41]/5 flex items-center text-xs font-bold text-[#B9887B] tracking-wider uppercase gap-1 group-hover:gap-2 transition-all">
-              <span>Xem chi tiết</span>
+              <span>{isEN ? 'View Details' : 'Xem chi tiết'}</span>
               <ArrowRight size={14} />
             </div>
           </div>
@@ -193,14 +211,16 @@ export default function SupportPage({ onOpenModal }) {
                 <ShieldCheck size={22} />
               </div>
               <h3 className="font-serif text-xl font-semibold text-[#0F1A41] mb-2 group-hover:text-[#B9887B] transition-colors">
-                Chính sách bảo mật
+                {isEN ? 'Privacy Policy' : 'Chính sách bảo mật'}
               </h3>
               <p className="text-xs text-[#0F1A41]/70 leading-relaxed">
-                Cam kết bảo vệ 100% thông tin gia sản, dữ liệu doanh thu kinh doanh và quyền riêng tư theo tiêu chuẩn quốc tế.
+                {isEN
+                  ? 'Fiduciary commitment to 100% confidentiality of property financials, revenue figures and personal data.'
+                  : 'Cam kết bảo vệ 100% thông tin gia sản, dữ liệu doanh thu kinh doanh và quyền riêng tư theo tiêu chuẩn quốc tế.'}
               </p>
             </div>
             <div className="mt-5 pt-4 border-t border-[#0F1A41]/5 flex items-center text-xs font-bold text-[#B9887B] tracking-wider uppercase gap-1 group-hover:gap-2 transition-all">
-              <span>Xem chi tiết</span>
+              <span>{isEN ? 'View Details' : 'Xem chi tiết'}</span>
               <ArrowRight size={14} />
             </div>
           </div>
@@ -215,14 +235,16 @@ export default function SupportPage({ onOpenModal }) {
                 <AlertCircle size={22} />
               </div>
               <h3 className="font-serif text-xl font-semibold text-[#0F1A41] mb-2 group-hover:text-[#B9887B] transition-colors">
-                Gửi khiếu nại & Phản hồi
+                {isEN ? 'Submit Inquiry & Grievance' : 'Gửi khiếu nại & Phản hồi'}
               </h3>
               <p className="text-xs text-[#0F1A41]/70 leading-relaxed">
-                Quy trình tiếp nhận và giải quyết khiếu nại 4 bước rõ ràng, phản hồi chính thức trong 24 giờ làm việc.
+                {isEN
+                  ? 'Structured 4-step SLA incident resolution framework, with formal response guaranteed within 24 working hours.'
+                  : 'Quy trình tiếp nhận và giải quyết khiếu nại 4 bước rõ ràng, phản hồi chính thức trong 24 giờ làm việc.'}
               </p>
             </div>
             <div className="mt-5 pt-4 border-t border-[#0F1A41]/5 flex items-center text-xs font-bold text-[#B9887B] tracking-wider uppercase gap-1 group-hover:gap-2 transition-all">
-              <span>Gửi phản ánh</span>
+              <span>{isEN ? 'Submit Inquiry' : 'Gửi phản ánh'}</span>
               <ArrowRight size={14} />
             </div>
           </div>
@@ -300,7 +322,7 @@ export default function SupportPage({ onOpenModal }) {
 
         {/* Category Filter Pills */}
         <div className="flex flex-wrap items-center justify-center gap-2 mb-8">
-          {SUPPORT_CATEGORIES.map(cat => (
+          {categoryList.map(cat => (
             <button
               key={cat.id}
               onClick={() => setActiveCategory(cat.id)}

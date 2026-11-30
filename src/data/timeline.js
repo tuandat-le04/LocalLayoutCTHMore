@@ -40,3 +40,46 @@ export const timelineData = [
     highlight: "Quản lý gia sản 3.800 tỷ"
   }
 ];
+
+export const timelineDataEN = [
+  {
+    year: "2009",
+    tag: "Foundation",
+    title: "Pioneering Luxury Hospitality Foundations",
+    image: "https://cityhousemore.com/uploads/gallery/gallery-1787394527042-279548.png",
+    desc: "Our founder commenced prime hospitality operations at Saigon Pavillon by Coteccons Group, establishing foundational benchmarks for high-end serviced residences in HCMC.",
+    highlight: "Saigon Pavillon Flagship"
+  },
+  {
+    year: "2013",
+    tag: "Brand Inception",
+    title: "Forming the Residences – Hotel – Office Ecosystem",
+    image: "https://cityhousemore.com/uploads/b810c46ef2e5a1410010b30aac5981d6a1.jpeg",
+    desc: "CityHouse officially launched, expanding an integrated hospitality and workspace ecosystem while establishing institutional-grade SOPs.",
+    highlight: "Multi-Model Ecosystem"
+  },
+  {
+    year: "2017",
+    tag: "Network Expansion",
+    title: "Leadership in Prime Serviced Residences",
+    image: "https://cityhousemore.com/uploads/gallery/gallery-1784272224094-150091.webp",
+    desc: "Reaching a portfolio milestone of 60 properties, CityHouse established clear market leadership across District 1, District 3, and expat enclaves.",
+    highlight: "60-Property Milestone"
+  },
+  {
+    year: "2021",
+    tag: "Brand Repositioning",
+    title: "Dynamic Hybrid Hospitality Transformation",
+    image: "https://cityhousemore.com/uploads/gallery/gallery-1784272586309-243597.jpg",
+    desc: "Strategic repositioning blending long-stay expat leases with high-yield short-stay boutique bookings to hedge against market cycles and maximize net yields.",
+    highlight: "Hybrid Short & Long Stay"
+  },
+  {
+    year: "2024",
+    tag: "Institutional Scaling",
+    title: "Generational Wealth & Real Estate Stewardship",
+    image: "https://cityhousemore.com/uploads/gallery/gallery-1787394691228-716125.JPG",
+    desc: "Standardized asset stewardship platforms, auditing systems, and generational wealth preservation managing over 5,000+ billion VND in prime assets.",
+    highlight: "5,000+ Billion VND Under Stewardship"
+  }
+];

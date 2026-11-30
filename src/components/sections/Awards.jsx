@@ -2,9 +2,11 @@ import React from 'react';
 import { awards } from '../../data/awards.js';
 import { Award, Star, ExternalLink, ArrowUpRight } from 'lucide-react';
 import { useNavigation } from '../../context/NavigationContext.jsx';
+import { useLanguage } from '../../context/LanguageContext.jsx';
 
 export default function Awards() {
   const { navigate } = useNavigation();
+  const { isEN } = useLanguage();
   // Show top 4 flagship verified awards
   const featuredAwards = awards.slice(0, 4);
 
@@ -15,20 +17,31 @@ export default function Awards() {
           <div>
             <p className="text-[11px] font-bold tracking-[0.25em] text-[#B9887B] uppercase mb-3 flex items-center gap-2 font-sans">
               <span className="w-1.5 h-1.5 rotate-45 bg-[#B9887B]"></span>
-              BẢO CHỨNG TÍN NHIỆM — AGODA EXCELLENCE
+              {isEN ? 'TRUST & CREDIBILITY — AGODA EXCELLENCE' : 'BẢO CHỨNG TÍN NHIỆM — AGODA EXCELLENCE'}
             </p>
             <h2 className="text-white text-2xl sm:text-3xl md:text-4xl font-serif font-normal leading-[1.25] mb-3">
-              Năng lực vận hành<br />
-              được <span className="text-[#B9887B] font-serif italic">kiểm chứng thực tế</span>
+              {isEN ? (
+                <>
+                  Operational Excellence<br />
+                  <span className="text-[#B9887B] font-serif italic">empirically validated</span>
+                </>
+              ) : (
+                <>
+                  Năng lực vận hành<br />
+                  được <span className="text-[#B9887B] font-serif italic">kiểm chứng thực tế</span>
+                </>
+              )}
             </h2>
             <p className="text-sm text-white/75 max-w-xl leading-relaxed font-normal">
-              Điểm số đánh giá xuất sắc từ hàng trăm ngàn lượt du khách quốc tế là bảo chứng vững bền nhất cho chất lượng tài sản.
+              {isEN
+                ? 'Outstanding guest reviews from hundreds of thousands of international travelers are the most solid endorsement of asset performance.'
+                : 'Điểm số đánh giá xuất sắc từ hàng trăm ngàn lượt du khách quốc tế là bảo chứng vững bền nhất cho chất lượng tài sản.'}
             </p>
           </div>
 
           <div className="flex items-center gap-2 text-xs font-sans font-semibold text-[#B9887B] bg-white/5 border border-[#B9887B]/30 px-4 py-2.5 rounded-full self-start md:self-auto">
             <Star size={15} className="fill-[#C79A3B] text-[#C79A3B]" />
-            <span>Điểm số bình quân: <strong className="text-white">9.0+ / 10</strong> (Xuất sắc)</span>
+            <span>{isEN ? 'Average Rating:' : 'Điểm số bình quân:'} <strong className="text-white">9.0+ / 10</strong> ({isEN ? 'Exceptional' : 'Xuất sắc'})</span>
           </div>
         </div>
 
@@ -43,7 +56,7 @@ export default function Awards() {
               <div
                 className="relative h-44 overflow-hidden bg-gray-900 cursor-pointer"
                 onClick={() => item.projectSlug && navigate(`/dang-hoat-dong/${item.projectSlug}`)}
-                title={item.projectSlug ? `Xem chi tiết dự án ${item.property}` : item.property}
+                title={item.projectSlug ? (isEN ? `Explore property ${item.property}` : `Xem chi tiết dự án ${item.property}`) : item.property}
               >
                 <img
                   src={item.image}
@@ -94,7 +107,7 @@ export default function Awards() {
                     rel="noopener noreferrer"
                     className="w-full py-2.5 px-3 text-center text-xs font-sans uppercase tracking-[0.12em] text-white/80 border border-white/15 hover:border-[#B9887B] hover:bg-[#B9887B] hover:text-white transition-all rounded-full flex items-center justify-center gap-1.5 font-bold"
                   >
-                    <span>Xem trên Agoda</span>
+                    <span>{isEN ? 'View on Agoda' : 'Xem trên Agoda'}</span>
                     <ExternalLink size={12} />
                   </a>
                 )}

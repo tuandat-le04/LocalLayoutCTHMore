@@ -26,6 +26,7 @@ import {
   ShieldCheck,
   BarChart3
 } from 'lucide-react';
+import { useLanguage } from '../context/LanguageContext.jsx';
 
 const ECOSYSTEM_ROLES = [
   { step: "01", title: "Trải nghiệm khách hàng", desc: "Đón tiếp chu đáo, tạo dấu ấn lưu trú ấm áp cho từng du khách." },
@@ -394,6 +395,7 @@ const JOB_OPENINGS_DATA = [
 ];
 
 export default function CareersPage({ onOpenModal }) {
+  const { isEN } = useLanguage();
   const [activeTab, setActiveTab] = useState('all');
   const [expandedJobId, setExpandedJobId] = useState('marketing');
   const [selectedJobForModal, setSelectedJobForModal] = useState(null);
@@ -452,42 +454,52 @@ export default function CareersPage({ onOpenModal }) {
         <div className="max-w-7xl mx-auto relative z-10">
           <p className="text-[11px] font-bold tracking-[0.25em] text-[#B9887B] uppercase mb-4 flex items-center gap-2 font-sans">
             <span className="w-1.5 h-1.5 rotate-45 bg-[#B9887B]"></span>
-            CƠ HỘI NGHỀ NGHIỆP — CITYHOUSE MORE
+            {isEN ? 'CAREER OPPORTUNITIES — CITYHOUSE MORE' : 'CƠ HỘI NGHỀ NGHIỆP — CITYHOUSE MORE'}
           </p>
           <h1 className="font-serif text-3xl sm:text-4xl md:text-5xl lg:text-6xl text-white font-normal leading-[1.18] max-w-4xl tracking-tight mb-5">
-            Bắt đầu ở đây.<br />
-            <span className="text-[#B9887B] font-serif italic">Phát triển xa hơn.</span>
+            {isEN ? 'Begin Here.' : 'Bắt đầu ở đây.'}<br />
+            <span className="text-[#B9887B] font-serif italic">
+              {isEN ? 'Evolve Beyond.' : 'Phát triển xa hơn.'}
+            </span>
           </h1>
           <p className="lead text-base md:text-lg text-[#F4EFEA]/85 max-w-2xl leading-relaxed mt-4 font-normal font-sans">
-            Cơ hội dành cho những ai muốn học nghề thực chiến, phát triển chuyên môn sâu rộng và đồng hành dài hạn cùng hệ sinh thái quản lý gia sản lưu trú CityHouse More.
+            {isEN
+              ? 'Empowering professionals seeking hands-on hospitality excellence, deep asset management capabilities, and long-term partnership with CityHouse More.'
+              : 'Cơ hội dành cho những ai muốn học nghề thực chiến, phát triển chuyên môn sâu rộng và đồng hành dài hạn cùng hệ sinh thái quản lý gia sản lưu trú CityHouse More.'}
           </p>
 
           {/* 3 Candidate Audience Highlights */}
           <div className="grid grid-cols-1 sm:grid-cols-3 gap-4 mt-10 max-w-3xl">
             <div className="p-4 rounded-xl bg-white/[0.04] border border-white/10 hover:border-[#B9887B]/50 transition-colors">
               <span className="text-[11px] font-sans font-bold text-[#B9887B] uppercase tracking-wider block mb-1">
-                01 · Thực Tập Sinh
+                {isEN ? '01 · Internships' : '01 · Thực Tập Sinh'}
               </span>
               <p className="text-xs text-white/80 leading-relaxed">
-                Bắt đầu bằng trải nghiệm thực tế trên hệ thống 35+ tòa nhà đang vận hành.
+                {isEN
+                  ? 'Real-world immersion across our 35+ active hospitality properties.'
+                  : 'Bắt đầu bằng trải nghiệm thực tế trên hệ thống 35+ tòa nhà đang vận hành.'}
               </p>
             </div>
 
             <div className="p-4 rounded-xl bg-white/[0.04] border border-white/10 hover:border-[#B9887B]/50 transition-colors">
               <span className="text-[11px] font-sans font-bold text-[#B9887B] uppercase tracking-wider block mb-1">
-                02 · Mới Tốt Nghiệp
+                {isEN ? '02 · Fresh Graduates' : '02 · Mới Tốt Nghiệp'}
               </span>
               <p className="text-xs text-white/80 leading-relaxed">
-                Xây dựng nền tảng nghề nghiệp vững chắc trong ngành hospitality và quản lý gia sản.
+                {isEN
+                  ? 'Build robust foundational expertise in asset stewardship and premium operations.'
+                  : 'Xây dựng nền tảng nghề nghiệp vững chắc trong ngành hospitality và quản lý gia sản.'}
               </p>
             </div>
 
             <div className="p-4 rounded-xl bg-white/[0.04] border border-white/10 hover:border-[#B9887B]/50 transition-colors">
               <span className="text-[11px] font-sans font-bold text-[#B9887B] uppercase tracking-wider block mb-1">
-                03 · Có Kinh Nghiệm
+                {isEN ? '03 · Experienced Professionals' : '03 · Có Kinh Nghiệm'}
               </span>
               <p className="text-xs text-white/80 leading-relaxed">
-                Mở rộng chuyên môn, tự chủ quản trị và dẫn dắt các dự án quy mô lớn.
+                {isEN
+                  ? 'Broaden leadership scope, manage asset clusters, and lead high-impact projects.'
+                  : 'Mở rộng chuyên môn, tự chủ quản trị và dẫn dắt các dự án quy mô lớn.'}
               </p>
             </div>
           </div>
@@ -503,7 +515,7 @@ export default function CareersPage({ onOpenModal }) {
                 boxShadow: '0 6px 24px rgba(185, 136, 123, 0.45)',
               }}
             >
-              <span>XEM VỊ TRÍ ĐANG TUYỂN (10)</span>
+              <span>{isEN ? 'VIEW OPEN POSITIONS (10)' : 'XEM VỊ TRÍ ĐANG TUYỂN (10)'}</span>
               <ChevronDown size={15} />
             </a>
 
@@ -512,7 +524,7 @@ export default function CareersPage({ onOpenModal }) {
               className="outline-btn w-full sm:w-auto inline-flex items-center justify-center gap-2 px-5 py-3.5 text-xs font-semibold uppercase tracking-wider border border-white/30 text-white hover:border-[#B9887B] hover:text-[#B9887B] transition-all rounded"
             >
               <School size={15} />
-              <span>HỢP TÁC CÙNG NHÀ TRƯỜNG</span>
+              <span>{isEN ? 'ACADEMIC PARTNERSHIPS' : 'HỢP TÁC CÙNG NHÀ TRƯỜNG'}</span>
             </a>
           </div>
         </div>
@@ -745,13 +757,13 @@ export default function CareersPage({ onOpenModal }) {
                           border: '1px solid #B9887B',
                         }}
                       >
-                        <span>ỨNG TUYỂN</span>
+                        <span>{isEN ? 'APPLY NOW' : 'ỨNG TUYỂN'}</span>
                         <ArrowUpRight size={14} className="text-white" />
                       </button>
 
                       <button
                         className="p-2.5 rounded-full border border-gray-200 text-gray-500 hover:border-[#B9887B] hover:text-[#B9887B] transition-colors"
-                        aria-label="Xem chi tiết"
+                        aria-label={isEN ? 'View Details' : 'Xem chi tiết'}
                       >
                         {isExpanded ? <ChevronUp size={16} /> : <ChevronDown size={16} />}
                       </button>
@@ -765,7 +777,7 @@ export default function CareersPage({ onOpenModal }) {
                       <div className="p-5 rounded bg-white border border-gray-100">
                         <h4 className="text-xs font-sans font-bold uppercase tracking-wider text-[#0F1A41] mb-3 flex items-center gap-2">
                           <span className="w-1.5 h-1.5 rounded-full bg-[#B9887B]"></span>
-                          <span>Nhiệm vụ chính</span>
+                          <span>{isEN ? 'Key Responsibilities' : 'Nhiệm vụ chính'}</span>
                         </h4>
                         <ul className="flex flex-col gap-2.5 text-xs text-[#0F1A41]/75 leading-relaxed">
                           {job.duties.map((d, i) => (
@@ -781,7 +793,7 @@ export default function CareersPage({ onOpenModal }) {
                       <div className="p-5 rounded bg-white border border-gray-100">
                         <h4 className="text-xs font-sans font-bold uppercase tracking-wider text-[#0F1A41] mb-3 flex items-center gap-2">
                           <span className="w-1.5 h-1.5 rounded-full bg-[#B9887B]"></span>
-                          <span>Yêu cầu ứng viên</span>
+                          <span>{isEN ? 'Candidate Qualifications' : 'Yêu cầu ứng viên'}</span>
                         </h4>
                         <ul className="flex flex-col gap-2.5 text-xs text-[#0F1A41]/75 leading-relaxed">
                           {job.requirements.map((r, i) => (
@@ -798,7 +810,7 @@ export default function CareersPage({ onOpenModal }) {
                         <div>
                           <h4 className="text-xs font-sans font-bold uppercase tracking-wider text-[#0F1A41] mb-3 flex items-center gap-2">
                             <span className="w-1.5 h-1.5 rounded-full bg-[#B9887B]"></span>
-                            <span>Quyền lợi và Đãi ngộ</span>
+                            <span>{isEN ? 'Benefits & Remuneration' : 'Quyền lợi và Đãi ngộ'}</span>
                           </h4>
                           <ul className="flex flex-col gap-2.5 text-xs text-[#0F1A41]/75 leading-relaxed mb-6">
                             {job.benefits.map((b, i) => (

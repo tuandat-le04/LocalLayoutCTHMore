@@ -21,6 +21,7 @@ import {
   Paintbrush
 } from 'lucide-react';
 import { useNavigation } from '../context/NavigationContext.jsx';
+import { useLanguage } from '../context/LanguageContext.jsx';
 import ContactForm from '../components/ContactForm.jsx';
 
 const RENOVATION_SCOPES = [
@@ -70,6 +71,53 @@ const RENOVATION_SCOPES = [
   }
 ];
 
+const RENOVATION_SCOPES_EN = [
+  {
+    stepNum: "01",
+    title: "Condition Appraisal & MEP Engineering Audit",
+    subtitle: "Comprehensive Structural & Utility Review",
+    desc: "Laser measuring and assessing load-bearing structures, lighting, drainage, HVAC systems and fire safety equipment to determine components to retain versus elements requiring architectural overhaul.",
+    points: [
+      "Diagnostic structural integrity and floor slab deflection appraisal",
+      "Remaining operational lifespan and capacity audit of MEP infrastructure",
+      "Depreciation analysis of existing FF&E furnishings and operational functional flow"
+    ]
+  },
+  {
+    stepNum: "02",
+    title: "Cost-Engineered 3D Boutique Architectural Concept",
+    subtitle: "Maximizing Existing Structural Envelopes",
+    desc: "In-house CityHouse architectural designers generate contemporary 3D spatial concepts minimizing structural demolition, utilizing durable commercial materials and curating refined aesthetic highlights.",
+    points: [
+      "3D spatial perspectives of residential units, lobby lounges and reception areas",
+      "High-durability moisture-resistant materials engineered for easy long-term maintenance",
+      "Natural daylight optimization and intelligent compact spatial configurations"
+    ]
+  },
+  {
+    stepNum: "03",
+    title: "Brand Repositioning & Dynamic Yield Strategy",
+    subtitle: "Expanding Revenue Yield Margins",
+    desc: "Transitioning legacy buildings into high-yielding boutique serviced residences, restructuring rate cards across daily and monthly leases to capture affluent corporate expatriates and FDI travelers.",
+    points: [
+      "Distinct boutique brand identity formulation under CityHouse ecosystem",
+      "Dynamic Pricing framework balanced for short-stay tourism and long-stay FDI contracts",
+      "Pre-opening marketing launch campaign activated 30 days prior to handover"
+    ]
+  },
+  {
+    stepNum: "04",
+    title: "Detailed BOQ Budgeting & Phased Fast-Track Opening",
+    subtitle: "Turnkey Phased Fit-Out in 45 – 60 Days",
+    desc: "Delivering itemized Bill of Quantities (BOQ) down to individual fixtures, ensuring zero budget overruns while launching distribution across 8+ international OTAs to achieve 85%+ occupancy upon launch.",
+    points: [
+      "Exhaustive itemized BOQ budget schedule for civil works and bespoke FF&E",
+      "Rolling 45–60 day phased fit-out minimizing property-wide revenue downtime",
+      "Instant activation across global OTA channels (Agoda, Booking, Traveloka, Airbnb)"
+    ]
+  }
+];
+
 const COLLABORATION_RENOVATION = [
   {
     code: "01",
@@ -91,8 +139,33 @@ const COLLABORATION_RENOVATION = [
   }
 ];
 
+const COLLABORATION_RENOVATION_EN = [
+  {
+    code: "01",
+    title: "100% FF&E Capital Funded by CityHouse",
+    highlight: "Zero Upfront Capital Burden",
+    desc: "CityHouse funds 100% of design, fit-out and luxury FF&E furnishings. The property owner receives monthly revenue share and retains full ownership of the upgraded asset post-term."
+  },
+  {
+    code: "02",
+    title: "Long-Term Master Lease Agreement",
+    highlight: "Fixed Yield Guaranteed for 5 – 10 Years",
+    desc: "CityHouse master-leases the entire property under guaranteed monthly rental yields. Total peace of mind: zero vacancy risk, no seasonal volatility, zero daily maintenance burdens."
+  },
+  {
+    code: "03",
+    title: "Fiduciary Asset Stewardship & Profit Sharing",
+    highlight: "Transparent Revenue Participation",
+    desc: "The owner funds the optimized BOQ renovation. CityHouse integrates the building into its 5-star operations, distributing monthly profits backed by audited financial reports on the 5th of each month."
+  }
+];
+
 export default function ConsultingRenovationPage({ onOpenModal }) {
   const { navigate } = useNavigation();
+  const { isEN } = useLanguage();
+
+  const scopes = isEN ? RENOVATION_SCOPES_EN : RENOVATION_SCOPES;
+  const collaborations = isEN ? COLLABORATION_RENOVATION_EN : COLLABORATION_RENOVATION;
 
   const handleCta = () => {
     if (onOpenModal) {
@@ -110,14 +183,16 @@ export default function ConsultingRenovationPage({ onOpenModal }) {
         <div className="max-w-7xl mx-auto flex items-center gap-2">
           <button onClick={() => navigate('/')} className="hover:text-white flex items-center gap-1 cursor-pointer">
             <Home size={12} />
-            <span>Trang chủ</span>
+            <span>{isEN ? 'Home' : 'Trang chủ'}</span>
           </button>
           <span>/</span>
           <button onClick={() => navigate('/tu-van')} className="hover:text-white cursor-pointer">
-            Tư vấn
+            {isEN ? 'Advisory' : 'Tư vấn'}
           </button>
           <span>/</span>
-          <span className="text-[#B9887B] font-medium">Tư vấn Cải tạo và Tái định vị Tòa nhà</span>
+          <span className="text-[#B9887B] font-medium">
+            {isEN ? 'Renovation & Brand Repositioning Advisory' : 'Tư vấn Cải tạo và Tái định vị Tòa nhà'}
+          </span>
         </div>
       </div>
 
@@ -127,37 +202,53 @@ export default function ConsultingRenovationPage({ onOpenModal }) {
         <div className="max-w-7xl mx-auto relative z-10">
           <div className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-white/10 text-[#B9887B] text-xs font-bold uppercase tracking-wider mb-5 border border-white/15">
             <span className="w-1.5 h-1.5 rounded-full bg-[#B9887B]"></span>
-            DỊCH VỤ TƯ VẤN 02 — CITYHOUSE MORE
+            {isEN ? 'ADVISORY PILLAR 02 — CITYHOUSE MORE' : 'DỊCH VỤ TƯ VẤN 02 — CITYHOUSE MORE'}
           </div>
 
           <h1 className="font-serif text-3xl sm:text-4xl md:text-5xl lg:text-6xl text-white font-normal leading-[1.18] max-w-4xl mb-4">
-            Đánh thức giá trị.<br />
-            <span className="text-[#B9887B] font-serif italic">Mở ra một chu kỳ tăng trưởng mới.</span>
+            {isEN ? 'Awaken Latent Value.' : 'Đánh thức giá trị.'}<br />
+            <span className="text-[#B9887B] font-serif italic">
+              {isEN ? 'Unlocking a New Growth Horizon.' : 'Mở ra một chu kỳ tăng trưởng mới.'}
+            </span>
           </h1>
           <p className="font-sans text-xs sm:text-sm font-bold uppercase tracking-[0.2em] text-[#B9887B] mb-4">
-            TƯ VẤN CẢI TẠO VÀ TÁI ĐỊNH VỊ TÒA NHÀ CŨ
+            {isEN ? 'RENOVATION & REPOSITIONING ADVISORY' : 'TƯ VẤN CẢI TẠO VÀ TÁI ĐỊNH VỊ TÒA NHÀ CŨ'}
           </p>
 
           <p className="lead text-base md:text-lg text-[#F4EFEA]/80 max-w-3xl leading-relaxed mt-4 font-normal font-sans">
-            Hồi sinh các tòa nhà xuống cấp hoặc kinh doanh sa sút thông qua thiết kế nội thất đương đại và chiến lược tái định vị thương hiệu. Tận dụng tối đa khung kết cấu có sẵn để nhân đôi doanh thu khai thác thương mại.
+            {isEN
+              ? 'Revitalizing aging or underperforming buildings through contemporary boutique interior redesign and strategic brand repositioning. Leveraging existing structural envelopes to amplify asset yield.'
+              : 'Hồi sinh các tòa nhà xuống cấp hoặc kinh doanh sa sút thông qua thiết kế nội thất đương đại và chiến lược tái định vị thương hiệu. Tận dụng tối đa khung kết cấu có sẵn để nhân đôi doanh thu khai thác thương mại.'}
           </p>
 
           {/* Metrics Pill Grid */}
           <div className="grid grid-cols-1 sm:grid-cols-3 gap-4 max-w-3xl mt-8 pt-6 border-t border-white/10">
             <div className="p-4 rounded-xl bg-white/5 border border-white/10 backdrop-blur-sm">
               <div className="font-serif text-3xl font-bold text-[#B9887B] mb-1">+45%</div>
-              <div className="text-xs text-white/90 font-medium">Tăng Trưởng Giá Thuê Phòng</div>
-              <div className="text-[11px] text-white/60 mt-0.5">Tiếp cận khách quốc tế chi trả cao</div>
+              <div className="text-xs text-white/90 font-medium">
+                {isEN ? 'Average ADR Growth' : 'Tăng Trưởng Giá Thuê Phòng'}
+              </div>
+              <div className="text-[11px] text-white/60 mt-0.5">
+                {isEN ? 'Accessing high-yield global guests' : 'Tiếp cận khách quốc tế chi trả cao'}
+              </div>
             </div>
             <div className="p-4 rounded-xl bg-white/5 border border-white/10 backdrop-blur-sm">
-              <div className="font-serif text-3xl font-bold text-[#B9887B] mb-1">45 – 60 Ngày</div>
-              <div className="text-xs text-white/90 font-medium">Cải Tạo Thần Tốc Cuốn Chiếu</div>
-              <div className="text-[11px] text-white/60 mt-0.5">Hạn chế tối đa gián đoạn dòng tiền</div>
+              <div className="font-serif text-3xl font-bold text-[#B9887B] mb-1">45 – 60 {isEN ? 'Days' : 'Ngày'}</div>
+              <div className="text-xs text-white/90 font-medium">
+                {isEN ? 'Phased Turnkey Fit-Out' : 'Cải Tạo Thần Tốc Cuốn Chiếu'}
+              </div>
+              <div className="text-[11px] text-white/60 mt-0.5">
+                {isEN ? 'Minimizing revenue disruptions' : 'Hạn chế tối đa gián đoạn dòng tiền'}
+              </div>
             </div>
             <div className="p-4 rounded-xl bg-white/5 border border-white/10 backdrop-blur-sm">
               <div className="font-serif text-3xl font-bold text-[#B9887B] mb-1">85%+</div>
-              <div className="text-xs text-white/90 font-medium">Tỷ Lệ Kín Phòng Tháng Đầu</div>
-              <div className="text-[11px] text-white/60 mt-0.5">Đẩy bán đa kênh OTA đồng loạt</div>
+              <div className="text-xs text-white/90 font-medium">
+                {isEN ? 'First-Month Occupancy' : 'Tỷ Lệ Kín Phòng Tháng Đầu'}
+              </div>
+              <div className="text-[11px] text-white/60 mt-0.5">
+                {isEN ? 'Omnichannel OTA launch integration' : 'Đẩy bán đa kênh OTA đồng loạt'}
+              </div>
             </div>
           </div>
 
@@ -171,7 +262,7 @@ export default function ConsultingRenovationPage({ onOpenModal }) {
               }}
             >
               <Calendar size={15} />
-              <span>ĐĂNG KÝ THẨM ĐỊNH HIỆN TRẠNG</span>
+              <span>{isEN ? 'BOOK ON-SITE DIAGNOSTICS' : 'ĐĂNG KÝ THẨM ĐỊNH HIỆN TRẠNG'}</span>
               <ArrowUpRight size={16} />
             </button>
             <button
@@ -181,7 +272,7 @@ export default function ConsultingRenovationPage({ onOpenModal }) {
               }}
               className="inline-flex items-center gap-2 px-6 py-3.5 text-xs font-bold uppercase tracking-[0.15em] border border-white/30 text-white hover:border-[#B9887B] hover:text-[#B9887B] transition-all rounded-full font-sans cursor-pointer"
             >
-              <span>XEM HẠNG MỤC CẢI TẠO</span>
+              <span>{isEN ? 'EXPLORE RENOVATION SCOPE' : 'XEM HẠNG MỤC CẢI TẠO'}</span>
               <ChevronRight size={16} />
             </button>
           </div>
@@ -353,16 +444,16 @@ export default function ConsultingRenovationPage({ onOpenModal }) {
           <div className="text-center max-w-2xl mx-auto mb-16">
             <p className="eyebrow eyebrow-accent flex items-center justify-center gap-1.5 mb-3 text-[#B9887B]">
               <span className="w-2 h-2 rounded-full bg-[#B9887B]"></span>
-              HẠNG MỤC TƯ VẤN CẢI TẠO CHI TIẾT
+              {isEN ? 'DETAILED RENOVATION & REPOSITIONING SCOPE' : 'HẠNG MỤC TƯ VẤN CẢI TẠO CHI TIẾT'}
             </p>
             <h2 className="font-serif text-3xl sm:text-4xl text-[#0F1A41] leading-snug">
-              4 giải pháp biến tòa nhà cũ<br />
-              <em>thành tài sản sinh lời vượt bậc</em>
+              {isEN ? '4 Solutions Transforming Aging Buildings' : '4 giải pháp biến tòa nhà cũ'}<br />
+              <em>{isEN ? 'Into Compounding High-Yield Assets' : 'thành tài sản sinh lời vượt bậc'}</em>
             </h2>
           </div>
 
           <div className="grid grid-cols-1 md:grid-cols-2 gap-8">
-            {RENOVATION_SCOPES.map((scope, idx) => (
+            {scopes.map((scope, idx) => (
               <div
                 key={idx}
                 className="p-8 rounded-2xl bg-white border border-[#0F1A41]/10 hover:border-[#B9887B] hover:shadow-xl transition-all duration-300 flex flex-col justify-between group"
@@ -406,16 +497,16 @@ export default function ConsultingRenovationPage({ onOpenModal }) {
           <div className="text-center max-w-2xl mx-auto mb-16">
             <p className="eyebrow eyebrow-accent flex items-center justify-center gap-1.5 mb-3 text-[#B9887B]">
               <span className="w-2 h-2 rounded-full bg-[#B9887B]"></span>
-              PHƯƠNG ÁN HỢP TÁC CẢI TẠO LINH HOẠT
+              {isEN ? 'FLEXIBLE COLLABORATION FRAMEWORKS' : 'PHƯƠNG ÁN HỢP TÁC CẢI TẠO LINH HOẠT'}
             </p>
             <h2 className="font-serif text-3xl sm:text-4xl text-white leading-snug">
-              Chọn phương án phù hợp<br />
-              <em>khẩu vị tài chính của bạn</em>
+              {isEN ? 'Select the Right Model Aligned' : 'Chọn phương án phù hợp'}<br />
+              <em>{isEN ? 'With Your Financial & Risk Profile' : 'khẩu vị tài chính của bạn'}</em>
             </h2>
           </div>
 
           <div className="grid grid-cols-1 lg:grid-cols-3 gap-8">
-            {COLLABORATION_RENOVATION.map((m, i) => (
+            {collaborations.map((m, i) => (
               <div
                 key={i}
                 className="p-8 rounded-2xl bg-white/[0.04] border border-white/10 hover:border-[#B9887B] transition-all flex flex-col justify-between group"
@@ -502,13 +593,14 @@ export default function ConsultingRenovationPage({ onOpenModal }) {
                 Chúng tôi sẽ trực tiếp cử kiến trúc sư và chuyên gia kỹ thuật rà soát kết cấu công trình của Quý vị trong vòng 48 giờ làm việc.
               </p>
 
-              <div className="p-5 rounded-2xl bg-white border border-[#0F1A41]/10 space-y-3 mb-6 text-xs text-[#0F1A41]/85">
-                <div className="flex items-center gap-2.5 font-bold text-[#0F1A41]">
-                  <Phone size={15} className="text-[#B9887B]" />
+              <div className="relative overflow-hidden p-5 rounded-2xl bg-gradient-to-br from-[#FDFBF9] via-[#FAF5EE] to-[#F1E8DD] border border-[#B9887B]/35 space-y-3 mb-6 text-xs text-[#101C42]/85 shadow-xs">
+                <div className="absolute inset-x-0 top-0 h-[1.5px] bg-gradient-to-r from-transparent via-[#B9887B]/70 to-transparent pointer-events-none" />
+                <div className="flex items-center gap-2.5 font-bold text-[#101C42]">
+                  <Phone size={15} className="text-[#966453]" />
                   <span>Hotline Thẩm định: 0878 253 545</span>
                 </div>
                 <div className="flex items-center gap-2.5">
-                  <LuxuryIcon name="shieldCheck" size={15} strokeWidth={1.5} className="text-[#B9887B]" />
+                  <LuxuryIcon name="shieldCheck" size={15} strokeWidth={1.5} className="text-[#966453]" />
                   <span>Miễn phí 100% khảo sát và lập phương án sơ bộ</span>
                 </div>
               </div>

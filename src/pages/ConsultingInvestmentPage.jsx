@@ -19,6 +19,7 @@ import {
   Home
 } from 'lucide-react';
 import { useNavigation } from '../context/NavigationContext.jsx';
+import { useLanguage } from '../context/LanguageContext.jsx';
 import ContactForm from '../components/ContactForm.jsx';
 
 const INVESTMENT_SCOPES = [
@@ -68,6 +69,53 @@ const INVESTMENT_SCOPES = [
   }
 ];
 
+const INVESTMENT_SCOPES_EN = [
+  {
+    stepNum: "01",
+    title: "On-Site Diagnostics & Local Supply-Demand Analysis",
+    subtitle: "3km Radius Comprehensive Market Intelligence",
+    desc: "Measuring lodging demand density, demographic composition of international expatriates & FDI specialists; mapping direct competitors across ADR, RevPAR, average occupancy and underserved niche opportunities.",
+    points: [
+      "Competitor and hospitality market share mapping across a 3km radius",
+      "In-depth guest persona segmentation: FDI executives, corporate travelers, digital nomads",
+      "Pinpointing untapped market gaps and high-margin product opportunities"
+    ]
+  },
+  {
+    stepNum: "02",
+    title: "Unit-Mix Structuring & Net Usable Area Optimization",
+    subtitle: "Expand Commercial Yielding Keys by 15 – 20%",
+    desc: "Engineering optimal unit distribution (Studio, 1-Bedroom, 2-Bedroom) and intelligent ancillary amenities layout from initial schematic drafting, eliminating dead space and maximizing revenue-generating GFA.",
+    points: [
+      "Conceptual floor plan layouts maximizing net rentable residential area",
+      "Rationalization of corridors, vertical circulation and MEP technical shafts",
+      "Lifestyle amenity zoning (co-working lounge, fitness suite, laundry, café) lifting ADR"
+    ]
+  },
+  {
+    stepNum: "03",
+    title: "10-Year Financial Modeling & Break-Even Point (BEP)",
+    subtitle: "Feasibility Study & Dynamic Multi-Year Cash Flow",
+    desc: "Structuring an institutional financial model breaking down CAPEX allocation, annual OPEX, capital recovery cycles, and dynamic 10-year cash flow projections under varied macroeconomic variables.",
+    points: [
+      "Unit-rate investment estimates for civil construction & bespoke FF&E per m²",
+      "Sensitivity stress-testing across 3 market cycles (Conservative, Baseline, Optimistic)",
+      "Accurate calculation of target ROI (12 – 15%), IRR, NPV and break-even milestones"
+    ]
+  },
+  {
+    stepNum: "04",
+    title: "Legal Due Diligence & Hospitality Fire Safety Compliance",
+    subtitle: "Review of Approvals, Licensing & Statutory Codes",
+    desc: "Rigorous compliance review against Vietnam's latest hospitality fire safety (PCCC) standards, assisting with operating licenses, serviced apartment permits, and statutory public security registration.",
+    points: [
+      "Current PCCC statutory compliance audit checklist for lodging establishments",
+      "Legal advisory on land-use conversion and long-term accommodation permits",
+      "Preempting project stop-work risks or costly post-construction retrofitting"
+    ]
+  }
+];
+
 const DELIVERABLES = [
   {
     title: "Báo cáo Thẩm định Khả thi (Feasibility Study - FS)",
@@ -87,8 +135,31 @@ const DELIVERABLES = [
   }
 ];
 
+const DELIVERABLES_EN = [
+  {
+    title: "Feasibility Study Dossier (FS Report)",
+    desc: "Exhaustive intelligence dossier evaluating catchment data, target demographic personas, competitive benchmarking, and optimal product positioning."
+  },
+  {
+    title: "Schematic Unit-Mix & Amenity Floor Plans",
+    desc: "Architectural schematic layouts optimizing net leasable floor area, increasing rentable keys by 15–20% without compromising guest experience."
+  },
+  {
+    title: "Dynamic 10-Year Financial Model",
+    desc: "Dynamic financial spreadsheet capturing CAPEX, OPEX, capital payback horizons, and multi-scenario seasonal yield sensitivities."
+  },
+  {
+    title: "Statutory Legal & Fire Safety (PCCC) Audit",
+    desc: "Thorough review of building code compliance, emergency egress, mechanical ventilation, and hospitality operating license prerequisites."
+  }
+];
+
 export default function ConsultingInvestmentPage({ onOpenModal }) {
   const { navigate } = useNavigation();
+  const { isEN } = useLanguage();
+
+  const scopes = isEN ? INVESTMENT_SCOPES_EN : INVESTMENT_SCOPES;
+  const deliverablesList = isEN ? DELIVERABLES_EN : DELIVERABLES;
 
   const handleCta = () => {
     if (onOpenModal) {
@@ -106,14 +177,16 @@ export default function ConsultingInvestmentPage({ onOpenModal }) {
         <div className="max-w-7xl mx-auto flex items-center gap-2">
           <button onClick={() => navigate('/')} className="hover:text-white flex items-center gap-1 cursor-pointer">
             <Home size={12} />
-            <span>Trang chủ</span>
+            <span>{isEN ? 'Home' : 'Trang chủ'}</span>
           </button>
           <span>/</span>
           <button onClick={() => navigate('/tu-van')} className="hover:text-white cursor-pointer">
-            Tư vấn
+            {isEN ? 'Advisory' : 'Tư vấn'}
           </button>
           <span>/</span>
-          <span className="text-[#B9887B] font-medium">Tư vấn Đầu tư và Phát triển Dự án</span>
+          <span className="text-[#B9887B] font-medium">
+            {isEN ? 'Investment & Project Development Advisory' : 'Tư vấn Đầu tư và Phát triển Dự án'}
+          </span>
         </div>
       </div>
 
@@ -123,37 +196,53 @@ export default function ConsultingInvestmentPage({ onOpenModal }) {
         <div className="max-w-7xl mx-auto relative z-10">
           <div className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-white/10 text-[#B9887B] text-xs font-bold uppercase tracking-wider mb-5 border border-white/15">
             <span className="w-1.5 h-1.5 rounded-full bg-[#B9887B]"></span>
-            DỊCH VỤ TƯ VẤN 01 — CITYHOUSE MORE
+            {isEN ? 'ADVISORY PILLAR 01 — CITYHOUSE MORE' : 'DỊCH VỤ TƯ VẤN 01 — CITYHOUSE MORE'}
           </div>
 
           <h1 className="font-serif text-3xl sm:text-4xl md:text-5xl lg:text-6xl text-white font-normal leading-[1.18] max-w-4xl mb-4">
-            Xây dựng đúng mô hình.<br />
-            <span className="text-[#B9887B] font-serif italic">Ngay từ điểm khởi đầu.</span>
+            {isEN ? 'Build the Right Model.' : 'Xây dựng đúng mô hình.'}<br />
+            <span className="text-[#B9887B] font-serif italic">
+              {isEN ? 'From the Inception Point.' : 'Ngay từ điểm khởi đầu.'}
+            </span>
           </h1>
           <p className="font-sans text-xs sm:text-sm font-bold uppercase tracking-[0.2em] text-[#B9887B] mb-4">
-            TƯ VẤN ĐẦU TƯ VÀ PHÁT TRIỂN DỰ ÁN MỚI
+            {isEN ? 'INVESTMENT & PROJECT DEVELOPMENT ADVISORY' : 'TƯ VẤN ĐẦU TƯ VÀ PHÁT TRIỂN DỰ ÁN MỚI'}
           </p>
 
           <p className="lead text-base md:text-lg text-[#F4EFEA]/80 max-w-3xl leading-relaxed mt-4 font-normal font-sans">
-            Xác lập nền móng vững chắc ngay từ quyết định đầu tư ban đầu. Chúng tôi đồng hành cùng Chủ đầu tư khảo sát thực địa, tối ưu hóa cơ cấu buồng phòng và thiết lập bài toán tài chính hoàn vốn nhanh nhất trước khi đặt viên gạch đầu tiên.
+            {isEN
+              ? 'Establishing robust fiduciary foundations before groundbreaking. We partner with property owners across market feasibility, unit-mix optimization, and 10-year financial modeling before the first brick is laid.'
+              : 'Xác lập nền móng vững chắc ngay từ quyết định đầu tư ban đầu. Chúng tôi đồng hành cùng Chủ đầu tư khảo sát thực địa, tối ưu hóa cơ cấu buồng phòng và thiết lập bài toán tài chính hoàn vốn nhanh nhất trước khi đặt viên gạch đầu tiên.'}
           </p>
 
           {/* Metrics Pill Grid */}
           <div className="grid grid-cols-1 sm:grid-cols-3 gap-4 max-w-3xl mt-8 pt-6 border-t border-white/10">
             <div className="p-4 rounded-xl bg-white/5 border border-white/10 backdrop-blur-sm">
               <div className="font-serif text-3xl font-bold text-[#B9887B] mb-1">12 – 15%</div>
-              <div className="text-xs text-white/90 font-medium">ROI Dự phóng / Năm</div>
-              <div className="text-[11px] text-white/60 mt-0.5">Dòng tiền thực thu ổn định</div>
+              <div className="text-xs text-white/90 font-medium">
+                {isEN ? 'Projected Annual ROI' : 'ROI Dự phóng / Năm'}
+              </div>
+              <div className="text-[11px] text-white/60 mt-0.5">
+                {isEN ? 'Sustained net cash yield' : 'Dòng tiền thực thu ổn định'}
+              </div>
             </div>
             <div className="p-4 rounded-xl bg-white/5 border border-white/10 backdrop-blur-sm">
               <div className="font-serif text-3xl font-bold text-[#B9887B] mb-1">20 – 30%</div>
-              <div className="text-xs text-white/90 font-medium">Tiết kiệm CAPEX Ban Đầu</div>
-              <div className="text-[11px] text-white/60 mt-0.5">Nhờ tối ưu thiết kế & vật tư</div>
+              <div className="text-xs text-white/90 font-medium">
+                {isEN ? 'Initial CAPEX Savings' : 'Tiết kiệm CAPEX Ban Đầu'}
+              </div>
+              <div className="text-[11px] text-white/60 mt-0.5">
+                {isEN ? 'Via value engineering' : 'Nhờ tối ưu thiết kế & vật tư'}
+              </div>
             </div>
             <div className="p-4 rounded-xl bg-white/5 border border-white/10 backdrop-blur-sm">
               <div className="font-serif text-3xl font-bold text-[#B9887B] mb-1">+15 – 20%</div>
-              <div className="text-xs text-white/90 font-medium">Diện tích Khai thác Thương phẩm</div>
-              <div className="text-[11px] text-white/60 mt-0.5">Loại bỏ góc chết kiến trúc</div>
+              <div className="text-xs text-white/90 font-medium">
+                {isEN ? 'Net Leasable Area' : 'Diện tích Khai thác Thương phẩm'}
+              </div>
+              <div className="text-[11px] text-white/60 mt-0.5">
+                {isEN ? 'Eliminating dead architectural space' : 'Loại bỏ góc chết kiến trúc'}
+              </div>
             </div>
           </div>
 
@@ -167,7 +256,7 @@ export default function ConsultingInvestmentPage({ onOpenModal }) {
               }}
             >
               <Calendar size={15} />
-              <span>ĐẶT LỊCH TƯ VẤN ĐẦU TƯ</span>
+              <span>{isEN ? 'BOOK INVESTMENT ADVISORY' : 'ĐẶT LỊCH TƯ VẤN ĐẦU TƯ'}</span>
               <ArrowUpRight size={16} />
             </button>
             <button
@@ -177,7 +266,7 @@ export default function ConsultingInvestmentPage({ onOpenModal }) {
               }}
               className="inline-flex items-center gap-2 px-6 py-3.5 text-xs font-bold uppercase tracking-[0.15em] border border-white/30 text-white hover:border-[#B9887B] hover:text-[#B9887B] transition-all rounded-full font-sans cursor-pointer"
             >
-              <span>XEM HẠNG MỤC TƯ VẤN</span>
+              <span>{isEN ? 'EXPLORE ADVISORY SCOPE' : 'XEM HẠNG MỤC TƯ VẤN'}</span>
               <ChevronRight size={16} />
             </button>
           </div>
@@ -349,16 +438,16 @@ export default function ConsultingInvestmentPage({ onOpenModal }) {
           <div className="text-center max-w-2xl mx-auto mb-16">
             <p className="eyebrow eyebrow-accent flex items-center justify-center gap-1.5 mb-3 text-[#B9887B]">
               <span className="w-2 h-2 rounded-full bg-[#B9887B]"></span>
-              HẠNG MỤC TƯ VẤN ĐẦU TƯ TOÀN DIỆN
+              {isEN ? 'COMPREHENSIVE INVESTMENT ADVISORY PHASES' : 'HẠNG MỤC TƯ VẤN ĐẦU TƯ TOÀN DIỆN'}
             </p>
             <h2 className="font-serif text-3xl sm:text-4xl text-[#0F1A41] leading-snug">
-              4 bước thiết lập<br />
-              <em>nền tảng tài chính &amp; kiến trúc</em>
+              {isEN ? '4 Institutional Steps to Anchor' : '4 bước thiết lập'}<br />
+              <em>{isEN ? 'Financial Modeling & Architecture' : 'nền tảng tài chính & kiến trúc'}</em>
             </h2>
           </div>
 
           <div className="grid grid-cols-1 md:grid-cols-2 gap-8">
-            {INVESTMENT_SCOPES.map((scope, idx) => (
+            {scopes.map((scope, idx) => (
               <div
                 key={idx}
                 className="p-8 rounded-2xl bg-white border border-[#0F1A41]/10 hover:border-[#B9887B] hover:shadow-xl transition-all duration-300 flex flex-col justify-between group"
@@ -402,16 +491,16 @@ export default function ConsultingInvestmentPage({ onOpenModal }) {
           <div className="text-center max-w-2xl mx-auto mb-16">
             <p className="eyebrow eyebrow-accent flex items-center justify-center gap-1.5 mb-3 text-[#B9887B]">
               <span className="w-2 h-2 rounded-full bg-[#B9887B]"></span>
-              HỒ SƠ BÀN GIAO THỰC TẾ
+              {isEN ? 'ACTUAL DELIVERABLES DOSSIER' : 'HỒ SƠ BÀN GIAO THỰC TẾ'}
             </p>
             <h2 className="font-serif text-3xl sm:text-4xl text-white leading-snug">
-              Chủ đầu tư nhận được gì<br />
-              <em>sau quá trình tư vấn?</em>
+              {isEN ? 'What Property Owners Receive' : 'Chủ đầu tư nhận được gì'}<br />
+              <em>{isEN ? 'Upon Project Engagement Completion?' : 'sau quá trình tư vấn?'}</em>
             </h2>
           </div>
 
           <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
-            {DELIVERABLES.map((item, i) => (
+            {deliverablesList.map((item, i) => (
               <div
                 key={i}
                 className="p-6 rounded-2xl bg-white/[0.04] border border-white/10 hover:border-[#B9887B] transition-all flex flex-col justify-between"

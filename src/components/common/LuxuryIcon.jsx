@@ -472,14 +472,14 @@ export function LuxuryCheckBadge({ size = 'sm', variant = 'copper', className = 
  */
 export function LuxuryPrivilegeBadge({ size = 13, className = '', variant = 'copper', ...props }) {
   const variantMap = {
-    copper: 'bg-[#B9887B]/15 text-[#B9887B] border border-[#B9887B]/30 shadow-2xs',
-    gold: 'bg-[#C79A3B]/15 text-[#C79A3B] border border-[#C79A3B]/35 shadow-2xs',
-    navy: 'bg-[#101C42] text-[#C79A3B] border border-[#C79A3B]/30 shadow-sm'
+    copper: 'bg-gradient-to-br from-[#FFFFFF] via-[#FAF5EF] to-[#EFE4DA] text-[#966453] border border-[#B9887B]/45 shadow-[0_2px_6px_rgba(185,136,123,0.18)]',
+    gold: 'bg-gradient-to-br from-[#FFFFFF] via-[#FFFDF5] to-[#F7ECD2] text-[#B5852B] border border-[#C79A3B]/50 shadow-[0_2px_6px_rgba(199,154,59,0.2)]',
+    navy: 'bg-gradient-to-br from-[#101C42] via-[#162559] to-[#0A122C] text-[#E8D7C8] border border-[#C79A3B]/40 shadow-sm'
   };
 
   return (
     <div
-      className={`inline-flex items-center justify-center w-5 h-5 rounded-md shrink-0 ${variantMap[variant] || variantMap.copper} ${className}`}
+      className={`inline-flex items-center justify-center w-6 h-6 rounded-lg shrink-0 ${variantMap[variant] || variantMap.copper} ${className}`}
       {...props}
     >
       <LuxuryIcon name="shieldCheck" size={size} strokeWidth={1.5} />

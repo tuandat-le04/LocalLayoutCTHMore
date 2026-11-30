@@ -1,10 +1,14 @@
 import React, { useState, useRef } from 'react';
 import { ArrowRight, Calendar } from 'lucide-react';
-import { timelineData } from '../../data/timeline.js';
+import { timelineData, timelineDataEN } from '../../data/timeline.js';
+import { useLanguage } from '../../context/LanguageContext.jsx';
 
 export default function Story() {
   const [activeIdx, setActiveIdx] = useState(0);
   const scrollRef = useRef(null);
+  const { isEN } = useLanguage();
+
+  const currentTimeline = isEN ? timelineDataEN : timelineData;
 
   // Sync active milestone on user scroll or touch swipe
   const handleScroll = () => {
@@ -45,15 +49,25 @@ export default function Story() {
         <div className="max-w-3xl mb-12 pb-8 border-b border-white/10 font-sans">
           <div className="inline-flex items-center gap-2 font-sans text-[11px] uppercase tracking-[0.25em] text-[#B9887B] mb-3 font-bold">
             <span className="w-1.5 h-1.5 rotate-45 bg-[#B9887B]"></span>
-            <span>DẤU ẤN CITYHOUSE — HÀNH TRÌNH 15 NĂM</span>
+            <span>{isEN ? 'CITYHOUSE HERITAGE — 15-YEAR MILESTONES' : 'DẤU ẤN CITYHOUSE — HÀNH TRÌNH 15 NĂM'}</span>
           </div>
           <h2 className="font-serif text-3xl sm:text-4xl lg:text-[42px] font-normal text-white leading-[1.2]">
-            15 năm phát triển <br />
-            <span className="text-[#B9887B] font-serif italic">và đồng hành cùng Chủ đầu tư</span>
+            {isEN ? (
+              <>
+                15 Years of Development<br />
+                <span className="text-[#B9887B] font-serif italic">partnering with property owners</span>
+              </>
+            ) : (
+              <>
+                15 năm phát triển <br />
+                <span className="text-[#B9887B] font-serif italic">và đồng hành cùng Chủ đầu tư</span>
+              </>
+            )}
           </h2>
           <p className="font-sans text-sm sm:text-base text-white/70 mt-4 leading-relaxed font-normal">
-            Từ dấu ấn khởi đầu tại Saigon Pavillon năm 2009 đến quy mô 35+ tòa nhà hiện hữu, 
-            CityHouse More kiên định bảo toàn và tối ưu giá trị tài sản qua từng thời kỳ thị trường.
+            {isEN
+              ? 'From our inception at Saigon Pavillon in 2009 to a portfolio of 40+ operational assets, CityHouse More safeguards and enhances real estate value across market cycles.'
+              : 'Từ dấu ấn khởi đầu tại Saigon Pavillon năm 2009 đến quy mô 35+ tòa nhà hiện hữu, CityHouse More kiên định bảo toàn và tối ưu giá trị tài sản qua từng thời kỳ thị trường.'}
           </p>
         </div>
 
@@ -65,7 +79,7 @@ export default function Story() {
 
             {/* Milestones Horizontal Row */}
             <div className="grid grid-cols-5 gap-3 relative z-10">
-              {timelineData.map((item, idx) => {
+              {currentTimeline.map((item, idx) => {
                 const isActive = activeIdx === idx;
                 return (
                   <button
@@ -111,9 +125,9 @@ export default function Story() {
           onScroll={handleScroll}
           className="flex gap-6 overflow-x-auto no-scrollbar scroll-smooth snap-x snap-mandatory pt-2 pb-6 px-1 touch-pan-x"
           tabIndex={0}
-          aria-label="Dòng thời gian 15 năm CityHouse More"
+          aria-label={isEN ? '15-Year Timeline CityHouse More' : 'Dòng thời gian 15 năm CityHouse More'}
         >
-          {timelineData.map((item, index) => {
+          {currentTimeline.map((item, index) => {
             const isActive = activeIdx === index;
             return (
               <article
@@ -153,7 +167,7 @@ export default function Story() {
                   {/* Step Sequence Badge (Top-Right) */}
                   <div className="absolute top-3.5 right-3.5 bg-[#0F1A41]/90 backdrop-blur-md px-2.5 py-1 rounded-full border border-white/10">
                     <span className="font-sans text-[10.5px] font-bold text-white/80">
-                      CỘT MỐC 0{index + 1}
+                      {isEN ? `MILESTONE 0${index + 1}` : `CỘT MỐC 0${index + 1}`}
                     </span>
                   </div>
                 </div>
@@ -193,7 +207,7 @@ export default function Story() {
 
         {/* Mobile Swipe Indicators (Dots) */}
         <div className="flex sm:hidden items-center justify-center gap-2 mt-4">
-          {timelineData.map((_, idx) => (
+          {currentTimeline.map((_, idx) => (
             <button
               key={idx}
               type="button"
@@ -201,7 +215,7 @@ export default function Story() {
               className={`h-2 rounded-full transition-all ${
                 activeIdx === idx ? 'w-6 bg-[#B9887B]' : 'w-2 bg-white/20'
               }`}
-              aria-label={`Đi tới cột mốc ${idx + 1}`}
+              aria-label={isEN ? `Go to milestone ${idx + 1}` : `Đi tới cột mốc ${idx + 1}`}
             />
           ))}
         </div>

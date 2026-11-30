@@ -1,5 +1,6 @@
 import React, { useState, useEffect } from 'react';
 import LuxuryIcon, { LuxuryCheckBadge } from './common/LuxuryIcon.jsx';
+import { useLanguage } from '../context/LanguageContext.jsx';
 import {
   X,
   MapPin,
@@ -20,6 +21,7 @@ import {
 
 export default function ProjectDetailModal({ project, onClose, onConsult }) {
   const [activeImageTab, setActiveImageTab] = useState('exterior'); // 'exterior' | 'interior'
+  const { isEN } = useLanguage();
 
   useEffect(() => {
     if (!project) return;
@@ -94,7 +96,7 @@ export default function ProjectDetailModal({ project, onClose, onConsult }) {
           <button
             onClick={onClose}
             className="p-2 text-[#0F1A41]/50 hover:text-[#0F1A41] hover:bg-[#0F1A41]/5 rounded-full transition-colors cursor-pointer shrink-0"
-            aria-label="Đóng chi tiết dự án"
+            aria-label={isEN ? 'Close project details' : 'Đóng chi tiết dự án'}
           >
             <LuxuryIcon name="x" size={18} strokeWidth={1.5} />
           </button>
@@ -108,7 +110,7 @@ export default function ProjectDetailModal({ project, onClose, onConsult }) {
               <div className="flex items-center gap-2">
                 <span className="font-sans text-xs font-bold text-[#0F1A41] uppercase tracking-wider flex items-center gap-1.5">
                   <Eye size={14} className="text-[#B9887B]" />
-                  Hình ảnh thực tế dự án
+                  {isEN ? 'Project Reality Photos' : 'Hình ảnh thực tế dự án'}
                 </span>
               </div>
 
@@ -123,7 +125,7 @@ export default function ProjectDetailModal({ project, onClose, onConsult }) {
                       : 'text-[#0F1A41]/70 hover:text-[#0F1A41]'
                   }`}
                 >
-                  Kiến trúc và Tổng thể
+                  {isEN ? 'Architecture & Facade' : 'Kiến trúc và Tổng thể'}
                 </button>
                 <button
                   type="button"
@@ -134,7 +136,7 @@ export default function ProjectDetailModal({ project, onClose, onConsult }) {
                       : 'text-[#0F1A41]/70 hover:text-[#0F1A41]'
                   }`}
                 >
-                  Nội thất căn hộ thực tế
+                  {isEN ? 'Residence Interior' : 'Nội thất căn hộ thực tế'}
                 </button>
               </div>
             </div>
@@ -143,7 +145,7 @@ export default function ProjectDetailModal({ project, onClose, onConsult }) {
             <div className="relative aspect-[16/9] sm:aspect-[16/9] rounded-xl overflow-hidden bg-[#0F1A41] border border-[#0F1A41]/15 shadow-md">
               <img
                 src={currentImage}
-                alt={`${project.name} - ${activeImageTab === 'interior' ? 'Nội thất căn hộ' : 'Kiến trúc ngoại thất'}`}
+                alt={`${project.name} - ${activeImageTab === 'interior' ? (isEN ? 'Residence interior' : 'Nội thất căn hộ') : (isEN ? 'Architecture' : 'Kiến trúc ngoại thất')}`}
                 className="w-full h-full object-cover transition-opacity duration-300"
               />
 
@@ -154,7 +156,7 @@ export default function ProjectDetailModal({ project, onClose, onConsult }) {
                 </span>
                 <span className="bg-[#0F1A41]/90 backdrop-blur-md text-white text-[10px] font-sans px-2.5 py-1 rounded-full border border-[#C79A3B]/40 inline-flex items-center gap-1.5">
                   <span className="w-1.5 h-1.5 rounded-full bg-[#C79A3B]"></span>
-                  Kín phòng {project.occupancy}
+                  {isEN ? `Occupancy ${project.occupancy}` : `Kín phòng ${project.occupancy}`}
                 </span>
               </div>
 
@@ -170,9 +172,13 @@ export default function ProjectDetailModal({ project, onClose, onConsult }) {
               {/* Bottom Caption Overlay */}
               <div className="absolute bottom-0 inset-x-0 bg-gradient-to-t from-black/80 via-black/40 to-transparent p-4 pt-8 text-white">
                 <p className="text-xs sm:text-sm font-medium">
-                  {activeImageTab === 'interior'
-                    ? 'Nội thất hoàn thiện và tiêu chuẩn buồng phòng thực tế đang đón khách lưu trú'
-                    : 'Kiến trúc cảnh quan, mặt tiền và hệ tiện ích tổng thể được quản lý bởi CityHouse More'}
+                  {isEN
+                    ? (activeImageTab === 'interior'
+                        ? 'Fully furnished interiors and guest-ready living spaces'
+                        : 'Facade, landscape and architectural amenities managed by CityHouse More')
+                    : (activeImageTab === 'interior'
+                        ? 'Nội thất hoàn thiện và tiêu chuẩn buồng phòng thực tế đang đón khách lưu trú'
+                        : 'Kiến trúc cảnh quan, mặt tiền và hệ tiện ích tổng thể được quản lý bởi CityHouse More')}
                 </p>
               </div>
             </div>
@@ -190,12 +196,12 @@ export default function ProjectDetailModal({ project, onClose, onConsult }) {
               >
                 <img
                   src={project.image}
-                  alt="Thumbnail ngoại thất"
+                  alt={isEN ? 'Architecture thumbnail' : 'Thumbnail ngoại thất'}
                   className="w-12 h-10 object-cover rounded shrink-0"
                 />
                 <div className="text-[11px] font-sans">
-                  <strong className="block text-[#0F1A41] font-bold">1. Kiến trúc và Ngoại thất</strong>
-                  <span className="text-[#0F1A41]/60 text-[10px]">Cảnh quan và mặt bằng</span>
+                  <strong className="block text-[#0F1A41] font-bold">{isEN ? '1. Architecture & Facade' : '1. Kiến trúc và Ngoại thất'}</strong>
+                  <span className="text-[#0F1A41]/60 text-[10px]">{isEN ? 'Landscape and exterior' : 'Cảnh quan và mặt bằng'}</span>
                 </div>
               </button>
 
@@ -210,12 +216,12 @@ export default function ProjectDetailModal({ project, onClose, onConsult }) {
               >
                 <img
                   src={project.interiorImage || project.image}
-                  alt="Thumbnail nội thất"
+                  alt={isEN ? 'Interior thumbnail' : 'Thumbnail nội thất'}
                   className="w-12 h-10 object-cover rounded shrink-0"
                 />
                 <div className="text-[11px] font-sans">
-                  <strong className="block text-[#0F1A41] font-bold">2. Nội thất căn hộ</strong>
-                  <span className="text-[#0F1A41]/60 text-[10px]">Không gian sống thực tế</span>
+                  <strong className="block text-[#0F1A41] font-bold">{isEN ? '2. Residence Interior' : '2. Nội thất căn hộ'}</strong>
+                  <span className="text-[#0F1A41]/60 text-[10px]">{isEN ? 'Actual living space' : 'Không gian sống thực tế'}</span>
                 </div>
               </button>
             </div>
@@ -226,10 +232,10 @@ export default function ProjectDetailModal({ project, onClose, onConsult }) {
             <div className="flex items-center justify-between mb-3 pb-2 border-b border-[#0F1A41]/10">
               <h3 className="font-sans text-xs font-bold text-[#0F1A41] uppercase tracking-wider flex items-center gap-2">
                 <Building2 size={14} className="text-[#B9887B]" />
-                Hồ sơ kỹ thuật và Vận hành tài sản
+                {isEN ? 'Technical & Operational Dossier' : 'Hồ sơ kỹ thuật và Vận hành tài sản'}
               </h3>
               <span className="font-sans text-[10px] text-[#0F1A41]/60 bg-[#F4EFEA] px-2 py-0.5 rounded border border-[#0F1A41]/10">
-                4 Trụ cột chuẩn hóa
+                {isEN ? '4 Standardized Pillars' : '4 Trụ cột chuẩn hóa'}
               </span>
             </div>
 
@@ -242,7 +248,7 @@ export default function ProjectDetailModal({ project, onClose, onConsult }) {
                       <span className="font-serif italic text-sm font-bold text-[#B9887B] leading-none">01</span>
                       <span className="text-[#0F1A41]/20 text-xs">/</span>
                       <span className="font-sans text-[10px] text-[#0F1A41]/65 uppercase font-bold tracking-[0.14em]">
-                        Quy mô & Kiến trúc
+                        {isEN ? 'Scale & Architecture' : 'Quy mô & Kiến trúc'}
                       </span>
                     </div>
                     <Layers size={13} className="text-[#0F1A41]/35" />
@@ -256,7 +262,7 @@ export default function ProjectDetailModal({ project, onClose, onConsult }) {
                     <Maximize2 size={11} className="text-[#B9887B]" />
                     {project.scale}
                   </span>
-                  <span className="text-[10px] text-[#0F1A41]/55">{project.propertyTypeCategory === 'apartment' ? 'Căn hộ' : 'Lưu trú'}</span>
+                  <span className="text-[10px] text-[#0F1A41]/55">{project.propertyTypeCategory === 'apartment' ? (isEN ? 'Apartment' : 'Căn hộ') : (isEN ? 'Hospitality' : 'Lưu trú')}</span>
                 </div>
               </div>
 
@@ -268,13 +274,13 @@ export default function ProjectDetailModal({ project, onClose, onConsult }) {
                       <span className="font-serif italic text-sm font-bold text-[#B9887B] leading-none">02</span>
                       <span className="text-[#0F1A41]/20 text-xs">/</span>
                       <span className="font-sans text-[10px] text-[#0F1A41]/65 uppercase font-bold tracking-[0.14em]">
-                        Gói giải pháp
+                        {isEN ? 'Solution Package' : 'Gói giải pháp'}
                       </span>
                     </div>
                     <Briefcase size={13} className="text-[#0F1A41]/35" />
                   </div>
                   <h4 className="font-serif text-base font-bold text-[#0F1A41] mb-1">
-                    {project.solutionLabel || project.service || 'Quản lý Vận hành Toàn diện'}
+                    {project.solutionLabel || project.service || (isEN ? 'Full Asset Management' : 'Quản lý Vận hành Toàn diện')}
                   </h4>
                 </div>
                 <div className="pt-2 border-t border-[#0F1A41]/8 flex items-center justify-between text-xs font-sans">
@@ -293,7 +299,7 @@ export default function ProjectDetailModal({ project, onClose, onConsult }) {
                       <span className="font-serif italic text-sm font-bold text-[#B9887B] leading-none">03</span>
                       <span className="text-[#0F1A41]/20 text-xs">/</span>
                       <span className="font-sans text-[10px] text-[#0F1A41]/65 uppercase font-bold tracking-[0.14em]">
-                        Mô hình hợp tác
+                        {isEN ? 'Partnership Model' : 'Mô hình hợp tác'}
                       </span>
                     </div>
                     <Handshake size={13} className="text-[#0F1A41]/35" />
@@ -309,7 +315,7 @@ export default function ProjectDetailModal({ project, onClose, onConsult }) {
                   </span>
                   <span className="inline-flex items-center gap-1 text-[10px] text-[#0F1A41]/60 font-medium">
                     <span className="w-1.5 h-1.5 rounded-full bg-[#C79A3B]"></span>
-                    Ổn định
+                    {isEN ? 'Stable' : 'Ổn định'}
                   </span>
                 </div>
               </div>
@@ -322,13 +328,13 @@ export default function ProjectDetailModal({ project, onClose, onConsult }) {
                       <span className="font-serif italic text-sm font-bold text-[#B9887B] leading-none">04</span>
                       <span className="text-[#0F1A41]/20 text-xs">/</span>
                       <span className="font-sans text-[10px] text-[#0F1A41]/65 uppercase font-bold tracking-[0.14em]">
-                        Vai trò triển khai
+                        {isEN ? 'Implementation Scope' : 'Vai trò triển khai'}
                       </span>
                     </div>
                     <LuxuryCheckBadge size="xs" variant="light" />
                   </div>
                   <h4 className="font-serif text-base font-bold text-[#0F1A41] mb-1">
-                    Trách nhiệm trọn gói
+                    {isEN ? 'End-to-End Delivery' : 'Trách nhiệm trọn gói'}
                   </h4>
                 </div>
                 <div className="pt-2 border-t border-[#0F1A41]/8">
@@ -349,7 +355,7 @@ export default function ProjectDetailModal({ project, onClose, onConsult }) {
               <TrendingUp size={20} className="text-[#B9887B] shrink-0 mt-0.5" />
               <div>
                 <strong className="font-sans text-[11px] text-[#B9887B] uppercase tracking-wider block mb-0.5">
-                  Hiệu quả kinh doanh và Dòng tiền thực tế
+                  {isEN ? 'Business Performance & Realized Cash Flow' : 'Hiệu quả kinh doanh và Dòng tiền thực tế'}
                 </strong>
                 <p className="text-xs sm:text-sm text-white/95 leading-relaxed">
                   {project.result}
@@ -364,10 +370,10 @@ export default function ProjectDetailModal({ project, onClose, onConsult }) {
               <div className="flex items-center justify-between">
                 <h3 className="font-sans text-xs font-bold text-[#0F1A41] uppercase tracking-[0.15em] flex items-center gap-2">
                   <span className="w-1.5 h-1.5 rotate-45 bg-[#B9887B]"></span>
-                  Phân tích Case Study & Bài toán đầu tư
+                  {isEN ? 'Case Study Analysis & Investment Strategy' : 'Phân tích Case Study & Bài toán đầu tư'}
                 </h3>
                 <span className="font-sans text-[10px] font-semibold uppercase tracking-wider text-[#B9887B] bg-white px-2.5 py-1 rounded-full border border-[#0F1A41]/10">
-                  Dữ liệu đo lường thực tế
+                  {isEN ? 'Measured Performance Data' : 'Dữ liệu đo lường thực tế'}
                 </span>
               </div>
 
@@ -377,7 +383,7 @@ export default function ProjectDetailModal({ project, onClose, onConsult }) {
                   <div className="flex items-center gap-2 pb-3 mb-4 border-b border-[#0F1A41]/8">
                     <span className="w-1.5 h-1.5 rotate-45 bg-[#C79A3B]"></span>
                     <span className="font-sans text-[11px] font-bold text-[#0F1A41] uppercase tracking-[0.14em]">
-                      Kết quả đo lường định lượng
+                      {isEN ? 'Quantitative Performance Results' : 'Kết quả đo lường định lượng'}
                     </span>
                   </div>
                   <div className="grid grid-cols-1 sm:grid-cols-3 divide-y sm:divide-y-0 sm:divide-x divide-[#0F1A41]/10">
@@ -407,7 +413,7 @@ export default function ProjectDetailModal({ project, onClose, onConsult }) {
                       01
                     </span>
                     <span className="font-sans text-[11px] font-bold text-[#0F1A41] uppercase tracking-[0.14em]">
-                      Bối cảnh ban đầu
+                      {isEN ? 'Initial Context' : 'Bối cảnh ban đầu'}
                     </span>
                   </div>
                   <p className="text-xs text-[#0F1A41]/80 leading-relaxed">
@@ -422,7 +428,7 @@ export default function ProjectDetailModal({ project, onClose, onConsult }) {
                       02
                     </span>
                     <span className="font-sans text-[11px] font-bold text-[#0F1A41] uppercase tracking-[0.14em]">
-                      Thách thức & Điểm nghẽn
+                      {isEN ? 'Challenges & Bottlenecks' : 'Thách thức & Điểm nghẽn'}
                     </span>
                   </div>
                   <p className="text-xs text-[#0F1A41]/80 leading-relaxed">
@@ -437,7 +443,7 @@ export default function ProjectDetailModal({ project, onClose, onConsult }) {
                       03
                     </span>
                     <span className="font-sans text-[11px] font-bold text-[#0F1A41] uppercase tracking-[0.14em]">
-                      Giải pháp từ CityHouse More
+                      {isEN ? 'CityHouse More Solution' : 'Giải pháp từ CityHouse More'}
                     </span>
                   </div>
                   <p className="text-xs text-[#0F1A41]/85 leading-relaxed">
@@ -452,7 +458,7 @@ export default function ProjectDetailModal({ project, onClose, onConsult }) {
                       04
                     </span>
                     <span className="font-sans text-[11px] font-bold text-[#0F1A41] uppercase tracking-[0.14em]">
-                      Phạm vi triển khai thực tế
+                      {isEN ? 'Execution Scope' : 'Phạm vi triển khai thực tế'}
                     </span>
                   </div>
                   <p className="text-xs text-[#0F1A41]/80 leading-relaxed">
@@ -472,7 +478,7 @@ export default function ProjectDetailModal({ project, onClose, onConsult }) {
                     <div className="flex items-center gap-2">
                       <LuxuryCheckBadge size="xs" />
                       <span className="font-sans text-[10px] text-[#B9887B] font-bold uppercase tracking-[0.15em]">
-                        Xác nhận từ Chủ sở hữu tòa nhà {project.name}
+                        {isEN ? `Verified by Property Owner of ${project.name}` : `Xác nhận từ Chủ sở hữu tòa nhà ${project.name}`}
                       </span>
                     </div>
                   </div>
@@ -492,14 +498,16 @@ export default function ProjectDetailModal({ project, onClose, onConsult }) {
                 <div>
                   <div className="flex items-center gap-2">
                     <span className="font-sans text-xs font-bold text-[#0F1A41] uppercase">
-                      Đánh giá thực tế trên nền tảng AGODA
+                      {isEN ? 'Verified Guest Reviews on AGODA' : 'Đánh giá thực tế trên nền tảng AGODA'}
                     </span>
                     <span className="text-[10px] font-sans text-green-700 bg-green-50 px-2 py-0.5 rounded border border-green-200">
-                      Đã xác thực
+                      {isEN ? 'Verified' : 'Đã xác thực'}
                     </span>
                   </div>
                   <p className="text-xs text-[#0F1A41]/70 mt-0.5">
-                    Hơn {project.reviewCount || 'hàng trăm đánh giá'} từ khách lưu trú quốc tế và trong nước.
+                    {isEN
+                      ? `Over ${project.reviewCount || 'hundreds of reviews'} from international and domestic guests.`
+                      : `Hơn ${project.reviewCount || 'hàng trăm đánh giá'} từ khách lưu trú quốc tế và trong nước.`}
                   </p>
                 </div>
               </div>
@@ -510,7 +518,7 @@ export default function ProjectDetailModal({ project, onClose, onConsult }) {
                 rel="noreferrer"
                 className="w-full sm:w-auto px-5 py-2.5 bg-[#F4EFEA] hover:bg-[#F4EFEA] border border-[#0F1A41]/15 text-[#0F1A41] hover:text-[#B9887B] font-sans text-xs font-bold uppercase tracking-wider rounded-full transition-colors flex items-center justify-center gap-1.5 shrink-0"
               >
-                <span>Xem trên Agoda</span>
+                <span>{isEN ? 'View on Agoda' : 'Xem trên Agoda'}</span>
                 <ArrowUpRight size={14} />
               </a>
             </div>
@@ -520,7 +528,7 @@ export default function ProjectDetailModal({ project, onClose, onConsult }) {
         {/* Sticky Modal Bottom Action Bar */}
         <div className="bg-white px-6 py-4 border-t border-[#0F1A41]/10 flex flex-col sm:flex-row items-center justify-between gap-3 shrink-0">
           <div className="text-xs font-sans text-[#0F1A41]/70 text-center sm:text-left">
-            <span>Bạn sở hữu tài sản tương tự tại <strong>{project.district}</strong>?</span>
+            <span>{isEN ? <>Own a similar property in <strong>{project.district}</strong>?</> : <>Bạn sở hữu tài sản tương tự tại <strong>{project.district}</strong>?</>}</span>
           </div>
 
           <div className="flex items-center gap-3 w-full sm:w-auto">
@@ -531,7 +539,7 @@ export default function ProjectDetailModal({ project, onClose, onConsult }) {
                 rel="noreferrer"
                 className="hidden sm:inline-flex items-center gap-1 text-xs font-sans text-[#0F1A41]/70 hover:text-[#B9887B] px-4 py-2.5 transition-colors rounded-full"
               >
-                <span>Đánh giá Agoda</span>
+                <span>{isEN ? 'Agoda Reviews' : 'Đánh giá Agoda'}</span>
                 <ArrowUpRight size={12} />
               </a>
             )}
@@ -544,7 +552,7 @@ export default function ProjectDetailModal({ project, onClose, onConsult }) {
               }}
               className="w-full sm:w-auto px-6 py-3 bg-[#B9887B] hover:bg-[#A37467] text-white text-xs font-sans font-bold uppercase tracking-wider rounded-full transition-all shadow-sm hover:shadow flex items-center justify-center gap-2 cursor-pointer"
             >
-              <span>ĐẶT LỊCH TƯ VẤN DỰ ÁN TƯƠNG TỰ</span>
+              <span>{isEN ? 'SCHEDULE ADVISORY FOR SIMILAR ASSET' : 'ĐẶT LỊCH TƯ VẤN DỰ ÁN TƯƠNG TỰ'}</span>
               <ArrowUpRight size={14} />
             </button>
           </div>

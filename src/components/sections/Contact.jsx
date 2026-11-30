@@ -1,6 +1,7 @@
 import React from 'react';
 import ContactForm from '../ContactForm.jsx';
 import LuxuryIcon, { LuxuryIconBadge, LuxuryPrivilegeBadge } from '../common/LuxuryIcon.jsx';
+import FormPrivilegeBanner from '../common/FormPrivilegeBanner.jsx';
 
 export default function Contact() {
   return (
@@ -22,10 +23,12 @@ export default function Contact() {
             Hãy chia sẻ thông tin về bất động sản của bạn. Đội ngũ chuyên gia giàu kinh nghiệm của CityHouse More sẽ trực tiếp khảo sát hiện trạng, phân tích tiềm năng và đề xuất phương án khai thác tối ưu nhất trong vòng <strong>24 giờ làm việc</strong>.
           </p>
 
-          <div className="contact-security-badge bg-white/5 border border-[#B9887B]/30 p-3.5 rounded-xl flex items-center gap-3 mb-6">
-            <LuxuryPrivilegeBadge size={14} className="w-7 h-7 rounded-lg" />
-            <span className="text-xs text-white/90 font-medium">Cam kết bảo mật 100% hồ sơ tài sản và thông tin khách hàng</span>
-          </div>
+          <FormPrivilegeBanner
+            variant="dark"
+            eyebrow="CAM KẾT BẢO MẬT & DỊCH VỤ"
+            title="Cam kết bảo mật 100% hồ sơ tài sản và thông tin khách hàng"
+            className="mb-6"
+          />
 
           <div className="contact-detail-list grid grid-cols-1 sm:grid-cols-2 gap-4 text-xs font-sans mb-6">
             <div className="bg-white/[0.04] p-3.5 rounded-xl border border-white/10 flex items-center gap-3">

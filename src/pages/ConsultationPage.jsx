@@ -20,6 +20,7 @@ import {
   Briefcase
 } from 'lucide-react';
 import { useNavigation } from '../context/NavigationContext.jsx';
+import { useLanguage } from '../context/LanguageContext.jsx';
 import ContactForm from '../components/ContactForm.jsx';
 
 const CONSULTING_PILLARS = [
@@ -168,6 +169,7 @@ const CONSULTING_PROCESS = [
 
 export default function ConsultationPage({ onOpenModal }) {
   const { currentPath, navigate } = useNavigation();
+  const { isEN } = useLanguage();
 
   useEffect(() => {
     let targetId = '';
@@ -209,14 +211,19 @@ export default function ConsultationPage({ onOpenModal }) {
         <div className="max-w-7xl mx-auto relative z-10">
           <p className="text-[11px] font-bold tracking-[0.25em] text-[#B9887B] uppercase mb-4 flex items-center gap-2 font-sans">
             <span className="w-1.5 h-1.5 rotate-45 bg-[#B9887B]"></span>
-            DỊCH VỤ TƯ VẤN CHUYÊN SÂU — CITYHOUSE MORE
+            {isEN ? 'SPECIALIZED STRATEGIC ADVISORY — CITYHOUSE MORE' : 'DỊCH VỤ TƯ VẤN CHUYÊN SÂU — CITYHOUSE MORE'}
           </p>
           <h1 className="font-serif text-3xl sm:text-4xl md:text-5xl lg:text-6xl text-white font-normal leading-[1.18] max-w-4xl mb-6">
-            Tư vấn chiến lược<br />
-            cho <span className="text-[#B9887B] font-serif italic">chủ sở hữu bất động sản lưu trú</span>
+            {isEN ? 'Strategic Advisory' : 'Tư vấn chiến lược'}<br />
+            {isEN ? 'for ' : 'cho '}
+            <span className="text-[#B9887B] font-serif italic">
+              {isEN ? 'Hospitality & Commercial Asset Owners' : 'chủ sở hữu bất động sản lưu trú'}
+            </span>
           </h1>
           <p className="lead text-base md:text-lg text-[#F4EFEA]/80 max-w-3xl leading-relaxed mt-4 font-normal font-sans">
-            Đội ngũ chuyên gia CityHouseMore cung cấp dịch vụ tư vấn đo ni đóng giày dựa trên dữ liệu vận hành thực tế tại 40+ tòa nhà khắp TP.HCM. Chúng tôi đồng hành giúp Quý vị tối ưu hóa suất đầu tư, giải cứu tài sản sa sút và thiết lập bộ máy khai thác dòng tiền an nhàn.
+            {isEN
+              ? 'CityHouse More senior advisors deliver bespoke solutions grounded in real operational data across 40+ properties throughout Ho Chi Minh City. We assist you in rationalizing CAPEX, revitalizing underperforming assets, and automating peaceful cash flow yields.'
+              : 'Đội ngũ chuyên gia CityHouseMore cung cấp dịch vụ tư vấn đo ni đóng giày dựa trên dữ liệu vận hành thực tế tại 40+ tòa nhà khắp TP.HCM. Chúng tôi đồng hành giúp Quý vị tối ưu hóa suất đầu tư, giải cứu tài sản sa sút và thiết lập bộ máy khai thác dòng tiền an nhàn.'}
           </p>
 
           {/* Quick Pillar Direct Links */}
@@ -225,21 +232,21 @@ export default function ConsultationPage({ onOpenModal }) {
               onClick={() => navigate('/tu-van/dau-tu')}
               className="inline-flex items-center gap-2 px-4 py-2.5 rounded-full text-xs font-semibold uppercase tracking-wider bg-white/10 hover:bg-[#B9887B] text-white hover:text-white transition-all cursor-pointer border border-white/15"
             >
-              <span>1. TƯ VẤN ĐẦU TƯ</span>
+              <span>{isEN ? '1. INVESTMENT ADVISORY' : '1. TƯ VẤN ĐẦU TƯ'}</span>
               <ChevronRight size={13} />
             </button>
             <button
               onClick={() => navigate('/tu-van/cai-tao')}
               className="inline-flex items-center gap-2 px-4 py-2.5 rounded-full text-xs font-semibold uppercase tracking-wider bg-white/10 hover:bg-[#B9887B] text-white hover:text-white transition-all cursor-pointer border border-white/15"
             >
-              <span>2. TƯ VẤN CẢI TẠO</span>
+              <span>{isEN ? '2. RENOVATION ADVISORY' : '2. TƯ VẤN CẢI TẠO'}</span>
               <ChevronRight size={13} />
             </button>
             <button
               onClick={() => navigate('/tu-van/mo-hinh')}
               className="inline-flex items-center gap-2 px-4 py-2.5 rounded-full text-xs font-semibold uppercase tracking-wider bg-white/10 hover:bg-[#B9887B] text-white hover:text-white transition-all cursor-pointer border border-white/15"
             >
-              <span>3. TƯ VẤN MÔ HÌNH</span>
+              <span>{isEN ? '3. OPERATING MODEL' : '3. TƯ VẤN MÔ HÌNH'}</span>
               <ChevronRight size={13} />
             </button>
             <button
@@ -248,11 +255,10 @@ export default function ConsultationPage({ onOpenModal }) {
               style={{
                 backgroundColor: '#B9887B',
                 border: '1px solid #B9887B',
-                boxShadow: '0 4px 16px rgba(185, 136, 123, 0.45)',
               }}
             >
-              <Calendar size={14} />
-              <span>ĐẶT LỊCH TƯ VẤN TÀI SẢN</span>
+              <span>{isEN ? 'REQUEST ADVISORY SESSION' : 'ĐẶT LỊCH TƯ VẤN'}</span>
+              <ArrowUpRight size={14} />
             </button>
           </div>
         </div>

@@ -1,17 +1,24 @@
 import React, { useState } from 'react';
 import LuxuryIcon, { LuxuryCheckBadge, LuxuryPrivilegeBadge, LuxurySuccessMedallion } from './common/LuxuryIcon.jsx';
+import FormPrivilegeBanner from './common/FormPrivilegeBanner.jsx';
+import { useLanguage } from '../context/LanguageContext.jsx';
 
 export default function ContactForm({
-  title = "ĐĂNG KÝ NHẬN ĐÁNH GIÁ TÀI SẢN",
-  subtitle = "Điền thông tin cơ bản để Chuyên gia CityHouseMore gửi báo cáo phân tích tiềm năng và đề xuất giải pháp.",
-  submitLabel = "NHẬN ĐÁNH GIÁ SƠ BỘ TÀI SẢN"
+  title,
+  subtitle,
+  submitLabel
 }) {
+  const { t, isEN } = useLanguage();
+  const effectiveTitle = title || t('form.title', 'ĐĂNG KÝ NHẬN ĐÁNH GIÁ TÀI SẢN');
+  const effectiveSubtitle = subtitle || t('form.subtitle', 'Điền thông tin cơ bản để Chuyên gia CityHouseMore gửi báo cáo phân tích tiềm năng và đề xuất giải pháp.');
+  const effectiveSubmitLabel = submitLabel || t('form.submit', 'NHẬN ĐÁNH GIÁ SƠ BỘ TÀI SẢN');
+
   const [sent, setSent] = useState(false);
   const [showOptional, setShowOptional] = useState(false);
   const [formData, setFormData] = useState({
     fullName: '',
     phone: '',
-    propertyType: 'Căn hộ dịch vụ (Serviced Apartment)',
+    propertyType: 'apartment',
     interest: 'evaluate', // evaluate | renovate | operate | lease
     email: '',
     note: ''
@@ -20,7 +27,7 @@ export default function ContactForm({
   const handleSubmit = (e) => {
     e.preventDefault();
     if (!formData.fullName.trim() || !formData.phone.trim()) {
-      alert("Vui lòng điền đầy đủ Họ tên và Số điện thoại!");
+      alert(isEN ? "Please enter your Full Name and Phone Number!" : "Vui lòng điền đầy đủ Họ tên và Số điện thoại!");
       return;
     }
     // Simulate instant secure form submission
@@ -32,17 +39,23 @@ export default function ContactForm({
       <div className="p-8 text-center bg-white rounded-2xl border border-[#0F1A41]/10 shadow-lg font-sans">
         <LuxurySuccessMedallion />
         <h3 className="font-serif text-2xl font-bold text-[#101C42] mb-3 leading-snug">
-          ĐÃ TIẾP NHẬN YÊU CẦU THÀNH CÔNG
+          {t('form.successTitle', 'ĐÃ TIẾP NHẬN YÊU CẦU THÀNH CÔNG')}
         </h3>
         <p className="text-xs sm:text-sm text-[#101C42]/75 max-w-md mx-auto leading-relaxed mb-6 font-normal">
-          Cảm ơn Quý khách <strong>{formData.fullName}</strong>. Chuyên gia quản lý tài sản CityHouseMore đã nhận được thông tin và sẽ trực tiếp liên hệ qua số điện thoại <strong>{formData.phone}</strong> trong vòng <strong>24 giờ làm việc</strong> để gửi báo cáo phân tích sơ bộ.
+          {isEN ? (
+            <>Thank you, <strong>{formData.fullName}</strong>. A CityHouseMore asset management specialist will contact you via <strong>{formData.phone}</strong> within <strong>24 business hours</strong> to deliver your preliminary analysis.</>
+          ) : (
+            <>Cảm ơn Quý khách <strong>{formData.fullName}</strong>. Chuyên gia quản lý tài sản CityHouseMore đã nhận được thông tin và sẽ trực tiếp liên hệ qua số điện thoại <strong>{formData.phone}</strong> trong vòng <strong>24 giờ làm việc</strong> để gửi báo cáo phân tích sơ bộ.</>
+          )}
         </p>
 
-        <div className="p-4 bg-[#F4EFEA] rounded-xl border border-[#B9887B]/25 text-xs text-[#101C42]/85 max-w-sm mx-auto mb-6">
-          <div className="font-sans text-[11px] font-bold text-[#101C42] uppercase tracking-[0.14em] mb-1">
-            CAM KẾT DỊCH VỤ
+        <div className="relative overflow-hidden p-4 bg-gradient-to-br from-[#FDFBF9] via-[#FAF5EE] to-[#F1E8DD] rounded-xl border border-[#B9887B]/35 text-xs text-[#101C42]/85 max-w-sm mx-auto mb-6 shadow-xs">
+          <div className="absolute inset-x-0 top-0 h-[1.5px] bg-gradient-to-r from-transparent via-[#B9887B]/70 to-transparent pointer-events-none" />
+          <div className="font-sans text-[10.5px] font-bold text-[#966453] uppercase tracking-[0.18em] mb-1 flex items-center justify-center gap-1.5">
+            <LuxuryIcon name="shieldCheck" size={13} className="text-[#966453]" />
+            <span>{t('form.privilegeBadge', 'CAM KẾT DỊCH VỤ GIA SẢN')}</span>
           </div>
-          Bảo mật thông tin hồ sơ tài sản 100% theo tiêu chuẩn quản lý gia sản.
+          {t('form.privilege', 'Bảo mật thông tin hồ sơ tài sản 100% theo tiêu chuẩn quản lý gia sản tư nhân.')}
         </div>
 
         <button
@@ -52,14 +65,14 @@ export default function ContactForm({
             setFormData({
               fullName: '',
               phone: '',
-              propertyType: 'Căn hộ dịch vụ (Serviced Apartment)',
+              propertyType: 'apartment',
               interest: 'evaluate',
               email: '',
               note: ''
             });
           }}
         >
-          GỬI THÊM YÊU CẦU CHO TÀI SẢN KHÁC
+          {t('form.sendAnother', 'GỬI THÊM YÊU CẦU CHO TÀI SẢN KHÁC')}
         </button>
       </div>
     );
@@ -67,34 +80,19 @@ export default function ContactForm({
 
   return (
     <form className="b2b-form flex flex-col gap-5 font-sans text-[#101C42]" onSubmit={handleSubmit}>
-      {/* Motivating Benefit Box: What the user will receive */}
-      <div className="p-4 bg-[#F4EFEA]/85 rounded-xl border border-[#B9887B]/30 border-l-[3px] border-l-[#B9887B] text-xs text-[#101C42]/90 shadow-2xs">
-        <div className="font-sans text-[10px] font-bold uppercase tracking-[0.16em] text-[#101C42] mb-2.5 flex items-center gap-2">
-          <LuxuryPrivilegeBadge size={13} />
-          <span>QUYỀN LỢI ĐẶC QUYỀN CỦA CHỦ TÀI SẢN:</span>
-        </div>
-        <ul className="flex flex-col gap-2.5 text-[11.5px] leading-relaxed text-[#101C42]/80">
-          <li className="flex items-start gap-2.5">
-            <LuxuryCheckBadge size="sm" className="mt-0.5" />
-            <span>Khảo sát hiện trạng và Báo cáo đánh giá tiềm năng khai thác <strong>hoàn toàn miễn phí</strong>.</span>
-          </li>
-          <li className="flex items-start gap-2.5">
-            <LuxuryCheckBadge size="sm" className="mt-0.5" />
-            <span>Dự phóng doanh thu phòng và phương án tối ưu dòng tiền may đo theo vị trí tài sản.</span>
-          </li>
-        </ul>
-      </div>
+      {/* Modern Luxury Privilege Card: What the property owner receives */}
+      <FormPrivilegeBanner variant="detailed" />
 
       {/* Field 1: Họ và tên (Bắt buộc) */}
       <div className="flex flex-col gap-1.5">
         <label htmlFor="formFullName" className="text-[11px] font-sans font-bold uppercase tracking-[0.14em] text-[#101C42]">
-          Họ và tên của bạn <span className="text-[#B9887B]">*</span>
+          {isEN ? 'Your Full Name' : 'Họ và tên của bạn'} <span className="text-[#B9887B]">*</span>
         </label>
         <input
           id="formFullName"
           type="text"
           required
-          placeholder="Ví dụ: Nguyễn Văn An"
+          placeholder={isEN ? "e.g. Johnathan Miller" : "Ví dụ: Nguyễn Văn An"}
           className="w-full px-4 py-3 bg-[#FCFBF9] border border-[#101C42]/15 rounded-xl text-xs sm:text-sm text-[#101C42] placeholder:text-[#101C42]/35 focus:outline-none focus:bg-white focus:border-[#101C42] focus:ring-1 focus:ring-[#101C42] transition-all duration-200"
           value={formData.fullName}
           onChange={(e) => setFormData({ ...formData, fullName: e.target.value })}
@@ -104,13 +102,13 @@ export default function ContactForm({
       {/* Field 2: Số điện thoại (Bắt buộc) */}
       <div className="flex flex-col gap-1.5">
         <label htmlFor="formPhone" className="text-[11px] font-sans font-bold uppercase tracking-[0.14em] text-[#101C42]">
-          Số điện thoại liên hệ <span className="text-[#B9887B]">*</span>
+          {isEN ? 'Contact Phone Number' : 'Số điện thoại liên hệ'} <span className="text-[#B9887B]">*</span>
         </label>
         <input
           id="formPhone"
           type="tel"
           required
-          placeholder="Ví dụ: 0912 345 678"
+          placeholder={isEN ? "e.g. +84 912 345 678" : "Ví dụ: 0912 345 678"}
           className="w-full px-4 py-3 bg-[#FCFBF9] border border-[#101C42]/15 rounded-xl text-xs sm:text-sm text-[#101C42] placeholder:text-[#101C42]/35 focus:outline-none focus:bg-white focus:border-[#101C42] focus:ring-1 focus:ring-[#101C42] transition-all duration-200"
           value={formData.phone}
           onChange={(e) => setFormData({ ...formData, phone: e.target.value })}
@@ -120,7 +118,7 @@ export default function ContactForm({
       {/* Field 3: Loại tài sản (Dropdown) */}
       <div className="flex flex-col gap-1.5">
         <label htmlFor="formPropertyType" className="text-[11px] font-sans font-bold uppercase tracking-[0.14em] text-[#101C42]">
-          Loại tài sản của bạn
+          {isEN ? 'Property Type' : 'Loại tài sản của bạn'}
         </label>
         <div className="relative">
           <select
@@ -129,12 +127,11 @@ export default function ContactForm({
             value={formData.propertyType}
             onChange={(e) => setFormData({ ...formData, propertyType: e.target.value })}
           >
-            <option value="Căn hộ dịch vụ (Serviced Apartment)">Căn hộ dịch vụ (Serviced Apartment)</option>
-            <option value="Tòa nhà đang cho thuê (Cần tái định vị)">Tòa nhà đang cho thuê (Cần cải tạo và tái định vị)</option>
-            <option value="Khách sạn boutique trung tâm">Khách sạn boutique trung tâm</option>
-            <option value="Đất trống / Dự án chuẩn bị xây dựng">Đất trống / Dự án chuẩn bị đầu tư xây dựng</option>
-            <option value="Nhà phố mặt tiền / Hẻm xe hơi lớn">Nhà phố mặt tiền / Hẻm xe hơi lớn</option>
-            <option value="Khác">Loại hình bất động sản khác</option>
+            <option value="apartment">{t('form.propertyTypes.apartment', 'Căn hộ dịch vụ (Serviced Apartment)')}</option>
+            <option value="hotel">{t('form.propertyTypes.hotel', 'Khách sạn Boutique / Nhà nghỉ (Hotel)')}</option>
+            <option value="office">{t('form.propertyTypes.office', 'Tòa nhà văn phòng Mini (Office)')}</option>
+            <option value="land">{t('form.propertyTypes.land', 'Đất nền / Nhà phố cần cải tạo (Land / Renovation)')}</option>
+            <option value="other">{t('form.propertyTypes.other', 'Loại hình tài sản khác (Other Property)')}</option>
           </select>
           <LuxuryIcon name="chevronDown" size={14} strokeWidth={1.4} className="absolute right-3.5 top-1/2 -translate-y-1/2 text-[#101C42]/50 pointer-events-none" />
         </div>
@@ -143,14 +140,14 @@ export default function ContactForm({
       {/* Field 4: Nhu cầu quan tâm chính (Selectable Luxury Tiles) */}
       <div className="flex flex-col gap-2">
         <label className="text-[11px] font-sans font-bold uppercase tracking-[0.14em] text-[#101C42]">
-          Nhu cầu quan tâm chính
+          {isEN ? 'Primary Advisory Need' : 'Nhu cầu quan tâm chính'}
         </label>
         <div className="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
           {[
-            { id: 'evaluate', label: 'Nhận đánh giá sơ bộ tài sản' },
-            { id: 'renovate', label: 'Tư vấn cải tạo và tái định vị' },
-            { id: 'operate', label: 'Ủy thác quản lý và vận hành' },
-            { id: 'lease', label: 'Hợp tác thuê khoán trọn gói' },
+            { id: 'evaluate', label: t('form.interests.evaluate', 'Đánh giá tiềm năng và tính toán bài toán đầu tư') },
+            { id: 'renovate', label: t('form.interests.renovate', 'Cải tạo và nâng cấp định vị tòa nhà cũ') },
+            { id: 'operate', label: t('form.interests.operate', 'Ủy thác quản lý vận hành và khai thác khách thuê') },
+            { id: 'lease', label: t('form.interests.lease', 'Hợp tác cho thuê nguyên tòa dài hạn') },
           ].map((item) => {
             const isSelected = formData.interest === item.id;
             return (
@@ -187,7 +184,7 @@ export default function ContactForm({
           onClick={() => setShowOptional(!showOptional)}
           className="inline-flex items-center gap-1.5 text-[11px] font-sans font-semibold text-[#101C42]/70 hover:text-[#B9887B] transition-colors cursor-pointer py-1"
         >
-          <span>{showOptional ? '− Thu gọn thông tin bổ sung' : '+ Thêm Email hoặc thông tin chi tiết (Tùy chọn)'}</span>
+          <span>{showOptional ? (isEN ? '− Collapse additional details' : '− Thu gọn thông tin bổ sung') : (isEN ? '+ Add Email & property notes (Optional)' : '+ Thêm Email hoặc thông tin chi tiết (Tùy chọn)')}</span>
           <LuxuryIcon name="chevronDown" size={13} strokeWidth={1.4} className={`transform transition-transform ${showOptional ? 'rotate-180' : ''}`} />
         </button>
 
@@ -195,7 +192,7 @@ export default function ContactForm({
           <div className="mt-2.5 flex flex-col gap-3 p-4 bg-[#F4EFEA]/50 border border-[#101C42]/10 rounded-xl animate-fadeIn">
             <div className="flex flex-col gap-1.5">
               <label htmlFor="formEmail" className="text-[10.5px] font-sans font-bold uppercase tracking-wider text-[#101C42]/70">
-                Email nhận báo cáo (Tùy chọn)
+                {isEN ? 'Email for PDF Report (Optional)' : 'Email nhận báo cáo (Tùy chọn)'}
               </label>
               <input
                 id="formEmail"
@@ -209,12 +206,12 @@ export default function ContactForm({
 
             <div className="flex flex-col gap-1.5">
               <label htmlFor="formNote" className="text-[10.5px] font-sans font-bold uppercase tracking-wider text-[#101C42]/70">
-                Ghi chú về vị trí hoặc quy mô tài sản (Tùy chọn)
+                {isEN ? 'Property Notes (Location, current occupancy, scale...)' : 'Ghi chú về vị trí hoặc quy mô tài sản (Tùy chọn)'}
               </label>
               <textarea
                 id="formNote"
                 rows={2}
-                placeholder="Ví dụ: Tòa nhà 30 phòng tại Quận 3, hiện đang trống 10 phòng..."
+                placeholder={isEN ? "e.g. 35-room building in District 3, currently looking for full operations partner..." : "Ví dụ: Tòa nhà 30 phòng tại Quận 3, hiện đang trống 10 phòng..."}
                 className="w-full px-3.5 py-2.5 bg-white border border-[#101C42]/15 rounded-xl text-xs text-[#101C42] placeholder:text-[#101C42]/35 focus:outline-none focus:border-[#101C42] focus:ring-1 focus:ring-[#101C42] resize-none transition-all"
                 value={formData.note}
                 onChange={(e) => setFormData({ ...formData, note: e.target.value })}
@@ -228,11 +225,11 @@ export default function ContactForm({
       <div className="flex flex-col sm:flex-row items-start sm:items-center justify-between gap-2 text-[11px] text-[#101C42]/70 pt-1 font-sans">
         <span className="inline-flex items-center gap-1.5">
           <LuxuryIcon name="shieldCheck" size={14} strokeWidth={1.5} className="text-[#B9887B] shrink-0" />
-          <span>Bảo mật dữ liệu tài sản 100%</span>
+          <span>{isEN ? '100% Asset Data Confidentiality' : 'Bảo mật dữ liệu tài sản 100%'}</span>
         </span>
         <span className="inline-flex items-center gap-1.5">
           <LuxuryIcon name="clock" size={13} strokeWidth={1.4} className="text-[#C79A3B] shrink-0" />
-          <span>Phản hồi chuyên gia trong <strong>24 giờ</strong></span>
+          <span>{isEN ? <>Specialist response within <strong>24 hours</strong></> : <>Phản hồi chuyên gia trong <strong>24 giờ</strong></>}</span>
         </span>
       </div>
 
@@ -241,7 +238,7 @@ export default function ContactForm({
         type="submit"
         className="w-full py-4 px-6 text-center text-xs sm:text-[13px] font-bold uppercase tracking-[0.14em] rounded-full transition-all duration-300 flex items-center justify-center gap-2 cursor-pointer bg-[#101C42] hover:bg-[#1A2C6B] text-white shadow-[0_8px_25px_rgba(16,28,66,0.22)] hover:shadow-[0_12px_30px_rgba(16,28,66,0.32)] hover:-translate-y-0.5 mt-2 font-sans group"
       >
-        <span>{submitLabel}</span>
+        <span>{effectiveSubmitLabel}</span>
         <LuxuryIcon name="arrowUpRight" size={15} strokeWidth={1.5} className="text-[#C79A3B] group-hover:translate-x-0.5 group-hover:-translate-y-0.5 transition-transform" />
       </button>
     </form>

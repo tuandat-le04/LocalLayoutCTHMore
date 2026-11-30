@@ -22,6 +22,7 @@ import {
   Settings
 } from 'lucide-react';
 import { useNavigation } from '../context/NavigationContext.jsx';
+import { useLanguage } from '../context/LanguageContext.jsx';
 import ContactForm from '../components/ContactForm.jsx';
 
 const MODEL_SCOPES = [
@@ -71,6 +72,53 @@ const MODEL_SCOPES = [
   }
 ];
 
+const MODEL_SCOPES_EN = [
+  {
+    stepNum: "01",
+    title: "Diagnostics & Operating Model Structuring",
+    subtitle: "Selecting the Optimal Yield Mechanism",
+    desc: "Evaluating the owner's risk appetite and long-term financial milestones to structure the ideal agreement: Master Lease (fixed peace of mind), Revenue Share (capturing upside), or Discretionary Family Asset Stewardship.",
+    points: [
+      "Detailed comparative cash flow projections across 3 business frameworks",
+      "Establishing explicit profit waterfalls and capital maintenance boundaries",
+      "Contractual legal advisory safeguarding the owner's generational equity"
+    ]
+  },
+  {
+    stepNum: "02",
+    title: "5-Star Hospitality SOP Standardization",
+    subtitle: "24/7 International Standardized Execution",
+    desc: "Standardizing full-service operational flows: multilingual 24/7 concierge, international hotel-grade housekeeping SOPs, 15-minute emergency MEP incident response, and multi-layered digital security.",
+    points: [
+      "Exhaustive Standard Operating Procedure (SOP) manuals for every operational role",
+      "Pre-arrival room inspection checklists and 5-star sanitation protocols",
+      "Comprehensive hiring, onboarding, and ongoing Quality Assurance (QA) audits"
+    ]
+  },
+  {
+    stepNum: "03",
+    title: "Cloud PMS & Smart IoT Tech Integration",
+    subtitle: "Management Digitalization & 40% OPEX Reduction",
+    desc: "Deploying enterprise Cloud PMS property management software, Smart Lock IoT access automation, and real-time Dynamic Pricing algorithms adapting room rates to live urban market demand.",
+    points: [
+      "Remote owner portal access for real-time occupancy and revenue tracking",
+      "Automated RevPAR optimization algorithms powered by market demand trends",
+      "Smart IoT climate control and keyless digital mobile check-in capabilities"
+    ]
+  },
+  {
+    stepNum: "04",
+    title: "Corporate FDI Ecosystem & Global OTA Connectivity",
+    subtitle: "Sustaining 95%+ Year-Round Occupancy",
+    desc: "Integrating properties into CityHouse global distribution engine: 8+ international OTAs (Agoda, Booking, Airbnb, Expedia) and a vetted network of 120+ multinational corporations demanding long-stay residences.",
+    points: [
+      "Automated 2-way calendar synchronization eliminating overbooking risks",
+      "Corporate master accommodation agreements with FDI leaders and consulates",
+      "CityHouse Loyalty Club guest retention and repeat-stay program"
+    ]
+  }
+];
+
 const DELIVERABLES_MODEL = [
   {
     title: "Bộ Quy Trình SOP Vận Hành Khách Sạn Trọn Gói",
@@ -90,8 +138,31 @@ const DELIVERABLES_MODEL = [
   }
 ];
 
+const DELIVERABLES_MODEL_EN = [
+  {
+    title: "Full-Turnkey 5-Star Hotel & Residence SOP Manual",
+    desc: "Complete documentation covering front office, housekeeping, technical maintenance, security, and 24/7 crisis response protocols."
+  },
+  {
+    title: "Cloud PMS Setup & Executive Owner Dashboard",
+    desc: "Fully configured cloud property management system, operational staff training, and real-time portal access for property owners."
+  },
+  {
+    title: "FDI Corporate Directory & Global OTA Channel Roster",
+    desc: "Direct integration into 120+ multinational corporate accounts and automated 2-way distribution across 8 global booking channels."
+  },
+  {
+    title: "Preventive Maintenance SOPs & Audited Reporting Templates",
+    desc: "Preventive MEP maintenance checklists and transparent financial audit statements delivered punctually on the 5th of each month."
+  }
+];
+
 export default function ConsultingModelPage({ onOpenModal }) {
   const { navigate } = useNavigation();
+  const { isEN } = useLanguage();
+
+  const scopes = isEN ? MODEL_SCOPES_EN : MODEL_SCOPES;
+  const deliverables = isEN ? DELIVERABLES_MODEL_EN : DELIVERABLES_MODEL;
 
   const handleCta = () => {
     if (onOpenModal) {
@@ -109,14 +180,16 @@ export default function ConsultingModelPage({ onOpenModal }) {
         <div className="max-w-7xl mx-auto flex items-center gap-2">
           <button onClick={() => navigate('/')} className="hover:text-white flex items-center gap-1 cursor-pointer">
             <Home size={12} />
-            <span>Trang chủ</span>
+            <span>{isEN ? 'Home' : 'Trang chủ'}</span>
           </button>
           <span>/</span>
           <button onClick={() => navigate('/tu-van')} className="hover:text-white cursor-pointer">
-            Tư vấn
+            {isEN ? 'Advisory' : 'Tư vấn'}
           </button>
           <span>/</span>
-          <span className="text-[#B9887B] font-medium">Tư vấn Mô hình và Quản lý Vận hành</span>
+          <span className="text-[#B9887B] font-medium">
+            {isEN ? 'Operating Model & Asset Management Advisory' : 'Tư vấn Mô hình và Quản lý Vận hành'}
+          </span>
         </div>
       </div>
 
@@ -126,37 +199,53 @@ export default function ConsultingModelPage({ onOpenModal }) {
         <div className="max-w-7xl mx-auto relative z-10">
           <div className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-white/10 text-[#B9887B] text-xs font-bold uppercase tracking-wider mb-5 border border-white/15">
             <span className="w-1.5 h-1.5 rounded-full bg-[#B9887B]"></span>
-            DỊCH VỤ TƯ VẤN 03 — CITYHOUSE MORE
+            {isEN ? 'ADVISORY PILLAR 03 — CITYHOUSE MORE' : 'DỊCH VỤ TƯ VẤN 03 — CITYHOUSE MORE'}
           </div>
 
           <h1 className="font-serif text-3xl sm:text-4xl md:text-5xl lg:text-6xl text-white font-normal leading-[1.18] max-w-4xl mb-4">
-            Vận hành tạo dòng tiền.<br />
-            <span className="text-[#B9887B] font-serif italic">Quản trị bồi đắp giá trị.</span>
+            {isEN ? 'Operations Drive Cash Flow.' : 'Vận hành tạo dòng tiền.'}<br />
+            <span className="text-[#B9887B] font-serif italic">
+              {isEN ? 'Governance Multiplies Asset Value.' : 'Quản trị bồi đắp giá trị.'}
+            </span>
           </h1>
           <p className="font-sans text-xs sm:text-sm font-bold uppercase tracking-[0.2em] text-[#B9887B] mb-4">
-            TƯ VẤN MÔ HÌNH VÀ QUẢN LÝ VẬN HÀNH TOÀN DIỆN
+            {isEN ? 'COMPREHENSIVE OPERATING MODEL & ASSET MANAGEMENT' : 'TƯ VẤN MÔ HÌNH VÀ QUẢN LÝ VẬN HÀNH TOÀN DIỆN'}
           </p>
 
           <p className="lead text-base md:text-lg text-[#F4EFEA]/80 max-w-3xl leading-relaxed mt-4 font-normal font-sans">
-            Vận hành chuẩn mực quốc tế 24/7, ứng dụng công nghệ Cloud PMS &amp; Dynamic Pricing tối đa hóa công suất phòng và giải phóng 100% thời gian cho Chủ đầu tư với cam kết dòng tiền bền vững.
+            {isEN
+              ? 'International 24/7 hospitality standards, leveraging Cloud PMS & Dynamic Pricing technology to maximize RevPAR and liberate 100% of the owner’s personal time with sustainable cash flow yields.'
+              : 'Vận hành chuẩn mực quốc tế 24/7, ứng dụng công nghệ Cloud PMS & Dynamic Pricing tối đa hóa công suất phòng và giải phóng 100% thời gian cho Chủ đầu tư với cam kết dòng tiền bền vững.'}
           </p>
 
           {/* Metrics Pill Grid */}
           <div className="grid grid-cols-1 sm:grid-cols-3 gap-4 max-w-3xl mt-8 pt-6 border-t border-white/10">
             <div className="p-4 rounded-xl bg-white/5 border border-white/10 backdrop-blur-sm">
               <div className="font-serif text-3xl font-bold text-[#B9887B] mb-1">95%+</div>
-              <div className="text-xs text-white/90 font-medium">Tỷ Lệ Kín Phòng Quanh Năm</div>
-              <div className="text-[11px] text-white/60 mt-0.5">Không phụ thuộc mùa thấp điểm</div>
+              <div className="text-xs text-white/90 font-medium">
+                {isEN ? 'Year-Round Occupancy' : 'Tỷ Lệ Kín Phòng Quanh Năm'}
+              </div>
+              <div className="text-[11px] text-white/60 mt-0.5">
+                {isEN ? 'Insulated from low seasons' : 'Không phụ thuộc mùa thấp điểm'}
+              </div>
             </div>
             <div className="p-4 rounded-xl bg-white/5 border border-white/10 backdrop-blur-sm">
               <div className="font-serif text-3xl font-bold text-[#B9887B] mb-1">-40%</div>
-              <div className="text-xs text-white/90 font-medium">Chi Phí Vận Hành Bộ Máy</div>
-              <div className="text-[11px] text-white/60 mt-0.5">Nhờ Cloud PMS &amp; Smart IoT</div>
+              <div className="text-xs text-white/90 font-medium">
+                {isEN ? 'Operational OPEX Overhead' : 'Chi Phí Vận Hành Bộ Máy'}
+              </div>
+              <div className="text-[11px] text-white/60 mt-0.5">
+                {isEN ? 'Via Cloud PMS & Smart IoT' : 'Nhờ Cloud PMS & Smart IoT'}
+              </div>
             </div>
             <div className="p-4 rounded-xl bg-white/5 border border-white/10 backdrop-blur-sm">
               <div className="font-serif text-3xl font-bold text-[#B9887B] mb-1">120+</div>
-              <div className="text-xs text-white/90 font-medium">Đối Tác Doanh Nghiệp FDI</div>
-              <div className="text-[11px] text-white/60 mt-0.5">Ký kết lưu trú dài hạn ổn định</div>
+              <div className="text-xs text-white/90 font-medium">
+                {isEN ? 'Multinational FDI Partners' : 'Đối Tác Doanh Nghiệp FDI'}
+              </div>
+              <div className="text-[11px] text-white/60 mt-0.5">
+                {isEN ? 'Stable long-stay contracts' : 'Ký kết lưu trú dài hạn ổn định'}
+              </div>
             </div>
           </div>
 
@@ -170,7 +259,7 @@ export default function ConsultingModelPage({ onOpenModal }) {
               }}
             >
               <Calendar size={15} />
-              <span>ĐẶT LỊCH TƯ VẤN VẬN HÀNH</span>
+              <span>{isEN ? 'BOOK OPERATIONS ADVISORY' : 'ĐẶT LỊCH TƯ VẤN VẬN HÀNH'}</span>
               <ArrowUpRight size={16} />
             </button>
             <button
@@ -180,7 +269,7 @@ export default function ConsultingModelPage({ onOpenModal }) {
               }}
               className="inline-flex items-center gap-2 px-6 py-3.5 text-xs font-bold uppercase tracking-[0.15em] border border-white/30 text-white hover:border-[#B9887B] hover:text-[#B9887B] transition-all rounded-full font-sans cursor-pointer"
             >
-              <span>XEM HẠNG MỤC THIẾT LẬP</span>
+              <span>{isEN ? 'EXPLORE SETUP SCOPE' : 'XEM HẠNG MỤC THIẾT LẬP'}</span>
               <ChevronRight size={16} />
             </button>
           </div>
@@ -352,16 +441,16 @@ export default function ConsultingModelPage({ onOpenModal }) {
           <div className="text-center max-w-2xl mx-auto mb-16">
             <p className="eyebrow eyebrow-accent flex items-center justify-center gap-1.5 mb-3 text-[#B9887B]">
               <span className="w-2 h-2 rounded-full bg-[#B9887B]"></span>
-              HẠNG MỤC THIẾT LẬP VẬN HÀNH
+              {isEN ? 'OPERATIONS SETUP & MANAGEMENT SCOPE' : 'HẠNG MỤC THIẾT LẬP VẬN HÀNH'}
             </p>
             <h2 className="font-serif text-3xl sm:text-4xl text-[#0F1A41] leading-snug">
-              Bộ máy điều hành 24/7<br />
-              <em>chuẩn mực khách sạn quốc tế</em>
+              {isEN ? '24/7 Hospitality Management Engine' : 'Bộ máy điều hành 24/7'}<br />
+              <em>{isEN ? 'Under International 5-Star Benchmarks' : 'chuẩn mực khách sạn quốc tế'}</em>
             </h2>
           </div>
 
           <div className="grid grid-cols-1 md:grid-cols-2 gap-8">
-            {MODEL_SCOPES.map((scope, idx) => (
+            {scopes.map((scope, idx) => (
               <div
                 key={idx}
                 className="p-8 rounded-2xl bg-white border border-[#0F1A41]/10 hover:border-[#B9887B] hover:shadow-xl transition-all duration-300 flex flex-col justify-between group"
@@ -405,16 +494,16 @@ export default function ConsultingModelPage({ onOpenModal }) {
           <div className="text-center max-w-2xl mx-auto mb-16">
             <p className="eyebrow eyebrow-accent flex items-center justify-center gap-1.5 mb-3 text-[#B9887B]">
               <span className="w-2 h-2 rounded-full bg-[#B9887B]"></span>
-              HỒ SƠ BÀN GIAO THỰC TẾ
+              {isEN ? 'STANDARDIZED DELIVERABLES DOSSIER' : 'HỒ SƠ BÀN GIAO THỰC TẾ'}
             </p>
             <h2 className="font-serif text-3xl sm:text-4xl text-white leading-snug">
-              Sở hữu hệ thống vận hành<br />
-              <em>chuẩn hóa trọn gói</em>
+              {isEN ? 'Own a Turnkey Operational Apparatus' : 'Sở hữu hệ thống vận hành'}<br />
+              <em>{isEN ? 'Standardized & Audited End-to-End' : 'chuẩn hóa trọn gói'}</em>
             </h2>
           </div>
 
           <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
-            {DELIVERABLES_MODEL.map((item, i) => (
+            {deliverables.map((item, i) => (
               <div
                 key={i}
                 className="p-6 rounded-2xl bg-white/[0.04] border border-white/10 hover:border-[#B9887B] transition-all flex flex-col justify-between"

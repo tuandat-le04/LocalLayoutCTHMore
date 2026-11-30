@@ -85,3 +85,91 @@ export const insightsArticles = [
     ctaText: "Bạn đang chuẩn bị xin phép xây dựng hoặc thiết kế? Tham khảo tư vấn từ CityHouse More."
   }
 ];
+
+export const insightsCategoriesEN = [
+  { id: "all", label: "All Articles" },
+  { id: "invest", label: "Investment & Development" },
+  { id: "renovate", label: "Renovation & Repositioning" },
+  { id: "operate", label: "Management & Operations" },
+  { id: "market", label: "Market Intelligence" },
+  { id: "casestudy", label: "Empirical Case Studies" }
+];
+
+export const insightsArticlesEN = [
+  {
+    id: 1,
+    category: "market",
+    categoryLabel: "MARKET INTELLIGENCE",
+    targetReader: "For Property Owners & Family Offices",
+    date: "10.02.2026",
+    readTime: "6 min read",
+    author: "CityHouse More Market Research Team",
+    dataSource: "Operational data from 1,850+ CityHouse units & Savills HCMC 2025 Report",
+    title: "Resilient Cash Flow in Urban Hospitality Real Estate: 2026 Shifts",
+    excerpt: "Revenue structure analysis blending corporate long-stay expat leases with short-stay travelers, maintaining 92%+ annual occupancy.",
+    image: "https://cityhousemore.com/uploads/gallery/gallery-1782195854670-640977.webp",
+    keyTakeaways: [
+      "Long-stay business travelers contribute 65% of revenue, securing stable baseline cash flows.",
+      "International short-stay guests elevate Average Daily Rates (ADR) by 25-35%.",
+      "Direct online multi-channel distribution removes reliance on traditional brokers."
+    ],
+    ctaText: "Own commercial real estate in central HCMC? Speak with a CityHouse More specialist."
+  },
+  {
+    id: 2,
+    category: "casestudy",
+    categoryLabel: "CASE STUDY",
+    targetReader: "For Aging Commercial Property Owners",
+    date: "28.01.2026",
+    readTime: "7 min read",
+    author: "Project Development & Repositioning Division",
+    dataSource: "Real-world project VIBE Abora (220/12 Nguyen Dinh Chieu, District 3)",
+    title: "Aging Property Renovation & Repositioning: Doubling Yield Strategy",
+    excerpt: "Empirical case study at Abora District 3: Boutique interior architecture combined with brand repositioning boosted asset value by 105%.",
+    image: "https://cityhousemore.com/uploads/gallery/gallery-1782195171956-882833.webp",
+    keyTakeaways: [
+      "Renovation CAPEX was optimized by preserving 100% of the load-bearing concrete structure.",
+      "Re-anchored target tenants from low-margin rentals to international boutique hospitality.",
+      "Average room rate rose from 650,000 VND to 1,350,000 VND/night immediately after relaunch."
+    ],
+    ctaText: "Is your building facing declining revenues? Request a complimentary renovation assessment."
+  },
+  {
+    id: 3,
+    category: "operate",
+    categoryLabel: "MANAGEMENT & OPERATIONS",
+    targetReader: "For Owners Tired of Self-Management",
+    date: "15.01.2026",
+    readTime: "5 min read",
+    author: "Operations & Revenue Stewardship Division",
+    dataSource: "15-year empirical expertise across 40+ CityHouse properties",
+    title: "Hospitality Standard Operating Procedures (SOPs) to Maintain 9.0+ Agoda Scores",
+    excerpt: "How a serviced residence operates seamlessly 365 days a year without the property owner receiving a single tenant complaint call.",
+    image: "https://cityhousemore.com/uploads/gallery/gallery-1782195854527-583048.webp",
+    keyTakeaways: [
+      "Preventative MEP and elevator maintenance reduces unexpected operational downtime by 95%.",
+      "Rigorous housekeeping and front desk hospitality training aligned with 4-star boutique standards.",
+      "Itemized financial auditing statements delivered to owners promptly on the 5th of each month."
+    ],
+    ctaText: "Seeking hands-off passive income from your asset? Schedule an expert advisory session."
+  },
+  {
+    id: 4,
+    category: "invest",
+    categoryLabel: "INVESTMENT & DEVELOPMENT",
+    targetReader: "For Developers Planning New Construction",
+    date: "05.01.2026",
+    readTime: "8 min read",
+    author: "CityHouse More Investment Advisory Council",
+    dataSource: "Data survey across 5 central HCMC districts by Coteccons and CityHouse",
+    title: "Common Architectural Traps in Rental Residences & How to Maximize ROI",
+    excerpt: "Analyzing 5 frequent planning pitfalls where owners spend billions but floor-area yield underperforms market potential by 30%.",
+    image: "https://cityhousemore.com/uploads/gallery/gallery-1782197864346-660114.webp",
+    keyTakeaways: [
+      "Oversized corridors and non-modular floorplans reduce sellable key count per gross floor area.",
+      "Overlooking operational flow for housekeeping and linen staging inflates recurring labor costs.",
+      "Suboptimal material selection leads to premature renovation cycles within 24 months."
+    ],
+    ctaText: "Preparing construction permits or architectural designs? Consult with CityHouse More first."
+  }
+];

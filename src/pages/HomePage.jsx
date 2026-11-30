@@ -1,5 +1,6 @@
 import React, { useState } from 'react';
 import LuxuryIcon, { LuxurySuccessMedallion } from '../components/common/LuxuryIcon.jsx';
+import FormPrivilegeBanner from '../components/common/FormPrivilegeBanner.jsx';
 import { 
   ArrowRight, 
   ChevronRight, 
@@ -20,6 +21,7 @@ import {
   Award
 } from 'lucide-react';
 import { useNavigation } from '../context/NavigationContext.jsx';
+import { useLanguage } from '../context/LanguageContext.jsx';
 
 // ── 1. Milestones: 15 Năm Phát Triển và Đồng Hành (cityhousemore.com) ──
 const TIMELINE_MILESTONES = [
@@ -253,8 +255,242 @@ const INSIGHTS_DATA = [
   }
 ];
 
+const TIMELINE_MILESTONES_EN = [
+  {
+    year: "2009",
+    tag: "Genesis",
+    desc: "Founder commenced high-end hospitality operations at Saigon Pavillon under Coteccons Group, establishing foundational expertise in hospitality asset development and operations.",
+    image: "https://cityhousemore.com/uploads/gallery/gallery-1787394527042-279548.png",
+    alt: "Genesis 2009"
+  },
+  {
+    year: "2013",
+    tag: "Brand Inception",
+    desc: "CityHouse was officially established, systematically developing an ecosystem of Serviced Apartments, Hotels, and Offices across HCMC with professional operating platforms.",
+    image: "https://cityhousemore.com/uploads/b810c46ef2e5a1410010b30aac5981d6a1.jpeg",
+    alt: "Brand Inception 2013"
+  },
+  {
+    year: "2017",
+    tag: "Network Expansion",
+    desc: "Expanding to 60 operational buildings, CityHouse cemented its pioneering leadership in mid-to-high tier serviced residences across prime central districts.",
+    image: "https://cityhousemore.com/uploads/gallery/gallery-1784272224094-150091.webp",
+    alt: "Network Expansion 2017"
+  },
+  {
+    year: "2021",
+    tag: "Brand Repositioning",
+    desc: "Repositioning brand and business architecture, transitioning from traditional long-term rentals into a flexible hybrid hospitality ecosystem maximizing RevPAR and net yield.",
+    image: "https://cityhousemore.com/uploads/gallery/gallery-1784272586309-243597.jpg",
+    alt: "Brand Repositioning 2021"
+  },
+  {
+    year: "2024",
+    tag: "PLATFORM STANDARDIZATION",
+    desc: "CityHouse refined its governance platform, standardizing flexible asset models to guarantee sustained cash-flow performance and intergenerational wealth preservation.",
+    image: "https://cityhousemore.com/uploads/gallery/gallery-1787394691228-716125.JPG",
+    alt: "Platform Standardization 2024"
+  }
+];
+
+const ASSET_SOLUTIONS_EN = [
+  {
+    id: "01",
+    code: "SOLUTION 01",
+    title: "INVESTMENT & PROJECT DEVELOPMENT ADVISORY",
+    items: [
+      "Market feasibility & investment upside appraisal",
+      "Product positioning & target concept formulation",
+      "Asset development roadmap & yield optimization"
+    ],
+    path: "/giai-phap/dau-tu-phat-trien-du-an"
+  },
+  {
+    id: "02",
+    code: "SOLUTION 02",
+    title: "RENOVATION & ASSET REPOSITIONING ADVISORY",
+    items: [
+      "Physical asset audit & latent value assessment",
+      "Turnkey architectural upgrade & interior styling",
+      "Brand repositioning & occupancy monetization"
+    ],
+    path: "/giai-phap/cai-tao-tai-dinh-vi"
+  },
+  {
+    id: "03",
+    code: "SOLUTION 03",
+    title: "OPERATIONS & HOSPITALITY ASSET MANAGEMENT",
+    items: [
+      "Turnkey operational machinery & SOP deployment",
+      "Multi-channel distribution & revenue management",
+      "End-to-end governance, audit & reporting"
+    ],
+    path: "/giai-phap/khai-thac-van-hanh"
+  }
+];
+
+const TYPICAL_PROJECTS_EN = [
+  {
+    id: 1,
+    name: "CityHouse VIBE City Oasis",
+    tag: "INTERNATIONAL & URBAN GUESTS",
+    service: "Investment & Development Advisory",
+    companionYear: "2019",
+    image: "https://cityhousemore.com/uploads/gallery/gallery-1782189975616-358643.webp",
+    slug: "city-oasis"
+  },
+  {
+    id: 2,
+    name: "CityHouse TERA Kim Nguyen",
+    tag: "BUSINESS EXPAT & LONG-STAY",
+    service: "Investment & Development Advisory",
+    companionYear: "2017",
+    image: "https://cityhousemore.com/uploads/gallery/gallery-1782195854527-583048.webp",
+    slug: "kim-nguyen"
+  },
+  {
+    id: 3,
+    name: "CityHouse VIBE Abora",
+    tag: "INTERNATIONAL & URBAN GUESTS",
+    service: "Investment & Development Advisory",
+    companionYear: "2020",
+    image: "https://cityhousemore.com/uploads/gallery/gallery-1782195171956-882833.webp",
+    slug: "abora"
+  },
+  {
+    id: 4,
+    name: "CityHouse TERA Villea",
+    tag: "BUSINESS EXPAT & LONG-STAY",
+    service: "Investment & Development Advisory",
+    companionYear: "2020",
+    image: "https://cityhousemore.com/uploads/gallery/gallery-1782196352717-398720.webp",
+    slug: "villea"
+  },
+  {
+    id: 5,
+    name: "CityHouse NEST DC Urban Lumen",
+    tag: "INTERNATIONAL & PROFESSIONALS",
+    service: "Development & Asset Lifecycle Advisory",
+    companionYear: "2015",
+    image: "https://cityhousemore.com/uploads/gallery/gallery-1782197864346-660114.webp",
+    slug: "nest-dc"
+  },
+  {
+    id: 6,
+    name: "CityHouse NEST LightHouse Saigon",
+    tag: "LEISURE & BUSINESS",
+    service: "Investment & Development Advisory",
+    companionYear: "2018",
+    image: "https://cityhousemore.com/uploads/gallery/gallery-1782202629485-507494.webp",
+    slug: "lighthouse-sg"
+  },
+  {
+    id: 7,
+    name: "CityHouse NEST Metro Thao Dien",
+    tag: "INTERNATIONAL & PROFESSIONALS",
+    service: "Operations & Asset Management Advisory",
+    companionYear: "2025",
+    image: "https://cityhousemore.com/uploads/gallery/gallery-1782203499079-253480.webp",
+    slug: "nest-metro"
+  }
+];
+
+const AWARDS_DATA_EN = [
+  {
+    brand: "MARK",
+    name: "Atelier",
+    year: "2024",
+    score: "9.0",
+    awardName: "Customer Review Award",
+    goldCircle: "Gold Circle Award · 2022",
+    history: "2023: 8.8/10"
+  },
+  {
+    brand: "VIBE",
+    name: "Abora (Ariosa)",
+    year: "2024",
+    score: "9.0",
+    awardName: "Customer Review Award",
+    goldCircle: "Gold Circle Award · 2024",
+    history: "2023: 8.9/10 · 2022: 9.2/10"
+  },
+  {
+    brand: "NEST",
+    name: "LightHouse SG",
+    year: "2025",
+    score: "9.0",
+    awardName: "Customer Review Award",
+    goldCircle: "Gold Circle Award · 2025",
+    history: "2024: 9.0/10"
+  },
+  {
+    brand: "TERA",
+    name: "Kim Nguyen",
+    year: "2024",
+    score: "9.2",
+    awardName: "Customer Review Award",
+    goldCircle: "Stable Expat Operations",
+    history: "2023: 9.1/10"
+  },
+  {
+    brand: "VIBE",
+    name: "City Oasis",
+    year: "2022",
+    score: "8.9",
+    awardName: "Customer Review Award",
+    goldCircle: "Award-Winning Green Architecture",
+    history: "94% Annual Occupancy"
+  },
+  {
+    brand: "TERA",
+    name: "Villea",
+    year: "2023",
+    score: "9.6",
+    awardName: "Customer Review Award",
+    goldCircle: "Top Rating Agoda HCMC",
+    history: "Annual Lease Ratio > 80%"
+  }
+];
+
+const INSIGHTS_DATA_EN = [
+  {
+    id: 1,
+    tag: "Real Estate Market",
+    title: "The Shift to Flexible Hospitality Models: An Inevitable Trend for Cash-Flow Real Estate in HCMC",
+    desc: "In-depth analysis of operational yields and adaptation between long-term serviced living and short-stay hospitality in the new market cycle.",
+    date: "15/10/2024",
+    readTime: "5 min read",
+    image: "https://cityhousemore.com/uploads/gallery/gallery-1782189975616-358643.webp"
+  },
+  {
+    id: 2,
+    tag: "Operations Insights",
+    title: "Optimizing OPEX Through SOP Standardization and Digital Transformation",
+    desc: "How boutique buildings and serviced apartments reduce administrative costs by 30-40% while elevating guest satisfaction.",
+    date: "28/09/2024",
+    readTime: "7 min read",
+    image: "https://cityhousemore.com/uploads/gallery/gallery-1782195854527-583048.webp"
+  },
+  {
+    id: 3,
+    tag: "Asset Strategy",
+    title: "Repositioning Aging Properties: Secrets to Revitalizing Cash Flow for Prime Central Assets",
+    desc: "Case studies of successful conversions from traditional hospitality buildings into vibrant lifestyle living complexes.",
+    date: "10/09/2024",
+    readTime: "6 min read",
+    image: "https://cityhousemore.com/uploads/gallery/gallery-1782195171956-882833.webp"
+  }
+];
+
 export default function HomePage({ onOpenModal }) {
   const { navigate } = useNavigation();
+  const { t, isEN } = useLanguage();
+
+  const timelineMilestones = isEN ? TIMELINE_MILESTONES_EN : TIMELINE_MILESTONES;
+  const assetSolutions = isEN ? ASSET_SOLUTIONS_EN : ASSET_SOLUTIONS;
+  const typicalProjects = isEN ? TYPICAL_PROJECTS_EN : TYPICAL_PROJECTS;
+  const awardsData = isEN ? AWARDS_DATA_EN : AWARDS_DATA;
+  const insightsData = isEN ? INSIGHTS_DATA_EN : INSIGHTS_DATA;
 
   // State for Project Carousel
   const [currentProjectIndex, setCurrentProjectIndex] = useState(0);
@@ -346,18 +582,18 @@ export default function HomePage({ onOpenModal }) {
           <div className="max-w-[500px] text-[#101C42]">
             {/* Tagline */}
             <p className="font-sans text-[11px] font-bold tracking-[0.25em] text-[#B9887B] uppercase mb-4">
-              CITYHOUSE
+              {t('home.heroTag', 'CITYHOUSE')}
             </p>
 
             {/* Headline (Playfair Display) */}
             <h1 className="font-serif text-3xl sm:text-4xl md:text-5xl lg:text-[54px] font-normal leading-[1.15] mb-5 md:mb-6 text-[#101C42] tracking-tight">
-              QUẢN LÝ GIA SẢN<br />
-              <span className="text-[#B9887B] font-serif italic">VỮNG BỀN GIA TỘC</span>
+              {t('home.heroTitle1', 'QUẢN LÝ GIA SẢN')}<br />
+              <span className="text-[#B9887B] font-serif italic">{t('home.heroTitle2', 'VỮNG BỀN GIA TỘC')}</span>
             </h1>
 
             {/* Description (Inter) */}
             <p className="font-sans text-[14px] md:text-[15px] font-normal leading-[1.8] text-[#101C42]/85 mb-8 md:mb-10 text-justify">
-              CityHouse đồng hành cùng Chủ đầu tư từ định hướng đầu tư, phát triển sản phẩm đến khai thác và vận hành, giúp bất động sản tạo dòng tiền hiệu quả hôm nay và bồi đắp giá trị bền vững qua nhiều thế hệ.
+              {t('home.heroDesc', 'CityHouse đồng hành cùng Chủ đầu tư từ định hướng đầu tư, phát triển sản phẩm đến khai thác và vận hành, giúp bất động sản tạo dòng tiền hiệu quả hôm nay và bồi đắp giá trị bền vững qua nhiều thế hệ.')}
             </p>
 
             {/* Action Buttons */}
@@ -372,7 +608,7 @@ export default function HomePage({ onOpenModal }) {
                 }}
                 className="font-sans inline-flex items-center justify-center px-8 py-4 sm:py-3.5 text-[11px] font-bold uppercase tracking-[0.15em] bg-[#B9887B] text-white rounded-full transition-all duration-300 hover:bg-[#8A5A3D] shadow-md active:scale-[0.98] cursor-pointer"
               >
-                ĐẶT LỊCH TƯ VẤN
+                {t('home.heroCta1', 'ĐẶT LỊCH TƯ VẤN')}
               </button>
 
               <button
@@ -383,7 +619,7 @@ export default function HomePage({ onOpenModal }) {
                 }}
                 className="font-sans inline-flex items-center justify-center sm:justify-start py-4 sm:py-0 text-[11px] font-bold uppercase tracking-[0.15em] text-[#101C42] transition-colors duration-300 hover:text-[#B9887B] active:text-[#8A5A3D] cursor-pointer"
               >
-                GIẢI PHÁP TÀI SẢN CITYHOUSE
+                {t('home.heroCta2', 'GIẢI PHÁP TÀI SẢN CITYHOUSE')}
                 <span className="ml-2 font-light text-lg leading-none">→</span>
               </button>
             </div>
@@ -394,7 +630,7 @@ export default function HomePage({ onOpenModal }) {
                 <Flag className="w-4 h-4 text-[#101C42]" />
               </div>
               <span className="font-sans text-[13px] font-medium text-[#101C42]/80">
-                Đồng hành từ chiến lược đến vận hành
+                {t('home.heroCompanion', 'Đồng hành từ chiến lược đến vận hành')}
               </span>
             </div>
           </div>
@@ -410,13 +646,13 @@ export default function HomePage({ onOpenModal }) {
                 <Building className="w-8 h-8 md:w-10 md:h-10 text-[#B9887B] shrink-0" strokeWidth={1.5} />
                 <div>
                   <div className="font-serif text-2xl md:text-3xl lg:text-[40px] font-normal text-white tracking-wide leading-none mb-1 md:mb-2">
-                    40<sup className="font-sans text-lg md:text-xl">+</sup>
+                    {t('home.heroStat1Val', '40+')}<sup className="font-sans text-lg md:text-xl">+</sup>
                   </div>
                   <div className="font-sans text-[10px] md:text-[11px] font-semibold uppercase tracking-[0.15em] text-white/90 mb-0.5 md:mb-1">
-                    BẤT ĐỘNG SẢN
+                    {t('home.heroStat1Label', 'BẤT ĐỘNG SẢN')}
                   </div>
                   <div className="font-sans text-[12px] md:text-[13px] text-white/60 font-light">
-                    Hơn 1.000 Đơn vị lưu trú
+                    {t('home.heroStat1Sub', 'Hơn 1.000 Đơn vị lưu trú')}
                   </div>
                 </div>
               </div>
@@ -426,13 +662,13 @@ export default function HomePage({ onOpenModal }) {
                 <Briefcase className="w-8 h-8 md:w-10 md:h-10 text-[#B9887B] shrink-0" strokeWidth={1.5} />
                 <div>
                   <div className="font-serif text-2xl md:text-3xl lg:text-[40px] font-normal text-white tracking-wide leading-none mb-1 md:mb-2">
-                    200.000<sup className="font-sans text-lg md:text-xl">+</sup>
+                    {t('home.heroStat2Val', '200.000+')}<sup className="font-sans text-lg md:text-xl">+</sup>
                   </div>
                   <div className="font-sans text-[10px] md:text-[11px] font-semibold uppercase tracking-[0.15em] text-white/90 mb-0.5 md:mb-1">
-                    LƯỢT KHÁCH NĂM 2025
+                    {t('home.heroStat2Label', 'LƯỢT KHÁCH NĂM 2025')}
                   </div>
                   <div className="font-sans text-[12px] md:text-[13px] text-white/60 font-light">
-                    Khách lưu trú toàn hệ thống
+                    {t('home.heroStat2Sub', 'Khách lưu trú toàn hệ thống')}
                   </div>
                 </div>
               </div>
@@ -442,13 +678,13 @@ export default function HomePage({ onOpenModal }) {
                 <TrendingUp className="w-8 h-8 md:w-10 md:h-10 text-[#B9887B] shrink-0" strokeWidth={1.5} />
                 <div>
                   <div className="font-serif text-2xl md:text-3xl lg:text-[40px] font-normal text-white tracking-wide leading-none mb-1 md:mb-2">
-                    5.000<span className="font-sans text-lg md:text-2xl uppercase ml-1.5 font-normal">Tỷ</span>
+                    {t('home.heroStat3Val', '5.000 Tỷ')}
                   </div>
                   <div className="font-sans text-[10px] md:text-[11px] font-semibold uppercase tracking-[0.15em] text-white/90 mb-0.5 md:mb-1">
-                    TỔNG GIÁ TRỊ TÀI SẢN QUẢN LÝ
+                    {t('home.heroStat3Label', 'TỔNG GIÁ TRỊ TÀI SẢN QUẢN LÝ')}
                   </div>
                   <div className="font-sans text-[12px] md:text-[13px] text-white/60 font-light">
-                    Giá trị danh mục CityHouse đang quản lý
+                    {t('home.heroStat3Sub', 'Giá trị danh mục CityHouse đang quản lý')}
                   </div>
                 </div>
               </div>
@@ -483,10 +719,10 @@ export default function HomePage({ onOpenModal }) {
           {/* Section Heading */}
           <div className="mx-auto max-w-3xl text-center mb-12 md:mb-16">
             <p className="font-sans mb-2 text-xs font-bold uppercase tracking-widest text-[#B9887B]">
-              DẤU ẤN CITYHOUSE
+              {t('home.timelineBadge', 'DẤU ẤN CITYHOUSE')}
             </p>
             <h2 className="font-serif text-2xl sm:text-3xl md:text-4xl font-normal uppercase leading-tight text-[#131E3D] tracking-tight">
-              15 năm phát triển và đồng hành
+              {t('home.timelineTitle', '15 năm phát triển và đồng hành')}
             </h2>
             <div className="mx-auto mt-4 h-[1px] w-12 bg-[#B9887B]"></div>
           </div>
@@ -505,71 +741,71 @@ export default function HomePage({ onOpenModal }) {
               
               {/* Milestone 2009 */}
               <div className="flex flex-col justify-end pb-4 pr-2" style={{ gridColumn: '1 / 2', gridRow: '1 / 2' }}>
-                <h3 className="mb-1 font-serif text-[36px] font-normal leading-none text-[#B9887B]">2009</h3>
-                <h4 className="font-sans mb-1.5 text-[14px] font-bold uppercase tracking-wide text-[#131E3D]">Khởi đầu</h4>
+                <h3 className="mb-1 font-serif text-[36px] font-normal leading-none text-[#B9887B]">{timelineMilestones[0]?.year}</h3>
+                <h4 className="font-sans mb-1.5 text-[14px] font-bold uppercase tracking-wide text-[#131E3D]">{timelineMilestones[0]?.tag}</h4>
                 <p className="font-sans text-[13px] leading-snug text-[#131E3D]/80 font-normal">
-                  Nhà sáng lập bắt đầu hoạt động trong lĩnh vực lưu trú cao cấp tại dự án Saigon Pavillon thuộc Coteccons Group, đặt nền móng cho kinh nghiệm phát triển và vận hành.
+                  {timelineMilestones[0]?.desc}
                 </p>
               </div>
               <div className="pb-4" style={{ gridColumn: '2 / 3', gridRow: '1 / 2' }}>
                 <div className="relative h-40 w-full bg-gray-200 mt-auto overflow-hidden shadow-sm">
-                  <img src={TIMELINE_MILESTONES[0].image} alt="2009" className="w-full h-full object-cover" />
+                  <img src={timelineMilestones[0]?.image} alt={timelineMilestones[0]?.year} className="w-full h-full object-cover" />
                 </div>
               </div>
 
               {/* Milestone 2013 */}
               <div className="flex flex-col justify-end pb-4 px-2" style={{ gridColumn: '3 / 4', gridRow: '1 / 2' }}>
-                <h3 className="mb-1 font-serif text-[36px] font-normal leading-none text-[#B9887B]">2013</h3>
-                <h4 className="font-sans mb-1.5 text-[14px] font-bold uppercase tracking-wide text-[#131E3D]">Ra đời thương hiệu</h4>
+                <h3 className="mb-1 font-serif text-[36px] font-normal leading-none text-[#B9887B]">{timelineMilestones[1]?.year}</h3>
+                <h4 className="font-sans mb-1.5 text-[14px] font-bold uppercase tracking-wide text-[#131E3D]">{timelineMilestones[1]?.tag}</h4>
                 <p className="font-sans text-[13px] leading-snug text-[#131E3D]/80 font-normal">
-                  CityHouse chính thức ra đời, từng bước phát triển hệ sinh thái Căn hộ – Khách sạn – Văn phòng tại TP.HCM và xây dựng nền tảng quản lý chuyên nghiệp.
+                  {timelineMilestones[1]?.desc}
                 </p>
               </div>
               <div className="pb-4" style={{ gridColumn: '4 / 5', gridRow: '1 / 2' }}>
                 <div className="relative h-40 w-full bg-gray-200 mt-auto overflow-hidden shadow-sm">
-                  <img src={TIMELINE_MILESTONES[1].image} alt="2013" className="w-full h-full object-cover" />
+                  <img src={timelineMilestones[1]?.image} alt={timelineMilestones[1]?.year} className="w-full h-full object-cover" />
                 </div>
               </div>
 
               {/* Milestone 2017 */}
               <div className="flex flex-col justify-end pb-4 pl-2" style={{ gridColumn: '5 / 6', gridRow: '1 / 2' }}>
-                <h3 className="mb-1 font-serif text-[36px] font-normal leading-none text-[#B9887B]">2017</h3>
-                <h4 className="font-sans mb-1.5 text-[14px] font-bold uppercase tracking-wide text-[#131E3D]">Mở rộng mạng lưới</h4>
+                <h3 className="mb-1 font-serif text-[36px] font-normal leading-none text-[#B9887B]">{timelineMilestones[2]?.year}</h3>
+                <h4 className="font-sans mb-1.5 text-[14px] font-bold uppercase tracking-wide text-[#131E3D]">{timelineMilestones[2]?.tag}</h4>
                 <p className="font-sans text-[13px] leading-snug text-[#131E3D]/80 font-normal">
-                  Với danh mục phát triển đạt 60 tòa nhà, CityHouse khẳng định vị thế tiên phong trong phân khúc căn hộ dịch vụ trung cấp tại TP.HCM.
+                  {timelineMilestones[2]?.desc}
                 </p>
               </div>
               <div className="pb-4" style={{ gridColumn: '6 / 7', gridRow: '1 / 2' }}>
                 <div className="relative h-40 w-full bg-gray-200 mt-auto overflow-hidden shadow-sm">
-                  <img src={TIMELINE_MILESTONES[2].image} alt="2017" className="w-full h-full object-cover" />
+                  <img src={timelineMilestones[2]?.image} alt={timelineMilestones[2]?.year} className="w-full h-full object-cover" />
                 </div>
               </div>
 
               {/* Milestone 2021 (Row 2) */}
               <div className="flex flex-col justify-start pt-4 px-2" style={{ gridColumn: '2 / 3', gridRow: '2 / 3' }}>
-                <h3 className="mb-1 font-serif text-[36px] font-normal leading-none text-[#B9887B]">2021</h3>
-                <h4 className="font-sans mb-1.5 text-[14px] font-bold uppercase tracking-wide text-[#131E3D]">Tái định vị thương hiệu</h4>
+                <h3 className="mb-1 font-serif text-[36px] font-normal leading-none text-[#B9887B]">{timelineMilestones[3]?.year}</h3>
+                <h4 className="font-sans mb-1.5 text-[14px] font-bold uppercase tracking-wide text-[#131E3D]">{timelineMilestones[3]?.tag}</h4>
                 <p className="font-sans text-[13px] leading-snug text-[#131E3D]/80 font-normal">
-                  Chuyển từ căn hộ dịch vụ dài hạn sang hệ sinh thái lưu trú linh hoạt, kết hợp ngắn hạn và dài hạn nhằm tối ưu hiệu quả khai thác dòng tiền.
+                  {timelineMilestones[3]?.desc}
                 </p>
               </div>
               <div className="pt-4" style={{ gridColumn: '3 / 4', gridRow: '2 / 3' }}>
                 <div className="relative h-40 w-full bg-gray-200 mb-auto overflow-hidden shadow-sm">
-                  <img src={TIMELINE_MILESTONES[3].image} alt="2021" className="w-full h-full object-cover" />
+                  <img src={timelineMilestones[3]?.image} alt={timelineMilestones[3]?.year} className="w-full h-full object-cover" />
                 </div>
               </div>
 
               {/* Milestone 2024 (Row 2) */}
               <div className="flex flex-col justify-start pt-4 px-2" style={{ gridColumn: '4 / 5', gridRow: '2 / 3' }}>
-                <h3 className="mb-1 font-serif text-[36px] font-normal leading-none text-[#B9887B]">2024</h3>
-                <h4 className="font-sans mb-1.5 text-[14px] font-bold uppercase tracking-wide text-[#131E3D]">CHUẨN HÓA NỀN TẢNG</h4>
+                <h3 className="mb-1 font-serif text-[36px] font-normal leading-none text-[#B9887B]">{timelineMilestones[4]?.year}</h3>
+                <h4 className="font-sans mb-1.5 text-[14px] font-bold uppercase tracking-wide text-[#131E3D]">{timelineMilestones[4]?.tag}</h4>
                 <p className="font-sans text-[13px] leading-snug text-[#131E3D]/80 font-normal">
-                  CityHouse tiếp tục hoàn thiện hệ sinh thái quản lý và vận hành, chuẩn hóa các mô hình lưu trú linh hoạt, hướng đến giá trị dòng tiền bền vững.
+                  {timelineMilestones[4]?.desc}
                 </p>
               </div>
               <div className="pt-4" style={{ gridColumn: '5 / 6', gridRow: '2 / 3' }}>
                 <div className="relative h-40 w-full bg-gray-200 mb-auto overflow-hidden shadow-sm">
-                  <img src={TIMELINE_MILESTONES[4].image} alt="2024" className="w-full h-full object-cover" />
+                  <img src={timelineMilestones[4]?.image} alt={timelineMilestones[4]?.year} className="w-full h-full object-cover" />
                 </div>
               </div>
 
@@ -579,7 +815,7 @@ export default function HomePage({ onOpenModal }) {
           {/* Mobile Vertical Timeline */}
           <div className="mt-8 lg:hidden">
             <div className="relative pl-6 border-l-2 border-[#B9887B]/40 space-y-8">
-              {TIMELINE_MILESTONES.map((item, idx) => (
+              {timelineMilestones.map((item, idx) => (
                 <div key={idx} className="relative">
                   <div className="absolute -left-[31px] top-1.5 w-3.5 h-3.5 rounded-full bg-[#B9887B] border-2 border-[#F5EFE7]"></div>
                   <div className="relative aspect-[16/9] w-full overflow-hidden bg-gray-200 mb-3 shadow-sm">
@@ -599,11 +835,11 @@ export default function HomePage({ onOpenModal }) {
               onClick={() => navigate('/dang-hoat-dong')}
               className="font-sans inline-flex items-center gap-3 bg-[#B9887B] px-8 py-3 text-sm font-semibold uppercase tracking-widest text-white rounded-full transition-colors hover:bg-[#8A4A2B] active:scale-[0.98] cursor-pointer shadow-md"
             >
-              Xem dự án
+              {t('home.viewProject', 'Xem dự án')}
               <ArrowRight size={18} />
             </button>
             <p className="font-sans mt-4 text-[13px] font-medium text-[#131E3D]">
-              Những công trình tạo nên dấu ấn CityHouse
+              {isEN ? 'Properties defining CityHouse legacy' : 'Những công trình tạo nên dấu ấn CityHouse'}
             </p>
           </div>
 
@@ -620,27 +856,27 @@ export default function HomePage({ onOpenModal }) {
           <div className="flex flex-col md:flex-row md:items-end justify-between mb-12 pb-6 border-b border-[#0F1A41]/10 gap-6">
             <div>
               <p className="font-sans text-[11px] font-bold uppercase tracking-[0.2em] text-[#B9887B] mb-2">
-                DỊCH VỤ TOÀN DIỆN
+                {t('home.solutionsBadge', 'GIẢI PHÁP TOÀN DIỆN')}
               </p>
               <h2 className="font-serif text-2xl sm:text-3xl md:text-4xl font-normal text-[#0F1A41] uppercase tracking-wide">
-                GIẢI PHÁP TÀI SẢN CITYHOUSE
+                {t('home.solutionsTitle', 'GIẢI PHÁP TÀI SẢN CITYHOUSE')}
               </h2>
               <p className="font-sans text-[#0F1A41]/70 mt-2 text-sm max-w-xl font-light leading-relaxed">
-                Đồng hành cùng Chủ đầu tư từ quyết định đầu tư, phát triển sản phẩm đến khai thác và tối ưu tài sản.
+                {t('home.solutionsDesc', 'Mô hình tư vấn và vận hành trọn vòng đời, tối đa hóa dòng tiền và giá trị thặng dư của bất động sản.')}
               </p>
             </div>
             <button
               onClick={() => navigate('/dang-hoat-dong')}
               className="font-sans inline-flex items-center gap-2 text-[11px] font-bold uppercase tracking-[0.15em] text-[#0F1A41] hover:text-[#B9887B] transition-colors whitespace-nowrap cursor-pointer"
             >
-              XEM TẤT CẢ DỰ ÁN
+              {t('home.viewAll', 'XEM TẤT CẢ DỰ ÁN')}
               <ArrowRight size={14} />
             </button>
           </div>
 
           {/* 3 Core Asset Solutions */}
           <div className="grid grid-cols-1 md:grid-cols-3 gap-6 md:gap-8 mb-20">
-            {ASSET_SOLUTIONS.map((sol) => (
+            {assetSolutions.map((sol) => (
               <div 
                 key={sol.id} 
                 className="bg-white border border-[#0F1A41]/10 p-6 sm:p-8 flex flex-col justify-between hover:shadow-lg transition-all duration-300 group"
@@ -671,7 +907,7 @@ export default function HomePage({ onOpenModal }) {
                   onClick={() => navigate(sol.path)}
                   className="font-sans inline-flex items-center gap-2 text-[11px] font-bold uppercase tracking-[0.14em] text-[#0F1A41] group-hover:text-[#B9887B] transition-colors cursor-pointer mt-auto"
                 >
-                  KHÁM PHÁ GIẢI PHÁP
+                  {t('home.exploreSolution', 'KHÁM PHÁ GIẢI PHÁP')}
                   <ArrowRight size={13} className="transition-transform group-hover:translate-x-1" />
                 </button>
               </div>
@@ -685,10 +921,10 @@ export default function HomePage({ onOpenModal }) {
             <div className="flex flex-col sm:flex-row sm:items-end justify-between mb-8 gap-4">
               <div>
                 <h3 className="font-serif text-xl md:text-2xl font-normal text-[#0F1A41] uppercase tracking-wide">
-                  DỰ ÁN TIÊU BIỂU
+                  {t('home.typicalProjectsTitle', 'DỰ ÁN TIÊU BIỂU')}
                 </h3>
                 <p className="font-sans text-[#0F1A41]/60 mt-1 text-xs max-w-lg font-light">
-                  Những tài sản CityHouse đã trực tiếp tư vấn và đồng hành.
+                  {t('home.typicalProjectsDesc', 'Những tài sản CityHouse đã trực tiếp tư vấn và đồng hành.')}
                 </p>
               </div>
 
@@ -704,7 +940,7 @@ export default function HomePage({ onOpenModal }) {
                 <div className="font-serif text-2xl md:text-3xl text-[#0F1A41] font-normal flex items-baseline gap-2">
                   {String(currentProjectIndex + 1).padStart(2, '0')}
                   <span className="font-sans text-[#0F1A41]/30 text-lg md:text-xl font-light">
-                    / {String(TYPICAL_PROJECTS.length).padStart(2, '0')}
+                    / {String(typicalProjects.length).padStart(2, '0')}
                   </span>
                 </div>
                 <button
@@ -720,7 +956,7 @@ export default function HomePage({ onOpenModal }) {
             {/* Carousel Display (3 visible on desktop) */}
             <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6">
               {[0, 1, 2].map((offset) => {
-                const item = TYPICAL_PROJECTS[(currentProjectIndex + offset) % TYPICAL_PROJECTS.length];
+                const item = typicalProjects[(currentProjectIndex + offset) % typicalProjects.length];
                 return (
                   <div 
                     key={item.id}
@@ -747,12 +983,12 @@ export default function HomePage({ onOpenModal }) {
                         <span className="font-medium truncate">{item.service}</span>
                         {item.companionYear && (
                           <span className="text-[9.5px] font-bold text-[#B9887B] uppercase tracking-wider shrink-0 bg-[#B9887B]/10 px-1.5 py-0.5 rounded">
-                            ĐỒNG HÀNH TỪ {item.companionYear}
+                            {t('home.accompaniedFrom', 'ĐỒNG HÀNH TỪ')} {item.companionYear}
                           </span>
                         )}
                       </div>
                       <div className="font-sans flex justify-between items-center text-[10px] font-bold uppercase tracking-wider text-[#B9887B]">
-                        <span>Xem dự án</span>
+                        <span>{t('home.viewProject', 'Xem dự án')}</span>
                         <ArrowRight size={12} className="transition-transform group-hover:translate-x-1" />
                       </div>
                     </div>
@@ -774,19 +1010,19 @@ export default function HomePage({ onOpenModal }) {
           
           <div className="max-w-2xl mb-12">
             <p className="font-sans text-[10px] font-bold tracking-[0.2em] text-[#B9887B] uppercase mb-2">
-              CityHouse Awards
+              {t('home.awardsBadge', 'CityHouse Awards')}
             </p>
             <h2 className="font-serif text-3xl md:text-4xl font-normal text-[#0F1A41] mb-3 tracking-tight">
-              Dấu ấn được ghi nhận
+              {t('home.awardsTitle', 'Dấu ấn được ghi nhận')}
             </h2>
             <p className="font-sans text-sm text-slate-500 font-light leading-relaxed">
-              Sự ghi nhận từ Agoda và khách lưu trú tại các cơ sở trong hệ thống CityHouse.
+              {t('home.awardsDesc', 'Sự ghi nhận từ Agoda và khách lưu trú tại các cơ sở trong hệ thống CityHouse.')}
             </p>
           </div>
 
           {/* Awards Cards Grid */}
           <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6">
-            {AWARDS_DATA.map((award, idx) => (
+            {awardsData.map((award, idx) => (
               <div 
                 key={idx}
                 className="bg-white border border-[#E9E1D2] p-6 hover:shadow-md transition-shadow relative overflow-hidden"
@@ -837,13 +1073,13 @@ export default function HomePage({ onOpenModal }) {
           <div className="mb-10 flex flex-col lg:flex-row lg:items-end lg:justify-between gap-6">
             <div className="max-w-2xl">
               <p className="font-sans text-[10px] font-bold tracking-[0.2em] text-[#B9887B] uppercase mb-2">
-                CityHouse Insights
+                {t('home.insightsBadge', 'CityHouse Insights')}
               </p>
               <h2 className="font-serif text-3xl md:text-4xl font-normal text-[#0F1A41] mb-3 tracking-tight">
-                GÓC NHÌN VÀ PHÂN TÍCH
+                {t('home.insightsTitle', 'GÓC NHÌN VÀ PHÂN TÍCH')}
               </h2>
               <p className="font-sans text-sm text-slate-500 font-light leading-relaxed">
-                Cập nhật những chuyển động mới nhất của thị trường bất động sản lưu trú, đồng thời chia sẻ kiến thức, kinh nghiệm và các nghiên cứu thực tiễn.
+                {t('home.insightsDesc', 'Cập nhật những chuyển động mới nhất của thị trường bất động sản lưu trú, đồng thời chia sẻ kiến thức, kinh nghiệm và các nghiên cứu thực tiễn.')}
               </p>
             </div>
             <div>
@@ -851,7 +1087,7 @@ export default function HomePage({ onOpenModal }) {
                 onClick={() => navigate('/goc-nhin')}
                 className="font-sans inline-flex items-center gap-2 text-[11px] font-bold uppercase tracking-[0.15em] text-[#0F1A41] hover:text-[#B9887B] transition-colors cursor-pointer group whitespace-nowrap"
               >
-                XEM TẤT CẢ
+                {t('home.viewAll', 'XEM TẤT CẢ')}
                 <ArrowRight size={13} className="transition-transform group-hover:translate-x-1" />
               </button>
             </div>
@@ -859,7 +1095,7 @@ export default function HomePage({ onOpenModal }) {
 
           {/* Insights Cards Grid */}
           <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
-            {INSIGHTS_DATA.map((article) => (
+            {insightsData.map((article) => (
               <div 
                 key={article.id}
                 onClick={() => navigate('/goc-nhin')}
@@ -892,7 +1128,7 @@ export default function HomePage({ onOpenModal }) {
                   </div>
 
                   <div className="font-sans flex items-center gap-1.5 text-[11px] font-bold text-[#B9887B] uppercase tracking-wider pt-3 border-t border-[#0F1A41]/10">
-                    <span>Đọc tiếp</span>
+                    <span>{t('home.readMore', 'Đọc tiếp')}</span>
                     <ArrowRight size={12} className="transition-transform group-hover:translate-x-1" />
                   </div>
                 </div>
@@ -905,7 +1141,6 @@ export default function HomePage({ onOpenModal }) {
 
       {/* ══════════════════════════════════════════════════════════
           SECTION 5: TRỞ THÀNH ĐỐI TÁC — XÂY DỰNG GIÁ TRỊ BỀN VỮNG
-          Official Split Polygon Layout (cityhousemore.com)
       ══════════════════════════════════════════════════════════ */}
       <section id="contact" className="relative w-full overflow-hidden bg-[#0F1A41] text-white font-sans">
         
@@ -923,33 +1158,33 @@ export default function HomePage({ onOpenModal }) {
             <div className="lg:col-span-5 p-6 md:p-8 lg:py-16 lg:pl-6 lg:pr-8 xl:pr-12 flex flex-col justify-center h-full bg-[#0F1A41] lg:bg-transparent relative z-10">
               <div>
                 <span className="font-sans mb-3 block text-[11px] font-bold uppercase tracking-[0.25em] text-[#B9887B]">
-                  TRỞ THÀNH ĐỐI TÁC
+                  {t('home.partnerBadge', 'TRỞ THÀNH ĐỐI TÁC')}
                 </span>
                 <h2 className="font-serif mb-4 text-[28px] md:text-[54px] font-normal uppercase leading-[1.15] tracking-tight text-white max-w-full">
-                  XÂY DỰNG <br />
-                  GIÁ TRỊ <br />
-                  <span className="text-[#B9887B] font-serif italic">BỀN VỮNG</span>
+                  {t('home.partnerTitle1', 'XÂY DỰNG')} <br />
+                  {t('home.partnerTitle2', 'GIÁ TRỊ')} <br />
+                  <span className="text-[#B9887B] font-serif italic">{t('home.partnerTitle3', 'BỀN VỮNG')}</span>
                 </h2>
                 <div className="w-12 h-[1px] bg-[#B9887B]/40 mb-6"></div>
                 <p className="font-sans text-xs md:text-sm leading-relaxed text-white/70 font-light mb-8 max-w-sm">
-                  Để lại thông tin, CityHouse sẽ liên hệ để đề xuất giải pháp giúp tối ưu hiệu quả khai thác và giá trị dài hạn của bất động sản.
+                  {t('home.partnerDesc', 'Để lại thông tin, CityHouse sẽ liên hệ để đề xuất giải pháp giúp tối ưu hiệu quả khai thác và giá trị dài hạn của bất động sản.')}
                 </p>
                 <div className="flex items-center gap-2.5 text-[#B9887B] mb-8">
                   <LuxuryIcon name="shieldCheck" size={20} className="shrink-0" strokeWidth={1.4} />
                   <span className="font-sans text-xs font-light text-white/80">
-                    Thông tin của quý khách được bảo mật tuyệt đối
+                    {t('home.partnerSecure', 'Thông tin của quý khách được bảo mật tuyệt đối')}
                   </span>
                 </div>
 
                 {/* Direct Contact Links */}
                 <div className="border-t border-white/10 pt-6 space-y-3 font-sans">
                   <p className="text-[10px] font-bold uppercase tracking-[0.2em] text-[#B9887B]">
-                    KẾT NỐI CÙNG CITYHOUSE
+                    {t('home.partnerConnect', 'KẾT NỐI CÙNG CITYHOUSE')}
                   </p>
                   <div className="flex flex-col gap-2 text-xs text-white/80">
                     <div className="flex items-center gap-2">
                       <Phone size={14} className="text-[#B9887B] shrink-0" />
-                      <span>Tư vấn trực tiếp: <a href="tel:0878253545" className="font-bold text-white hover:text-[#B9887B]">0878 253 545</a></span>
+                      <span>{t('home.directAdvisory', 'Tư vấn trực tiếp:')} <a href="tel:0878253545" className="font-bold text-white hover:text-[#B9887B]">0878 253 545</a></span>
                     </div>
                     <div className="flex items-center gap-2">
                       <span className="w-3.5 h-3.5 flex items-center justify-center text-[#B9887B] font-bold text-xs">@</span>
@@ -964,40 +1199,43 @@ export default function HomePage({ onOpenModal }) {
             <div className="lg:col-span-7 bg-[#F4EFEA] p-6 md:p-8 lg:pl-16 xl:pl-24 lg:py-16 relative z-10 flex flex-col justify-center text-[#0F1A41]">
               <div className="w-full max-w-[560px] mx-auto lg:mx-0">
                 <h3 className="font-serif text-xl md:text-2xl font-normal uppercase tracking-wide text-[#0F1A41] mb-1.5">
-                  ĐĂNG KÝ TƯ VẤN
+                  {t('home.registerTitle', 'ĐĂNG KÝ TƯ VẤN')}
                 </h3>
                 <p className="font-sans text-xs md:text-sm text-[#0F1A41]/60 mb-6 max-w-md font-light">
-                  Vui lòng điền thông tin bên dưới để chúng tôi có thể hỗ trợ Anh/Chị tốt nhất.
+                  {t('home.registerDesc', 'Vui lòng điền thông tin bên dưới để chúng tôi có thể hỗ trợ Anh/Chị tốt nhất.')}
                 </p>
 
                 {formSubmitted ? (
                   <div className="bg-white border border-[#B9887B]/40 p-8 text-center rounded-2xl shadow-sm animate-fade-in">
                     <LuxurySuccessMedallion />
                     <h4 className="font-serif text-xl font-normal text-[#0F1A41] mb-2">
-                      Gửi yêu cầu thành công!
+                      {t('home.successSentTitle', 'Gửi yêu cầu thành công!')}
                     </h4>
                     <p className="font-sans text-xs text-[#0F1A41]/70 leading-relaxed mb-6 font-light">
-                      Chuyên gia tư vấn của CityHouse sẽ liên hệ trực tiếp với Anh/Chị trong vòng 24 giờ làm việc.
+                      {t('home.successSentDesc', 'Chuyên gia tư vấn của CityHouse sẽ liên hệ trực tiếp với Anh/Chị trong vòng 24 giờ làm việc.')}
                     </p>
                     <button
                       onClick={() => setFormSubmitted(false)}
                       className="font-sans px-7 py-3 bg-[#0F1A41] hover:bg-[#1A2C6B] text-white text-xs font-bold uppercase tracking-wider rounded-full transition-all cursor-pointer shadow-md"
                     >
-                      Gửi yêu cầu khác
+                      {t('home.sendAnother', 'Gửi yêu cầu khác')}
                     </button>
                   </div>
                 ) : (
-                  <form onSubmit={handleSubmit} className="space-y-4">
+                  <div>
+                    {/* Modern Luxury Benefit Badge */}
+                    <FormPrivilegeBanner variant="compact" className="mb-4" />
+                    <form onSubmit={handleSubmit} className="space-y-4">
                     
                     {/* Full Name */}
                     <div className="space-y-1.5">
                       <label className="font-sans text-[10px] font-bold uppercase tracking-widest text-[#0F1A41]/70">
-                        Quý danh *
+                        {t('home.honorific', 'Quý danh *')}
                       </label>
                       <input
                         type="text"
                         required
-                        placeholder="Họ và tên"
+                        placeholder={isEN ? "Full Name" : "Họ và tên"}
                         value={formData.fullName}
                         onChange={(e) => setFormData({ ...formData, fullName: e.target.value })}
                         className="font-sans w-full bg-white border border-[#0F1A41]/20 px-4 py-3 text-sm text-[#0F1A41] rounded-xl outline-none transition-all placeholder:text-[#0F1A41]/35 focus:border-[#B9887B] focus:ring-1 focus:ring-[#B9887B] min-h-[44px]"
@@ -1008,12 +1246,12 @@ export default function HomePage({ onOpenModal }) {
                     <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
                       <div className="space-y-1.5">
                         <label className="font-sans text-[10px] font-bold uppercase tracking-widest text-[#0F1A41]/70">
-                          Số điện thoại *
+                          {t('home.phoneLabel', 'Số điện thoại *')}
                         </label>
                         <input
                           type="tel"
                           required
-                          placeholder="Số điện thoại liên hệ"
+                          placeholder={isEN ? "Phone number" : "Số điện thoại liên hệ"}
                           value={formData.phone}
                           onChange={(e) => setFormData({ ...formData, phone: e.target.value })}
                           className="font-sans w-full bg-white border border-[#0F1A41]/20 px-4 py-3 text-sm text-[#0F1A41] rounded-xl outline-none transition-all placeholder:text-[#0F1A41]/35 focus:border-[#B9887B] focus:ring-1 focus:ring-[#B9887B] min-h-[44px]"
@@ -1021,12 +1259,12 @@ export default function HomePage({ onOpenModal }) {
                       </div>
                       <div className="space-y-1.5">
                         <label className="font-sans text-[10px] font-bold uppercase tracking-widest text-[#0F1A41]/70">
-                          Email *
+                          {t('home.emailLabel', 'Email *')}
                         </label>
                         <input
                           type="email"
                           required
-                          placeholder="Email liên hệ"
+                          placeholder={isEN ? "Email address" : "Email liên hệ"}
                           value={formData.email}
                           onChange={(e) => setFormData({ ...formData, email: e.target.value })}
                           className="font-sans w-full bg-white border border-[#0F1A41]/20 px-4 py-3 text-sm text-[#0F1A41] rounded-xl outline-none transition-all placeholder:text-[#0F1A41]/35 focus:border-[#B9887B] focus:ring-1 focus:ring-[#B9887B] min-h-[44px]"
@@ -1037,32 +1275,32 @@ export default function HomePage({ onOpenModal }) {
                     {/* Property Type */}
                     <div className="space-y-1.5">
                       <label className="font-sans text-[10px] font-bold uppercase tracking-widest text-[#0F1A41]/70">
-                        Loại tài sản
+                        {t('home.assetTypeLabel', 'Loại tài sản')}
                       </label>
                       <select
                         value={formData.propertyType}
                         onChange={(e) => setFormData({ ...formData, propertyType: e.target.value })}
                         className="font-sans w-full bg-white border border-[#0F1A41]/20 px-4 py-3 text-sm text-[#0F1A41] rounded-xl outline-none transition-all focus:border-[#B9887B] focus:ring-1 focus:ring-[#B9887B] min-h-[44px] cursor-pointer"
                       >
-                        <option value="" disabled>Chọn loại tài sản</option>
-                        <option value="building">Tòa nhà / Chung cư mini</option>
-                        <option value="land">Đất nền / Đất dự án</option>
-                        <option value="hotel">Khách sạn / Resort</option>
-                        <option value="apartment">Căn hộ dịch vụ</option>
+                        <option value="" disabled>{t('home.selectAssetType', 'Chọn loại tài sản')}</option>
+                        <option value="building">{t('home.assetTypes.building', 'Tòa nhà / Chung cư mini')}</option>
+                        <option value="land">{t('home.assetTypes.land', 'Đất nền / Đất dự án')}</option>
+                        <option value="hotel">{t('home.assetTypes.hotel', 'Khách sạn / Resort')}</option>
+                        <option value="apartment">{t('home.assetTypes.apartment', 'Căn hộ dịch vụ')}</option>
                       </select>
                     </div>
 
                     {/* Interests Checkboxes */}
                     <div className="space-y-2">
                       <label className="font-sans text-[10px] font-bold uppercase tracking-widest text-[#0F1A41]/70">
-                        Nhu cầu quan tâm
+                        {t('home.interestsLabel', 'Nhu cầu quan tâm')}
                       </label>
                       <div className="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
                         {[
-                          { val: 'invest', label: 'Tư vấn đầu tư và Phát triển' },
-                          { val: 'renovate', label: 'Tư vấn cải tạo và Tái định vị' },
-                          { val: 'operate', label: 'Quản lý khai thác và Vận hành' },
-                          { val: 'other', label: 'Nhu cầu khác' }
+                          { val: 'invest', label: t('home.interestsMap.invest', 'Tư vấn đầu tư và Phát triển') },
+                          { val: 'renovate', label: t('home.interestsMap.renovate', 'Tư vấn cải tạo và Tái định vị') },
+                          { val: 'operate', label: t('home.interestsMap.operate', 'Quản lý khai thác và Vận hành') },
+                          { val: 'other', label: t('home.interestsMap.other', 'Nhu cầu khác') }
                         ].map((item) => (
                           <label 
                             key={item.val} 
@@ -1081,12 +1319,12 @@ export default function HomePage({ onOpenModal }) {
                     {/* Message Note */}
                     <div className="space-y-1.5">
                       <label className="font-sans text-[10px] font-bold uppercase tracking-widest text-[#0F1A41]/70">
-                        Nội dung cần tư vấn *
+                        {t('home.messageLabel', 'Nội dung cần tư vấn *')}
                       </label>
                       <textarea
                         required
                         rows={3}
-                        placeholder="Chi tiết yêu cầu của Anh/Chị..."
+                        placeholder={t('home.messagePlaceholder', 'Chi tiết yêu cầu của Anh/Chị...')}
                         value={formData.message}
                         onChange={(e) => setFormData({ ...formData, message: e.target.value })}
                         className="font-sans w-full resize-none bg-white border border-[#0F1A41]/20 px-4 py-3 text-sm text-[#0F1A41] rounded-xl outline-none transition-all placeholder:text-[#0F1A41]/35 focus:border-[#B9887B] focus:ring-1 focus:ring-[#B9887B]"
@@ -1098,7 +1336,7 @@ export default function HomePage({ onOpenModal }) {
                       type="submit"
                       className="font-sans group flex items-center justify-between gap-4 w-full sm:w-auto bg-[#B9887B] text-white px-8 py-3.5 text-xs font-bold uppercase tracking-widest rounded-full transition-all hover:bg-[#A37367] min-h-[48px] active:scale-[0.98] cursor-pointer shadow-md hover:shadow-lg"
                     >
-                      <span>GỬI YÊU CẦU TƯ VẤN</span>
+                      <span>{t('home.submitRequest', 'GỬI YÊU CẦU TƯ VẤN')}</span>
                       <ArrowRight size={15} className="transition-transform group-hover:translate-x-1 shrink-0" />
                     </button>
 
@@ -1106,15 +1344,16 @@ export default function HomePage({ onOpenModal }) {
                     <div className="pt-4 space-y-2 border-t border-[#0F1A41]/10">
                       <div className="flex items-start gap-2 text-[11px] text-[#0F1A41]/60">
                         <LuxuryIcon name="shieldCheck" size={14} className="shrink-0 mt-0.5" strokeWidth={1.4} />
-                        <span className="font-sans">Bằng việc gửi thông tin, quý khách đồng ý với Chính sách bảo mật của chúng tôi.</span>
+                        <span className="font-sans">{t('home.privacyAgree', 'Bằng việc gửi thông tin, quý khách đồng ý với Chính sách bảo mật của chúng tôi.')}</span>
                       </div>
                       <div className="flex items-start gap-2 text-[11px] text-[#0F1A41]/60">
                         <Clock size={14} className="shrink-0 mt-0.5" />
-                        <span className="font-sans">Chúng tôi sẽ phản hồi trong vòng 24 giờ làm việc.</span>
+                        <span className="font-sans">{t('home.responseTime', 'Chúng tôi sẽ phản hồi trong vòng 24 giờ làm việc.')}</span>
                       </div>
                     </div>
 
                   </form>
+                  </div>
                 )}
 
               </div>

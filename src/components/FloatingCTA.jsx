@@ -1,8 +1,10 @@
 import React, { useState, useEffect } from 'react';
 import { Phone, Calendar, X, MessageSquare } from 'lucide-react';
+import { useLanguage } from '../context/LanguageContext.jsx';
 
 export default function FloatingCTA({ onOpenModal, isModalOpen }) {
   const [isExpanded, setIsExpanded] = useState(false);
+  const { t, isEN } = useLanguage();
 
   // Close speed dial on Escape key
   useEffect(() => {
@@ -46,21 +48,21 @@ export default function FloatingCTA({ onOpenModal, isModalOpen }) {
             <button
               onClick={handleOpenConsultation}
               className="flex items-center gap-2.5 px-5 py-3 rounded-full text-xs font-semibold uppercase tracking-wider text-white shadow-lg hover:shadow-xl transition-all duration-300 cursor-pointer bg-[#B9887B] hover:bg-[#A37367] border border-[#B9887B]/40 active:scale-95"
-              title="Đặt lịch tư vấn và Đánh giá sơ bộ tài sản"
+              title={t('floatingCTA.book', 'ĐẶT LỊCH TƯ VẤN TÀI SẢN')}
             >
               <Calendar size={15} className="text-white shrink-0" />
-              <span className="whitespace-nowrap tracking-[0.12em]">ĐẶT LỊCH TƯ VẤN TÀI SẢN</span>
+              <span className="whitespace-nowrap tracking-[0.12em]">{t('floatingCTA.book', 'ĐẶT LỊCH TƯ VẤN TÀI SẢN')}</span>
             </button>
 
             {/* 2. Nút Gọi Hotline 24/7 */}
             <a
               href="tel:0878253545"
               className="flex items-center gap-2.5 px-4.5 py-2.5 rounded-full text-xs font-medium text-white shadow-md hover:shadow-lg transition-all duration-300 cursor-pointer bg-[#0F1A41] hover:bg-[#18285c] border border-white/15 hover:border-[#B9887B]/50 active:scale-95"
-              title="Gọi Hotline tư vấn 24/7"
+              title={t('floatingCTA.call', 'GỌI HOTLINE 24/7')}
             >
               <Phone size={13} className="text-[#B9887B] shrink-0" />
               <span className="whitespace-nowrap text-white/90">
-                Hotline 24/7: <strong className="text-[#B9887B] font-semibold">0878 253 545</strong>
+                {isEN ? '24/7 Hotline:' : 'Hotline 24/7:'} <strong className="text-[#B9887B] font-semibold">0878 253 545</strong>
               </span>
             </a>
           </div>
@@ -71,7 +73,7 @@ export default function FloatingCTA({ onOpenModal, isModalOpen }) {
           {/* Subtle Hover Tooltip (Only visible on desktop when collapsed) */}
           {!isExpanded && (
             <div className="hidden lg:group-hover:flex absolute right-full mr-3 top-1/2 -translate-y-1/2 px-3.5 py-1.5 rounded-full bg-[#0F1A41]/95 text-white text-[11px] font-medium tracking-wide whitespace-nowrap shadow-md border border-[#B9887B]/30 pointer-events-none transition-all">
-              <span>Tư vấn quản lý tài sản</span>
+              <span>{isEN ? 'Property Advisory' : 'Tư vấn quản lý tài sản'}</span>
             </div>
           )}
 
@@ -82,7 +84,7 @@ export default function FloatingCTA({ onOpenModal, isModalOpen }) {
               backgroundColor: isExpanded ? '#0F1A41' : '#B9887B',
               border: isExpanded ? '1px solid rgba(185, 136, 123, 0.5)' : '1px solid rgba(255, 255, 255, 0.4)',
             }}
-            aria-label={isExpanded ? "Đóng menu tư vấn" : "Mở menu tư vấn tài sản"}
+            aria-label={isExpanded ? (isEN ? "Close advisory menu" : "Đóng menu tư vấn") : (isEN ? "Open asset advisory menu" : "Mở menu tư vấn tài sản")}
           >
             {/* Clean Icon Morph Transition - No flashing neon ping dots */}
             <span
