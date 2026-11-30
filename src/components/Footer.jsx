@@ -42,14 +42,14 @@ export default function Footer({ onOpenModal }) {
             </p>
           </div>
 
-          <div className="flex flex-wrap items-center justify-center gap-3 font-sans">
+          <div className="flex flex-col sm:flex-row items-center justify-center gap-3 font-sans w-full md:w-auto">
             {/* Action 1: Đặt lịch tư vấn */}
             <button
               onClick={() => {
                 if (onOpenModal) onOpenModal();
                 else navigate('/contact');
               }}
-              className="w-[260px] max-w-full shrink-0 flex items-center justify-center gap-2 px-6 py-3.5 min-h-[46px] text-xs font-bold uppercase tracking-[0.15em] rounded-full transition-all duration-300 shadow-xl cursor-pointer hover:shadow-2xl whitespace-nowrap"
+              className="w-full sm:w-[260px] max-w-full flex items-center justify-center gap-2 px-6 py-3.5 min-h-[46px] text-xs font-bold uppercase tracking-[0.15em] rounded-full transition-all duration-300 shadow-xl cursor-pointer hover:shadow-2xl whitespace-nowrap"
               style={{
                 backgroundColor: '#B9887B',
                 color: '#FFFFFF',
@@ -64,7 +64,7 @@ export default function Footer({ onOpenModal }) {
             {/* Action 2: Tải hồ sơ năng lực PDF */}
             <button
               onClick={handleDownloadProfile}
-              className={`w-[260px] max-w-full shrink-0 flex items-center justify-center gap-2 px-6 py-3.5 min-h-[46px] text-xs font-bold uppercase tracking-[0.15em] transition-all duration-300 rounded-full cursor-pointer whitespace-nowrap border ${
+              className={`w-full sm:w-[260px] max-w-full flex items-center justify-center gap-2 px-6 py-3.5 min-h-[46px] text-xs font-bold uppercase tracking-[0.15em] transition-all duration-300 rounded-full cursor-pointer whitespace-nowrap border ${
                 downloadSuccess
                   ? 'border-[#B9887B] text-[#B9887B] bg-[#B9887B]/10'
                   : 'text-white border-white/40 hover:border-[#B9887B] hover:text-[#B9887B]'
@@ -247,7 +247,7 @@ export default function Footer({ onOpenModal }) {
           © 2009–2026 CityHouse More, Inc. {isEN ? 'All rights reserved.' : 'Bảo lưu mọi quyền.'}
         </div>
 
-        <div className="flex items-center gap-6">
+        <div className="flex flex-wrap items-center justify-center sm:justify-end gap-4 sm:gap-6">
           <a
             href="/chinh-sach-bao-mat"
             onClick={(e) => handleLink('/chinh-sach-bao-mat', e)}

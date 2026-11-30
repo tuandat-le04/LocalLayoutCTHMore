@@ -203,7 +203,7 @@ export default function InsightsPage() {
               </div>
 
               {/* 3 Metric Chips: High-End Architectural Stat Cards */}
-              <div className="grid grid-cols-3 gap-3 mb-6">
+              <div className="grid grid-cols-1 sm:grid-cols-3 gap-3 mb-6">
                 <div className="bg-[#FAF9F6] rounded-xl p-3.5 border border-[#0F1A41]/8 text-center transition-all group">
                   <span className="font-serif text-xl sm:text-2xl font-bold text-[#101C42] block tracking-tight group-hover:text-[#B9887B] transition-colors">
                     92%+

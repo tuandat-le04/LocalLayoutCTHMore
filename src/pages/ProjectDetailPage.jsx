@@ -600,7 +600,7 @@ export default function ProjectDetailPage({ slug, onOpenModal }) {
             {/* 4 Strategic Pillars */}
             <div className="grid grid-cols-1 md:grid-cols-2 gap-4 mb-6">
               {/* Pillar 1 */}
-              <div className="p-5 bg-[#F4EFEA]/60 rounded-xl border border-[#0F1A41]/10 shadow-2xs">
+              <div className="p-5 bg-[#F4EFEA]/60 rounded-xl border border-[#0F1A41]/10 border-l-2 border-l-[#B9887B] shadow-2xs">
                 <div className="flex items-baseline gap-2.5 mb-2">
                   <span className="font-serif italic text-base font-bold text-[#B9887B] leading-none">
                     01
@@ -630,12 +630,12 @@ export default function ProjectDetailPage({ slug, onOpenModal }) {
               </div>
 
               {/* Pillar 3 */}
-              <div className="p-5 bg-[#F4EFEA]/60 rounded-xl border border-[#0F1A41]/10 border-l-2 border-l-[#0F1A41] shadow-2xs">
+              <div className="p-5 bg-[#F4EFEA]/60 rounded-xl border border-[#0F1A41]/10 border-l-2 border-l-[#B9887B] shadow-2xs">
                 <div className="flex items-baseline gap-2.5 mb-2">
-                  <span className="font-serif italic text-base font-bold text-[#0F1A41] leading-none">
+                  <span className="font-serif italic text-base font-bold text-[#B9887B] leading-none">
                     03
                   </span>
-                  <strong className="font-sans text-xs text-[#0F1A41] uppercase tracking-[0.14em] font-bold">
+                  <strong className="font-sans text-xs text-[#0F1A41] uppercase tracking-[0.14em]">
                     {isEN ? 'Strategic Solution from CityHouse More' : 'Giải pháp chiến lược từ CityHouse More'}
                   </strong>
                 </div>
@@ -645,7 +645,7 @@ export default function ProjectDetailPage({ slug, onOpenModal }) {
               </div>
 
               {/* Pillar 4 */}
-              <div className="p-5 bg-[#F4EFEA]/60 rounded-xl border border-[#0F1A41]/10 shadow-2xs">
+              <div className="p-5 bg-[#F4EFEA]/60 rounded-xl border border-[#0F1A41]/10 border-l-2 border-l-[#B9887B] shadow-2xs">
                 <div className="flex items-baseline gap-2.5 mb-2">
                   <span className="font-serif italic text-base font-bold text-[#B9887B] leading-none">
                     04

@@ -149,8 +149,8 @@ export default function Header({ menuOpen, setMenuOpen, onOpenModal }) {
 
   return (
     <>
-      <header className="sticky top-0 z-50 w-full bg-[#0B1536]/95 backdrop-blur-md border-b border-white/10 px-4 sm:px-6 lg:px-12 py-3.5 transition-all">
-        <div className="max-w-7xl mx-auto flex items-center justify-between gap-4">
+      <header className="sticky top-0 z-50 w-full bg-[#0B1536]/95 backdrop-blur-md border-b border-white/10 px-3.5 sm:px-6 lg:px-12 py-2.5 sm:py-3.5 transition-all">
+        <div className="max-w-7xl mx-auto flex items-center justify-between gap-2 sm:gap-4">
           
           {/* 1. Official CityHouse Brand Wordmark with Subtitle Badge */}
           <a
@@ -162,10 +162,10 @@ export default function Header({ menuOpen, setMenuOpen, onOpenModal }) {
             }}
             aria-label="CityHouse Apartment - Hotel - Office"
           >
-            <span className="font-sans font-bold tracking-[0.16em] text-lg sm:text-xl md:text-2xl text-white uppercase leading-tight group-hover:text-white/95 transition-colors">
+            <span className="font-sans font-bold tracking-[0.14em] sm:tracking-[0.16em] text-[15px] sm:text-xl md:text-2xl text-white uppercase leading-tight group-hover:text-white/95 transition-colors">
               CITYHOUSE
             </span>
-            <span className="mt-0.5 px-2 py-0.5 border border-white/70 rounded text-[7.5px] sm:text-[8.5px] uppercase tracking-[0.18em] text-white/90 font-medium whitespace-nowrap leading-none group-hover:border-white transition-colors">
+            <span className="mt-0.5 px-1.5 sm:px-2 py-0.5 border border-white/70 rounded text-[7px] sm:text-[8.5px] uppercase tracking-[0.14em] sm:tracking-[0.18em] text-white/90 font-medium whitespace-nowrap leading-none group-hover:border-white transition-colors">
               APARTMENT - HOTEL - OFFICE
             </span>
           </a>
@@ -251,14 +251,14 @@ export default function Header({ menuOpen, setMenuOpen, onOpenModal }) {
             })}
           </nav>
 
-          {/* 3. Header Actions (Language Toggle & CTA Button) */}
-          <div className="flex items-center gap-3 sm:gap-4 shrink-0">
+          {/* 3. Header Actions (Language Toggle, CTA Button & Hamburger) */}
+          <div className="flex items-center gap-2 sm:gap-3.5 shrink-0">
             {/* Language Capsule Switcher [ VI | EN ] */}
             <div className="flex items-center bg-[#070D1E]/80 border border-white/20 rounded-full p-0.5 shadow-inner">
               <button
                 type="button"
                 onClick={() => setLang('vi')}
-                className={`px-2.5 py-0.5 rounded-full text-[10.5px] font-bold tracking-wider transition-all duration-200 cursor-pointer ${
+                className={`px-2 sm:px-2.5 py-0.5 rounded-full text-[10px] sm:text-[10.5px] font-bold tracking-wider transition-all duration-200 cursor-pointer ${
                   lang === 'vi'
                     ? 'bg-white text-[#0B1536] shadow-sm'
                     : 'text-white/70 hover:text-white'
@@ -270,7 +270,7 @@ export default function Header({ menuOpen, setMenuOpen, onOpenModal }) {
               <button
                 type="button"
                 onClick={() => setLang('en')}
-                className={`px-2 py-0.5 rounded-full text-[10.5px] font-bold tracking-wider transition-all duration-200 cursor-pointer ${
+                className={`px-1.5 sm:px-2 py-0.5 rounded-full text-[10px] sm:text-[10.5px] font-bold tracking-wider transition-all duration-200 cursor-pointer ${
                   lang === 'en'
                     ? 'bg-white text-[#0B1536] shadow-sm'
                     : 'text-white/70 hover:text-white'
@@ -281,7 +281,7 @@ export default function Header({ menuOpen, setMenuOpen, onOpenModal }) {
               </button>
             </div>
 
-            {/* Pill Outline CTA Button: LIÊN HỆ NGAY */}
+            {/* Pill Outline CTA Button: LIÊN HỆ NGAY (Shown on sm+ to prevent mobile header overflow) */}
             <button
               type="button"
               onClick={() => {
@@ -291,7 +291,7 @@ export default function Header({ menuOpen, setMenuOpen, onOpenModal }) {
                   handleNavClick('/contact');
                 }
               }}
-              className="px-4 sm:px-5 py-2 rounded-full border border-white/85 hover:border-white text-white font-bold text-[11px] sm:text-xs uppercase tracking-[0.14em] hover:bg-white/10 transition-all duration-300 shadow-sm cursor-pointer whitespace-nowrap"
+              className="hidden sm:inline-flex items-center justify-center px-4 sm:px-5 py-2 rounded-full border border-white/85 hover:border-white text-white font-bold text-[11px] sm:text-xs uppercase tracking-[0.14em] hover:bg-white/10 transition-all duration-300 shadow-sm cursor-pointer whitespace-nowrap"
               aria-label={t('nav.contactCta', 'LIÊN HỆ NGAY')}
             >
               {t('nav.contactCta', 'LIÊN HỆ NGAY')}
@@ -299,11 +299,11 @@ export default function Header({ menuOpen, setMenuOpen, onOpenModal }) {
 
             {/* Mobile Menu Hamburger Button */}
             <button
-              className="lg:hidden p-2 text-white/90 hover:text-white transition-colors focus:outline-none cursor-pointer"
+              className="lg:hidden p-1.5 sm:p-2 text-white/90 hover:text-white transition-colors focus:outline-none cursor-pointer rounded-lg hover:bg-white/10"
               onClick={() => setMenuOpen(!menuOpen)}
               aria-label={menuOpen ? (isEN ? 'Close menu' : 'Đóng menu') : (isEN ? 'Open menu' : 'Mở menu')}
             >
-              {menuOpen ? <X size={24} /> : <Menu size={24} />}
+              {menuOpen ? <X size={22} className="sm:w-6 sm:h-6" /> : <Menu size={22} className="sm:w-6 sm:h-6" />}
             </button>
           </div>
         </div>
@@ -311,7 +311,7 @@ export default function Header({ menuOpen, setMenuOpen, onOpenModal }) {
 
       {/* Full Mobile & Tablet Drawer */}
       {menuOpen && (
-        <div className="mobile-nav-drawer text-white animate-fadeIn fixed inset-0 z-40 bg-[#0B1536] pt-24 px-6 pb-8 flex flex-col justify-between overflow-y-auto">
+        <div className="mobile-nav-drawer text-white animate-fadeIn fixed top-[52px] sm:top-[64px] inset-x-0 bottom-0 z-40 bg-[#0B1536] px-5 sm:px-6 pt-5 pb-8 flex flex-col justify-between overflow-y-auto">
           {/* Drawer Menu Links */}
           <div className="flex flex-col gap-2 font-sans">
             <div className="flex items-center justify-between text-[10px] uppercase tracking-widest text-white/40 mb-2 font-bold">

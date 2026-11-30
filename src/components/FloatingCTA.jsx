@@ -38,7 +38,7 @@ export default function FloatingCTA({ onOpenModal, isModalOpen }) {
 
       {/* ── Discreet Luxury Floating Action Widget ── */}
       <aside
-        className="fixed bottom-5 right-5 sm:bottom-7 sm:right-7 z-40 flex flex-col items-end gap-3 font-sans pointer-events-auto"
+        className="fixed bottom-4 right-4 sm:bottom-7 sm:right-7 z-40 flex flex-col items-end gap-2.5 sm:gap-3 font-sans pointer-events-auto"
         aria-label="Liên hệ tư vấn quản lý gia sản"
       >
         {/* ── Unfolded Quick Menu: Minimalist & Understated Elegance ── */}
@@ -47,7 +47,7 @@ export default function FloatingCTA({ onOpenModal, isModalOpen }) {
             {/* 1. Nút Đặt lịch tư vấn và Đánh giá tài sản */}
             <button
               onClick={handleOpenConsultation}
-              className="flex items-center gap-2.5 px-5 py-3 rounded-full text-xs font-semibold uppercase tracking-wider text-white shadow-lg hover:shadow-xl transition-all duration-300 cursor-pointer bg-[#B9887B] hover:bg-[#A37367] border border-[#B9887B]/40 active:scale-95"
+              className="flex items-center gap-2 sm:gap-2.5 px-4 sm:px-5 py-2.5 sm:py-3 rounded-full text-[11px] sm:text-xs font-semibold uppercase tracking-wider text-white shadow-lg hover:shadow-xl transition-all duration-300 cursor-pointer bg-[#B9887B] hover:bg-[#A37367] border border-[#B9887B]/40 active:scale-95 max-w-[calc(100vw-32px)]"
               title={t('floatingCTA.book', 'ĐẶT LỊCH TƯ VẤN TÀI SẢN')}
             >
               <Calendar size={15} className="text-white shrink-0" />
@@ -57,7 +57,7 @@ export default function FloatingCTA({ onOpenModal, isModalOpen }) {
             {/* 2. Nút Gọi Hotline 24/7 */}
             <a
               href="tel:0878253545"
-              className="flex items-center gap-2.5 px-4.5 py-2.5 rounded-full text-xs font-medium text-white shadow-md hover:shadow-lg transition-all duration-300 cursor-pointer bg-[#0F1A41] hover:bg-[#18285c] border border-white/15 hover:border-[#B9887B]/50 active:scale-95"
+              className="flex items-center gap-2 sm:gap-2.5 px-3.5 sm:px-4.5 py-2 sm:py-2.5 rounded-full text-[11px] sm:text-xs font-medium text-white shadow-md hover:shadow-lg transition-all duration-300 cursor-pointer bg-[#0F1A41] hover:bg-[#18285c] border border-white/15 hover:border-[#B9887B]/50 active:scale-95 max-w-[calc(100vw-32px)]"
               title={t('floatingCTA.call', 'GỌI HOTLINE 24/7')}
             >
               <Phone size={13} className="text-[#B9887B] shrink-0" />
@@ -79,7 +79,7 @@ export default function FloatingCTA({ onOpenModal, isModalOpen }) {
 
           <button
             onClick={() => setIsExpanded(!isExpanded)}
-            className="w-13 h-13 sm:w-14 sm:h-14 rounded-full flex items-center justify-center text-white transition-all duration-300 cursor-pointer shadow-[0_8px_24px_rgba(15,26,65,0.3)] hover:shadow-[0_12px_28px_rgba(15,26,65,0.4)] active:scale-95"
+            className="w-12 h-12 sm:w-14 sm:h-14 rounded-full flex items-center justify-center text-white transition-all duration-300 cursor-pointer shadow-[0_8px_24px_rgba(15,26,65,0.3)] hover:shadow-[0_12px_28px_rgba(15,26,65,0.4)] active:scale-95"
             style={{
               backgroundColor: isExpanded ? '#0F1A41' : '#B9887B',
               border: isExpanded ? '1px solid rgba(185, 136, 123, 0.5)' : '1px solid rgba(255, 255, 255, 0.4)',

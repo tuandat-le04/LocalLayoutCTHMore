@@ -578,7 +578,7 @@ export default function HomePage({ onOpenModal }) {
         </div>
 
         {/* Hero Central Content */}
-        <div className="relative z-20 w-full h-full max-w-[1300px] mx-auto px-6 md:px-8 flex flex-col justify-center pb-[280px] md:pb-[220px] lg:pb-36 pt-28 md:pt-44">
+        <div className="relative z-20 w-full h-full max-w-[1300px] mx-auto px-4 sm:px-6 md:px-8 flex flex-col justify-center pb-12 sm:pb-20 lg:pb-36 pt-16 sm:pt-24 md:pt-44">
           <div className="max-w-[500px] text-[#101C42]">
             {/* Tagline */}
             <p className="font-sans text-[11px] font-bold tracking-[0.25em] text-[#B9887B] uppercase mb-4">
@@ -597,7 +597,7 @@ export default function HomePage({ onOpenModal }) {
             </p>
 
             {/* Action Buttons */}
-            <div className="flex flex-col sm:flex-row gap-4 sm:gap-6 items-stretch sm:items-center">
+            <div className="flex flex-col sm:flex-row gap-3.5 sm:gap-6 items-stretch sm:items-center">
               <button
                 onClick={() => {
                   if (onOpenModal) onOpenModal();
@@ -606,7 +606,7 @@ export default function HomePage({ onOpenModal }) {
                     if (el) el.scrollIntoView({ behavior: 'smooth' });
                   }
                 }}
-                className="font-sans inline-flex items-center justify-center px-8 py-4 sm:py-3.5 text-[11px] font-bold uppercase tracking-[0.15em] bg-[#B9887B] text-white rounded-full transition-all duration-300 hover:bg-[#8A5A3D] shadow-md active:scale-[0.98] cursor-pointer"
+                className="font-sans inline-flex items-center justify-center px-6 sm:px-8 py-3.5 sm:py-3.5 text-[11px] font-bold uppercase tracking-[0.15em] bg-[#B9887B] text-white rounded-full transition-all duration-300 hover:bg-[#8A5A3D] shadow-md active:scale-[0.98] cursor-pointer"
               >
                 {t('home.heroCta1', 'ĐẶT LỊCH TƯ VẤN')}
               </button>
@@ -617,7 +617,7 @@ export default function HomePage({ onOpenModal }) {
                   if (el) el.scrollIntoView({ behavior: 'smooth' });
                   else navigate('/giai-phap');
                 }}
-                className="font-sans inline-flex items-center justify-center sm:justify-start py-4 sm:py-0 text-[11px] font-bold uppercase tracking-[0.15em] text-[#101C42] transition-colors duration-300 hover:text-[#B9887B] active:text-[#8A5A3D] cursor-pointer"
+                className="font-sans inline-flex items-center justify-center sm:justify-start py-3 sm:py-0 text-[11px] font-bold uppercase tracking-[0.15em] text-[#101C42] transition-colors duration-300 hover:text-[#B9887B] active:text-[#8A5A3D] cursor-pointer"
               >
                 {t('home.heroCta2', 'GIẢI PHÁP TÀI SẢN CITYHOUSE')}
                 <span className="ml-2 font-light text-lg leading-none">→</span>
@@ -625,11 +625,11 @@ export default function HomePage({ onOpenModal }) {
             </div>
 
             {/* Sub-badge */}
-            <div className="mt-8 md:mt-12 flex items-center gap-4">
-              <div className="w-10 h-10 rounded-full border border-[#101C42]/30 flex items-center justify-center shrink-0">
-                <Flag className="w-4 h-4 text-[#101C42]" />
+            <div className="mt-8 md:mt-12 flex items-center gap-3.5 sm:gap-4">
+              <div className="w-9 h-9 sm:w-10 sm:h-10 rounded-full border border-[#101C42]/30 flex items-center justify-center shrink-0">
+                <Flag className="w-3.5 h-3.5 sm:w-4 sm:h-4 text-[#101C42]" />
               </div>
-              <span className="font-sans text-[13px] font-medium text-[#101C42]/80">
+              <span className="font-sans text-xs sm:text-[13px] font-medium text-[#101C42]/80">
                 {t('home.heroCompanion', 'Đồng hành từ chiến lược đến vận hành')}
               </span>
             </div>
@@ -638,11 +638,11 @@ export default function HomePage({ onOpenModal }) {
 
         {/* Hero Bottom Stats Strip (Official Brand Navy Strip) */}
         <div className="w-full bg-[#101C42] border-t-2 border-[#B9887B] z-30">
-          <div className="max-w-[1300px] mx-auto px-6 md:px-8 w-full">
+          <div className="max-w-[1300px] mx-auto px-4 sm:px-6 md:px-8 w-full">
             <div className="grid grid-cols-1 md:grid-cols-3 divide-y md:divide-y-0 md:divide-x divide-white/10 w-full">
               
               {/* Stat 1 */}
-              <div className="py-5 md:py-6 lg:py-8 flex items-center gap-4 md:gap-6 md:pr-8">
+              <div className="py-4 sm:py-5 md:py-6 lg:py-8 flex items-center gap-3.5 sm:gap-4 md:gap-6 md:pr-8">
                 <Building className="w-8 h-8 md:w-10 md:h-10 text-[#B9887B] shrink-0" strokeWidth={1.5} />
                 <div>
                   <div className="font-serif text-2xl md:text-3xl lg:text-[40px] font-normal text-white tracking-wide leading-none mb-1 md:mb-2">
@@ -658,7 +658,7 @@ export default function HomePage({ onOpenModal }) {
               </div>
 
               {/* Stat 2 */}
-              <div className="py-5 md:py-6 lg:py-8 flex items-center gap-4 md:gap-6 md:px-8">
+              <div className="py-4 sm:py-5 md:py-6 lg:py-8 flex items-center gap-3.5 sm:gap-4 md:gap-6 md:px-8">
                 <Briefcase className="w-8 h-8 md:w-10 md:h-10 text-[#B9887B] shrink-0" strokeWidth={1.5} />
                 <div>
                   <div className="font-serif text-2xl md:text-3xl lg:text-[40px] font-normal text-white tracking-wide leading-none mb-1 md:mb-2">
@@ -674,7 +674,7 @@ export default function HomePage({ onOpenModal }) {
               </div>
 
               {/* Stat 3 */}
-              <div className="py-5 md:py-6 lg:py-8 flex items-center gap-4 md:gap-6 md:pl-8">
+              <div className="py-4 sm:py-5 md:py-6 lg:py-8 flex items-center gap-3.5 sm:gap-4 md:gap-6 md:pl-8">
                 <TrendingUp className="w-8 h-8 md:w-10 md:h-10 text-[#B9887B] shrink-0" strokeWidth={1.5} />
                 <div>
                   <div className="font-serif text-2xl md:text-3xl lg:text-[40px] font-normal text-white tracking-wide leading-none mb-1 md:mb-2">

@@ -68,7 +68,7 @@ export default function ProjectDetailModal({ project: rawProject, onClose, onCon
         onClick={(e) => e.stopPropagation()}
       >
         {/* Sticky Modal Top Bar */}
-        <div className="bg-white/95 backdrop-blur-md px-6 py-4 border-b border-[#0F1A41]/10 flex items-start justify-between gap-4 shrink-0">
+        <div className="bg-white/95 backdrop-blur-md px-4 sm:px-6 py-3.5 sm:py-4 border-b border-[#0F1A41]/10 flex items-start justify-between gap-3 sm:gap-4 shrink-0">
           <div className="pr-2">
             <div className="flex flex-wrap items-center gap-2 mb-1.5">
               <span className="font-sans text-[11px] font-bold text-white bg-[#B9887B] px-3 py-1 rounded-full uppercase tracking-wider">
@@ -85,7 +85,7 @@ export default function ProjectDetailModal({ project: rawProject, onClose, onCon
 
             <h2
               id="modal-project-title"
-              className="font-serif text-2xl sm:text-3xl font-bold text-[#0F1A41] tracking-tight leading-snug"
+              className="font-serif text-xl sm:text-3xl font-bold text-[#0F1A41] tracking-tight leading-snug"
             >
               {project.name}
             </h2>
@@ -106,7 +106,7 @@ export default function ProjectDetailModal({ project: rawProject, onClose, onCon
         </div>
 
         {/* Scrollable Modal Content */}
-        <div className="p-6 sm:p-8 overflow-y-auto space-y-8">
+        <div className="p-4 sm:p-8 overflow-y-auto space-y-6 sm:space-y-8">
           {/* Visual Showcase: Architecture và Interior Reality Tabs */}
           <div>
             <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-2.5 mb-3">
@@ -410,7 +410,7 @@ export default function ProjectDetailModal({ project: rawProject, onClose, onCon
               {/* 4 Narrative Pillars in 2x2 Editorial Grid */}
               <div className="grid grid-cols-1 md:grid-cols-2 gap-3.5">
                 {/* 01. Context */}
-                <div className="bg-white p-4.5 rounded-xl border border-[#0F1A41]/10 shadow-2xs">
+                <div className="bg-white p-4.5 rounded-xl border border-[#0F1A41]/10 border-l-2 border-l-[#B9887B] shadow-2xs">
                   <div className="flex items-baseline gap-2.5 mb-2">
                     <span className="font-serif italic text-base font-bold text-[#B9887B] leading-none">
                       01
@@ -440,22 +440,22 @@ export default function ProjectDetailModal({ project: rawProject, onClose, onCon
                 </div>
 
                 {/* 03. Solution */}
-                <div className="bg-white p-4.5 rounded-xl border border-[#0F1A41]/10 border-l-2 border-l-[#0F1A41] shadow-2xs">
+                <div className="bg-white p-4.5 rounded-xl border border-[#0F1A41]/10 border-l-2 border-l-[#B9887B] shadow-2xs">
                   <div className="flex items-baseline gap-2.5 mb-2">
-                    <span className="font-serif italic text-base font-bold text-[#0F1A41] leading-none">
+                    <span className="font-serif italic text-base font-bold text-[#B9887B] leading-none">
                       03
                     </span>
                     <span className="font-sans text-[11px] font-bold text-[#0F1A41] uppercase tracking-[0.14em]">
                       {isEN ? 'CityHouse More Solution' : 'Giải pháp từ CityHouse More'}
                     </span>
                   </div>
-                  <p className="text-xs text-[#0F1A41]/85 leading-relaxed">
+                  <p className="text-xs text-[#0F1A41]/80 leading-relaxed">
                     {project.caseStudy.solution}
                   </p>
                 </div>
 
                 {/* 04. Scope */}
-                <div className="bg-white p-4.5 rounded-xl border border-[#0F1A41]/10 shadow-2xs">
+                <div className="bg-white p-4.5 rounded-xl border border-[#0F1A41]/10 border-l-2 border-l-[#B9887B] shadow-2xs">
                   <div className="flex items-baseline gap-2.5 mb-2">
                     <span className="font-serif italic text-base font-bold text-[#B9887B] leading-none">
                       04
@@ -529,7 +529,7 @@ export default function ProjectDetailModal({ project: rawProject, onClose, onCon
         </div>
 
         {/* Sticky Modal Bottom Action Bar */}
-        <div className="bg-white px-6 py-4 border-t border-[#0F1A41]/10 flex flex-col sm:flex-row items-center justify-between gap-3 shrink-0">
+        <div className="bg-white px-4 sm:px-6 py-3.5 sm:py-4 border-t border-[#0F1A41]/10 flex flex-col sm:flex-row items-center justify-between gap-3 shrink-0">
           <div className="text-xs font-sans text-[#0F1A41]/70 text-center sm:text-left">
             <span>{isEN ? <>Own a similar property in <strong>{project.district}</strong>?</> : <>Bạn sở hữu tài sản tương tự tại <strong>{project.district}</strong>?</>}</span>
           </div>

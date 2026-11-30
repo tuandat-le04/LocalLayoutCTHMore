@@ -169,7 +169,7 @@ export default function Projects({ onContactClick }) {
             onClick={(e) => e.stopPropagation()}
           >
             {/* Sticky Editorial Header */}
-            <div className="bg-white/95 backdrop-blur-md px-6 sm:px-8 py-5 border-b border-[#0F1A41]/10 flex items-start justify-between gap-4 shrink-0">
+            <div className="bg-white/95 backdrop-blur-md px-4 sm:px-8 py-4 sm:py-5 border-b border-[#0F1A41]/10 flex items-start justify-between gap-3 sm:gap-4 shrink-0">
               <div className="pr-2">
                 <div className="flex flex-wrap items-center gap-2.5 mb-1.5">
                   <span className="inline-flex items-center gap-1.5 text-[10px] font-sans font-bold tracking-[0.2em] text-[#B9887B] uppercase">
@@ -203,7 +203,7 @@ export default function Projects({ onContactClick }) {
             </div>
 
             {/* Scrollable Editorial Body */}
-            <div className="p-6 sm:p-8 overflow-y-auto space-y-6 font-sans">
+            <div className="p-4 sm:p-8 overflow-y-auto space-y-6 font-sans">
               {/* Visual Photo Showcase: Architecture & Interior Reality */}
               <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
                 <div className="relative rounded-xl overflow-hidden aspect-[16/10] bg-[#0F1A41] border border-[#0F1A41]/10 shadow-sm group">
@@ -267,7 +267,7 @@ export default function Projects({ onContactClick }) {
               {activeCaseStudy.caseStudy && (
                 <div className="grid grid-cols-1 md:grid-cols-2 gap-4 text-xs leading-relaxed">
                   {/* 01. Context */}
-                  <div className="bg-white p-5 rounded-xl border border-[#0F1A41]/10 shadow-2xs">
+                  <div className="bg-white p-5 rounded-xl border border-[#0F1A41]/10 border-l-2 border-l-[#B9887B] shadow-2xs">
                     <div className="flex items-baseline gap-2.5 mb-2">
                       <span className="font-serif italic text-base font-bold text-[#B9887B] leading-none">
                         01
@@ -297,22 +297,22 @@ export default function Projects({ onContactClick }) {
                   </div>
 
                   {/* 03. Strategic Solution */}
-                  <div className="bg-white p-5 rounded-xl border border-[#0F1A41]/10 border-l-2 border-l-[#0F1A41] shadow-2xs">
+                  <div className="bg-white p-5 rounded-xl border border-[#0F1A41]/10 border-l-2 border-l-[#B9887B] shadow-2xs">
                     <div className="flex items-baseline gap-2.5 mb-2">
-                      <span className="font-serif italic text-base font-bold text-[#0F1A41] leading-none">
+                      <span className="font-serif italic text-base font-bold text-[#B9887B] leading-none">
                         03
                       </span>
                       <strong className="text-[11px] font-sans font-bold text-[#0F1A41] uppercase tracking-[0.14em]">
                         {isEN ? 'Strategic Solution from CityHouse More' : 'Giải pháp từ CityHouse More'}
                       </strong>
                     </div>
-                    <p className="text-[#0F1A41]/85 leading-relaxed">
+                    <p className="text-[#0F1A41]/80 leading-relaxed">
                       {activeCaseStudy.caseStudy.solution}
                     </p>
                   </div>
 
                   {/* 04. Scope */}
-                  <div className="bg-white p-5 rounded-xl border border-[#0F1A41]/10 shadow-2xs">
+                  <div className="bg-white p-5 rounded-xl border border-[#0F1A41]/10 border-l-2 border-l-[#B9887B] shadow-2xs">
                     <div className="flex items-baseline gap-2.5 mb-2">
                       <span className="font-serif italic text-base font-bold text-[#B9887B] leading-none">
                         04
@@ -348,7 +348,7 @@ export default function Projects({ onContactClick }) {
             </div>
 
             {/* Sticky Modal Footer CTA */}
-            <div className="bg-white/95 backdrop-blur-md px-6 sm:px-8 py-4 border-t border-[#0F1A41]/10 flex flex-col sm:flex-row items-center justify-between gap-3 shrink-0">
+            <div className="bg-white/95 backdrop-blur-md px-4 sm:px-8 py-3.5 sm:py-4 border-t border-[#0F1A41]/10 flex flex-col sm:flex-row items-center justify-between gap-3 shrink-0">
               {activeCaseStudy.agodaUrl ? (
                 <a
                   href={activeCaseStudy.agodaUrl}

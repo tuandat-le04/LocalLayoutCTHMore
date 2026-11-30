@@ -427,7 +427,7 @@ export default function ComplaintsPage({ onOpenModal }) {
                     <label className="block text-xs font-semibold text-[#0F1A41] uppercase tracking-wider mb-1.5">
                       Mức độ ưu tiên
                     </label>
-                    <div className="grid grid-cols-3 gap-3">
+                    <div className="grid grid-cols-1 sm:grid-cols-3 gap-2.5 sm:gap-3">
                       {[
                         { id: 'low', label: 'Thông thường', desc: 'Xử lý trong 48h' },
                         { id: 'medium', label: 'Ưu tiên cao', desc: 'Xử lý trong 24h' },
