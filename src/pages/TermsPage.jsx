@@ -51,35 +51,97 @@ export default function TermsPage({ onOpenModal }) {
   return (
     <div className="terms-page font-sans bg-[#F4EFEA] min-h-screen">
       {/* ── 1. Hero Section ── */}
-      <section className="inner-hero section-pad font-sans relative overflow-hidden bg-gradient-to-b from-[#080E24] via-[#0F1A41] to-[#080E24] text-white">
-        <div className="max-w-6xl mx-auto px-6 relative z-10 pt-28 pb-16">
-          <p className="text-[11px] font-bold tracking-[0.25em] text-[#B9887B] uppercase mb-4 flex items-center gap-2">
-            <span className="w-1.5 h-1.5 rotate-45 bg-[#B9887B]"></span>
-            VĂN BẢN QUY PHẠM & TIÊU CHUẨN DỊCH VỤ — CITYHOUSE MORE
-          </p>
-          <h1 className="font-serif text-3xl sm:text-4xl md:text-5xl text-white leading-[1.2] font-normal mb-5">
-            Điều khoản & Điều kiện<br />
-            <span className="text-[#B9887B] font-serif italic">sử dụng dịch vụ</span>
-          </h1>
-          <p className="lead text-sm sm:text-base md:text-lg text-[#F4EFEA]/80 max-w-2xl leading-relaxed font-normal mb-6">
-            Quy định nền tảng xác lập quyền, nghĩa vụ và nguyên tắc hợp tác giữa CityHouse More, Chủ sở hữu bất động sản ủy thác và Quý khách hàng lưu trú trong toàn bộ hệ thống.
-          </p>
-
-          <div className="flex flex-wrap items-center gap-4 text-xs text-white/60">
-            <div className="flex items-center gap-2">
-              <Calendar size={14} className="text-[#B9887B]" />
-              <span>Phiên bản cập nhật: Tháng 01/2026</span>
-            </div>
-            <span>•</span>
-            <div className="flex items-center gap-2">
-              <Building size={14} className="text-[#B9887B]" />
-              <span>Áp dụng toàn hệ thống CityHouse More</span>
-            </div>
-          </div>
+      <section className="relative w-full overflow-hidden bg-gradient-to-b from-[#080E24] via-[#0F1A41] to-[#080E24] text-white pt-28 pb-14 md:pt-36 md:pb-20 border-b border-[#B9887B]/25">
+        {/* Subtle Ambient Glow */}
+        <div className="pointer-events-none absolute inset-0 opacity-10">
+          <div className="absolute -top-32 -right-32 w-96 h-96 bg-[#B9887B] rounded-full blur-3xl"></div>
+          <div className="absolute -bottom-32 -left-32 w-96 h-96 bg-[#B9887B] rounded-full blur-3xl"></div>
         </div>
 
-        <div className="inner-orbit">
-          <span>LEGAL<br />STANDARDS</span>
+        <div className="max-w-7xl mx-auto px-6 relative z-10">
+          <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-12 items-center">
+            {/* Left: Heading & Metadata */}
+            <div className="lg:col-span-7">
+              <p className="text-[11px] font-bold tracking-[0.25em] text-[#B9887B] uppercase mb-4 flex items-center gap-2">
+                <span className="w-1.5 h-1.5 rotate-45 bg-[#B9887B]"></span>
+                VĂN BẢN QUY PHẠM & TIÊU CHUẨN DỊCH VỤ — CITYHOUSE MORE
+              </p>
+              <h1 className="font-serif text-3xl sm:text-4xl md:text-5xl text-white leading-[1.2] font-normal mb-5">
+                Điều khoản & Điều kiện<br />
+                <span className="text-[#B9887B] font-serif italic">sử dụng dịch vụ</span>
+              </h1>
+              <p className="text-sm sm:text-base md:text-lg text-[#F4EFEA]/80 max-w-2xl leading-relaxed font-normal mb-6">
+                Quy định nền tảng xác lập quyền, nghĩa vụ và nguyên tắc hợp tác giữa CityHouse More, Chủ sở hữu bất động sản ủy thác và Quý khách hàng lưu trú trong toàn bộ hệ thống.
+              </p>
+
+              <div className="flex flex-wrap items-center gap-4 text-xs text-white/65">
+                <div className="flex items-center gap-2">
+                  <Calendar size={14} className="text-[#B9887B]" />
+                  <span>Phiên bản cập nhật: Tháng 01/2026</span>
+                </div>
+                <span>•</span>
+                <div className="flex items-center gap-2">
+                  <Building size={14} className="text-[#B9887B]" />
+                  <span>Áp dụng toàn hệ thống CityHouse More</span>
+                </div>
+              </div>
+            </div>
+
+            {/* Right: Legal Standards Seal & Governance Pillars Card */}
+            <div className="lg:col-span-5">
+              <div className="bg-white/[0.04] backdrop-blur-md border border-white/15 rounded-2xl p-6 sm:p-7 shadow-xl">
+                <div className="flex items-center gap-4 pb-5 mb-5 border-b border-white/10">
+                  <div className="w-12 h-12 rounded-xl bg-[#B9887B]/15 border border-[#B9887B]/35 flex items-center justify-center text-[#B9887B] shrink-0">
+                    <Scale size={22} strokeWidth={1.6} />
+                  </div>
+                  <div>
+                    <span className="block text-[10px] font-bold uppercase tracking-[0.22em] text-[#B9887B] mb-1">
+                      LEGAL STANDARDS
+                    </span>
+                    <h2 className="font-serif text-lg sm:text-xl font-normal text-white leading-snug">
+                      Chuẩn mực Pháp lý & Quản trị
+                    </h2>
+                  </div>
+                </div>
+
+                <ul className="space-y-3.5 text-xs text-[#F4EFEA]/80 mb-6">
+                  <li className="flex items-start gap-3">
+                    <ShieldCheck size={16} className="text-[#B9887B] shrink-0 mt-0.5" />
+                    <span>
+                      <strong className="text-white font-semibold">Minh bạch hợp đồng:</strong> Phân định rõ quyền lợi, trách nhiệm giữa Chủ sở hữu và đơn vị vận hành.
+                    </span>
+                  </li>
+                  <li className="flex items-start gap-3">
+                    <FileText size={16} className="text-[#B9887B] shrink-0 mt-0.5" />
+                    <span>
+                      <strong className="text-white font-semibold">Đối soát tài chính chuẩn mực:</strong> Báo cáo dòng tiền, chi phí và lợi nhuận định kỳ hàng tháng.
+                    </span>
+                  </li>
+                  <li className="flex items-start gap-3">
+                    <Lock size={16} className="text-[#B9887B] shrink-0 mt-0.5" />
+                    <span>
+                      <strong className="text-white font-semibold">Bảo mật & Tuân thủ:</strong> Bảo vệ dữ liệu tài sản, sở hữu trí tuệ theo pháp luật Việt Nam.
+                    </span>
+                  </li>
+                </ul>
+
+                <div className="pt-4 border-t border-white/10 flex items-center justify-between gap-3 text-[11px]">
+                  <span className="inline-flex items-center gap-1.5 text-white/65">
+                    <span className="w-1.5 h-1.5 rounded-full bg-emerald-400" />
+                    10 Điều khoản · Hiệu lực 01/2026
+                  </span>
+                  <button
+                    type="button"
+                    onClick={handlePrint}
+                    className="inline-flex items-center gap-1.5 text-[#B9887B] hover:text-white font-semibold uppercase tracking-wider transition-colors cursor-pointer"
+                  >
+                    <Printer size={13} />
+                    <span>In văn bản</span>
+                  </button>
+                </div>
+              </div>
+            </div>
+          </div>
         </div>
       </section>
 
