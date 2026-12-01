@@ -849,7 +849,7 @@ export default function HomePage({ onOpenModal }) {
             ].map((stage) => (
               <div
                 key={stage.num}
-                className="bg-white border border-[#0F1A41]/10 p-6 sm:p-7 flex flex-col justify-between hover:shadow-md transition-all group"
+                className="bg-white border border-[#0F1A41]/10 rounded-2xl p-6 sm:p-7 flex flex-col justify-between hover:shadow-md transition-all group"
               >
                 <div>
                   <span className="font-sans text-[11px] font-bold tracking-[0.2em] text-[#8F5B4A] block mb-3">
@@ -925,7 +925,7 @@ export default function HomePage({ onOpenModal }) {
                     : 'Mọi phương án đều được kiểm chứng từ dữ liệu khai thác của hơn 40 tòa nhà đang chạy.',
                 },
               ].map((item, idx) => (
-                <div key={idx} className="bg-[#FAF8F5] border border-[#0F1A41]/10 p-5 flex flex-col gap-2">
+                <div key={idx} className="bg-[#FAF8F5] border border-[#0F1A41]/10 rounded-2xl p-5 flex flex-col gap-2">
                   <span className="font-sans text-[10px] font-bold text-[#8F5B4A] tracking-widest">
                     0{idx + 1}
                   </span>
@@ -996,7 +996,7 @@ export default function HomePage({ onOpenModal }) {
                     : 'Theo dõi hiệu quả, kiểm soát chất lượng và cải thiện dòng tiền.',
                 },
               ].map((p) => (
-                <div key={p.step} className="border border-[#0F1A41]/12 bg-[#F4EFEA]/50 p-5 flex flex-col gap-2">
+                <div key={p.step} className="border border-[#0F1A41]/12 bg-[#F4EFEA]/50 rounded-2xl p-5 flex flex-col gap-2">
                   <span className="font-serif text-2xl font-bold text-[#8F5B4A]">{p.step}</span>
                   <h3 className="font-serif text-sm font-bold text-[#0F1A41] leading-snug">{p.title}</h3>
                   <p className="font-sans text-xs text-[#0F1A41]/75 leading-relaxed">{p.desc}</p>
@@ -1060,7 +1060,7 @@ export default function HomePage({ onOpenModal }) {
                 </p>
               </div>
               <div className="pb-4" style={{ gridColumn: '2 / 3', gridRow: '1 / 2' }}>
-                <div className="relative h-40 w-full bg-gray-200 mt-auto overflow-hidden shadow-sm">
+                <div className="relative h-40 w-full bg-gray-200 mt-auto rounded-2xl overflow-hidden shadow-sm">
                   <img src={timelineMilestones[0]?.image} alt={timelineMilestones[0]?.year} className="w-full h-full object-cover" />
                 </div>
               </div>
@@ -1074,7 +1074,7 @@ export default function HomePage({ onOpenModal }) {
                 </p>
               </div>
               <div className="pb-4" style={{ gridColumn: '4 / 5', gridRow: '1 / 2' }}>
-                <div className="relative h-40 w-full bg-gray-200 mt-auto overflow-hidden shadow-sm">
+                <div className="relative h-40 w-full bg-gray-200 mt-auto rounded-2xl overflow-hidden shadow-sm">
                   <img src={timelineMilestones[1]?.image} alt={timelineMilestones[1]?.year} className="w-full h-full object-cover" />
                 </div>
               </div>
@@ -1088,7 +1088,7 @@ export default function HomePage({ onOpenModal }) {
                 </p>
               </div>
               <div className="pb-4" style={{ gridColumn: '6 / 7', gridRow: '1 / 2' }}>
-                <div className="relative h-40 w-full bg-gray-200 mt-auto overflow-hidden shadow-sm">
+                <div className="relative h-40 w-full bg-gray-200 mt-auto rounded-2xl overflow-hidden shadow-sm">
                   <img src={timelineMilestones[2]?.image} alt={timelineMilestones[2]?.year} className="w-full h-full object-cover" />
                 </div>
               </div>
@@ -1102,7 +1102,7 @@ export default function HomePage({ onOpenModal }) {
                 </p>
               </div>
               <div className="pt-4" style={{ gridColumn: '3 / 4', gridRow: '2 / 3' }}>
-                <div className="relative h-40 w-full bg-gray-200 mb-auto overflow-hidden shadow-sm">
+                <div className="relative h-40 w-full bg-gray-200 mb-auto rounded-2xl overflow-hidden shadow-sm">
                   <img src={timelineMilestones[3]?.image} alt={timelineMilestones[3]?.year} className="w-full h-full object-cover" />
                 </div>
               </div>
@@ -1116,7 +1116,7 @@ export default function HomePage({ onOpenModal }) {
                 </p>
               </div>
               <div className="pt-4" style={{ gridColumn: '5 / 6', gridRow: '2 / 3' }}>
-                <div className="relative h-40 w-full bg-gray-200 mb-auto overflow-hidden shadow-sm">
+                <div className="relative h-40 w-full bg-gray-200 mb-auto rounded-2xl overflow-hidden shadow-sm">
                   <img src={timelineMilestones[4]?.image} alt={timelineMilestones[4]?.year} className="w-full h-full object-cover" />
                 </div>
               </div>
@@ -1130,7 +1130,7 @@ export default function HomePage({ onOpenModal }) {
               {timelineMilestones.map((item, idx) => (
                 <div key={idx} className="relative">
                   <div className="absolute -left-[31px] top-1.5 w-3.5 h-3.5 rounded-full bg-[#B9887B] border-2 border-[#F5EFE7]"></div>
-                  <div className="relative aspect-[16/9] w-full overflow-hidden bg-gray-200 mb-3 shadow-sm">
+                  <div className="relative aspect-[16/9] w-full rounded-2xl overflow-hidden bg-gray-200 mb-3 shadow-sm">
                     <img src={item.image} alt={item.year} className="w-full h-full object-cover" />
                   </div>
                   <h3 className="font-serif text-2xl font-normal text-[#B9887B] mb-1">{item.year}</h3>
@@ -1193,7 +1193,7 @@ export default function HomePage({ onOpenModal }) {
             {assetSolutions.map((sol) => (
               <div 
                 key={sol.id} 
-                className="bg-white border border-[#0F1A41]/10 p-6 sm:p-8 flex flex-col justify-between hover:shadow-lg transition-all duration-300 group"
+                className="bg-white border border-[#0F1A41]/10 rounded-2xl p-6 sm:p-8 flex flex-col justify-between hover:shadow-lg transition-all duration-300 group"
               >
                 <div>
                   <div className="flex items-center justify-between mb-6 pb-4 border-b border-[#0F1A41]/10">
@@ -1296,23 +1296,23 @@ export default function HomePage({ onOpenModal }) {
                     href={`/dang-hoat-dong/${item.slug}`}
                     onClick={(e) => handleSpaLink(`/dang-hoat-dong/${item.slug}`, e)}
                     aria-current={isLead ? 'true' : undefined}
-                    className={`group block h-full cursor-pointer transition-all ${
+                    className={`group block h-full rounded-2xl overflow-hidden border border-[#0F1A41]/10 bg-[#F4EFEA] cursor-pointer transition-all ${
                       isLead ? 'ring-1 ring-[#966453]/40 shadow-sm' : ''
                     }`}
                   >
-                    <div className="relative aspect-[4/3] overflow-hidden mb-0 bg-[#0F1A41]/5 shadow-sm">
+                    <div className="relative aspect-[4/3] overflow-hidden mb-0 bg-[#0F1A41]/5">
                       <img
                         src={item.image}
                         alt={item.name}
                         className="w-full h-full object-cover transition-transform duration-700 group-hover:scale-105"
                       />
                       <div className="absolute top-2 left-2 right-2 flex justify-between items-start z-10">
-                        <span className="font-sans bg-[#966453] text-white text-[8px] font-bold uppercase tracking-wider px-2 py-1 shadow-sm">
+                        <span className="font-sans bg-[#966453] text-white text-[8px] font-bold uppercase tracking-wider px-2.5 py-1 rounded-full shadow-sm">
                           {item.tag}
                         </span>
                       </div>
                     </div>
-                    <div className="border border-[#0F1A41]/10 border-t-0 p-4 bg-[#F4EFEA]">
+                    <div className="border-t border-[#0F1A41]/10 p-4 bg-[#F4EFEA]">
                       <h4 className="font-serif text-base font-normal text-[#0F1A41] uppercase tracking-wide group-hover:text-[#8F5B4A] transition-colors mb-1.5 line-clamp-1">
                         {item.name}
                       </h4>
@@ -1393,10 +1393,10 @@ export default function HomePage({ onOpenModal }) {
             {awardsData.map((award, idx) => (
               <div 
                 key={idx}
-                className="bg-white border border-[#E9E1D2] p-6 hover:shadow-md transition-shadow relative overflow-hidden"
+                className="bg-white border border-[#E9E1D2] rounded-2xl p-6 hover:shadow-md transition-shadow relative overflow-hidden"
               >
                 <div className="flex items-center justify-between mb-4">
-                  <span className="font-sans text-[9px] font-bold tracking-[0.16em] uppercase px-2 py-1 bg-[#0F1A41] text-white">
+                  <span className="font-sans text-[9px] font-bold tracking-[0.16em] uppercase px-2.5 py-1 rounded-full bg-[#0F1A41] text-white">
                     {award.brand}
                   </span>
                   <span className="font-sans text-xs text-[#0F1A41]/50 font-medium">
@@ -1469,7 +1469,7 @@ export default function HomePage({ onOpenModal }) {
                 key={article.id}
                 href="/goc-nhin"
                 onClick={(e) => handleSpaLink('/goc-nhin', e)}
-                className="bg-white border border-[#E9E1D2] overflow-hidden hover:shadow-md transition-all cursor-pointer group flex flex-col justify-between"
+                className="bg-white border border-[#E9E1D2] rounded-2xl overflow-hidden hover:shadow-md transition-all cursor-pointer group flex flex-col justify-between"
               >
                 <div className="relative aspect-[16/9] overflow-hidden bg-gray-100">
                   <img
@@ -1477,7 +1477,7 @@ export default function HomePage({ onOpenModal }) {
                     alt={article.title}
                     className="w-full h-full object-cover transition-transform duration-500 group-hover:scale-105"
                   />
-                  <span className="font-sans absolute top-3 left-3 bg-[#0F1A41] text-white text-[9px] font-bold uppercase tracking-wider px-2 py-1">
+                  <span className="font-sans absolute top-3 left-3 bg-[#0F1A41] text-white text-[9px] font-bold uppercase tracking-wider px-2.5 py-1 rounded-full">
                     {article.tag}
                   </span>
                 </div>
