@@ -3,6 +3,7 @@ import { ArrowUp, Download, Calendar } from 'lucide-react';
 import LuxuryIcon, { LuxuryCheckBadge } from './common/LuxuryIcon.jsx';
 import { useNavigation } from '../context/NavigationContext.jsx';
 import { useLanguage } from '../context/LanguageContext.jsx';
+import { downloadCompanyProfile } from '../utils/profileDownload.js';
 
 export default function Footer({ onOpenModal }) {
   const { navigate } = useNavigation();
@@ -14,11 +15,14 @@ export default function Footer({ onOpenModal }) {
   };
 
   const handleLink = (path, e) => {
-    e.preventDefault();
-    navigate(path);
+    if (!e.metaKey && !e.ctrlKey && !e.shiftKey && !e.altKey) {
+      e.preventDefault();
+      navigate(path);
+    }
   };
 
   const handleDownloadProfile = () => {
+    downloadCompanyProfile(isEN);
     setDownloadSuccess(true);
     setTimeout(() => {
       setDownloadSuccess(false);
@@ -44,25 +48,24 @@ export default function Footer({ onOpenModal }) {
 
           <div className="flex flex-col sm:flex-row items-center justify-center gap-3 font-sans w-full md:w-auto">
             {/* Action 1: Đặt lịch tư vấn */}
-            <button
-              onClick={() => {
-                if (onOpenModal) onOpenModal();
-                else navigate('/contact');
-              }}
+            <a
+              href="/contact"
+              onClick={(e) => handleLink('/contact', e)}
               className="w-full sm:w-[260px] max-w-full flex items-center justify-center gap-2 px-6 py-3.5 min-h-[46px] text-xs font-bold uppercase tracking-[0.15em] rounded-full transition-all duration-300 shadow-xl cursor-pointer hover:shadow-2xl whitespace-nowrap"
               style={{
-                backgroundColor: '#B9887B',
+                backgroundColor: '#966453',
                 color: '#FFFFFF',
-                border: '1px solid #B9887B',
-                boxShadow: '0 4px 20px rgba(185, 136, 123, 0.45)',
+                border: '1px solid #966453',
+                boxShadow: '0 4px 20px rgba(150, 100, 83, 0.45)',
               }}
             >
               <Calendar size={15} className="text-white shrink-0" />
               <span>{t('footer.bookConsult', 'ĐẶT LỊCH TƯ VẤN NGAY')}</span>
-            </button>
+            </a>
 
             {/* Action 2: Tải hồ sơ năng lực PDF */}
             <button
+              type="button"
               onClick={handleDownloadProfile}
               className={`w-full sm:w-[260px] max-w-full flex items-center justify-center gap-2 px-6 py-3.5 min-h-[46px] text-xs font-bold uppercase tracking-[0.15em] transition-all duration-300 rounded-full cursor-pointer whitespace-nowrap border ${
                 downloadSuccess

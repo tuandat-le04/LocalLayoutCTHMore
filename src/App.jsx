@@ -1,4 +1,4 @@
-import React, { useState } from 'react';
+import React, { useState, useEffect } from 'react';
 import Header from './components/Header.jsx';
 import Footer from './components/Footer.jsx';
 import FloatingCTA from './components/FloatingCTA.jsx';
@@ -20,8 +20,10 @@ import SupportPage from './pages/SupportPage.jsx';
 import TermsPage from './pages/TermsPage.jsx';
 import PrivacyPage from './pages/PrivacyPage.jsx';
 import ComplaintsPage from './pages/ComplaintsPage.jsx';
+import NotFoundPage from './pages/NotFoundPage.jsx';
 import { NavigationProvider, useNavigation } from './context/NavigationContext.jsx';
 import { LanguageProvider, useLanguage } from './context/LanguageContext.jsx';
+import { getSeoForRoute } from './data/seoMetadata.js';
 
 class ErrorBoundary extends React.Component {
   constructor(props) {
@@ -68,6 +70,24 @@ function MainRouter() {
   const [menuOpen, setMenuOpen] = useState(false);
   const [isModalOpen, setIsModalOpen] = useState(false);
   const { currentPath } = useNavigation();
+  const { lang } = useLanguage();
+
+  useEffect(() => {
+    const seo = getSeoForRoute(currentPath, lang);
+    document.title = seo.title;
+    const setMeta = (selector, attr, key, value) => {
+      let el = document.querySelector(selector);
+      if (!el) {
+        el = document.createElement('meta');
+        el.setAttribute(attr, key);
+        document.head.appendChild(el);
+      }
+      el.setAttribute('content', value);
+    };
+    setMeta('meta[name="description"]', 'name', 'description', seo.description);
+    setMeta('meta[property="og:title"]', 'property', 'og:title', seo.title);
+    setMeta('meta[property="og:description"]', 'property', 'og:description', seo.description);
+  }, [currentPath, lang]);
 
   const openModal = () => setIsModalOpen(true);
   const closeModal = () => setIsModalOpen(false);
@@ -144,8 +164,10 @@ function MainRouter() {
         return <ComplaintsPage onOpenModal={openModal} />;
 
       case '/':
-      default:
         return <HomePage onOpenModal={openModal} />;
+
+      default:
+        return <NotFoundPage />;
     }
   };
 

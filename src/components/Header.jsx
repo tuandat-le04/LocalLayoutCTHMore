@@ -9,6 +9,9 @@ export default function Header({ menuOpen, setMenuOpen, onOpenModal }) {
   const [dropdownOpen, setDropdownOpen] = useState(false);
   const [mobileDropdownOpen, setMobileDropdownOpen] = useState(true);
   const dropdownTimerRef = useRef(null);
+  const menuButtonRef = useRef(null);
+  const mobileDrawerRef = useRef(null);
+  const wasMenuOpenRef = useRef(false);
 
   const consultationSubLinks = [
     { 
@@ -77,17 +80,68 @@ export default function Header({ menuOpen, setMenuOpen, onOpenModal }) {
     },
   ];
 
-  // Lock body scroll when mobile menu is open
+  // Lock body scroll & manage focus trap / Escape key when mobile menu is open
   useEffect(() => {
     if (menuOpen) {
+      wasMenuOpenRef.current = true;
       document.body.style.overflow = 'hidden';
+      document.documentElement.style.overflow = 'hidden';
+
+      const drawer = mobileDrawerRef.current;
+      const focusTimer = setTimeout(() => {
+        if (drawer) {
+          const firstFocusable = drawer.querySelector(
+            'a[href], button:not([disabled]), [tabindex]:not([tabindex="-1"])'
+          );
+          if (firstFocusable) firstFocusable.focus();
+        }
+      }, 20);
+
+      const handleKeyDown = (e) => {
+        if (e.key === 'Escape') {
+          e.preventDefault();
+          setMenuOpen(false);
+          return;
+        }
+        if (e.key === 'Tab' && drawer) {
+          const focusables = Array.from(
+            drawer.querySelectorAll(
+              'a[href], button:not([disabled]), input:not([disabled]), select:not([disabled]), textarea:not([disabled]), [tabindex]:not([tabindex="-1"])'
+            )
+          ).filter((el) => el.offsetParent !== null);
+          if (focusables.length === 0) return;
+          const first = focusables[0];
+          const last = focusables[focusables.length - 1];
+          if (e.shiftKey && document.activeElement === first) {
+            e.preventDefault();
+            last.focus();
+          } else if (!e.shiftKey && document.activeElement === last) {
+            e.preventDefault();
+            first.focus();
+          }
+        }
+      };
+
+      window.addEventListener('keydown', handleKeyDown);
+      return () => {
+        clearTimeout(focusTimer);
+        window.removeEventListener('keydown', handleKeyDown);
+        document.body.style.overflow = '';
+        document.documentElement.style.overflow = '';
+      };
     } else {
       document.body.style.overflow = '';
+      document.documentElement.style.overflow = '';
+      if (wasMenuOpenRef.current) {
+        wasMenuOpenRef.current = false;
+        menuButtonRef.current?.focus();
+      }
     }
     return () => {
       document.body.style.overflow = '';
+      document.documentElement.style.overflow = '';
     };
-  }, [menuOpen]);
+  }, [menuOpen, setMenuOpen]);
 
   // Auto-close menu when resized to desktop (lg: >= 1024px)
   useEffect(() => {
@@ -182,9 +236,16 @@ export default function Header({ menuOpen, setMenuOpen, onOpenModal }) {
                     onMouseEnter={handleMouseEnterDropdown}
                     onMouseLeave={handleMouseLeaveDropdown}
                   >
-                    <button
-                      type="button"
-                      onClick={() => handleNavClick(link.href)}
+                    <a
+                      href={link.href}
+                      onClick={(e) => {
+                        if (!e.metaKey && !e.ctrlKey && !e.shiftKey && !e.altKey) {
+                          e.preventDefault();
+                          handleNavClick(link.href);
+                        }
+                      }}
+                      aria-expanded={dropdownOpen}
+                      aria-haspopup="true"
                       className={`flex items-center gap-1.5 font-sans text-[11.5px] xl:text-[12px] uppercase tracking-[0.15em] font-semibold py-1 transition-colors duration-200 relative cursor-pointer ${
                         active || dropdownOpen
                           ? 'text-white border-b-2 border-white/80 pb-0.5'
@@ -197,7 +258,7 @@ export default function Header({ menuOpen, setMenuOpen, onOpenModal }) {
                       ) : (
                         <ChevronDown size={14} className="text-white/70 transition-transform duration-200" />
                       )}
-                    </button>
+                    </a>
 
                     {/* Dropdown Menu Card */}
                     {dropdownOpen && (
@@ -281,13 +342,12 @@ export default function Header({ menuOpen, setMenuOpen, onOpenModal }) {
               </button>
             </div>
 
-            {/* Pill Outline CTA Button: LIÊN HỆ NGAY (Shown on sm+ to prevent mobile header overflow) */}
-            <button
-              type="button"
-              onClick={() => {
-                if (onOpenModal) {
-                  onOpenModal();
-                } else {
+            {/* Pill Outline CTA Link: LIÊN HỆ NGAY (Shown on sm+ to prevent mobile header overflow) */}
+            <a
+              href="/contact"
+              onClick={(e) => {
+                if (!e.metaKey && !e.ctrlKey && !e.shiftKey && !e.altKey) {
+                  e.preventDefault();
                   handleNavClick('/contact');
                 }
               }}
@@ -295,12 +355,16 @@ export default function Header({ menuOpen, setMenuOpen, onOpenModal }) {
               aria-label={t('nav.contactCta', 'LIÊN HỆ NGAY')}
             >
               {t('nav.contactCta', 'LIÊN HỆ NGAY')}
-            </button>
+            </a>
 
             {/* Mobile Menu Hamburger Button */}
             <button
-              className="lg:hidden p-1.5 sm:p-2 text-white/90 hover:text-white transition-colors focus:outline-none cursor-pointer rounded-lg hover:bg-white/10"
+              ref={menuButtonRef}
+              type="button"
+              className="lg:hidden p-1.5 sm:p-2 text-white/90 hover:text-white transition-colors focus:outline-none focus-visible:ring-2 focus-visible:ring-white/80 cursor-pointer rounded-lg hover:bg-white/10"
               onClick={() => setMenuOpen(!menuOpen)}
+              aria-expanded={menuOpen}
+              aria-controls="mobile-nav-drawer"
               aria-label={menuOpen ? (isEN ? 'Close menu' : 'Đóng menu') : (isEN ? 'Open menu' : 'Mở menu')}
             >
               {menuOpen ? <X size={22} className="sm:w-6 sm:h-6" /> : <Menu size={22} className="sm:w-6 sm:h-6" />}
@@ -311,7 +375,14 @@ export default function Header({ menuOpen, setMenuOpen, onOpenModal }) {
 
       {/* Full Mobile & Tablet Drawer */}
       {menuOpen && (
-        <div className="mobile-nav-drawer text-white animate-fadeIn fixed top-[52px] sm:top-[64px] inset-x-0 bottom-0 z-40 bg-[#0B1536] px-5 sm:px-6 pt-5 pb-8 flex flex-col justify-between overflow-y-auto">
+        <div
+          id="mobile-nav-drawer"
+          ref={mobileDrawerRef}
+          role="dialog"
+          aria-modal="true"
+          aria-label={isEN ? 'Mobile navigation menu' : 'Menu điều hướng di động'}
+          className="mobile-nav-drawer text-white animate-fadeIn fixed top-[52px] sm:top-[64px] inset-x-0 bottom-0 z-40 bg-[#0B1536] px-5 sm:px-6 pt-5 pb-8 flex flex-col justify-between overflow-y-auto"
+        >
           {/* Drawer Menu Links */}
           <div className="flex flex-col gap-2 font-sans">
             <div className="flex items-center justify-between text-[10px] uppercase tracking-widest text-white/40 mb-2 font-bold">
@@ -412,15 +483,18 @@ export default function Header({ menuOpen, setMenuOpen, onOpenModal }) {
 
           {/* Drawer Footer Actions */}
           <div className="pt-6 border-t border-white/15 flex flex-col gap-3 mt-8 font-sans">
-            <button
-              onClick={() => {
-                setMenuOpen(false);
-                if (onOpenModal) onOpenModal();
+            <a
+              href="/contact"
+              onClick={(e) => {
+                if (!e.metaKey && !e.ctrlKey && !e.shiftKey && !e.altKey) {
+                  e.preventDefault();
+                  handleNavClick('/contact');
+                }
               }}
               className="w-full py-3.5 px-4 text-center font-bold text-xs uppercase tracking-wider text-white border border-white hover:bg-white/10 flex items-center justify-center gap-2 rounded-full cursor-pointer"
             >
               <span>{t('nav.contactCta', 'LIÊN HỆ NGAY')}</span>
-            </button>
+            </a>
 
             <a
               href="tel:0878253545"

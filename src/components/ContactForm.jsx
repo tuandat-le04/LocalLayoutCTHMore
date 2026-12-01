@@ -2,6 +2,7 @@ import React, { useState } from 'react';
 import LuxuryIcon, { LuxuryCheckBadge, LuxuryPrivilegeBadge, LuxurySuccessMedallion } from './common/LuxuryIcon.jsx';
 import FormPrivilegeBanner from './common/FormPrivilegeBanner.jsx';
 import { useLanguage } from '../context/LanguageContext.jsx';
+import { validateContactFields, submitContactLead } from '../utils/contactApi.js';
 
 export default function ContactForm({
   title,
@@ -14,7 +15,10 @@ export default function ContactForm({
   const effectiveSubmitLabel = submitLabel || t('form.submit', 'NHẬN ĐÁNH GIÁ SƠ BỘ TÀI SẢN');
 
   const [sent, setSent] = useState(false);
+  const [submitting, setSubmitting] = useState(false);
   const [showOptional, setShowOptional] = useState(false);
+  const [errors, setErrors] = useState({});
+  const [submitError, setSubmitError] = useState('');
   const [formData, setFormData] = useState({
     fullName: '',
     phone: '',
@@ -24,19 +28,43 @@ export default function ContactForm({
     note: ''
   });
 
-  const handleSubmit = (e) => {
+  const handleSubmit = async (e) => {
     e.preventDefault();
-    if (!formData.fullName.trim() || !formData.phone.trim()) {
-      alert(isEN ? "Please enter your Full Name and Phone Number!" : "Vui lòng điền đầy đủ Họ tên và Số điện thoại!");
+    setSubmitError('');
+    const validationErrors = validateContactFields(formData, isEN);
+    if (Object.keys(validationErrors).length > 0) {
+      setErrors(validationErrors);
       return;
     }
-    // Simulate instant secure form submission
+
+    setErrors({});
+    setSubmitting(true);
+    const result = await submitContactLead({
+      fullName: formData.fullName.trim(),
+      phone: formData.phone.trim(),
+      propertyType: formData.propertyType,
+      interest: formData.interest,
+      email: formData.email.trim() || undefined,
+      note: formData.note.trim() || undefined,
+    });
+    setSubmitting(false);
+
+    if (!result.ok) {
+      setSubmitError(
+        result.error ||
+          (isEN
+            ? 'Unable to send your request right now. Please try again or call our hotline.'
+            : 'Không thể gửi yêu cầu lúc này. Vui lòng thử lại hoặc gọi hotline 0878 253 545.')
+      );
+      return;
+    }
+
     setSent(true);
   };
 
   if (sent) {
     return (
-      <div className="p-8 text-center bg-white rounded-2xl border border-[#0F1A41]/10 shadow-lg font-sans">
+      <div role="status" aria-live="polite" className="p-8 text-center bg-white rounded-2xl border border-[#0F1A41]/10 shadow-lg font-sans">
         <LuxurySuccessMedallion />
         <h3 className="font-serif text-2xl font-bold text-[#101C42] mb-3 leading-snug">
           {t('form.successTitle', 'ĐÃ TIẾP NHẬN YÊU CẦU THÀNH CÔNG')}
@@ -79,40 +107,90 @@ export default function ContactForm({
   }
 
   return (
-    <form className="b2b-form flex flex-col gap-5 font-sans text-[#101C42]" onSubmit={handleSubmit}>
+    <form
+      method="POST"
+      action="/api/v1/contact"
+      noValidate
+      className="b2b-form flex flex-col gap-5 font-sans text-[#101C42]"
+      onSubmit={handleSubmit}
+    >
       {/* Modern Luxury Privilege Card: What the property owner receives */}
       <FormPrivilegeBanner variant="detailed" />
+
+      {submitError && (
+        <div role="alert" className="p-3.5 rounded-xl bg-red-50 border border-red-200 text-xs text-red-800 font-medium">
+          {submitError}
+        </div>
+      )}
 
       {/* Field 1: Họ và tên (Bắt buộc) */}
       <div className="flex flex-col gap-1.5">
         <label htmlFor="formFullName" className="text-[11px] font-sans font-bold uppercase tracking-[0.14em] text-[#101C42]">
-          {isEN ? 'Your Full Name' : 'Họ và tên của bạn'} <span className="text-[#B9887B]">*</span>
+          {isEN ? 'Your Full Name' : 'Họ và tên của bạn'} <span className="text-[#966453]">*</span>
         </label>
         <input
           id="formFullName"
+          name="fullName"
           type="text"
           required
+          autoComplete="name"
+          aria-invalid={Boolean(errors.fullName)}
+          aria-describedby={errors.fullName ? 'formFullName-error' : 'formFullName-hint'}
           placeholder={isEN ? "e.g. Johnathan Miller" : "Ví dụ: Nguyễn Văn An"}
-          className="w-full px-4 py-3 bg-[#FCFBF9] border border-[#101C42]/15 rounded-xl text-xs sm:text-sm text-[#101C42] placeholder:text-[#101C42]/35 focus:outline-none focus:bg-white focus:border-[#101C42] focus:ring-1 focus:ring-[#101C42] transition-all duration-200"
+          className={`w-full px-4 py-3 bg-[#FCFBF9] border rounded-xl text-xs sm:text-sm text-[#101C42] placeholder:text-[#101C42]/45 focus:outline-none focus:bg-white focus:ring-1 transition-all duration-200 ${
+            errors.fullName
+              ? 'border-red-500 focus:border-red-600 focus:ring-red-600'
+              : 'border-[#101C42]/15 focus:border-[#101C42] focus:ring-[#101C42]'
+          }`}
           value={formData.fullName}
-          onChange={(e) => setFormData({ ...formData, fullName: e.target.value })}
+          onChange={(e) => {
+            setFormData({ ...formData, fullName: e.target.value });
+            if (errors.fullName) setErrors({ ...errors, fullName: '' });
+          }}
         />
+        <span id="formFullName-hint" className="sr-only">
+          {isEN ? 'Enter your full name for advisory contact.' : 'Nhập họ và tên để chuyên gia liên hệ tư vấn.'}
+        </span>
+        {errors.fullName && (
+          <p id="formFullName-error" role="alert" className="text-[11px] text-red-700 font-medium">
+            {errors.fullName}
+          </p>
+        )}
       </div>
 
       {/* Field 2: Số điện thoại (Bắt buộc) */}
       <div className="flex flex-col gap-1.5">
         <label htmlFor="formPhone" className="text-[11px] font-sans font-bold uppercase tracking-[0.14em] text-[#101C42]">
-          {isEN ? 'Contact Phone Number' : 'Số điện thoại liên hệ'} <span className="text-[#B9887B]">*</span>
+          {isEN ? 'Contact Phone Number' : 'Số điện thoại liên hệ'} <span className="text-[#966453]">*</span>
         </label>
         <input
           id="formPhone"
+          name="phone"
           type="tel"
           required
+          autoComplete="tel"
+          aria-invalid={Boolean(errors.phone)}
+          aria-describedby={errors.phone ? 'formPhone-error' : 'formPhone-hint'}
           placeholder={isEN ? "e.g. +84 912 345 678" : "Ví dụ: 0912 345 678"}
-          className="w-full px-4 py-3 bg-[#FCFBF9] border border-[#101C42]/15 rounded-xl text-xs sm:text-sm text-[#101C42] placeholder:text-[#101C42]/35 focus:outline-none focus:bg-white focus:border-[#101C42] focus:ring-1 focus:ring-[#101C42] transition-all duration-200"
+          className={`w-full px-4 py-3 bg-[#FCFBF9] border rounded-xl text-xs sm:text-sm text-[#101C42] placeholder:text-[#101C42]/45 focus:outline-none focus:bg-white focus:ring-1 transition-all duration-200 ${
+            errors.phone
+              ? 'border-red-500 focus:border-red-600 focus:ring-red-600'
+              : 'border-[#101C42]/15 focus:border-[#101C42] focus:ring-[#101C42]'
+          }`}
           value={formData.phone}
-          onChange={(e) => setFormData({ ...formData, phone: e.target.value })}
+          onChange={(e) => {
+            setFormData({ ...formData, phone: e.target.value });
+            if (errors.phone) setErrors({ ...errors, phone: '' });
+          }}
         />
+        <span id="formPhone-hint" className="sr-only">
+          {isEN ? 'Enter a valid phone number.' : 'Nhập số điện thoại hợp lệ.'}
+        </span>
+        {errors.phone && (
+          <p id="formPhone-error" role="alert" className="text-[11px] text-red-700 font-medium">
+            {errors.phone}
+          </p>
+        )}
       </div>
 
       {/* Field 3: Loại tài sản (Dropdown) */}
@@ -123,6 +201,7 @@ export default function ContactForm({
         <div className="relative">
           <select
             id="formPropertyType"
+            name="propertyType"
             className="w-full px-4 py-3 bg-[#FCFBF9] border border-[#101C42]/15 rounded-xl text-xs sm:text-sm text-[#101C42] focus:outline-none focus:bg-white focus:border-[#101C42] focus:ring-1 focus:ring-[#101C42] cursor-pointer transition-all duration-200 appearance-none pr-10"
             value={formData.propertyType}
             onChange={(e) => setFormData({ ...formData, propertyType: e.target.value })}
@@ -196,12 +275,24 @@ export default function ContactForm({
               </label>
               <input
                 id="formEmail"
+                name="email"
                 type="email"
+                autoComplete="email"
+                aria-invalid={Boolean(errors.email)}
+                aria-describedby={errors.email ? 'formEmail-error' : undefined}
                 placeholder="name@gmail.com"
-                className="w-full px-3.5 py-2.5 bg-white border border-[#101C42]/15 rounded-xl text-xs text-[#101C42] placeholder:text-[#101C42]/35 focus:outline-none focus:border-[#101C42] focus:ring-1 focus:ring-[#101C42] transition-all"
+                className="w-full px-3.5 py-2.5 bg-white border border-[#101C42]/15 rounded-xl text-xs text-[#101C42] placeholder:text-[#101C42]/45 focus:outline-none focus:border-[#101C42] focus:ring-1 focus:ring-[#101C42] transition-all"
                 value={formData.email}
-                onChange={(e) => setFormData({ ...formData, email: e.target.value })}
+                onChange={(e) => {
+                  setFormData({ ...formData, email: e.target.value });
+                  if (errors.email) setErrors({ ...errors, email: '' });
+                }}
               />
+              {errors.email && (
+                <p id="formEmail-error" role="alert" className="text-[11px] text-red-700 font-medium">
+                  {errors.email}
+                </p>
+              )}
             </div>
 
             <div className="flex flex-col gap-1.5">
@@ -210,9 +301,10 @@ export default function ContactForm({
               </label>
               <textarea
                 id="formNote"
+                name="note"
                 rows={2}
                 placeholder={isEN ? "e.g. 35-room building in District 3, currently looking for full operations partner..." : "Ví dụ: Tòa nhà 30 phòng tại Quận 3, hiện đang trống 10 phòng..."}
-                className="w-full px-3.5 py-2.5 bg-white border border-[#101C42]/15 rounded-xl text-xs text-[#101C42] placeholder:text-[#101C42]/35 focus:outline-none focus:border-[#101C42] focus:ring-1 focus:ring-[#101C42] resize-none transition-all"
+                className="w-full px-3.5 py-2.5 bg-white border border-[#101C42]/15 rounded-xl text-xs text-[#101C42] placeholder:text-[#101C42]/45 focus:outline-none focus:border-[#101C42] focus:ring-1 focus:ring-[#101C42] resize-none transition-all"
                 value={formData.note}
                 onChange={(e) => setFormData({ ...formData, note: e.target.value })}
               />
@@ -236,9 +328,10 @@ export default function ContactForm({
       {/* High-visibility Action CTA Button: Deep Midnight Navy with Gold Jewel Accent */}
       <button
         type="submit"
-        className="w-full py-4 px-6 text-center text-xs sm:text-[13px] font-bold uppercase tracking-[0.14em] rounded-full transition-all duration-300 flex items-center justify-center gap-2 cursor-pointer bg-[#101C42] hover:bg-[#1A2C6B] text-white shadow-[0_8px_25px_rgba(16,28,66,0.22)] hover:shadow-[0_12px_30px_rgba(16,28,66,0.32)] hover:-translate-y-0.5 mt-2 font-sans group"
+        disabled={submitting}
+        className="w-full py-4 px-6 text-center text-xs sm:text-[13px] font-bold uppercase tracking-[0.14em] rounded-full transition-all duration-300 flex items-center justify-center gap-2 cursor-pointer bg-[#101C42] hover:bg-[#1A2C6B] disabled:opacity-60 disabled:cursor-not-allowed text-white shadow-[0_8px_25px_rgba(16,28,66,0.22)] hover:shadow-[0_12px_30px_rgba(16,28,66,0.32)] hover:-translate-y-0.5 mt-2 font-sans group"
       >
-        <span>{effectiveSubmitLabel}</span>
+        <span>{submitting ? (isEN ? 'SENDING...' : 'ĐANG GỬI...') : effectiveSubmitLabel}</span>
         <LuxuryIcon name="arrowUpRight" size={15} strokeWidth={1.5} className="text-[#C79A3B] group-hover:translate-x-0.5 group-hover:-translate-y-0.5 transition-transform" />
       </button>
     </form>

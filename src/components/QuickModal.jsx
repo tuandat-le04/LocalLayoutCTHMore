@@ -2,6 +2,7 @@ import React, { useState, useEffect } from 'react';
 import LuxuryIcon, { LuxuryPrivilegeBadge, LuxurySuccessMedallion } from './common/LuxuryIcon.jsx';
 import FormPrivilegeBanner from './common/FormPrivilegeBanner.jsx';
 import { useLanguage } from '../context/LanguageContext.jsx';
+import { validateContactFields, submitContactLead } from '../utils/contactApi.js';
 
 export default function QuickModal({ isOpen, onClose }) {
   const { t, isEN } = useLanguage();
@@ -15,6 +16,9 @@ export default function QuickModal({ isOpen, onClose }) {
   });
   const [showOptional, setShowOptional] = useState(false);
   const [sent, setSent] = useState(false);
+  const [submitting, setSubmitting] = useState(false);
+  const [errors, setErrors] = useState({});
+  const [submitError, setSubmitError] = useState('');
 
   // Close on Escape key press
   useEffect(() => {
@@ -29,12 +33,37 @@ export default function QuickModal({ isOpen, onClose }) {
 
   if (!isOpen) return null;
 
-  const handleSubmit = (e) => {
+  const handleSubmit = async (e) => {
     e.preventDefault();
-    if (!formData.fullName.trim() || !formData.phone.trim()) {
-      alert(isEN ? "Please enter your Full Name and Phone Number!" : "Vui lòng điền đầy đủ Họ tên và Số điện thoại!");
+    setSubmitError('');
+    const validationErrors = validateContactFields(formData, isEN);
+    if (Object.keys(validationErrors).length > 0) {
+      setErrors(validationErrors);
       return;
     }
+
+    setErrors({});
+    setSubmitting(true);
+    const result = await submitContactLead({
+      fullName: formData.fullName.trim(),
+      phone: formData.phone.trim(),
+      propertyType: formData.propertyType,
+      interest: formData.interest,
+      email: formData.email.trim() || undefined,
+      note: formData.note.trim() || undefined,
+    });
+    setSubmitting(false);
+
+    if (!result.ok) {
+      setSubmitError(
+        result.error ||
+          (isEN
+            ? 'Unable to send your request right now. Please try again or call 0878 253 545.'
+            : 'Không thể gửi yêu cầu lúc này. Vui lòng thử lại hoặc gọi 0878 253 545.')
+      );
+      return;
+    }
+
     setSent(true);
   };
 
@@ -101,7 +130,7 @@ export default function QuickModal({ isOpen, onClose }) {
         <div className="p-5 overflow-y-auto space-y-3.5 text-xs">
           {sent ? (
             /* Success State */
-            <div className="py-6 px-2 text-center space-y-3">
+            <div role="status" aria-live="polite" className="py-6 px-2 text-center space-y-3">
               <LuxurySuccessMedallion />
               <h4 className="font-serif text-lg font-bold text-[#101C42]">
                 {t('form.successTitle', 'GỬI YÊU CẦU THÀNH CÔNG!')}
@@ -125,46 +154,88 @@ export default function QuickModal({ isOpen, onClose }) {
             </div>
           ) : (
             /* Main Input Form */
-            <form onSubmit={handleSubmit} className="flex flex-col gap-3 font-sans">
+            <form method="POST" action="/api/v1/contact" noValidate onSubmit={handleSubmit} className="flex flex-col gap-3 font-sans">
               {/* Modern Luxury Benefit Badge */}
               <FormPrivilegeBanner variant="compact" />
 
+              {submitError && (
+                <div role="alert" className="p-2.5 rounded-xl bg-red-50 border border-red-200 text-[11px] text-red-800 font-medium">
+                  {submitError}
+                </div>
+              )}
+
               {/* Field 1: Họ và tên */}
               <div className="flex flex-col gap-1.5">
-                <label className="text-[11px] font-bold text-[#101C42] uppercase tracking-[0.14em]">
-                  {isEN ? 'Your Full Name' : 'Họ và tên của bạn'} <span className="text-[#B9887B]">*</span>
+                <label htmlFor="quickModalFullName" className="text-[11px] font-bold text-[#101C42] uppercase tracking-[0.14em]">
+                  {isEN ? 'Your Full Name' : 'Họ và tên của bạn'} <span className="text-[#966453]">*</span>
                 </label>
                 <input
+                  id="quickModalFullName"
+                  name="fullName"
                   type="text"
                   required
+                  autoComplete="name"
+                  aria-invalid={Boolean(errors.fullName)}
+                  aria-describedby={errors.fullName ? 'quickModalFullName-error' : undefined}
                   placeholder={isEN ? "e.g. Johnathan Miller" : "Ví dụ: Nguyễn Văn An"}
-                  className="w-full px-3.5 py-2.5 bg-[#FCFBF9] border border-[#101C42]/15 rounded-xl text-xs text-[#101C42] placeholder:text-[#101C42]/35 focus:outline-none focus:bg-white focus:border-[#101C42] focus:ring-1 focus:ring-[#101C42] transition-all"
+                  className={`w-full px-3.5 py-2.5 bg-[#FCFBF9] border rounded-xl text-xs text-[#101C42] placeholder:text-[#101C42]/45 focus:outline-none focus:bg-white focus:ring-1 transition-all ${
+                    errors.fullName
+                      ? 'border-red-500 focus:border-red-600 focus:ring-red-600'
+                      : 'border-[#101C42]/15 focus:border-[#101C42] focus:ring-[#101C42]'
+                  }`}
                   value={formData.fullName}
-                  onChange={(e) => setFormData({ ...formData, fullName: e.target.value })}
+                  onChange={(e) => {
+                    setFormData({ ...formData, fullName: e.target.value });
+                    if (errors.fullName) setErrors({ ...errors, fullName: '' });
+                  }}
                 />
+                {errors.fullName && (
+                  <p id="quickModalFullName-error" role="alert" className="text-[11px] text-red-700 font-medium">
+                    {errors.fullName}
+                  </p>
+                )}
               </div>
 
               {/* Field 2: Số điện thoại */}
               <div className="flex flex-col gap-1.5">
-                <label className="text-[11px] font-bold text-[#101C42] uppercase tracking-[0.14em]">
-                  {isEN ? 'Contact Phone Number' : 'Số điện thoại liên hệ'} <span className="text-[#B9887B]">*</span>
+                <label htmlFor="quickModalPhone" className="text-[11px] font-bold text-[#101C42] uppercase tracking-[0.14em]">
+                  {isEN ? 'Contact Phone Number' : 'Số điện thoại liên hệ'} <span className="text-[#966453]">*</span>
                 </label>
                 <input
+                  id="quickModalPhone"
+                  name="phone"
                   type="tel"
                   required
+                  autoComplete="tel"
+                  aria-invalid={Boolean(errors.phone)}
+                  aria-describedby={errors.phone ? 'quickModalPhone-error' : undefined}
                   placeholder={isEN ? "e.g. +84 912 345 678" : "Ví dụ: 0912 345 678"}
-                  className="w-full px-3.5 py-2.5 bg-[#FCFBF9] border border-[#101C42]/15 rounded-xl text-xs text-[#101C42] placeholder:text-[#101C42]/35 focus:outline-none focus:bg-white focus:border-[#101C42] focus:ring-1 focus:ring-[#101C42] transition-all"
+                  className={`w-full px-3.5 py-2.5 bg-[#FCFBF9] border rounded-xl text-xs text-[#101C42] placeholder:text-[#101C42]/45 focus:outline-none focus:bg-white focus:ring-1 transition-all ${
+                    errors.phone
+                      ? 'border-red-500 focus:border-red-600 focus:ring-red-600'
+                      : 'border-[#101C42]/15 focus:border-[#101C42] focus:ring-[#101C42]'
+                  }`}
                   value={formData.phone}
-                  onChange={(e) => setFormData({ ...formData, phone: e.target.value })}
+                  onChange={(e) => {
+                    setFormData({ ...formData, phone: e.target.value });
+                    if (errors.phone) setErrors({ ...errors, phone: '' });
+                  }}
                 />
+                {errors.phone && (
+                  <p id="quickModalPhone-error" role="alert" className="text-[11px] text-red-700 font-medium">
+                    {errors.phone}
+                  </p>
+                )}
               </div>
 
               {/* Field 3: Loại tài sản */}
               <div className="flex flex-col gap-1.5">
-                <label className="text-[11px] font-bold text-[#101C42] uppercase tracking-[0.14em]">
+                <label htmlFor="quickModalPropertyType" className="text-[11px] font-bold text-[#101C42] uppercase tracking-[0.14em]">
                   {isEN ? 'Property Type' : 'Loại tài sản của bạn'}
                 </label>
                 <select
+                  id="quickModalPropertyType"
+                  name="propertyType"
                   className="w-full px-3.5 py-2.5 bg-[#FCFBF9] border border-[#101C42]/15 rounded-xl text-xs text-[#101C42] focus:outline-none focus:bg-white focus:border-[#101C42] focus:ring-1 focus:ring-[#101C42] cursor-pointer transition-all"
                   value={formData.propertyType}
                   onChange={(e) => setFormData({ ...formData, propertyType: e.target.value })}
@@ -228,17 +299,38 @@ export default function QuickModal({ isOpen, onClose }) {
 
                 {showOptional && (
                   <div className="mt-2 flex flex-col gap-2 p-3 bg-[#F4EFEA]/50 border border-[#101C42]/10 rounded-xl animate-fadeIn">
+                    <label htmlFor="quickModalEmail" className="sr-only">
+                      {isEN ? 'Email for PDF report (Optional)' : 'Email nhận báo cáo (Tùy chọn)'}
+                    </label>
                     <input
+                      id="quickModalEmail"
+                      name="email"
                       type="email"
+                      autoComplete="email"
+                      aria-invalid={Boolean(errors.email)}
+                      aria-describedby={errors.email ? 'quickModalEmail-error' : undefined}
                       placeholder={isEN ? "Email for PDF report (Optional)" : "Email nhận báo cáo (Tùy chọn)"}
-                      className="w-full px-3 py-2 bg-white border border-[#101C42]/15 rounded-xl text-xs text-[#101C42] placeholder:text-[#101C42]/35 focus:outline-none focus:border-[#101C42] focus:ring-1 focus:ring-[#101C42] transition-all"
+                      className="w-full px-3 py-2 bg-white border border-[#101C42]/15 rounded-xl text-xs text-[#101C42] placeholder:text-[#101C42]/45 focus:outline-none focus:border-[#101C42] focus:ring-1 focus:ring-[#101C42] transition-all"
                       value={formData.email}
-                      onChange={(e) => setFormData({ ...formData, email: e.target.value })}
+                      onChange={(e) => {
+                        setFormData({ ...formData, email: e.target.value });
+                        if (errors.email) setErrors({ ...errors, email: '' });
+                      }}
                     />
+                    {errors.email && (
+                      <p id="quickModalEmail-error" role="alert" className="text-[11px] text-red-700 font-medium">
+                        {errors.email}
+                      </p>
+                    )}
+                    <label htmlFor="quickModalNote" className="sr-only">
+                      {isEN ? 'Property notes' : 'Ghi chú tài sản'}
+                    </label>
                     <textarea
+                      id="quickModalNote"
+                      name="note"
                       rows={2}
                       placeholder={isEN ? "Property notes, location, current units..." : "Ghi chú thêm về quy mô, vị trí tòa nhà..."}
-                      className="w-full px-3 py-2 bg-white border border-[#101C42]/15 rounded-xl text-xs text-[#101C42] placeholder:text-[#101C42]/35 focus:outline-none focus:border-[#101C42] focus:ring-1 focus:ring-[#101C42] resize-none transition-all"
+                      className="w-full px-3 py-2 bg-white border border-[#101C42]/15 rounded-xl text-xs text-[#101C42] placeholder:text-[#101C42]/45 focus:outline-none focus:border-[#101C42] focus:ring-1 focus:ring-[#101C42] resize-none transition-all"
                       value={formData.note}
                       onChange={(e) => setFormData({ ...formData, note: e.target.value })}
                     />
@@ -249,9 +341,10 @@ export default function QuickModal({ isOpen, onClose }) {
               {/* Submit CTA Button */}
               <button
                 type="submit"
-                className="w-full py-3.5 px-4 text-center text-xs font-bold uppercase tracking-[0.14em] rounded-full transition-all duration-300 cursor-pointer shadow-md hover:shadow-lg text-white mt-1 bg-[#101C42] hover:bg-[#1A2C6B] flex items-center justify-center gap-2 group"
+                disabled={submitting}
+                className="w-full py-3.5 px-4 text-center text-xs font-bold uppercase tracking-[0.14em] rounded-full transition-all duration-300 cursor-pointer shadow-md hover:shadow-lg text-white mt-1 bg-[#101C42] hover:bg-[#1A2C6B] disabled:opacity-60 disabled:cursor-not-allowed flex items-center justify-center gap-2 group"
               >
-                <span>{isEN ? 'CONFIRM REQUEST (FREE)' : 'XÁC NHẬN GỬI YÊU CẦU (MIỄN PHÍ)'}</span>
+                <span>{submitting ? (isEN ? 'SENDING...' : 'ĐANG GỬI...') : (isEN ? 'CONFIRM REQUEST (FREE)' : 'XÁC NHẬN GỬI YÊU CẦU (MIỄN PHÍ)')}</span>
                 <span className="text-[#C79A3B] group-hover:translate-x-0.5 transition-transform">→</span>
               </button>
 

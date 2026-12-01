@@ -1,6 +1,7 @@
-import React, { useState } from 'react';
+import React, { useState, useRef } from 'react';
 import LuxuryIcon, { LuxurySuccessMedallion } from '../components/common/LuxuryIcon.jsx';
 import FormPrivilegeBanner from '../components/common/FormPrivilegeBanner.jsx';
+import { validateContactFields, submitContactLead } from '../utils/contactApi.js';
 import { 
   ArrowRight, 
   ChevronRight, 
@@ -494,6 +495,7 @@ export default function HomePage({ onOpenModal }) {
 
   // State for Project Carousel
   const [currentProjectIndex, setCurrentProjectIndex] = useState(0);
+  const carouselTouchStartX = useRef(null);
 
   // State for Form Submission
   const [formData, setFormData] = useState({
@@ -505,13 +507,61 @@ export default function HomePage({ onOpenModal }) {
     message: ''
   });
   const [formSubmitted, setFormSubmitted] = useState(false);
+  const [formSubmitting, setFormSubmitting] = useState(false);
+  const [formErrors, setFormErrors] = useState({});
+  const [formSubmitError, setFormSubmitError] = useState('');
+
+  const handleSpaLink = (path, e) => {
+    if (!e.metaKey && !e.ctrlKey && !e.shiftKey && !e.altKey) {
+      e.preventDefault();
+      navigate(path);
+    }
+  };
+
+  const renderStatWithPlus = (rawValue) => {
+    const str = String(rawValue || '');
+    const hasPlus = str.endsWith('+');
+    const base = hasPlus ? str.slice(0, -1) : str;
+    return (
+      <>
+        {base}
+        {hasPlus && <sup className="font-sans text-lg md:text-xl">+</sup>}
+      </>
+    );
+  };
 
   const nextProject = () => {
-    setCurrentProjectIndex((prev) => (prev + 1) % TYPICAL_PROJECTS.length);
+    setCurrentProjectIndex((prev) => (prev + 1) % typicalProjects.length);
   };
 
   const prevProject = () => {
-    setCurrentProjectIndex((prev) => (prev - 1 + TYPICAL_PROJECTS.length) % TYPICAL_PROJECTS.length);
+    setCurrentProjectIndex((prev) => (prev - 1 + typicalProjects.length) % typicalProjects.length);
+  };
+
+  const handleCarouselKeyDown = (e) => {
+    if (e.key === 'ArrowRight') {
+      e.preventDefault();
+      nextProject();
+    } else if (e.key === 'ArrowLeft') {
+      e.preventDefault();
+      prevProject();
+    }
+  };
+
+  const handleCarouselTouchStart = (e) => {
+    carouselTouchStartX.current = e.touches?.[0]?.clientX ?? null;
+  };
+
+  const handleCarouselTouchEnd = (e) => {
+    if (carouselTouchStartX.current === null) return;
+    const endX = e.changedTouches?.[0]?.clientX;
+    if (typeof endX !== 'number') return;
+    const diff = carouselTouchStartX.current - endX;
+    if (Math.abs(diff) > 40) {
+      if (diff > 0) nextProject();
+      else prevProject();
+    }
+    carouselTouchStartX.current = null;
   };
 
   const handleCheckboxChange = (value) => {
@@ -524,8 +574,40 @@ export default function HomePage({ onOpenModal }) {
     });
   };
 
-  const handleSubmit = (e) => {
+  const handleSubmit = async (e) => {
     e.preventDefault();
+    setFormSubmitError('');
+    const validationErrors = validateContactFields(formData, isEN, {
+      requireEmail: true,
+      requireMessage: true,
+    });
+    if (Object.keys(validationErrors).length > 0) {
+      setFormErrors(validationErrors);
+      return;
+    }
+
+    setFormErrors({});
+    setFormSubmitting(true);
+    const result = await submitContactLead({
+      fullName: formData.fullName.trim(),
+      phone: formData.phone.trim(),
+      email: formData.email.trim(),
+      propertyType: formData.propertyType || 'other',
+      interest: formData.interests[0] || 'evaluate',
+      note: formData.message.trim(),
+    });
+    setFormSubmitting(false);
+
+    if (!result.ok) {
+      setFormSubmitError(
+        result.error ||
+          (isEN
+            ? 'Unable to send your request right now. Please try again or call 0878 253 545.'
+            : 'Không thể gửi yêu cầu lúc này. Vui lòng thử lại hoặc gọi 0878 253 545.')
+      );
+      return;
+    }
+
     setFormSubmitted(true);
   };
 
@@ -566,62 +648,77 @@ export default function HomePage({ onOpenModal }) {
           </div>
         </div>
 
-        {/* Mobile/Tablet Fallback Background */}
+        {/* Mobile/Tablet Fallback Background with Contrast Scrim */}
         <div className="absolute inset-0 bg-[#F4EFEA] z-0 xl:hidden">
-          <div className="absolute inset-0 opacity-15 pointer-events-none">
+          <div className="absolute inset-0 opacity-12 pointer-events-none">
             <img
               src="https://cityhousemore.com/uploads/gallery/gallery-1782189975616-358643.webp"
               alt="CityHouse Architectural"
               className="w-full h-full object-cover object-center"
             />
           </div>
+          <div
+            className="absolute inset-0 pointer-events-none"
+            style={{
+              background:
+                'linear-gradient(180deg, rgba(244,239,234,0.92) 0%, rgba(244,239,234,0.85) 50%, rgba(244,239,234,0.96) 100%)',
+            }}
+            aria-hidden="true"
+          />
         </div>
 
         {/* Hero Central Content */}
         <div className="relative z-20 w-full h-full max-w-[1300px] mx-auto px-4 sm:px-6 md:px-8 flex flex-col justify-center pb-12 sm:pb-20 lg:pb-36 pt-16 sm:pt-24 md:pt-44">
           <div className="max-w-[500px] text-[#101C42]">
             {/* Tagline */}
-            <p className="font-sans text-[11px] font-bold tracking-[0.25em] text-[#B9887B] uppercase mb-4">
+            <p className="font-sans text-[11px] font-bold tracking-[0.25em] text-[#8F5B4A] uppercase mb-4">
               {t('home.heroTag', 'CITYHOUSE')}
             </p>
 
             {/* Headline (Playfair Display) */}
             <h1 className="font-serif text-3xl sm:text-4xl md:text-5xl lg:text-[54px] font-normal leading-[1.15] mb-5 md:mb-6 text-[#101C42] tracking-tight">
               {t('home.heroTitle1', 'QUẢN LÝ GIA SẢN')}<br />
-              <span className="text-[#B9887B] font-serif italic">{t('home.heroTitle2', 'VỮNG BỀN GIA TỘC')}</span>
+              <span className="text-[#8F5B4A] font-serif italic">{t('home.heroTitle2', 'VỮNG BỀN GIA TỘC')}</span>
             </h1>
 
             {/* Description (Inter) */}
-            <p className="font-sans text-[14px] md:text-[15px] font-normal leading-[1.8] text-[#101C42]/85 mb-8 md:mb-10 text-justify">
+            <p className="font-sans text-[14px] md:text-[15px] font-normal leading-[1.8] text-[#101C42]/90 mb-8 md:mb-10 text-justify">
               {t('home.heroDesc', 'CityHouse đồng hành cùng Chủ đầu tư từ định hướng đầu tư, phát triển sản phẩm đến khai thác và vận hành, giúp bất động sản tạo dòng tiền hiệu quả hôm nay và bồi đắp giá trị bền vững qua nhiều thế hệ.')}
             </p>
 
-            {/* Action Buttons */}
+            {/* Action Links */}
             <div className="flex flex-col sm:flex-row gap-3.5 sm:gap-6 items-stretch sm:items-center">
-              <button
-                onClick={() => {
-                  if (onOpenModal) onOpenModal();
-                  else {
-                    const el = document.getElementById('contact');
-                    if (el) el.scrollIntoView({ behavior: 'smooth' });
+              <a
+                href="#contact"
+                onClick={(e) => {
+                  e.preventDefault();
+                  const el = document.getElementById('contact');
+                  if (el) {
+                    el.scrollIntoView({ behavior: 'smooth', block: 'start' });
+                  } else {
+                    navigate('/contact');
                   }
                 }}
-                className="font-sans inline-flex items-center justify-center px-6 sm:px-8 py-3.5 sm:py-3.5 text-[11px] font-bold uppercase tracking-[0.15em] bg-[#B9887B] text-white rounded-full transition-all duration-300 hover:bg-[#8A5A3D] shadow-md active:scale-[0.98] cursor-pointer"
+                className="font-sans inline-flex items-center justify-center px-6 sm:px-8 py-3.5 sm:py-3.5 text-[11px] font-bold uppercase tracking-[0.15em] bg-[#966453] text-white rounded-full transition-all duration-300 hover:bg-[#7A4E3F] shadow-md active:scale-[0.98] cursor-pointer"
               >
                 {t('home.heroCta1', 'ĐẶT LỊCH TƯ VẤN')}
-              </button>
+              </a>
 
-              <button
-                onClick={() => {
-                  const el = document.getElementById('giai-phap');
-                  if (el) el.scrollIntoView({ behavior: 'smooth' });
-                  else navigate('/giai-phap');
+              <a
+                href="/giai-phap"
+                onClick={(e) => {
+                  if (!e.metaKey && !e.ctrlKey && !e.shiftKey && !e.altKey) {
+                    e.preventDefault();
+                    const el = document.getElementById('giai-phap');
+                    if (el) el.scrollIntoView({ behavior: 'smooth', block: 'start' });
+                    else navigate('/giai-phap');
+                  }
                 }}
-                className="font-sans inline-flex items-center justify-center sm:justify-start py-3 sm:py-0 text-[11px] font-bold uppercase tracking-[0.15em] text-[#101C42] transition-colors duration-300 hover:text-[#B9887B] active:text-[#8A5A3D] cursor-pointer"
+                className="font-sans inline-flex items-center justify-center sm:justify-start py-3 sm:py-0 text-[11px] font-bold uppercase tracking-[0.15em] text-[#101C42] transition-colors duration-300 hover:text-[#8F5B4A] active:text-[#7A4E3F] cursor-pointer"
               >
                 {t('home.heroCta2', 'GIẢI PHÁP TÀI SẢN CITYHOUSE')}
                 <span className="ml-2 font-light text-lg leading-none">→</span>
-              </button>
+              </a>
             </div>
 
             {/* Sub-badge */}
@@ -646,7 +743,7 @@ export default function HomePage({ onOpenModal }) {
                 <Building className="w-8 h-8 md:w-10 md:h-10 text-[#B9887B] shrink-0" strokeWidth={1.5} />
                 <div>
                   <div className="font-serif text-2xl md:text-3xl lg:text-[40px] font-normal text-white tracking-wide leading-none mb-1 md:mb-2">
-                    {t('home.heroStat1Val', '40+')}<sup className="font-sans text-lg md:text-xl">+</sup>
+                    {renderStatWithPlus(t('home.heroStat1Val', '40+'))}
                   </div>
                   <div className="font-sans text-[10px] md:text-[11px] font-semibold uppercase tracking-[0.15em] text-white/90 mb-0.5 md:mb-1">
                     {t('home.heroStat1Label', 'BẤT ĐỘNG SẢN')}
@@ -662,7 +759,7 @@ export default function HomePage({ onOpenModal }) {
                 <Briefcase className="w-8 h-8 md:w-10 md:h-10 text-[#B9887B] shrink-0" strokeWidth={1.5} />
                 <div>
                   <div className="font-serif text-2xl md:text-3xl lg:text-[40px] font-normal text-white tracking-wide leading-none mb-1 md:mb-2">
-                    {t('home.heroStat2Val', '200.000+')}<sup className="font-sans text-lg md:text-xl">+</sup>
+                    {renderStatWithPlus(t('home.heroStat2Val', '200.000+'))}
                   </div>
                   <div className="font-sans text-[10px] md:text-[11px] font-semibold uppercase tracking-[0.15em] text-white/90 mb-0.5 md:mb-1">
                     {t('home.heroStat2Label', 'LƯỢT KHÁCH NĂM 2025')}
@@ -831,13 +928,14 @@ export default function HomePage({ onOpenModal }) {
 
           {/* Timeline Bottom CTA */}
           <div className="mt-12 text-center">
-            <button
-              onClick={() => navigate('/dang-hoat-dong')}
-              className="font-sans inline-flex items-center gap-3 bg-[#B9887B] px-8 py-3 text-sm font-semibold uppercase tracking-widest text-white rounded-full transition-colors hover:bg-[#8A4A2B] active:scale-[0.98] cursor-pointer shadow-md"
+            <a
+              href="/dang-hoat-dong"
+              onClick={(e) => handleSpaLink('/dang-hoat-dong', e)}
+              className="font-sans inline-flex items-center gap-3 bg-[#966453] px-8 py-3 text-sm font-semibold uppercase tracking-widest text-white rounded-full transition-colors hover:bg-[#7A4E3F] active:scale-[0.98] cursor-pointer shadow-md"
             >
               {t('home.viewProject', 'Xem dự án')}
               <ArrowRight size={18} />
-            </button>
+            </a>
             <p className="font-sans mt-4 text-[13px] font-medium text-[#131E3D]">
               {isEN ? 'Properties defining CityHouse legacy' : 'Những công trình tạo nên dấu ấn CityHouse'}
             </p>
@@ -865,13 +963,14 @@ export default function HomePage({ onOpenModal }) {
                 {t('home.solutionsDesc', 'Mô hình tư vấn và vận hành trọn vòng đời, tối đa hóa dòng tiền và giá trị thặng dư của bất động sản.')}
               </p>
             </div>
-            <button
-              onClick={() => navigate('/dang-hoat-dong')}
-              className="font-sans inline-flex items-center gap-2 text-[11px] font-bold uppercase tracking-[0.15em] text-[#0F1A41] hover:text-[#B9887B] transition-colors whitespace-nowrap cursor-pointer"
+            <a
+              href="/dang-hoat-dong"
+              onClick={(e) => handleSpaLink('/dang-hoat-dong', e)}
+              className="font-sans inline-flex items-center gap-2 text-[11px] font-bold uppercase tracking-[0.15em] text-[#0F1A41] hover:text-[#8F5B4A] transition-colors whitespace-nowrap cursor-pointer"
             >
               {t('home.viewAll', 'XEM TẤT CẢ DỰ ÁN')}
               <ArrowRight size={14} />
-            </button>
+            </a>
           </div>
 
           {/* 3 Core Asset Solutions */}
@@ -903,20 +1002,36 @@ export default function HomePage({ onOpenModal }) {
                   </ul>
                 </div>
 
-                <button
-                  onClick={() => navigate(sol.path)}
-                  className="font-sans inline-flex items-center gap-2 text-[11px] font-bold uppercase tracking-[0.14em] text-[#0F1A41] group-hover:text-[#B9887B] transition-colors cursor-pointer mt-auto"
+                <a
+                  href={sol.path}
+                  onClick={(e) => handleSpaLink(sol.path, e)}
+                  className="font-sans inline-flex items-center gap-2 text-[11px] font-bold uppercase tracking-[0.14em] text-[#0F1A41] group-hover:text-[#8F5B4A] transition-colors cursor-pointer mt-auto"
                 >
                   {t('home.exploreSolution', 'KHÁM PHÁ GIẢI PHÁP')}
                   <ArrowRight size={13} className="transition-transform group-hover:translate-x-1" />
-                </button>
+                </a>
               </div>
             ))}
           </div>
 
           {/* ── Sub-component: DỰ ÁN TIÊU BIỂU ── */}
-          <div className="pt-12 border-t border-[#0F1A41]/10">
-            
+          <div
+            className="pt-12 border-t border-[#0F1A41]/10 focus:outline-none focus-visible:ring-2 focus-visible:ring-[#0F1A41]/40 rounded-lg"
+            role="region"
+            aria-roledescription="carousel"
+            aria-label={t('home.typicalProjectsTitle', 'DỰ ÁN TIÊU BIỂU')}
+            tabIndex={0}
+            onKeyDown={handleCarouselKeyDown}
+            onTouchStart={handleCarouselTouchStart}
+            onTouchEnd={handleCarouselTouchEnd}
+          >
+            {/* Screen reader live announcement for active slide */}
+            <div className="sr-only" aria-live="polite" aria-atomic="true">
+              {isEN
+                ? `Slide ${currentProjectIndex + 1} of ${typicalProjects.length}: ${typicalProjects[currentProjectIndex]?.name || ''}`
+                : `Dự án ${currentProjectIndex + 1} trên ${typicalProjects.length}: ${typicalProjects[currentProjectIndex]?.name || ''}`}
+            </div>
+
             {/* Header with Slider Controls */}
             <div className="flex flex-col sm:flex-row sm:items-end justify-between mb-8 gap-4">
               <div>
@@ -928,25 +1043,27 @@ export default function HomePage({ onOpenModal }) {
                 </p>
               </div>
 
-              {/* Slider Arrows & Counter */}
-              <div className="flex items-center gap-6">
+              {/* Slider Arrows, Active Dots & Counter */}
+              <div className="flex items-center gap-4 sm:gap-6">
                 <button
+                  type="button"
                   onClick={prevProject}
-                  className="text-[#0F1A41] hover:text-[#B9887B] hover:-translate-x-1 transition-all duration-300 p-2 cursor-pointer"
-                  aria-label="Previous project"
+                  className="text-[#0F1A41] hover:text-[#8F5B4A] hover:-translate-x-1 transition-all duration-300 p-2 cursor-pointer"
+                  aria-label={isEN ? 'Previous project' : 'Dự án trước'}
                 >
                   <ChevronLeft size={28} />
                 </button>
-                <div className="font-serif text-2xl md:text-3xl text-[#0F1A41] font-normal flex items-baseline gap-2">
+                <div className="font-serif text-2xl md:text-3xl text-[#0F1A41] font-normal flex items-baseline gap-2" aria-hidden="true">
                   {String(currentProjectIndex + 1).padStart(2, '0')}
                   <span className="font-sans text-[#0F1A41]/30 text-lg md:text-xl font-light">
                     / {String(typicalProjects.length).padStart(2, '0')}
                   </span>
                 </div>
                 <button
+                  type="button"
                   onClick={nextProject}
-                  className="text-[#0F1A41] hover:text-[#B9887B] hover:translate-x-1 transition-all duration-300 p-2 cursor-pointer"
-                  aria-label="Next project"
+                  className="text-[#0F1A41] hover:text-[#8F5B4A] hover:translate-x-1 transition-all duration-300 p-2 cursor-pointer"
+                  aria-label={isEN ? 'Next project' : 'Dự án tiếp theo'}
                 >
                   <ChevronRight size={28} />
                 </button>
@@ -957,11 +1074,16 @@ export default function HomePage({ onOpenModal }) {
             <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6">
               {[0, 1, 2].map((offset) => {
                 const item = typicalProjects[(currentProjectIndex + offset) % typicalProjects.length];
+                const isLead = offset === 0;
                 return (
-                  <div 
+                  <a
                     key={item.id}
-                    onClick={() => navigate(`/dang-hoat-dong/${item.slug}`)}
-                    className="group block h-full cursor-pointer"
+                    href={`/dang-hoat-dong/${item.slug}`}
+                    onClick={(e) => handleSpaLink(`/dang-hoat-dong/${item.slug}`, e)}
+                    aria-current={isLead ? 'true' : undefined}
+                    className={`group block h-full cursor-pointer transition-all ${
+                      isLead ? 'ring-1 ring-[#966453]/40 shadow-sm' : ''
+                    }`}
                   >
                     <div className="relative aspect-[4/3] overflow-hidden mb-0 bg-[#0F1A41]/5 shadow-sm">
                       <img
@@ -970,29 +1092,49 @@ export default function HomePage({ onOpenModal }) {
                         className="w-full h-full object-cover transition-transform duration-700 group-hover:scale-105"
                       />
                       <div className="absolute top-2 left-2 right-2 flex justify-between items-start z-10">
-                        <span className="font-sans bg-[#B9887B] text-white text-[8px] font-bold uppercase tracking-wider px-2 py-1 shadow-sm">
+                        <span className="font-sans bg-[#966453] text-white text-[8px] font-bold uppercase tracking-wider px-2 py-1 shadow-sm">
                           {item.tag}
                         </span>
                       </div>
                     </div>
                     <div className="border border-[#0F1A41]/10 border-t-0 p-4 bg-[#F4EFEA]">
-                      <h4 className="font-serif text-base font-normal text-[#0F1A41] uppercase tracking-wide group-hover:text-[#B9887B] transition-colors mb-1.5 line-clamp-1">
+                      <h4 className="font-serif text-base font-normal text-[#0F1A41] uppercase tracking-wide group-hover:text-[#8F5B4A] transition-colors mb-1.5 line-clamp-1">
                         {item.name}
                       </h4>
                       <div className="flex items-center justify-between gap-1 text-[#0F1A41]/70 text-[11px] border-b border-[#0F1A41]/10 pb-2 mb-2 font-sans">
                         <span className="font-medium truncate">{item.service}</span>
                         {item.companionYear && (
-                          <span className="text-[9.5px] font-bold text-[#B9887B] uppercase tracking-wider shrink-0 bg-[#B9887B]/10 px-1.5 py-0.5 rounded">
+                          <span className="text-[9.5px] font-bold text-[#8F5B4A] uppercase tracking-wider shrink-0 bg-[#B9887B]/15 px-1.5 py-0.5 rounded">
                             {t('home.accompaniedFrom', 'ĐỒNG HÀNH TỪ')} {item.companionYear}
                           </span>
                         )}
                       </div>
-                      <div className="font-sans flex justify-between items-center text-[10px] font-bold uppercase tracking-wider text-[#B9887B]">
+                      <div className="font-sans flex justify-between items-center text-[10px] font-bold uppercase tracking-wider text-[#8F5B4A]">
                         <span>{t('home.viewProject', 'Xem dự án')}</span>
                         <ArrowRight size={12} className="transition-transform group-hover:translate-x-1" />
                       </div>
                     </div>
-                  </div>
+                  </a>
+                );
+              })}
+            </div>
+
+            {/* Active Pagination Dots */}
+            <div className="mt-6 flex items-center justify-center gap-2" role="tablist" aria-label={isEN ? 'Project slides' : 'Chọn dự án'}>
+              {typicalProjects.map((proj, idx) => {
+                const active = idx === currentProjectIndex;
+                return (
+                  <button
+                    key={proj.id}
+                    type="button"
+                    role="tab"
+                    aria-selected={active}
+                    aria-label={`${isEN ? 'Show project' : 'Xem dự án'} ${idx + 1}: ${proj.name}`}
+                    onClick={() => setCurrentProjectIndex(idx)}
+                    className={`h-2 rounded-full transition-all duration-300 cursor-pointer ${
+                      active ? 'w-7 bg-[#966453]' : 'w-2 bg-[#0F1A41]/25 hover:bg-[#0F1A41]/45'
+                    }`}
+                  />
                 );
               })}
             </div>
@@ -1083,22 +1225,24 @@ export default function HomePage({ onOpenModal }) {
               </p>
             </div>
             <div>
-              <button
-                onClick={() => navigate('/goc-nhin')}
-                className="font-sans inline-flex items-center gap-2 text-[11px] font-bold uppercase tracking-[0.15em] text-[#0F1A41] hover:text-[#B9887B] transition-colors cursor-pointer group whitespace-nowrap"
+              <a
+                href="/goc-nhin"
+                onClick={(e) => handleSpaLink('/goc-nhin', e)}
+                className="font-sans inline-flex items-center gap-2 text-[11px] font-bold uppercase tracking-[0.15em] text-[#0F1A41] hover:text-[#8F5B4A] transition-colors cursor-pointer group whitespace-nowrap"
               >
                 {t('home.viewAll', 'XEM TẤT CẢ')}
                 <ArrowRight size={13} className="transition-transform group-hover:translate-x-1" />
-              </button>
+              </a>
             </div>
           </div>
 
           {/* Insights Cards Grid */}
           <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
             {insightsData.map((article) => (
-              <div 
+              <a
                 key={article.id}
-                onClick={() => navigate('/goc-nhin')}
+                href="/goc-nhin"
+                onClick={(e) => handleSpaLink('/goc-nhin', e)}
                 className="bg-white border border-[#E9E1D2] overflow-hidden hover:shadow-md transition-all cursor-pointer group flex flex-col justify-between"
               >
                 <div className="relative aspect-[16/9] overflow-hidden bg-gray-100">
@@ -1119,7 +1263,7 @@ export default function HomePage({ onOpenModal }) {
                       <span>•</span>
                       <span>{article.readTime}</span>
                     </div>
-                    <h3 className="font-serif text-base font-bold text-[#0F1A41] group-hover:text-[#B9887B] transition-colors mb-3 leading-snug">
+                    <h3 className="font-serif text-base font-bold text-[#0F1A41] group-hover:text-[#8F5B4A] transition-colors mb-3 leading-snug">
                       {article.title}
                     </h3>
                     <p className="font-sans text-xs text-[#0F1A41]/70 leading-relaxed font-light mb-6 line-clamp-2">
@@ -1127,12 +1271,12 @@ export default function HomePage({ onOpenModal }) {
                     </p>
                   </div>
 
-                  <div className="font-sans flex items-center gap-1.5 text-[11px] font-bold text-[#B9887B] uppercase tracking-wider pt-3 border-t border-[#0F1A41]/10">
+                  <div className="font-sans flex items-center gap-1.5 text-[11px] font-bold text-[#8F5B4A] uppercase tracking-wider pt-3 border-t border-[#0F1A41]/10">
                     <span>{t('home.readMore', 'Đọc tiếp')}</span>
                     <ArrowRight size={12} className="transition-transform group-hover:translate-x-1" />
                   </div>
                 </div>
-              </div>
+              </a>
             ))}
           </div>
 
@@ -1206,7 +1350,7 @@ export default function HomePage({ onOpenModal }) {
                 </p>
 
                 {formSubmitted ? (
-                  <div className="bg-white border border-[#B9887B]/40 p-8 text-center rounded-2xl shadow-sm animate-fade-in">
+                  <div role="status" aria-live="polite" className="bg-white border border-[#B9887B]/40 p-8 text-center rounded-2xl shadow-sm animate-fade-in">
                     <LuxurySuccessMedallion />
                     <h4 className="font-serif text-xl font-normal text-[#0F1A41] mb-2">
                       {t('home.successSentTitle', 'Gửi yêu cầu thành công!')}
@@ -1215,7 +1359,18 @@ export default function HomePage({ onOpenModal }) {
                       {t('home.successSentDesc', 'Chuyên gia tư vấn của CityHouse sẽ liên hệ trực tiếp với Anh/Chị trong vòng 24 giờ làm việc.')}
                     </p>
                     <button
-                      onClick={() => setFormSubmitted(false)}
+                      type="button"
+                      onClick={() => {
+                        setFormSubmitted(false);
+                        setFormData({
+                          fullName: '',
+                          phone: '',
+                          email: '',
+                          propertyType: '',
+                          interests: [],
+                          message: ''
+                        });
+                      }}
                       className="font-sans px-7 py-3 bg-[#0F1A41] hover:bg-[#1A2C6B] text-white text-xs font-bold uppercase tracking-wider rounded-full transition-all cursor-pointer shadow-md"
                     >
                       {t('home.sendAnother', 'Gửi yêu cầu khác')}
@@ -1225,59 +1380,117 @@ export default function HomePage({ onOpenModal }) {
                   <div>
                     {/* Modern Luxury Benefit Badge */}
                     <FormPrivilegeBanner variant="compact" className="mb-4" />
-                    <form onSubmit={handleSubmit} className="space-y-4">
+                    {formSubmitError && (
+                      <div role="alert" className="mb-4 p-3.5 rounded-xl bg-red-50 border border-red-200 text-xs text-red-800 font-medium">
+                        {formSubmitError}
+                      </div>
+                    )}
+                    <form method="POST" action="/api/v1/contact" noValidate onSubmit={handleSubmit} className="space-y-4">
                     
                     {/* Full Name */}
                     <div className="space-y-1.5">
-                      <label className="font-sans text-[10px] font-bold uppercase tracking-widest text-[#0F1A41]/70">
+                      <label htmlFor="homeFullName" className="font-sans text-[10px] font-bold uppercase tracking-widest text-[#0F1A41]/80">
                         {t('home.honorific', 'Quý danh *')}
                       </label>
                       <input
+                        id="homeFullName"
+                        name="fullName"
                         type="text"
                         required
+                        autoComplete="name"
+                        aria-invalid={Boolean(formErrors.fullName)}
+                        aria-describedby={formErrors.fullName ? 'homeFullName-error' : undefined}
                         placeholder={isEN ? "Full Name" : "Họ và tên"}
                         value={formData.fullName}
-                        onChange={(e) => setFormData({ ...formData, fullName: e.target.value })}
-                        className="font-sans w-full bg-white border border-[#0F1A41]/20 px-4 py-3 text-sm text-[#0F1A41] rounded-xl outline-none transition-all placeholder:text-[#0F1A41]/35 focus:border-[#B9887B] focus:ring-1 focus:ring-[#B9887B] min-h-[44px]"
+                        onChange={(e) => {
+                          setFormData({ ...formData, fullName: e.target.value });
+                          if (formErrors.fullName) setFormErrors({ ...formErrors, fullName: '' });
+                        }}
+                        className={`font-sans w-full bg-white border px-4 py-3 text-sm text-[#0F1A41] rounded-xl outline-none transition-all placeholder:text-[#0F1A41]/45 focus:ring-1 min-h-[44px] ${
+                          formErrors.fullName
+                            ? 'border-red-500 focus:border-red-600 focus:ring-red-600'
+                            : 'border-[#0F1A41]/20 focus:border-[#B9887B] focus:ring-[#B9887B]'
+                        }`}
                       />
+                      {formErrors.fullName && (
+                        <p id="homeFullName-error" role="alert" className="text-[11px] text-red-700 font-medium">
+                          {formErrors.fullName}
+                        </p>
+                      )}
                     </div>
 
                     {/* Phone & Email */}
                     <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
                       <div className="space-y-1.5">
-                        <label className="font-sans text-[10px] font-bold uppercase tracking-widest text-[#0F1A41]/70">
+                        <label htmlFor="homePhone" className="font-sans text-[10px] font-bold uppercase tracking-widest text-[#0F1A41]/80">
                           {t('home.phoneLabel', 'Số điện thoại *')}
                         </label>
                         <input
+                          id="homePhone"
+                          name="phone"
                           type="tel"
                           required
+                          autoComplete="tel"
+                          aria-invalid={Boolean(formErrors.phone)}
+                          aria-describedby={formErrors.phone ? 'homePhone-error' : undefined}
                           placeholder={isEN ? "Phone number" : "Số điện thoại liên hệ"}
                           value={formData.phone}
-                          onChange={(e) => setFormData({ ...formData, phone: e.target.value })}
-                          className="font-sans w-full bg-white border border-[#0F1A41]/20 px-4 py-3 text-sm text-[#0F1A41] rounded-xl outline-none transition-all placeholder:text-[#0F1A41]/35 focus:border-[#B9887B] focus:ring-1 focus:ring-[#B9887B] min-h-[44px]"
+                          onChange={(e) => {
+                            setFormData({ ...formData, phone: e.target.value });
+                            if (formErrors.phone) setFormErrors({ ...formErrors, phone: '' });
+                          }}
+                          className={`font-sans w-full bg-white border px-4 py-3 text-sm text-[#0F1A41] rounded-xl outline-none transition-all placeholder:text-[#0F1A41]/45 focus:ring-1 min-h-[44px] ${
+                            formErrors.phone
+                              ? 'border-red-500 focus:border-red-600 focus:ring-red-600'
+                              : 'border-[#0F1A41]/20 focus:border-[#B9887B] focus:ring-[#B9887B]'
+                          }`}
                         />
+                        {formErrors.phone && (
+                          <p id="homePhone-error" role="alert" className="text-[11px] text-red-700 font-medium">
+                            {formErrors.phone}
+                          </p>
+                        )}
                       </div>
                       <div className="space-y-1.5">
-                        <label className="font-sans text-[10px] font-bold uppercase tracking-widest text-[#0F1A41]/70">
+                        <label htmlFor="homeEmail" className="font-sans text-[10px] font-bold uppercase tracking-widest text-[#0F1A41]/80">
                           {t('home.emailLabel', 'Email *')}
                         </label>
                         <input
+                          id="homeEmail"
+                          name="email"
                           type="email"
                           required
+                          autoComplete="email"
+                          aria-invalid={Boolean(formErrors.email)}
+                          aria-describedby={formErrors.email ? 'homeEmail-error' : undefined}
                           placeholder={isEN ? "Email address" : "Email liên hệ"}
                           value={formData.email}
-                          onChange={(e) => setFormData({ ...formData, email: e.target.value })}
-                          className="font-sans w-full bg-white border border-[#0F1A41]/20 px-4 py-3 text-sm text-[#0F1A41] rounded-xl outline-none transition-all placeholder:text-[#0F1A41]/35 focus:border-[#B9887B] focus:ring-1 focus:ring-[#B9887B] min-h-[44px]"
+                          onChange={(e) => {
+                            setFormData({ ...formData, email: e.target.value });
+                            if (formErrors.email) setFormErrors({ ...formErrors, email: '' });
+                          }}
+                          className={`font-sans w-full bg-white border px-4 py-3 text-sm text-[#0F1A41] rounded-xl outline-none transition-all placeholder:text-[#0F1A41]/45 focus:ring-1 min-h-[44px] ${
+                            formErrors.email
+                              ? 'border-red-500 focus:border-red-600 focus:ring-red-600'
+                              : 'border-[#0F1A41]/20 focus:border-[#B9887B] focus:ring-[#B9887B]'
+                          }`}
                         />
+                        {formErrors.email && (
+                          <p id="homeEmail-error" role="alert" className="text-[11px] text-red-700 font-medium">
+                            {formErrors.email}
+                          </p>
+                        )}
                       </div>
                     </div>
 
                     {/* Property Type */}
                     <div className="space-y-1.5">
-                      <label className="font-sans text-[10px] font-bold uppercase tracking-widest text-[#0F1A41]/70">
+                      <label htmlFor="homePropertyType" className="font-sans text-[10px] font-bold uppercase tracking-widest text-[#0F1A41]/80">
                         {t('home.assetTypeLabel', 'Loại tài sản')}
                       </label>
                       <select
+                        id="homePropertyType"
+                        name="propertyType"
                         value={formData.propertyType}
                         onChange={(e) => setFormData({ ...formData, propertyType: e.target.value })}
                         className="font-sans w-full bg-white border border-[#0F1A41]/20 px-4 py-3 text-sm text-[#0F1A41] rounded-xl outline-none transition-all focus:border-[#B9887B] focus:ring-1 focus:ring-[#B9887B] min-h-[44px] cursor-pointer"
@@ -1291,52 +1504,81 @@ export default function HomePage({ onOpenModal }) {
                     </div>
 
                     {/* Interests Checkboxes */}
-                    <div className="space-y-2">
-                      <label className="font-sans text-[10px] font-bold uppercase tracking-widest text-[#0F1A41]/70">
+                    <fieldset className="space-y-2">
+                      <legend className="font-sans text-[10px] font-bold uppercase tracking-widest text-[#0F1A41]/80">
                         {t('home.interestsLabel', 'Nhu cầu quan tâm')}
-                      </label>
+                      </legend>
                       <div className="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
                         {[
                           { val: 'invest', label: t('home.interestsMap.invest', 'Tư vấn đầu tư và Phát triển') },
                           { val: 'renovate', label: t('home.interestsMap.renovate', 'Tư vấn cải tạo và Tái định vị') },
                           { val: 'operate', label: t('home.interestsMap.operate', 'Quản lý khai thác và Vận hành') },
                           { val: 'other', label: t('home.interestsMap.other', 'Nhu cầu khác') }
-                        ].map((item) => (
-                          <label 
-                            key={item.val} 
-                            onClick={() => handleCheckboxChange(item.val)}
-                            className="flex items-center gap-2.5 cursor-pointer min-h-[42px] select-none px-3 py-2 rounded-xl bg-white/80 hover:bg-white border border-[#0F1A41]/10 hover:border-[#B9887B]/40 transition-all shadow-2xs"
-                          >
-                            <div className={`w-4.5 h-4.5 rounded-[5px] flex items-center justify-center border transition-colors shrink-0 ${formData.interests.includes(item.val) ? 'bg-[#B9887B] border-[#B9887B] text-white' : 'bg-white border-[#0F1A41]/25'}`}>
-                              {formData.interests.includes(item.val) && <LuxuryIcon name="check" size={11} strokeWidth={2.4} />}
-                            </div>
-                            <span className="font-sans text-xs text-[#0F1A41]/85">{item.label}</span>
-                          </label>
-                        ))}
+                        ].map((item) => {
+                          const checked = formData.interests.includes(item.val);
+                          return (
+                            <label
+                              key={item.val}
+                              htmlFor={`homeInterest-${item.val}`}
+                              className="flex items-center gap-2.5 cursor-pointer min-h-[42px] select-none px-3 py-2 rounded-xl bg-white/80 hover:bg-white border border-[#0F1A41]/10 hover:border-[#B9887B]/40 transition-all shadow-2xs"
+                            >
+                              <input
+                                id={`homeInterest-${item.val}`}
+                                name="interests"
+                                type="checkbox"
+                                value={item.val}
+                                checked={checked}
+                                onChange={() => handleCheckboxChange(item.val)}
+                                className="sr-only"
+                              />
+                              <div className={`w-4.5 h-4.5 rounded-[5px] flex items-center justify-center border transition-colors shrink-0 ${checked ? 'bg-[#966453] border-[#966453] text-white' : 'bg-white border-[#0F1A41]/25'}`}>
+                                {checked && <LuxuryIcon name="check" size={11} strokeWidth={2.4} />}
+                              </div>
+                              <span className="font-sans text-xs text-[#0F1A41]/85">{item.label}</span>
+                            </label>
+                          );
+                        })}
                       </div>
-                    </div>
+                    </fieldset>
 
                     {/* Message Note */}
                     <div className="space-y-1.5">
-                      <label className="font-sans text-[10px] font-bold uppercase tracking-widest text-[#0F1A41]/70">
+                      <label htmlFor="homeMessage" className="font-sans text-[10px] font-bold uppercase tracking-widest text-[#0F1A41]/80">
                         {t('home.messageLabel', 'Nội dung cần tư vấn *')}
                       </label>
                       <textarea
+                        id="homeMessage"
+                        name="message"
                         required
                         rows={3}
+                        aria-invalid={Boolean(formErrors.message)}
+                        aria-describedby={formErrors.message ? 'homeMessage-error' : undefined}
                         placeholder={t('home.messagePlaceholder', 'Chi tiết yêu cầu của Anh/Chị...')}
                         value={formData.message}
-                        onChange={(e) => setFormData({ ...formData, message: e.target.value })}
-                        className="font-sans w-full resize-none bg-white border border-[#0F1A41]/20 px-4 py-3 text-sm text-[#0F1A41] rounded-xl outline-none transition-all placeholder:text-[#0F1A41]/35 focus:border-[#B9887B] focus:ring-1 focus:ring-[#B9887B]"
+                        onChange={(e) => {
+                          setFormData({ ...formData, message: e.target.value });
+                          if (formErrors.message) setFormErrors({ ...formErrors, message: '' });
+                        }}
+                        className={`font-sans w-full resize-none bg-white border px-4 py-3 text-sm text-[#0F1A41] rounded-xl outline-none transition-all placeholder:text-[#0F1A41]/45 focus:ring-1 ${
+                          formErrors.message
+                            ? 'border-red-500 focus:border-red-600 focus:ring-red-600'
+                            : 'border-[#0F1A41]/20 focus:border-[#B9887B] focus:ring-[#B9887B]'
+                        }`}
                       ></textarea>
+                      {formErrors.message && (
+                        <p id="homeMessage-error" role="alert" className="text-[11px] text-red-700 font-medium">
+                          {formErrors.message}
+                        </p>
+                      )}
                     </div>
 
                     {/* Submit Button */}
                     <button
                       type="submit"
-                      className="font-sans group flex items-center justify-between gap-4 w-full sm:w-auto bg-[#B9887B] text-white px-8 py-3.5 text-xs font-bold uppercase tracking-widest rounded-full transition-all hover:bg-[#A37367] min-h-[48px] active:scale-[0.98] cursor-pointer shadow-md hover:shadow-lg"
+                      disabled={formSubmitting}
+                      className="font-sans group flex items-center justify-between gap-4 w-full sm:w-auto bg-[#966453] text-white px-8 py-3.5 text-xs font-bold uppercase tracking-widest rounded-full transition-all hover:bg-[#7A4E3F] disabled:opacity-60 disabled:cursor-not-allowed min-h-[48px] active:scale-[0.98] cursor-pointer shadow-md hover:shadow-lg"
                     >
-                      <span>{t('home.submitRequest', 'GỬI YÊU CẦU TƯ VẤN')}</span>
+                      <span>{formSubmitting ? (isEN ? 'SENDING...' : 'ĐANG GỬI...') : t('home.submitRequest', 'GỬI YÊU CẦU TƯ VẤN')}</span>
                       <ArrowRight size={15} className="transition-transform group-hover:translate-x-1 shrink-0" />
                     </button>
 
