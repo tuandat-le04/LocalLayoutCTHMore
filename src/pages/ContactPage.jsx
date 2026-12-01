@@ -17,13 +17,13 @@ export default function ContactPage() {
         <h1 className="font-serif text-3xl sm:text-4xl md:text-5xl text-white leading-[1.18] font-normal mb-5">
           {isEN ? (
             <>
-              Begin the Journey of<br />
-              <span className="text-[#B9887B] font-serif italic">sustainable wealth management</span>
+              <span className="block">Begin the Journey of</span>{' '}
+              <span className="block text-[#B9887B] font-serif italic">sustainable wealth management</span>
             </>
           ) : (
             <>
-              Khởi đầu hành trình<br />
-              <span className="text-[#B9887B] font-serif italic">quản lý gia sản vững bền</span>
+              <span className="block">Khởi đầu hành trình</span>{' '}
+              <span className="block text-[#B9887B] font-serif italic">quản lý gia sản vững bền</span>
             </>
           )}
         </h1>
@@ -99,8 +99,8 @@ export default function ContactPage() {
             </div>
 
             {/* Privacy Promise */}
-            <div className="bg-[#F4EFEA] p-6 border border-[#0F1A41]/10 flex items-start gap-4 rounded-2xl">
-              <ShieldCheck size={28} className="text-[#B9887B] shrink-0" />
+            <div className="bg-white p-6 border border-[#0F1A41]/10 flex items-start gap-4 rounded-2xl mb-6">
+              <ShieldCheck size={28} className="text-[#966453] shrink-0" />
               <div>
                 <h4 className="font-serif text-base font-semibold mb-2">
                   {isEN ? 'Strict Confidentiality Guarantee' : 'Cam kết bảo mật tuyệt đối'}
@@ -111,6 +111,39 @@ export default function ContactPage() {
                     : 'Tất cả tài liệu quy hoạch, hồ sơ kỹ thuật, thông tin doanh thu và danh tính của Chủ sở hữu bất động sản đều được bảo vệ nghiêm ngặt theo tiêu chuẩn quản lý gia sản độc quyền.'}
                 </p>
               </div>
+            </div>
+
+            {/* Pre-consultation Clarity Box */}
+            <div className="bg-white p-6 border border-[#0F1A41]/10 rounded-2xl space-y-4">
+              <h4 className="font-serif text-base font-semibold text-[#0F1A41]">
+                {isEN ? 'What to Expect from Your Initial Consultation' : 'Thông tin trước buổi trao đổi ban đầu'}
+              </h4>
+              <ul className="space-y-2.5 text-xs text-[#0F1A41]/80 leading-relaxed">
+                <li>
+                  <strong className="text-[#0F1A41]">{isEN ? 'Consultation Scope:' : 'Nội dung tư vấn:'}</strong>{' '}
+                  {isEN
+                    ? 'Preliminary property assessment, positioning direction, and cash-flow optimization options.'
+                    : 'Đánh giá sơ bộ hiện trạng tài sản, định hướng mô hình và giải pháp tối ưu dòng tiền.'}
+                </li>
+                <li>
+                  <strong className="text-[#0F1A41]">{isEN ? 'Response Time:' : 'Thời gian phản hồi:'}</strong>{' '}
+                  {isEN
+                    ? 'A senior CityHouse More asset advisor will reach out within 24 business hours.'
+                    : 'Chuyên gia phụ trách tài sản của CityHouse More liên hệ trong vòng 24 giờ làm việc.'}
+                </li>
+                <li>
+                  <strong className="text-[#0F1A41]">{isEN ? 'Initial Fee:' : 'Chi phí ban đầu:'}</strong>{' '}
+                  {isEN
+                    ? 'The initial consultation and preliminary assessment carry no advisory fee or obligation.'
+                    : 'Buổi trao đổi ban đầu nhằm đánh giá sơ bộ tài sản và định hướng giải pháp. Không phát sinh phí tư vấn ban đầu.'}
+                </li>
+                <li>
+                  <strong className="text-[#0F1A41]">{isEN ? 'Helpful Info to Prepare:' : 'Thông tin nên chuẩn bị:'}</strong>{' '}
+                  {isEN
+                    ? 'Property location, number of rooms/floors, current occupancy status, and your primary goal.'
+                    : 'Vị trí tòa nhà, quy mô số phòng/sàn, tình trạng khai thác hiện tại và mục tiêu kỳ vọng.'}
+                </li>
+              </ul>
             </div>
           </div>
 

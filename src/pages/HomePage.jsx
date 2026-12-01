@@ -578,8 +578,8 @@ export default function HomePage({ onOpenModal }) {
     e.preventDefault();
     setFormSubmitError('');
     const validationErrors = validateContactFields(formData, isEN, {
-      requireEmail: true,
-      requireMessage: true,
+      requireEmail: false,
+      requireMessage: false,
     });
     if (Object.keys(validationErrors).length > 0) {
       setFormErrors(validationErrors);
@@ -591,10 +591,10 @@ export default function HomePage({ onOpenModal }) {
     const result = await submitContactLead({
       fullName: formData.fullName.trim(),
       phone: formData.phone.trim(),
-      email: formData.email.trim(),
+      email: formData.email.trim() || undefined,
       propertyType: formData.propertyType || 'other',
       interest: formData.interests[0] || 'evaluate',
-      note: formData.message.trim(),
+      note: formData.message.trim() || undefined,
     });
     setFormSubmitting(false);
 
@@ -676,17 +676,26 @@ export default function HomePage({ onOpenModal }) {
             </p>
 
             {/* Headline (Playfair Display) */}
-            <h1 className="font-serif text-3xl sm:text-4xl md:text-5xl lg:text-[54px] font-normal leading-[1.15] mb-5 md:mb-6 text-[#101C42] tracking-tight">
-              {t('home.heroTitle1', 'QUẢN LÝ GIA SẢN')}<br />
-              <span className="text-[#8F5B4A] font-serif italic">{t('home.heroTitle2', 'VỮNG BỀN GIA TỘC')}</span>
+            <h1 className="font-serif text-3xl sm:text-4xl md:text-5xl lg:text-[52px] font-normal leading-[1.15] mb-4 md:mb-5 text-[#101C42] tracking-tight">
+              <span className="block">{t('home.heroTitle1', 'QUẢN LÝ GIA SẢN')}</span>{' '}
+              <span className="block text-[#8F5B4A] font-serif italic">{t('home.heroTitle2', 'VỮNG BỀN GIA TỘC')}</span>
             </h1>
 
-            {/* Description (Inter) */}
-            <p className="font-sans text-[14px] md:text-[15px] font-normal leading-[1.8] text-[#101C42]/90 mb-8 md:mb-10 text-justify">
-              {t('home.heroDesc', 'CityHouse đồng hành cùng Chủ đầu tư từ định hướng đầu tư, phát triển sản phẩm đến khai thác và vận hành, giúp bất động sản tạo dòng tiền hiệu quả hôm nay và bồi đắp giá trị bền vững qua nhiều thế hệ.')}
+            {/* Direct Service Description */}
+            <p className="font-sans text-[14px] md:text-[15px] font-normal leading-[1.75] text-[#101C42]/90 mb-3 text-left">
+              {isEN
+                ? 'CityHouse helps property owners develop, renovate, and operate hospitality real estate—generating stable cash flow and compounding long-term asset value.'
+                : 'CityHouse giúp chủ đầu tư phát triển, cải tạo và vận hành bất động sản lưu trú để tạo dòng tiền ổn định và gia tăng giá trị tài sản.'}
             </p>
 
-            {/* Action Links */}
+            {/* Target Audience */}
+            <p className="font-sans text-xs md:text-[13px] font-medium text-[#8F5B4A] mb-7 md:mb-8 leading-relaxed">
+              {isEN
+                ? 'For owners of apartment buildings, boutique hotels, serviced residences, resorts, and hospitality assets seeking repositioning.'
+                : 'Dành cho chủ tòa nhà, khách sạn, căn hộ dịch vụ, resort và tài sản lưu trú cần tái định vị.'}
+            </p>
+
+            {/* Action Links: Clear Primary & Secondary Hierarchy */}
             <div className="flex flex-col sm:flex-row gap-3.5 sm:gap-6 items-stretch sm:items-center">
               <a
                 href="#contact"
@@ -699,30 +708,35 @@ export default function HomePage({ onOpenModal }) {
                     navigate('/contact');
                   }
                 }}
-                className="font-sans inline-flex items-center justify-center px-6 sm:px-8 py-3.5 sm:py-3.5 text-[11px] font-bold uppercase tracking-[0.15em] bg-[#966453] text-white rounded-full transition-all duration-300 hover:bg-[#7A4E3F] shadow-md active:scale-[0.98] cursor-pointer"
+                className="font-sans inline-flex items-center justify-center px-6 sm:px-8 py-3.5 text-[11px] font-bold uppercase tracking-[0.14em] bg-[#966453] text-white rounded-full transition-all duration-300 hover:bg-[#7A4E3F] shadow-md active:scale-[0.98] cursor-pointer text-center"
               >
-                {t('home.heroCta1', 'ĐẶT LỊCH TƯ VẤN')}
+                {isEN ? 'GET ADVISORY FOR MY PROPERTY' : 'NHẬN TƯ VẤN CHO TÀI SẢN CỦA TÔI'}
               </a>
 
               <a
-                href="/giai-phap"
+                href="#stage-selector"
                 onClick={(e) => {
-                  if (!e.metaKey && !e.ctrlKey && !e.shiftKey && !e.altKey) {
-                    e.preventDefault();
-                    const el = document.getElementById('giai-phap');
-                    if (el) el.scrollIntoView({ behavior: 'smooth', block: 'start' });
-                    else navigate('/giai-phap');
-                  }
+                  e.preventDefault();
+                  const el = document.getElementById('stage-selector') || document.getElementById('giai-phap');
+                  if (el) el.scrollIntoView({ behavior: 'smooth', block: 'start' });
+                  else navigate('/giai-phap');
                 }}
-                className="font-sans inline-flex items-center justify-center sm:justify-start py-3 sm:py-0 text-[11px] font-bold uppercase tracking-[0.15em] text-[#101C42] transition-colors duration-300 hover:text-[#8F5B4A] active:text-[#7A4E3F] cursor-pointer"
+                className="font-sans inline-flex items-center justify-center sm:justify-start py-2.5 sm:py-0 text-[11px] font-bold uppercase tracking-[0.14em] text-[#101C42] transition-colors duration-300 hover:text-[#8F5B4A] active:text-[#7A4E3F] cursor-pointer"
               >
-                {t('home.heroCta2', 'GIẢI PHÁP TÀI SẢN CITYHOUSE')}
+                {isEN ? 'SEE HOW CITYHOUSE HELPS' : 'XEM CITYHOUSE CÓ THỂ HỖ TRỢ GÌ'}
                 <span className="ml-2 font-light text-lg leading-none">→</span>
               </a>
             </div>
 
+            {/* Supporting Micro-copy */}
+            <p className="mt-3.5 font-sans text-[11.5px] font-medium text-[#101C42]/70">
+              {isEN
+                ? 'Complimentary preliminary assessment · Response within 24 business hours'
+                : 'Tư vấn sơ bộ miễn phí · Phản hồi trong 24 giờ làm việc'}
+            </p>
+
             {/* Sub-badge */}
-            <div className="mt-8 md:mt-12 flex items-center gap-3.5 sm:gap-4">
+            <div className="mt-6 md:mt-8 flex items-center gap-3.5 sm:gap-4">
               <div className="w-9 h-9 sm:w-10 sm:h-10 rounded-full border border-[#101C42]/30 flex items-center justify-center shrink-0">
                 <Flag className="w-3.5 h-3.5 sm:w-4 sm:h-4 text-[#101C42]" />
               </div>
@@ -793,7 +807,208 @@ export default function HomePage({ onOpenModal }) {
       </section>
 
       {/* ══════════════════════════════════════════════════════════
-          SECTION 1: DẤU ẤN CITYHOUSE - 15 NĂM PHÁT TRIỂN VÀ ĐỒNG HÀNH
+          SECTION 1: BẠN ĐANG Ở GIAI ĐOẠN NÀO? (ĐỊNH HƯỚNG NHANH)
+      ══════════════════════════════════════════════════════════ */}
+      <section id="stage-selector" className="w-full bg-[#F5EFE7] py-14 md:py-20 border-t border-[#E9E1D2] font-sans">
+        <div className="max-w-[1300px] mx-auto px-6 md:px-8">
+          <div className="max-w-2xl mb-10">
+            <p className="font-sans text-[11px] font-bold uppercase tracking-[0.2em] text-[#8F5B4A] mb-2">
+              {isEN ? 'WHAT SUPPORT DO YOU NEED?' : 'BẠN ĐANG CẦN HỖ TRỢ ĐIỀU GÌ?'}
+            </p>
+            <h2 className="font-serif text-2xl sm:text-3xl md:text-4xl font-normal text-[#0F1A41] tracking-tight">
+              {isEN ? 'Which stage is your property at?' : 'Bạn đang ở giai đoạn nào?'}
+            </h2>
+          </div>
+
+          <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
+            {[
+              {
+                num: '01',
+                title: isEN ? 'Develop a New Project' : 'Phát triển dự án mới',
+                desc: isEN
+                  ? 'Define the right hospitality model, assess market demand, and build a viable investment plan.'
+                  : 'Định vị mô hình, đánh giá thị trường và xây dựng phương án đầu tư khả thi.',
+                href: '/giai-phap/dau-tu-phat-trien-du-an',
+              },
+              {
+                num: '02',
+                title: isEN ? 'Renovate Existing Property' : 'Cải tạo tài sản hiện có',
+                desc: isEN
+                  ? 'Upgrade spaces, reposition your product segment, and improve underperforming occupancy yields.'
+                  : 'Nâng cấp không gian, tái định vị phân khúc và cải thiện hiệu quả khai thác.',
+                href: '/giai-phap/cai-tao-tai-dinh-vi',
+              },
+              {
+                num: '03',
+                title: isEN ? 'Find an Operations Partner' : 'Tìm đơn vị vận hành',
+                desc: isEN
+                  ? 'Establish hospitality SOPs, multi-channel sales, and transparent revenue governance.'
+                  : 'Thiết lập hệ thống vận hành, kinh doanh đa kênh và kiểm soát doanh thu minh bạch.',
+                href: '/giai-phap/khai-thac-van-hanh',
+              },
+            ].map((stage) => (
+              <div
+                key={stage.num}
+                className="bg-white border border-[#0F1A41]/10 p-6 sm:p-7 flex flex-col justify-between hover:shadow-md transition-all group"
+              >
+                <div>
+                  <span className="font-sans text-[11px] font-bold tracking-[0.2em] text-[#8F5B4A] block mb-3">
+                    {stage.num}
+                  </span>
+                  <h3 className="font-serif text-xl font-bold text-[#0F1A41] mb-3 leading-snug">
+                    {stage.title}
+                  </h3>
+                  <p className="font-sans text-xs sm:text-[13px] text-[#0F1A41]/75 leading-relaxed mb-6">
+                    {stage.desc}
+                  </p>
+                </div>
+                <a
+                  href={stage.href}
+                  onClick={(e) => handleSpaLink(stage.href, e)}
+                  className="inline-flex items-center gap-2 text-[11px] font-bold uppercase tracking-[0.14em] text-[#0F1A41] group-hover:text-[#8F5B4A] transition-colors mt-auto"
+                >
+                  <span>{isEN ? 'View matching solution' : 'Xem giải pháp phù hợp'}</span>
+                  <ArrowRight size={14} className="transition-transform group-hover:translate-x-1" />
+                </a>
+              </div>
+            ))}
+          </div>
+        </div>
+      </section>
+
+      {/* ══════════════════════════════════════════════════════════
+          SECTION 2: VÌ SAO CHỌN CITYHOUSE? & QUY TRÌNH 5 BƯỚC
+      ══════════════════════════════════════════════════════════ */}
+      <section className="w-full bg-white py-14 md:py-20 border-t border-[#0F1A41]/10 font-sans">
+        <div className="max-w-[1300px] mx-auto px-6 md:px-8 space-y-16">
+          {/* Why CityHouse */}
+          <div>
+            <div className="max-w-2xl mb-10">
+              <p className="font-sans text-[11px] font-bold uppercase tracking-[0.2em] text-[#8F5B4A] mb-2">
+                {isEN ? 'CORE ADVANTAGES' : 'LỢI THẾ KHÁC BIỆT'}
+              </p>
+              <h2 className="font-serif text-2xl sm:text-3xl md:text-4xl font-normal text-[#0F1A41] tracking-tight">
+                {isEN ? 'Why Choose CityHouse?' : 'Vì sao chọn CityHouse?'}
+              </h2>
+            </div>
+
+            <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 gap-5">
+              {[
+                {
+                  title: isEN ? 'Hands-on Operational Track Record' : 'Kinh nghiệm vận hành thực tế',
+                  desc: isEN
+                    ? 'Over 15 years managing serviced apartments, boutique hotels, and urban hospitality buildings.'
+                    : 'Hơn 15 năm trực tiếp vận hành căn hộ dịch vụ, khách sạn boutique và tòa nhà lưu trú.',
+                },
+                {
+                  title: isEN ? 'Deep HCMC Market Mastery' : 'Hiểu thị trường lưu trú TP.HCM',
+                  desc: isEN
+                    ? 'Granular insight into guest segments, pricing dynamics, and district-level occupancy trends.'
+                    : 'Nắm vững hành vi khách thuê, biên giá và công suất thực tế tại từng quận trung tâm.',
+                },
+                {
+                  title: isEN ? 'End-to-End Execution' : 'Đồng hành từ chiến lược đến vận hành',
+                  desc: isEN
+                    ? 'One accountable partner from feasibility and renovation design to daily guest service.'
+                    : 'Một đầu mối xuyên suốt từ định vị mô hình, cải tạo đến khai thác khách hàng ngày.',
+                },
+                {
+                  title: isEN ? 'Transparent Governance Systems' : 'Có hệ thống quản lý và kiểm soát',
+                  desc: isEN
+                    ? 'Standardized SOPs, P&L reporting, and asset maintenance protocols that protect owner equity.'
+                    : 'Quy trình chuẩn hóa, báo cáo doanh thu minh bạch và bảo trì kỹ thuật định kỳ.',
+                },
+                {
+                  title: isEN ? 'Data-Backed Advisory' : 'Tư vấn dựa trên dữ liệu thực tế',
+                  desc: isEN
+                    ? 'Every recommendation is grounded in live performance benchmarks across 40+ active properties.'
+                    : 'Mọi phương án đều được kiểm chứng từ dữ liệu khai thác của hơn 40 tòa nhà đang chạy.',
+                },
+              ].map((item, idx) => (
+                <div key={idx} className="bg-[#FAF8F5] border border-[#0F1A41]/10 p-5 flex flex-col gap-2">
+                  <span className="font-sans text-[10px] font-bold text-[#8F5B4A] tracking-widest">
+                    0{idx + 1}
+                  </span>
+                  <h3 className="font-serif text-base font-bold text-[#0F1A41] leading-snug">
+                    {item.title}
+                  </h3>
+                  <p className="font-sans text-xs text-[#0F1A41]/75 leading-relaxed">
+                    {item.desc}
+                  </p>
+                </div>
+              ))}
+            </div>
+          </div>
+
+          {/* 5-Step Process */}
+          <div className="pt-12 border-t border-[#0F1A41]/10">
+            <div className="flex flex-col md:flex-row md:items-end justify-between gap-4 mb-10">
+              <div className="max-w-2xl">
+                <p className="font-sans text-[11px] font-bold uppercase tracking-[0.2em] text-[#8F5B4A] mb-2">
+                  {isEN ? 'HOW WE WORK' : 'QUY TRÌNH LÀM VIỆC'}
+                </p>
+                <h2 className="font-serif text-2xl sm:text-3xl md:text-4xl font-normal text-[#0F1A41] tracking-tight">
+                  {isEN ? 'Partnering Process with Property Owners' : 'Quy trình đồng hành cùng chủ đầu tư'}
+                </h2>
+              </div>
+              <p className="font-sans text-xs text-[#0F1A41]/70 max-w-sm">
+                {isEN
+                  ? 'Clear milestones from initial inquiry to live operations—with no obligation after preliminary assessment.'
+                  : 'Lộ trình minh bạch từ lúc tiếp nhận thông tin đến khi vận hành—không ràng buộc sau tư vấn sơ bộ.'}
+              </p>
+            </div>
+
+            <div className="grid grid-cols-1 md:grid-cols-5 gap-4">
+              {[
+                {
+                  step: '01',
+                  title: isEN ? 'Receive Property Brief' : 'Tiếp nhận thông tin tài sản',
+                  desc: isEN
+                    ? 'Discuss location, scale, current condition, and investment objectives.'
+                    : 'Trao đổi về vị trí, quy mô, hiện trạng và mục tiêu đầu tư.',
+                },
+                {
+                  step: '02',
+                  title: isEN ? 'Survey & Preliminary Review' : 'Khảo sát và đánh giá sơ bộ',
+                  desc: isEN
+                    ? 'Analyze market potential, operational gaps, and yield upside.'
+                    : 'Phân tích tiềm năng, vấn đề hiện tại và cơ hội cải thiện.',
+                },
+                {
+                  step: '03',
+                  title: isEN ? 'Tailored Solution Proposal' : 'Đề xuất giải pháp',
+                  desc: isEN
+                    ? 'Recommend the optimal model, renovation scope, or operations plan.'
+                    : 'Đưa ra mô hình, định hướng cải tạo hoặc phương án vận hành phù hợp.',
+                },
+                {
+                  step: '04',
+                  title: isEN ? 'Implementation Roadmap' : 'Lập kế hoạch triển khai',
+                  desc: isEN
+                    ? 'Define scope of work, budget, timeline, and key delivery milestones.'
+                    : 'Xác định phạm vi công việc, thời gian và các mốc thực hiện.',
+                },
+                {
+                  step: '05',
+                  title: isEN ? 'Operate & Optimize Yield' : 'Đồng hành vận hành và tối ưu',
+                  desc: isEN
+                    ? 'Monitor KPIs, uphold service quality, and compound recurring cash flow.'
+                    : 'Theo dõi hiệu quả, kiểm soát chất lượng và cải thiện dòng tiền.',
+                },
+              ].map((p) => (
+                <div key={p.step} className="border border-[#0F1A41]/12 bg-[#F4EFEA]/50 p-5 flex flex-col gap-2">
+                  <span className="font-serif text-2xl font-bold text-[#8F5B4A]">{p.step}</span>
+                  <h3 className="font-serif text-sm font-bold text-[#0F1A41] leading-snug">{p.title}</h3>
+                  <p className="font-sans text-xs text-[#0F1A41]/75 leading-relaxed">{p.desc}</p>
+                </div>
+              ))}
+            </div>
+          </div>
+        </div>
+      </section>
+
+      {/* ══════════════════════════════════════════════════════════
+          SECTION 3: DẤU ẤN CITYHOUSE - 15 NĂM PHÁT TRIỂN VÀ ĐỒNG HÀNH
       ══════════════════════════════════════════════════════════ */}
       <section id="milestone" className="relative overflow-hidden bg-[#F5EFE7] py-14 md:py-20 font-sans border-t border-[#E9E1D2]">
         
@@ -1119,24 +1334,35 @@ export default function HomePage({ onOpenModal }) {
               })}
             </div>
 
-            {/* Active Pagination Dots */}
-            <div className="mt-6 flex items-center justify-center gap-2" role="tablist" aria-label={isEN ? 'Project slides' : 'Chọn dự án'}>
-              {typicalProjects.map((proj, idx) => {
-                const active = idx === currentProjectIndex;
-                return (
-                  <button
-                    key={proj.id}
-                    type="button"
-                    role="tab"
-                    aria-selected={active}
-                    aria-label={`${isEN ? 'Show project' : 'Xem dự án'} ${idx + 1}: ${proj.name}`}
-                    onClick={() => setCurrentProjectIndex(idx)}
-                    className={`h-2 rounded-full transition-all duration-300 cursor-pointer ${
-                      active ? 'w-7 bg-[#966453]' : 'w-2 bg-[#0F1A41]/25 hover:bg-[#0F1A41]/45'
-                    }`}
-                  />
-                );
-              })}
+            {/* Active Pagination Dots & View All CTA */}
+            <div className="mt-6 flex flex-col sm:flex-row items-center justify-between gap-4">
+              <div className="flex items-center justify-center gap-2" role="tablist" aria-label={isEN ? 'Project slides' : 'Chọn dự án'}>
+                {typicalProjects.map((proj, idx) => {
+                  const active = idx === currentProjectIndex;
+                  return (
+                    <button
+                      key={proj.id}
+                      type="button"
+                      role="tab"
+                      aria-selected={active}
+                      aria-label={`${isEN ? 'Show project' : 'Xem dự án'} ${idx + 1}: ${proj.name}`}
+                      onClick={() => setCurrentProjectIndex(idx)}
+                      className={`h-2 rounded-full transition-all duration-300 cursor-pointer ${
+                        active ? 'w-7 bg-[#966453]' : 'w-2 bg-[#0F1A41]/25 hover:bg-[#0F1A41]/45'
+                      }`}
+                    />
+                  );
+                })}
+              </div>
+
+              <a
+                href="/dang-hoat-dong"
+                onClick={(e) => handleSpaLink('/dang-hoat-dong', e)}
+                className="font-sans inline-flex items-center gap-2 px-5 py-2.5 rounded-full border border-[#0F1A41]/20 hover:border-[#966453] text-[11px] font-bold uppercase tracking-[0.14em] text-[#0F1A41] hover:text-[#8F5B4A] transition-colors"
+              >
+                <span>{isEN ? 'VIEW ALL PROPERTIES' : 'XEM TẤT CẢ DỰ ÁN'}</span>
+                <ArrowRight size={13} />
+              </a>
             </div>
 
           </div>
@@ -1433,7 +1659,7 @@ export default function HomePage({ onOpenModal }) {
                           autoComplete="tel"
                           aria-invalid={Boolean(formErrors.phone)}
                           aria-describedby={formErrors.phone ? 'homePhone-error' : undefined}
-                          placeholder={isEN ? "Phone number" : "Số điện thoại liên hệ"}
+                          placeholder={isEN ? "e.g. +84 901 234 567" : "Ví dụ: 0901 234 567"}
                           value={formData.phone}
                           onChange={(e) => {
                             setFormData({ ...formData, phone: e.target.value });
@@ -1453,17 +1679,16 @@ export default function HomePage({ onOpenModal }) {
                       </div>
                       <div className="space-y-1.5">
                         <label htmlFor="homeEmail" className="font-sans text-[10px] font-bold uppercase tracking-widest text-[#0F1A41]/80">
-                          {t('home.emailLabel', 'Email *')}
+                          {isEN ? 'Email (Optional)' : 'Email (Tùy chọn)'}
                         </label>
                         <input
                           id="homeEmail"
                           name="email"
                           type="email"
-                          required
                           autoComplete="email"
                           aria-invalid={Boolean(formErrors.email)}
                           aria-describedby={formErrors.email ? 'homeEmail-error' : undefined}
-                          placeholder={isEN ? "Email address" : "Email liên hệ"}
+                          placeholder="name@example.com"
                           value={formData.email}
                           onChange={(e) => {
                             setFormData({ ...formData, email: e.target.value });
@@ -1544,16 +1769,15 @@ export default function HomePage({ onOpenModal }) {
                     {/* Message Note */}
                     <div className="space-y-1.5">
                       <label htmlFor="homeMessage" className="font-sans text-[10px] font-bold uppercase tracking-widest text-[#0F1A41]/80">
-                        {t('home.messageLabel', 'Nội dung cần tư vấn *')}
+                        {isEN ? 'Advisory Notes (Optional)' : 'Nội dung cần tư vấn (Tùy chọn)'}
                       </label>
                       <textarea
                         id="homeMessage"
                         name="message"
-                        required
                         rows={3}
                         aria-invalid={Boolean(formErrors.message)}
                         aria-describedby={formErrors.message ? 'homeMessage-error' : undefined}
-                        placeholder={t('home.messagePlaceholder', 'Chi tiết yêu cầu của Anh/Chị...')}
+                        placeholder={isEN ? 'What would you like to improve about your property?' : 'Bạn đang cần cải thiện điều gì ở tài sản?'}
                         value={formData.message}
                         onChange={(e) => {
                           setFormData({ ...formData, message: e.target.value });
@@ -1584,11 +1808,15 @@ export default function HomePage({ onOpenModal }) {
 
                     {/* Trust Badges */}
                     <div className="pt-4 space-y-2 border-t border-[#0F1A41]/10">
-                      <div className="flex items-start gap-2 text-[11px] text-[#0F1A41]/60">
+                      <div className="flex items-start gap-2 text-[11px] text-[#0F1A41]/70">
                         <LuxuryIcon name="shieldCheck" size={14} className="shrink-0 mt-0.5" strokeWidth={1.4} />
-                        <span className="font-sans">{t('home.privacyAgree', 'Bằng việc gửi thông tin, quý khách đồng ý với Chính sách bảo mật của chúng tôi.')}</span>
+                        <span className="font-sans">
+                          {isEN
+                            ? 'Your information is used strictly for advisory purposes and never shared with third parties.'
+                            : 'Thông tin chỉ được sử dụng để tư vấn và không chia sẻ cho bên thứ ba.'}
+                        </span>
                       </div>
-                      <div className="flex items-start gap-2 text-[11px] text-[#0F1A41]/60">
+                      <div className="flex items-start gap-2 text-[11px] text-[#0F1A41]/70">
                         <Clock size={14} className="shrink-0 mt-0.5" />
                         <span className="font-sans">{t('home.responseTime', 'Chúng tôi sẽ phản hồi trong vòng 24 giờ làm việc.')}</span>
                       </div>

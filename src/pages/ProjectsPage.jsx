@@ -80,13 +80,13 @@ export default function ProjectsPage({ onOpenModal }) {
         <h1 className="font-serif text-3xl sm:text-4xl md:text-5xl text-white leading-[1.18] font-normal mb-5">
           {isEN ? (
             <>
-              Operational Asset Portfolio<br />
-              <span className="text-[#B9887B] font-serif italic">delivering stable cash flow</span>
+              <span className="block">Operational Asset Portfolio</span>{' '}
+              <span className="block text-[#B9887B] font-serif italic">delivering stable cash flow</span>
             </>
           ) : (
             <>
-              Hệ thống tài sản<br />
-              <span className="text-[#B9887B] font-serif italic">đang vận hành hiệu quả</span>
+              <span className="block">Hệ thống tài sản</span>{' '}
+              <span className="block text-[#B9887B] font-serif italic">đang vận hành hiệu quả</span>
             </>
           )}
         </h1>

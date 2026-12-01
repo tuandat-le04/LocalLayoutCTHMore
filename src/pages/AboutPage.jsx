@@ -51,13 +51,13 @@ export default function AboutPage() {
         <h1 className="font-serif text-3xl sm:text-4xl md:text-5xl text-white leading-[1.18] font-normal mb-5">
           {isEN ? (
             <>
-              A Journey of Creating<br />
-              <span className="text-[#B9887B] font-serif italic">sustainable cash flow value</span>
+              <span className="block">A Journey of Creating</span>{' '}
+              <span className="block text-[#B9887B] font-serif italic">sustainable cash flow value</span>
             </>
           ) : (
             <>
-              Hành trình kiến tạo<br />
-              <span className="text-[#B9887B] font-serif italic">giá trị dòng tiền bền vững</span>
+              <span className="block">Hành trình kiến tạo</span>{' '}
+              <span className="block text-[#B9887B] font-serif italic">giá trị dòng tiền bền vững</span>
             </>
           )}
         </h1>

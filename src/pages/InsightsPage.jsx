@@ -1,11 +1,12 @@
-import React, { useState } from 'react';
+import React, { useState, useEffect } from 'react';
 import { insightsCategories, insightsArticles, insightsCategoriesEN, insightsArticlesEN } from '../data/insights.js';
-import { ArrowUpRight, Clock, BookOpen, Calendar, TrendingUp, FileText, ShieldCheck } from 'lucide-react';
+import { ArrowUpRight, Clock, BookOpen, Calendar, TrendingUp, FileText, ShieldCheck, X, UserCheck, CheckCircle2 } from 'lucide-react';
 import { useNavigation } from '../context/NavigationContext.jsx';
 import { useLanguage } from '../context/LanguageContext.jsx';
 
 export default function InsightsPage() {
   const [activeTab, setActiveTab] = useState('all');
+  const [selectedArticle, setSelectedArticle] = useState(null);
   const { navigate } = useNavigation();
   const { isEN } = useLanguage();
 
@@ -15,6 +16,20 @@ export default function InsightsPage() {
   const filteredArticles = activeTab === 'all'
     ? articles
     : articles.filter(a => a.category === activeTab);
+
+  useEffect(() => {
+    const handleKeyDown = (e) => {
+      if (e.key === 'Escape') setSelectedArticle(null);
+    };
+    if (selectedArticle) {
+      window.addEventListener('keydown', handleKeyDown);
+    }
+    return () => window.removeEventListener('keydown', handleKeyDown);
+  }, [selectedArticle]);
+
+  const relatedArticles = selectedArticle
+    ? articles.filter((a) => a.id !== selectedArticle.id).slice(0, 2)
+    : [];
 
   return (
     <div className="insights-page font-sans">
@@ -27,13 +42,13 @@ export default function InsightsPage() {
         <h1 className="font-serif text-3xl sm:text-4xl md:text-5xl text-white leading-[1.18] font-normal mb-5">
           {isEN ? (
             <>
-              Market Intelligence<br />
-              <span className="text-[#B9887B] font-serif italic">& Operational Reality</span>
+              <span className="block">Market Intelligence</span>{' '}
+              <span className="block text-[#B9887B] font-serif italic">& Operational Reality</span>
             </>
           ) : (
             <>
-              Nghiên cứu thị trường<br />
-              <span className="text-[#B9887B] font-serif italic">và thực tiễn vận hành</span>
+              <span className="block">Nghiên cứu thị trường</span>{' '}
+              <span className="block text-[#B9887B] font-serif italic">và thực tiễn vận hành</span>
             </>
           )}
         </h1>
@@ -297,14 +312,21 @@ export default function InsightsPage() {
                   <span className="flex items-center gap-1 font-medium"><Clock size={11} className="text-[#B9887B]" /> {article.readTime}</span>
                 </div>
 
-                <h3 className="font-serif text-lg font-bold text-[#101C42] mb-2.5 leading-snug group-hover:text-[#B9887B] transition-colors">{article.title}</h3>
+                <h3 className="font-serif text-lg font-bold text-[#101C42] mb-2 leading-snug group-hover:text-[#8F5B4A] transition-colors">{article.title}</h3>
+                {article.author && (
+                  <p className="text-[11px] font-medium text-[#8F5B4A] mb-2 flex items-center gap-1.5">
+                    <UserCheck size={12} className="shrink-0" />
+                    <span>{article.author}</span>
+                  </p>
+                )}
                 <p className="text-xs text-[#101C42]/70 leading-relaxed mb-6 flex-grow">{article.excerpt}</p>
 
                 <div className="border-t border-[#101C42]/10 pt-3.5 flex justify-between items-center text-xs font-sans">
                   <span className="text-[#101C42]/50 font-medium">{article.date}</span>
                   <button
-                    onClick={() => navigate('/contact')}
-                    className="font-bold flex items-center gap-1 text-[#101C42] hover:text-[#B9887B] uppercase tracking-wider text-[11px] transition-colors"
+                    type="button"
+                    onClick={() => setSelectedArticle(article)}
+                    className="font-bold flex items-center gap-1 text-[#101C42] hover:text-[#8F5B4A] uppercase tracking-wider text-[11px] transition-colors cursor-pointer"
                   >
                     <span>{isEN ? 'READ ARTICLE' : 'ĐỌC BÀI VIẾT'}</span>
                     <ArrowUpRight size={13} />
@@ -315,6 +337,133 @@ export default function InsightsPage() {
           ))}
         </div>
       </section>
+
+      {/* Article Detail Reader Modal */}
+      {selectedArticle && (
+        <div
+          className="fixed inset-0 z-[70] bg-black/55 backdrop-blur-xs flex items-center justify-center p-4 sm:p-6"
+          onClick={() => setSelectedArticle(null)}
+          role="dialog"
+          aria-modal="true"
+          aria-labelledby="insight-modal-title"
+        >
+          <div
+            className="bg-white text-[#0F1A41] rounded-2xl max-w-2xl w-full max-h-[90vh] overflow-y-auto shadow-2xl border border-[#0F1A41]/15"
+            onClick={(e) => e.stopPropagation()}
+          >
+            <div className="relative aspect-[16/8] bg-[#0F1A41] overflow-hidden">
+              <img
+                src={selectedArticle.image}
+                alt={selectedArticle.title}
+                className="w-full h-full object-cover"
+              />
+              <button
+                type="button"
+                onClick={() => setSelectedArticle(null)}
+                aria-label={isEN ? 'Close article' : 'Đóng bài viết'}
+                className="absolute top-4 right-4 w-9 h-9 rounded-full bg-[#0F1A41]/85 text-white hover:bg-[#0F1A41] flex items-center justify-center cursor-pointer transition-colors"
+              >
+                <X size={18} />
+              </button>
+            </div>
+
+            <div className="p-6 sm:p-8 space-y-5">
+              <div className="flex flex-wrap items-center gap-3 text-[11px] font-semibold text-[#8F5B4A] uppercase tracking-wider">
+                <span>{selectedArticle.categoryLabel}</span>
+                <span>•</span>
+                <span>{selectedArticle.date}</span>
+                <span>•</span>
+                <span>{selectedArticle.readTime}</span>
+              </div>
+
+              <h2 id="insight-modal-title" className="font-serif text-2xl sm:text-3xl font-bold text-[#0F1A41] leading-snug">
+                {selectedArticle.title}
+              </h2>
+
+              {(selectedArticle.author || selectedArticle.dataSource) && (
+                <div className="p-3.5 rounded-xl bg-[#FAF8F5] border border-[#0F1A41]/10 text-xs text-[#0F1A41]/80 space-y-1">
+                  {selectedArticle.author && (
+                    <div>
+                      <strong>{isEN ? 'Author:' : 'Nhóm chuyên gia:'}</strong> {selectedArticle.author}
+                    </div>
+                  )}
+                  {selectedArticle.dataSource && (
+                    <div>
+                      <strong>{isEN ? 'Data Source:' : 'Nguồn dữ liệu:'}</strong> {selectedArticle.dataSource}
+                    </div>
+                  )}
+                </div>
+              )}
+
+              <p className="text-sm text-[#0F1A41]/85 leading-relaxed">
+                {selectedArticle.excerpt}
+              </p>
+
+              {Array.isArray(selectedArticle.keyTakeaways) && selectedArticle.keyTakeaways.length > 0 && (
+                <div className="space-y-2.5 pt-2">
+                  <h3 className="font-sans text-xs font-bold uppercase tracking-wider text-[#0F1A41]">
+                    {isEN ? 'Key Takeaways' : 'Điểm cốt lõi cần lưu ý'}
+                  </h3>
+                  <ul className="space-y-2">
+                    {selectedArticle.keyTakeaways.map((point, idx) => (
+                      <li key={idx} className="flex items-start gap-2.5 text-xs sm:text-sm text-[#0F1A41]/85 leading-relaxed">
+                        <CheckCircle2 size={15} className="text-[#8F5B4A] shrink-0 mt-0.5" />
+                        <span>{point}</span>
+                      </li>
+                    ))}
+                  </ul>
+                </div>
+              )}
+
+              {/* End-of-article CTA */}
+              <div className="p-5 rounded-xl bg-[#0F1A41] text-white flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+                <p className="text-xs sm:text-sm text-white/90 leading-relaxed">
+                  {selectedArticle.ctaText ||
+                    (isEN
+                      ? 'Facing a similar challenge with your property? Speak with a CityHouse specialist.'
+                      : 'Bạn đang gặp vấn đề tương tự với tài sản của mình? Trao đổi với chuyên gia CityHouse.')}
+                </p>
+                <a
+                  href="/contact"
+                  onClick={(e) => {
+                    if (!e.metaKey && !e.ctrlKey && !e.shiftKey && !e.altKey) {
+                      e.preventDefault();
+                      setSelectedArticle(null);
+                      navigate('/contact');
+                    }
+                  }}
+                  className="shrink-0 inline-flex items-center justify-center gap-1.5 px-5 py-2.5 rounded-full bg-[#B9887B] hover:bg-[#966453] text-white text-xs font-bold uppercase tracking-wider transition-colors"
+                >
+                  <span>{isEN ? 'Consult Now' : 'Trao đổi ngay'}</span>
+                  <ArrowUpRight size={14} />
+                </a>
+              </div>
+
+              {/* Related Articles */}
+              {relatedArticles.length > 0 && (
+                <div className="pt-4 border-t border-[#0F1A41]/10">
+                  <h4 className="font-sans text-xs font-bold uppercase tracking-wider text-[#0F1A41]/60 mb-3">
+                    {isEN ? 'Related Articles' : 'Bài viết liên quan'}
+                  </h4>
+                  <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
+                    {relatedArticles.map((rel) => (
+                      <button
+                        key={rel.id}
+                        type="button"
+                        onClick={() => setSelectedArticle(rel)}
+                        className="text-left p-3 rounded-xl border border-[#0F1A41]/10 hover:border-[#966453] transition-colors cursor-pointer"
+                      >
+                        <div className="text-[10px] font-bold uppercase text-[#8F5B4A] mb-1">{rel.categoryLabel}</div>
+                        <div className="font-serif text-sm font-semibold text-[#0F1A41] line-clamp-2">{rel.title}</div>
+                      </button>
+                    ))}
+                  </div>
+                </div>
+              )}
+            </div>
+          </div>
+        </div>
+      )}
     </div>
   );
 }

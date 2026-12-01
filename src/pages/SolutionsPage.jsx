@@ -524,8 +524,8 @@ export default function SolutionsPage({ onOpenModal }) {
               CITYHOUSE
             </p>
             <h1 className="font-serif text-3xl sm:text-4xl md:text-5xl lg:text-6xl font-normal leading-[1.15] mb-6 text-white tracking-tight">
-              {isEN ? 'Generational Wealth' : 'Quản lý gia sản'}<br />
-              <span className="text-[#B9887B] font-serif italic">
+              <span className="block">{isEN ? 'Generational Wealth' : 'Quản lý gia sản'}</span>{' '}
+              <span className="block text-[#B9887B] font-serif italic">
                 {isEN ? 'Sustainable Asset Stewardship' : 'Vững bền gia tộc'}
               </span>
             </h1>
