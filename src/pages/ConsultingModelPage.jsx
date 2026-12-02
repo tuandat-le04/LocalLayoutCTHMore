@@ -1,175 +1,465 @@
-import React from 'react';
+import React, { useState } from 'react';
 import LuxuryIcon, { LuxuryCheckBadge } from '../components/common/LuxuryIcon.jsx';
 import {
   ArrowUpRight,
   ChevronRight,
-  Shield,
-  TrendingUp,
-  Clock,
-  Check,
-  Building2,
-  FileText,
   ShieldCheck,
-  CheckCircle2,
   Calendar,
   Phone,
-  Cpu,
-  Users,
-  Layers,
-  ArrowRight,
+  Mail,
   Home,
-  Percent,
-  Settings
+  BarChart3
 } from 'lucide-react';
 import { useNavigation } from '../context/NavigationContext.jsx';
 import { useLanguage } from '../context/LanguageContext.jsx';
 import ContactForm from '../components/ContactForm.jsx';
 
-const MODEL_SCOPES = [
-  {
-    stepNum: "01",
-    title: "Thẩm định & Thiết Lập Mô Hình Khai Thác",
-    subtitle: "Lựa chọn phương án sinh lời tối ưu",
-    desc: "Đánh giá khẩu vị rủi ro và mục tiêu tài chính của Chủ sở hữu để tư vấn mô hình phù hợp: Thuê khoán cố định (an tâm tuyệt đối), Chia sẻ doanh thu (hưởng trọn tăng trưởng) hoặc Quản lý gia sản ủy thác dài hạn.",
-    points: [
-      "So sánh chi tiết dòng tiền kỳ vọng giữa 3 mô hình kinh doanh",
-      "Xác lập cơ chế phân chia lợi nhuận và trách nhiệm bảo dưỡng rõ ràng",
-      "Tư vấn điều khoản hợp đồng pháp lý bảo vệ tối đa quyền lợi Chủ sở hữu"
-    ]
-  },
-  {
-    stepNum: "02",
-    title: "Chuyển Giao Bộ Quy Chuẩn SOP 5 Sao",
-    subtitle: "Vận hành chuyên nghiệp chuẩn quốc tế 24/7",
-    desc: "Đồng bộ hóa toàn bộ quy trình vận hành dịch vụ: Lễ tân đón tiếp đa ngôn ngữ, buồng phòng tiêu chuẩn khách sạn quốc tế, kỹ thuật xử lý sự cố trong 15 phút và an ninh camera bảo mật nhiều lớp.",
-    points: [
-      "Bộ tài liệu Quy trình Thao tác Chuẩn (SOP) cho từng vị trí nhân sự",
-      "Tiêu chuẩn checklist vệ sinh buồng phòng và kiểm tra trước khi check-in",
-      "Kế hoạch tuyển dụng, đào tạo và giám sát chất lượng định kỳ"
-    ]
-  },
-  {
-    stepNum: "03",
-    title: "Tích Hợp Công Nghệ Cloud PMS & Smart IoT",
-    subtitle: "Số hóa quản lý & Tiết kiệm 40% chi phí",
-    desc: "Cài đặt và chuyển giao phần mềm quản trị khách sạn PMS trên nền tảng đám mây, tích hợp khóa điện tử thông minh Smart Lock IoT và thuật toán Dynamic Pricing định giá phòng linh hoạt theo cung cầu thị trường.",
-    points: [
-      "Cấu hình tài khoản Cloud PMS quản lý trạng thái buồng phòng từ xa",
-      "Tích hợp thuật toán định giá tự động tối ưu hóa doanh thu (RevPAR)",
-      "Kiểm soát điện năng tiêu thụ và khóa cửa từ qua ứng dụng di động"
-    ]
-  },
-  {
-    stepNum: "04",
-    title: "Kết Nối Mạng Lưới Khách Thuê FDI & Kênh OTA",
-    subtitle: "Bảo đảm tỷ lệ kín phòng trên 95%",
-    desc: "Đưa tài sản vào hệ thống phân phối đa kênh toàn cầu của CityHouse: 8+ kênh OTA quốc tế (Booking, Agoda, Airbnb, Expedia) và mạng lưới hơn 120 tập đoàn đa quốc gia có nhu cầu lưu trú dài hạn.",
-    points: [
-      "Đồng bộ buồng phòng tự động tránh tình trạng trùng phòng (overbooking)",
-      "Ký kết hợp đồng cung cấp căn hộ cho chuyên gia FDI và phái đoàn ngoại giao",
-      "Chương trình chăm sóc khách hàng thân thiết CityHouse Loyalty Club"
-    ]
-  }
-];
+const HERO_PILLARS = {
+  vi: [
+    {
+      badge: 'TRỤ CỘT 01',
+      title: 'Thiết lập Hệ thống Vận hành',
+      desc: 'Xây dựng cơ cấu tổ chức, quy trình, tiêu chuẩn dịch vụ, công nghệ và cơ chế kiểm soát phù hợp với mô hình tài sản.',
+      cta: 'Xem phạm vi',
+      target: 'ba-nhom-giai-phap',
+    },
+    {
+      badge: 'TRỤ CỘT 02',
+      title: 'Tổ chức Kinh doanh & Phân phối',
+      desc: 'Phát triển chiến lược giá, kênh bán, nội dung, đội ngũ và hoạt động thương mại nhằm tối ưu nhu cầu theo từng thời điểm.',
+      cta: 'Xem phạm vi',
+      target: 'ba-nhom-giai-phap',
+    },
+    {
+      badge: 'TRỤ CỘT 03',
+      title: 'Kiểm soát Hiệu quả & Tối ưu Tài sản',
+      desc: 'Theo dõi hiệu suất, chi phí, chất lượng và tình trạng tài sản để đưa ra quyết định cải thiện dựa trên dữ liệu.',
+      cta: 'Xem chỉ số',
+      target: 'kiem-soat-hieu-qua',
+    },
+  ],
+  en: [
+    {
+      badge: 'PILLAR 01',
+      title: 'Set Up Operating System',
+      desc: 'Build organizational structure, processes, service standards, technology, and control mechanisms suited to the asset model.',
+      cta: 'View scope',
+      target: 'ba-nhom-giai-phap',
+    },
+    {
+      badge: 'PILLAR 02',
+      title: 'Business & Distribution Organization',
+      desc: 'Develop pricing strategy, sales channels, content, team, and commercial activities to optimize demand at every moment.',
+      cta: 'View scope',
+      target: 'ba-nhom-giai-phap',
+    },
+    {
+      badge: 'PILLAR 03',
+      title: 'Performance Control & Asset Optimization',
+      desc: 'Monitor performance, costs, quality, and property condition to make data-driven improvement decisions.',
+      cta: 'View metrics',
+      target: 'kiem-soat-hieu-qua',
+    },
+  ],
+};
 
-const MODEL_SCOPES_EN = [
-  {
-    stepNum: "01",
-    title: "Diagnostics & Operating Model Structuring",
-    subtitle: "Selecting the Optimal Yield Mechanism",
-    desc: "Evaluating the owner's risk appetite and long-term financial milestones to structure the ideal agreement: Master Lease (fixed peace of mind), Revenue Share (capturing upside), or Discretionary Family Asset Stewardship.",
-    points: [
-      "Detailed comparative cash flow projections across 3 business frameworks",
-      "Establishing explicit profit waterfalls and capital maintenance boundaries",
-      "Contractual legal advisory safeguarding the owner's generational equity"
-    ]
-  },
-  {
-    stepNum: "02",
-    title: "5-Star Hospitality SOP Standardization",
-    subtitle: "24/7 International Standardized Execution",
-    desc: "Standardizing full-service operational flows: multilingual 24/7 concierge, international hotel-grade housekeeping SOPs, 15-minute emergency MEP incident response, and multi-layered digital security.",
-    points: [
-      "Exhaustive Standard Operating Procedure (SOP) manuals for every operational role",
-      "Pre-arrival room inspection checklists and 5-star sanitation protocols",
-      "Comprehensive hiring, onboarding, and ongoing Quality Assurance (QA) audits"
-    ]
-  },
-  {
-    stepNum: "03",
-    title: "Cloud PMS & Smart IoT Tech Integration",
-    subtitle: "Management Digitalization & 40% OPEX Reduction",
-    desc: "Deploying enterprise Cloud PMS property management software, Smart Lock IoT access automation, and real-time Dynamic Pricing algorithms adapting room rates to live urban market demand.",
-    points: [
-      "Remote owner portal access for real-time occupancy and revenue tracking",
-      "Automated RevPAR optimization algorithms powered by market demand trends",
-      "Smart IoT climate control and keyless digital mobile check-in capabilities"
-    ]
-  },
-  {
-    stepNum: "04",
-    title: "Corporate FDI Ecosystem & Global OTA Connectivity",
-    subtitle: "Sustaining 95%+ Year-Round Occupancy",
-    desc: "Integrating properties into CityHouse global distribution engine: 8+ international OTAs (Agoda, Booking, Airbnb, Expedia) and a vetted network of 120+ multinational corporations demanding long-stay residences.",
-    points: [
-      "Automated 2-way calendar synchronization eliminating overbooking risks",
-      "Corporate master accommodation agreements with FDI leaders and consulates",
-      "CityHouse Loyalty Club guest retention and repeat-stay program"
-    ]
-  }
-];
+const MANAGEMENT_VALUES = {
+  vi: [
+    {
+      num: '01',
+      icon: 'shieldCheck',
+      title: 'Trải nghiệm nhất quán',
+      desc: 'Tiêu chuẩn dịch vụ rõ ràng tại mọi điểm chạm trong hành trình lưu trú.',
+    },
+    {
+      num: '02',
+      icon: 'finance',
+      title: 'Quyết định bằng dữ liệu',
+      desc: 'Đo lường hiệu suất theo ngày, tháng, kênh bán và loại sản phẩm.',
+    },
+    {
+      num: '03',
+      icon: 'building',
+      title: 'Tài sản được gìn giữ',
+      desc: 'Bảo trì chủ động, kiểm soát chất lượng và kế hoạch tái đầu tư phù hợp.',
+    },
+  ],
+  en: [
+    {
+      num: '01',
+      icon: 'shieldCheck',
+      title: 'Consistent Experience',
+      desc: 'Clear service standards at every touchpoint throughout the stay journey.',
+    },
+    {
+      num: '02',
+      icon: 'finance',
+      title: 'Data-Driven Decisions',
+      desc: 'Measure performance by day, month, sales channel, and product type.',
+    },
+    {
+      num: '03',
+      icon: 'building',
+      title: 'Preserved Assets',
+      desc: 'Proactive maintenance, quality control, and appropriate reinvestment planning.',
+    },
+  ],
+};
 
-const DELIVERABLES_MODEL = [
-  {
-    title: "Bộ Quy Trình SOP Vận Hành Khách Sạn Trọn Gói",
-    desc: "Toàn bộ tài liệu quy chuẩn vận hành buồng phòng, lễ tân, an ninh, kỹ thuật và xử lý tình huống khẩn cấp 24/7."
-  },
-  {
-    title: "Hệ Thống & Tài Khoản Cấu Hình PMS Cloud",
-    desc: "Thiết lập hoàn chỉnh phần mềm quản trị buồng phòng trực tuyến, đào tạo sử dụng cho nhân sự và bàn giao tài khoản quản trị cho Chủ nhà."
-  },
-  {
-    title: "Danh Mục Kết Nối Đối Tác FDI & Mạng Lưới OTA",
-    desc: "Hồ sơ liên kết với 120+ doanh nghiệp quốc tế và thiết lập đồng bộ lịch bán phòng trên 8 kênh phân phối toàn cầu."
-  },
-  {
-    title: "Quy Chế Bảo Dưỡng Kỹ Thuật & Mẫu Báo Cáo Đối Soát",
-    desc: "Checklist bảo trì định kỳ hệ MEP và mẫu báo cáo tài chính minh bạch gửi định kỳ vào ngày 5 hàng tháng."
-  }
-];
+const SOLUTION_GROUPS = {
+  vi: [
+    {
+      tabLabel: 'Hệ thống vận hành',
+      title: 'Thiết Lập Hệ Thống Vận Hành',
+      text: 'Thiết kế nền tảng quản trị phù hợp với quy mô, phân khúc và mô hình khai thác của từng bất động sản.',
+      img: 'https://cityhousemore.com/uploads/gallery/gallery-1784272224094-150091.webp',
+      alt: 'Không gian Atelier Thảo Điền thuộc hệ thống CityHouse',
+      items: [
+        'Cơ cấu tổ chức và phân quyền trách nhiệm',
+        'Quy trình vận hành tiêu chuẩn theo bộ phận',
+        'Tiêu chuẩn sản phẩm và trải nghiệm khách hàng',
+        'Hệ thống PMS, đặt phòng và báo cáo',
+        'Kiểm soát chất lượng, an toàn và bảo trì',
+      ],
+    },
+    {
+      tabLabel: 'Kinh doanh & phân phối',
+      title: 'Tổ Chức Kinh Doanh & Phân Phối',
+      text: 'Kết nối định vị sản phẩm với dữ liệu thị trường để đưa đúng phòng, đúng mức giá đến đúng nhóm khách hàng trên từng kênh.',
+      img: 'https://cityhousemore.com/uploads/gallery/gallery-1784272586309-243597.jpg',
+      alt: 'Không gian City Oasis thuộc hệ thống CityHouse',
+      items: [
+        'Chiến lược giá và quản trị doanh thu',
+        'Thiết lập OTA, website và kênh bán trực tiếp',
+        'Phát triển khách doanh nghiệp và đối tác B2B',
+        'Quản lý nội dung, hình ảnh và danh tiếng trực tuyến',
+        'Dự báo nhu cầu và kế hoạch bán hàng theo mùa',
+      ],
+    },
+    {
+      tabLabel: 'Hiệu quả & tối ưu',
+      title: 'Kiểm Soát Hiệu Quả & Tối Ưu Tài Sản',
+      text: 'Theo dõi đồng thời kết quả kinh doanh, chất lượng dịch vụ và tình trạng tài sản để bảo vệ hiệu suất trong hiện tại và giá trị dài hạn.',
+      img: 'https://cityhousemore.com/uploads/gallery/gallery-1786613447212-358391.png',
+      alt: 'Không gian CityHouse vận hành tối ưu',
+      items: [
+        'Báo cáo doanh thu, chi phí và dòng tiền',
+        'Phân tích công suất, ADR, RevPAR và cơ cấu kênh',
+        'Đo lường chất lượng cùng phản hồi khách hàng',
+        'Kế hoạch bảo trì, CAPEX và vòng đời tài sản',
+        'Đề xuất điều chỉnh sản phẩm và chiến lược',
+      ],
+    },
+  ],
+  en: [
+    {
+      tabLabel: 'Operating System',
+      title: 'Set Up Operating System',
+      text: 'Design a management platform suitable for the scale, segment, and operating model of each property.',
+      img: 'https://cityhousemore.com/uploads/gallery/gallery-1784272224094-150091.webp',
+      alt: 'Atelier Thao Dien space within CityHouse system',
+      items: [
+        'Organizational structure and responsibility delegation',
+        'Standard operating procedures by department',
+        'Product standards and customer experience',
+        'PMS, booking, and reporting systems',
+        'Quality control, safety, and maintenance',
+      ],
+    },
+    {
+      tabLabel: 'Business & Distribution',
+      title: 'Business & Distribution Organization',
+      text: 'Connect product positioning with market data to deliver the right room, right price to the right customer segment on each channel.',
+      img: 'https://cityhousemore.com/uploads/gallery/gallery-1784272586309-243597.jpg',
+      alt: 'City Oasis space within CityHouse system',
+      items: [
+        'Pricing strategy and revenue management',
+        'Set up OTA, website, and direct booking channels',
+        'Develop corporate clients and B2B partners',
+        'Manage online content, images, and reputation',
+        'Demand forecasting and seasonal sales planning',
+      ],
+    },
+    {
+      tabLabel: 'Efficiency & Optimization',
+      title: 'Performance Control & Asset Optimization',
+      text: 'Simultaneously monitor business results, service quality, and property status to protect current performance and long-term value.',
+      img: 'https://cityhousemore.com/uploads/gallery/gallery-1782273211448-193737.webp',
+      alt: 'El Pino Realm space within CityHouse system',
+      items: [
+        'Revenue, cost, and cash flow reports',
+        'Occupancy, ADR, RevPAR, and channel mix analysis',
+        'Quality measurement and customer feedback',
+        'Maintenance plan, CAPEX, and asset lifecycle',
+        'Propose product and strategy adjustments',
+      ],
+    },
+  ],
+};
 
-const DELIVERABLES_MODEL_EN = [
-  {
-    title: "Full-Turnkey 5-Star Hotel & Residence SOP Manual",
-    desc: "Complete documentation covering front office, housekeeping, technical maintenance, security, and 24/7 crisis response protocols."
-  },
-  {
-    title: "Cloud PMS Setup & Executive Owner Dashboard",
-    desc: "Fully configured cloud property management system, operational staff training, and real-time portal access for property owners."
-  },
-  {
-    title: "FDI Corporate Directory & Global OTA Channel Roster",
-    desc: "Direct integration into 120+ multinational corporate accounts and automated 2-way distribution across 8 global booking channels."
-  },
-  {
-    title: "Preventive Maintenance SOPs & Audited Reporting Templates",
-    desc: "Preventive MEP maintenance checklists and transparent financial audit statements delivered punctually on the 5th of each month."
-  }
-];
+const ECOSYSTEM_MODULES = {
+  vi: [
+    {
+      code: '01 / FRONT OFFICE',
+      title: 'Dịch vụ khách hàng',
+      desc: 'Đặt phòng, lễ tân, chăm sóc khách và xử lý phản hồi xuyên suốt hành trình.',
+    },
+    {
+      code: '02 / HOUSEKEEPING',
+      title: 'Buồng phòng & chất lượng',
+      desc: 'Tiêu chuẩn vệ sinh, kiểm tra phòng, đồ vải, vật tư và năng suất nhân sự.',
+    },
+    {
+      code: '03 / COMMERCIAL',
+      title: 'Doanh thu & phân phối',
+      desc: 'Giá bán, OTA, bán trực tiếp, khách doanh nghiệp và tối ưu cơ cấu kênh.',
+    },
+    {
+      code: '04 / ENGINEERING',
+      title: 'Kỹ thuật & bảo trì',
+      desc: 'Bảo trì phòng ngừa, xử lý sự cố, quản lý năng lượng và vòng đời thiết bị.',
+    },
+    {
+      code: '05 / FINANCE',
+      title: 'Tài chính & kiểm soát',
+      desc: 'Ngân sách, doanh thu, chi phí, dòng tiền và báo cáo minh bạch cho chủ sở hữu.',
+    },
+    {
+      code: '06 / PEOPLE',
+      title: 'Nhân sự & đào tạo',
+      desc: 'Tuyển dụng, định biên, đào tạo tiêu chuẩn và xây dựng văn hóa dịch vụ.',
+    },
+  ],
+  en: [
+    {
+      code: '01 / FRONT OFFICE',
+      title: 'Customer Service',
+      desc: 'Reservations, reception, guest care, and handling feedback throughout the journey.',
+    },
+    {
+      code: '02 / HOUSEKEEPING',
+      title: 'Housekeeping & Quality',
+      desc: 'Hygiene standards, room inspections, linens, supplies, and staff productivity.',
+    },
+    {
+      code: '03 / COMMERCIAL',
+      title: 'Revenue & Distribution',
+      desc: 'Pricing, OTAs, direct sales, corporate clients, and channel mix optimization.',
+    },
+    {
+      code: '04 / ENGINEERING',
+      title: 'Engineering & Maintenance',
+      desc: 'Preventive maintenance, troubleshooting, energy management, and equipment lifecycle.',
+    },
+    {
+      code: '05 / FINANCE',
+      title: 'Finance & Control',
+      desc: 'Budget, revenue, expenses, cash flow, and transparent reporting for owners.',
+    },
+    {
+      code: '06 / PEOPLE',
+      title: 'HR & Training',
+      desc: 'Recruitment, staffing, standard training, and building a service culture.',
+    },
+  ],
+};
+
+const PERFORMANCE_BARS = {
+  vi: [
+    { label: 'Doanh thu phòng', value: 88 },
+    { label: 'Đặt phòng trực tiếp', value: 63 },
+    { label: 'Điểm đánh giá', value: 92 },
+    { label: 'Kiểm soát chi phí', value: 76 },
+  ],
+  en: [
+    { label: 'Room Revenue', value: 88 },
+    { label: 'Direct Bookings', value: 63 },
+    { label: 'Guest Review Score', value: 92 },
+    { label: 'Cost Control', value: 76 },
+  ],
+};
+
+const TAKEOVER_STEPS = {
+  vi: [
+    {
+      num: '01',
+      title: 'Tiếp nhận mục tiêu',
+      desc: 'Làm rõ kỳ vọng dòng tiền, phân khúc, thời hạn và phạm vi hợp tác.',
+    },
+    {
+      num: '02',
+      title: 'Thẩm định vận hành',
+      desc: 'Rà soát sản phẩm, dữ liệu, đội ngũ, hệ thống, hợp đồng và rủi ro.',
+    },
+    {
+      num: '03',
+      title: 'Lập kế hoạch kinh doanh',
+      desc: 'Xây dựng ngân sách, giá, kênh bán, định biên và mục tiêu hiệu suất.',
+    },
+    {
+      num: '04',
+      title: 'Thiết lập hệ thống',
+      desc: 'Cấu hình công nghệ, quy trình, tiêu chuẩn và cơ chế báo cáo.',
+    },
+    {
+      num: '05',
+      title: 'Tiếp quản & đào tạo',
+      desc: 'Tổ chức nhân sự, đào tạo, kiểm kê và chuyển giao hoạt động.',
+    },
+    {
+      num: '06',
+      title: 'Đưa vào khai thác',
+      desc: 'Triển khai kinh doanh, dịch vụ, kiểm soát chất lượng và tài chính.',
+    },
+    {
+      num: '07',
+      title: 'Đánh giá & tối ưu',
+      desc: 'Phân tích định kỳ và thống nhất hành động cải thiện với chủ sở hữu.',
+    },
+  ],
+  en: [
+    {
+      num: '01',
+      title: 'Receive Goals',
+      desc: 'Clarify cash flow expectations, segment, duration, and cooperation scope.',
+    },
+    {
+      num: '02',
+      title: 'Operational Due Diligence',
+      desc: 'Review product, data, team, systems, contracts, and operational risks.',
+    },
+    {
+      num: '03',
+      title: 'Business Planning',
+      desc: 'Build budget, pricing, sales channels, staffing, and performance goals.',
+    },
+    {
+      num: '04',
+      title: 'System Setup',
+      desc: 'Configure technology, processes, standards, and reporting mechanisms.',
+    },
+    {
+      num: '05',
+      title: 'Takeover & Training',
+      desc: 'Organize personnel, train, inventory, and transition operations.',
+    },
+    {
+      num: '06',
+      title: 'Commence Operations',
+      desc: 'Deploy business, services, quality control, and finance.',
+    },
+    {
+      num: '07',
+      title: 'Evaluate & Optimize',
+      desc: 'Conduct periodic analysis and agree on improvement actions with the owner.',
+    },
+  ],
+};
+
+const COOPERATION_MODELS = {
+  vi: [
+    {
+      badge: '01 / TƯ VẤN',
+      title: 'Thiết lập vận hành',
+      desc: 'CityHouse xây dựng hệ thống để đội ngũ của chủ sở hữu trực tiếp triển khai.',
+      featured: false,
+      items: [
+        'Thiết kế quy trình & tiêu chuẩn',
+        'Thiết lập công nghệ & báo cáo',
+        'Tuyển dụng và đào tạo ban đầu',
+        'Đồng hành giai đoạn khai trương',
+      ],
+    },
+    {
+      badge: '02 / QUẢN LÝ TOÀN DIỆN',
+      title: 'CityHouse trực tiếp vận hành',
+      desc: 'Đội ngũ CityHouse quản lý hoạt động kinh doanh và vận hành theo mục tiêu thống nhất.',
+      featured: true,
+      items: [
+        'Quản lý thương mại & phân phối',
+        'Tổ chức nhân sự và dịch vụ',
+        'Kiểm soát tài chính & chất lượng',
+        'Báo cáo định kỳ cho chủ sở hữu',
+      ],
+    },
+    {
+      badge: '03 / TỐI ƯU CHUYÊN BIỆT',
+      title: 'Đồng quản lý theo chức năng',
+      desc: 'CityHouse đảm nhiệm một số chức năng cần chuyên môn hoặc hệ thống chuyên biệt.',
+      featured: false,
+      items: [
+        'Revenue & OTA management',
+        'Digital sales & direct booking',
+        'Kiểm soát chất lượng vận hành',
+        'Phân tích và tối ưu hiệu suất',
+      ],
+    },
+  ],
+  en: [
+    {
+      badge: '01 / CONSULTING',
+      title: 'Setup & Launch',
+      desc: "CityHouse builds the system for the owner's team to execute.",
+      featured: false,
+      items: [
+        'Process & standard design',
+        'Tech & reporting setup',
+        'Initial recruitment & training',
+        'Launch support',
+      ],
+    },
+    {
+      badge: '02 / FULL MANAGEMENT',
+      title: 'Full-service Operation',
+      desc: 'CityHouse manages business and operations according to shared goals.',
+      featured: true,
+      items: [
+        'Commercial & distribution',
+        'HR & service organization',
+        'Finance & quality control',
+        'Owner reporting',
+      ],
+    },
+    {
+      badge: '03 / SPECIALIZED OPTIMIZATION',
+      title: 'Functional Co-management',
+      desc: 'CityHouse handles functions requiring specific expertise or systems.',
+      featured: false,
+      items: [
+        'Revenue & OTA management',
+        'Digital sales & direct booking',
+        'Operational quality control',
+        'Performance optimization',
+      ],
+    },
+  ],
+};
 
 export default function ConsultingModelPage({ onOpenModal }) {
   const { navigate } = useNavigation();
   const { isEN } = useLanguage();
+  const langKey = isEN ? 'en' : 'vi';
+  const [activeGroup, setActiveGroup] = useState(0);
 
-  const scopes = isEN ? MODEL_SCOPES_EN : MODEL_SCOPES;
-  const deliverables = isEN ? DELIVERABLES_MODEL_EN : DELIVERABLES_MODEL;
+  const heroPillars = HERO_PILLARS[langKey];
+  const managementValues = MANAGEMENT_VALUES[langKey];
+  const solutionGroups = SOLUTION_GROUPS[langKey];
+  const currentGroup = solutionGroups[activeGroup];
+  const ecosystemModules = ECOSYSTEM_MODULES[langKey];
+  const performanceBars = PERFORMANCE_BARS[langKey];
+  const takeoverSteps = TAKEOVER_STEPS[langKey];
+  const cooperationModels = COOPERATION_MODELS[langKey];
+
+  const scrollToSection = (id) => {
+    const el = document.getElementById(id);
+    if (el) el.scrollIntoView({ behavior: 'smooth' });
+  };
 
   const handleCta = () => {
     if (onOpenModal) {
       onOpenModal();
     } else {
-      const el = document.getElementById('mo-hinh-form');
-      if (el) el.scrollIntoView({ behavior: 'smooth' });
+      scrollToSection('mo-hinh-form');
     }
   };
 
@@ -183,71 +473,37 @@ export default function ConsultingModelPage({ onOpenModal }) {
             <span>{isEN ? 'Home' : 'Trang chủ'}</span>
           </button>
           <span>/</span>
-          <button onClick={() => navigate('/tu-van')} className="hover:text-white cursor-pointer">
-            {isEN ? 'Advisory' : 'Tư vấn'}
+          <button onClick={() => navigate('/giai-phap')} className="hover:text-white cursor-pointer">
+            {isEN ? 'Solutions' : 'Giải pháp'}
           </button>
           <span>/</span>
           <span className="text-[#B9887B] font-medium">
-            {isEN ? 'Operating Model & Asset Management Advisory' : 'Tư vấn Mô hình và Quản lý Vận hành'}
+            {isEN ? 'Operations & Management' : 'Khai thác & Vận hành'}
           </span>
         </div>
       </div>
 
-      {/* ── 1. Hero Banner ── */}
+      {/* ── 1. Hero Banner + 3 Pillars ── */}
       <section className="inner-hero section-pad relative overflow-hidden bg-[#0F1A41] text-white font-sans">
         <div className="absolute top-0 right-0 w-[500px] h-[500px] bg-[#B9887B]/10 rounded-full blur-3xl pointer-events-none -mr-40 -mt-40"></div>
         <div className="max-w-7xl mx-auto relative z-10">
           <div className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-white/10 text-[#B9887B] text-xs font-bold uppercase tracking-wider mb-5 border border-white/15">
             <span className="w-1.5 h-1.5 rounded-full bg-[#B9887B]"></span>
-            {isEN ? 'ADVISORY PILLAR 03 — CITYHOUSE MORE' : 'DỊCH VỤ TƯ VẤN 03 — CITYHOUSE MORE'}
+            {isEN ? 'EXPLOITATION & OPERATIONS SOLUTIONS' : 'GIẢI PHÁP KHAI THÁC & VẬN HÀNH'}
           </div>
 
           <h1 className="font-serif text-3xl sm:text-4xl md:text-5xl lg:text-6xl text-white font-normal leading-[1.18] max-w-4xl mb-4">
-            {isEN ? 'Operations Drive Cash Flow.' : 'Vận hành tạo dòng tiền.'}<br />
+            {isEN ? 'Operations drive cash flow.' : 'Vận hành tạo dòng tiền.'}<br />
             <span className="text-[#B9887B] font-serif italic">
-              {isEN ? 'Governance Multiplies Asset Value.' : 'Quản trị bồi đắp giá trị.'}
+              {isEN ? 'Governance builds value.' : 'Quản trị bồi đắp giá trị.'}
             </span>
           </h1>
-          <p className="font-sans text-xs sm:text-sm font-bold uppercase tracking-[0.2em] text-[#B9887B] mb-4">
-            {isEN ? 'COMPREHENSIVE OPERATING MODEL & ASSET MANAGEMENT' : 'TƯ VẤN MÔ HÌNH VÀ QUẢN LÝ VẬN HÀNH TOÀN DIỆN'}
-          </p>
 
           <p className="lead text-base md:text-lg text-[#F4EFEA]/80 max-w-3xl leading-relaxed mt-4 font-normal font-sans">
             {isEN
-              ? 'International 24/7 hospitality standards, leveraging Cloud PMS & Dynamic Pricing technology to maximize RevPAR and liberate 100% of the owner’s personal time with sustainable cash flow yields.'
-              : 'Vận hành chuẩn mực quốc tế 24/7, ứng dụng công nghệ Cloud PMS & Dynamic Pricing tối đa hóa công suất phòng và giải phóng 100% thời gian cho Chủ đầu tư với cam kết dòng tiền bền vững.'}
+              ? 'CityHouse connects products, people, technology, and commerce into a unified operating system—helping properties deliver consistent experiences, boost efficiency, and sustain long-term competitiveness.'
+              : 'CityHouse kết nối sản phẩm, con người, công nghệ và thương mại trong một hệ thống vận hành thống nhất—giúp bất động sản tạo trải nghiệm ổn định, nâng cao hiệu suất và duy trì sức cạnh tranh dài hạn.'}
           </p>
-
-          {/* Metrics Pill Grid */}
-          <div className="grid grid-cols-1 sm:grid-cols-3 gap-4 max-w-3xl mt-8 pt-6 border-t border-white/10">
-            <div className="p-4 rounded-xl bg-white/5 border border-white/10 backdrop-blur-sm">
-              <div className="font-serif text-3xl font-bold text-[#B9887B] mb-1">95%+</div>
-              <div className="text-xs text-white/90 font-medium">
-                {isEN ? 'Year-Round Occupancy' : 'Tỷ Lệ Kín Phòng Quanh Năm'}
-              </div>
-              <div className="text-[11px] text-white/60 mt-0.5">
-                {isEN ? 'Insulated from low seasons' : 'Không phụ thuộc mùa thấp điểm'}
-              </div>
-            </div>
-            <div className="p-4 rounded-xl bg-white/5 border border-white/10 backdrop-blur-sm">
-              <div className="font-serif text-3xl font-bold text-[#B9887B] mb-1">-40%</div>
-              <div className="text-xs text-white/90 font-medium">
-                {isEN ? 'Operational OPEX Overhead' : 'Chi Phí Vận Hành Bộ Máy'}
-              </div>
-              <div className="text-[11px] text-white/60 mt-0.5">
-                {isEN ? 'Via Cloud PMS & Smart IoT' : 'Nhờ Cloud PMS & Smart IoT'}
-              </div>
-            </div>
-            <div className="p-4 rounded-xl bg-white/5 border border-white/10 backdrop-blur-sm">
-              <div className="font-serif text-3xl font-bold text-[#B9887B] mb-1">120+</div>
-              <div className="text-xs text-white/90 font-medium">
-                {isEN ? 'Multinational FDI Partners' : 'Đối Tác Doanh Nghiệp FDI'}
-              </div>
-              <div className="text-[11px] text-white/60 mt-0.5">
-                {isEN ? 'Stable long-stay contracts' : 'Ký kết lưu trú dài hạn ổn định'}
-              </div>
-            </div>
-          </div>
 
           <div className="flex flex-wrap gap-4 mt-8 font-sans">
             <button
@@ -259,174 +515,169 @@ export default function ConsultingModelPage({ onOpenModal }) {
               }}
             >
               <Calendar size={15} />
-              <span>{isEN ? 'BOOK OPERATIONS ADVISORY' : 'ĐẶT LỊCH TƯ VẤN VẬN HÀNH'}</span>
+              <span>{isEN ? 'BOOK OPERATIONS ASSESSMENT' : 'ĐĂNG KÝ ĐÁNH GIÁ VẬN HÀNH'}</span>
               <ArrowUpRight size={16} />
             </button>
             <button
-              onClick={() => {
-                const el = document.getElementById('hang-muc-van-hanh');
-                if (el) el.scrollIntoView({ behavior: 'smooth' });
-              }}
+              onClick={() => scrollToSection('ba-nhom-giai-phap')}
               className="inline-flex items-center gap-2 px-6 py-3.5 text-xs font-bold uppercase tracking-[0.15em] border border-white/30 text-white hover:border-[#B9887B] hover:text-[#B9887B] transition-all rounded-full font-sans cursor-pointer"
             >
-              <span>{isEN ? 'EXPLORE SETUP SCOPE' : 'XEM HẠNG MỤC THIẾT LẬP'}</span>
+              <span>{isEN ? 'EXPLORE SOLUTIONS' : 'KHÁM PHÁ GIẢI PHÁP'}</span>
               <ChevronRight size={16} />
             </button>
+          </div>
+
+          {/* 3 Hero Pillars Grid */}
+          <div className="grid grid-cols-1 md:grid-cols-3 gap-4 mt-10 pt-8 border-t border-white/10">
+            {heroPillars.map((hp, idx) => (
+              <button
+                key={idx}
+                onClick={() => scrollToSection(hp.target)}
+                className="text-left p-5 rounded-2xl bg-white/5 border border-white/10 hover:border-[#B9887B]/60 hover:bg-white/[0.08] backdrop-blur-sm transition-all duration-300 flex flex-col justify-between group cursor-pointer"
+              >
+                <div>
+                  <div className="text-[10px] font-bold uppercase tracking-[0.18em] text-[#B9887B] mb-2">
+                    {hp.badge}
+                  </div>
+                  <h2 className="font-serif text-lg sm:text-xl font-bold text-white mb-2 group-hover:text-[#B9887B] transition-colors">
+                    {hp.title}
+                  </h2>
+                  <p className="text-xs text-white/75 leading-relaxed mb-4">
+                    {hp.desc}
+                  </p>
+                </div>
+                <div className="inline-flex items-center gap-1.5 text-[11px] font-bold uppercase tracking-wider text-[#B9887B]">
+                  <span>{hp.cta}</span>
+                  <ChevronRight size={14} className="group-hover:translate-x-1 transition-transform" />
+                </div>
+              </button>
+            ))}
           </div>
         </div>
       </section>
 
-      {/* ── 2. Owner's Pain Points ── */}
+      {/* ── 2. Asset Management Perspective ── */}
       <section className="py-16 md:py-24 bg-white text-[#0F1A41] border-b border-[#0F1A41]/10">
         <div className="max-w-7xl mx-auto px-6">
           <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-10 items-stretch">
-            {/* Cột Trái: Tháo gỡ Gánh nặng Quản trị Tòa nhà (6 cols) */}
             <div className="lg:col-span-6 flex flex-col justify-between">
               <div>
                 <div className="inline-flex items-center gap-2 font-sans text-[11px] uppercase tracking-[0.2em] text-[#B9887B] font-bold mb-3">
                   <span className="w-1.5 h-1.5 rotate-45 bg-[#B9887B]"></span>
-                  GIẢI TỎA ÁP LỰC QUẢN TRỊ GIA SẢN
+                  {isEN ? 'ASSET MANAGEMENT PERSPECTIVE' : 'GÓC NHÌN QUẢN LÝ TÀI SẢN'}
                 </div>
                 <h2 className="font-serif text-3xl sm:text-4xl text-[#0F1A41] leading-tight mb-4 font-normal">
-                  Sở hữu tài sản lớn<br />
-                  <span className="italic text-[#B9887B]">nhưng bị ràng buộc thời gian?</span>
+                  {isEN ? 'A great asset needs a system' : 'Một tài sản tốt cần một hệ thống'}<br />
+                  <span className="italic text-[#B9887B]">
+                    {isEN ? 'strong enough to run well every day.' : 'đủ mạnh để vận hành tốt mỗi ngày.'}
+                  </span>
                 </h2>
-                <p className="text-sm text-[#0F1A41]/75 leading-relaxed font-normal mb-6">
-                  Tự quản lý một tòa nhà đòi hỏi giải quyết hàng trăm sự cố mỗi ngày: khách khiếu nại lúc nửa đêm, nhân viên buồng phòng nghỉ đột xuất, giá phòng bị môi giới ép giảm vào mùa ế...
+                <p className="text-sm text-[#0F1A41]/75 leading-relaxed font-normal mb-3">
+                  {isEN
+                    ? 'Operational efficiency does not come from a single department. Revenue, guest experience, costs, maintenance, and staffing constantly interact with one another.'
+                    : 'Hiệu quả khai thác không đến từ một bộ phận riêng lẻ. Doanh thu, trải nghiệm khách hàng, chi phí, bảo trì và nhân sự luôn tác động lẫn nhau.'}
+                </p>
+                <p className="text-sm text-[#0F1A41]/85 leading-relaxed font-medium mb-6">
+                  {isEN
+                    ? 'CityHouse manages the entire operational value chain with a dual objective: generating stable cash flow today and preserving asset quality for the long term.'
+                    : 'CityHouse quản lý toàn bộ chuỗi giá trị vận hành với mục tiêu kép: tạo dòng tiền ổn định trong hiện tại và gìn giữ chất lượng tài sản cho dài hạn.'}
                 </p>
 
                 <div className="space-y-3.5">
-                  {/* Pain Point 01 */}
-                  <div className="group p-4 rounded-xl bg-[#FAF9F6] border border-[#0F1A41]/8 hover:border-[#B9887B]/40 hover:bg-white hover:shadow-md transition-all duration-300">
-                    <div className="flex items-start gap-3.5">
-                      <div className="w-9 h-9 rounded-lg bg-[#B9887B]/10 text-[#B9887B] flex items-center justify-center shrink-0 mt-0.5 group-hover:bg-[#B9887B] group-hover:text-white transition-colors duration-300">
-                        <LuxuryIcon name="concierge" size={17} strokeWidth={1.3} />
-                      </div>
-                      <div className="flex-1 min-w-0">
-                        <div className="flex items-center justify-between gap-2 mb-1">
-                          <strong className="text-xs sm:text-[13px] font-bold text-[#0F1A41]">
-                            Gánh nặng điều hành nhân sự & dịch vụ trực tiếp
-                          </strong>
-                          <span className="text-[10px] font-bold uppercase tracking-wider text-[#B9887B] px-2.5 py-0.5 bg-[#B9887B]/10 rounded-full shrink-0">
-                            Áp lực nhân sự
-                          </span>
+                  {managementValues.map((mv) => (
+                    <div
+                      key={mv.num}
+                      className="group p-4 rounded-xl bg-[#FAF9F6] border border-[#0F1A41]/8 hover:border-[#B9887B]/40 hover:bg-white hover:shadow-md transition-all duration-300"
+                    >
+                      <div className="flex items-start gap-3.5">
+                        <div className="w-9 h-9 rounded-lg bg-[#B9887B]/10 text-[#B9887B] flex items-center justify-center shrink-0 mt-0.5 group-hover:bg-[#B9887B] group-hover:text-white transition-colors duration-300">
+                          <LuxuryIcon name={mv.icon} size={17} strokeWidth={1.3} />
                         </div>
-                        <p className="text-xs text-[#0F1A41]/70 leading-relaxed">
-                          Chủ sở hữu bận rộn với công việc kinh doanh chính, không thể túc trực 24/7 để giám sát quy trình buồng phòng, lễ tân và xử lý sự cố phát sinh.
-                        </p>
+                        <div className="flex-1 min-w-0">
+                          <div className="flex items-center justify-between gap-2 mb-1">
+                            <strong className="text-xs sm:text-[13px] font-bold text-[#0F1A41]">
+                              {mv.title}
+                            </strong>
+                            <span className="text-[10px] font-bold uppercase tracking-wider text-[#B9887B] px-2.5 py-0.5 bg-[#B9887B]/10 rounded-full shrink-0">
+                              {mv.num}
+                            </span>
+                          </div>
+                          <p className="text-xs text-[#0F1A41]/70 leading-relaxed">
+                            {mv.desc}
+                          </p>
+                        </div>
                       </div>
                     </div>
-                  </div>
-
-                  {/* Pain Point 02 */}
-                  <div className="group p-4 rounded-xl bg-[#FAF9F6] border border-[#0F1A41]/8 hover:border-[#B9887B]/40 hover:bg-white hover:shadow-md transition-all duration-300">
-                    <div className="flex items-start gap-3.5">
-                      <div className="w-9 h-9 rounded-lg bg-[#B9887B]/10 text-[#B9887B] flex items-center justify-center shrink-0 mt-0.5 group-hover:bg-[#B9887B] group-hover:text-white transition-colors duration-300">
-                        <LuxuryIcon name="globe" size={17} strokeWidth={1.3} />
-                      </div>
-                      <div className="flex-1 min-w-0">
-                        <div className="flex items-center justify-between gap-2 mb-1">
-                          <strong className="text-xs sm:text-[13px] font-bold text-[#0F1A41]">
-                            Thiếu kênh phân phối quốc tế và công nghệ bán phòng
-                          </strong>
-                          <span className="text-[10px] font-bold uppercase tracking-wider text-[#B9887B] px-2.5 py-0.5 bg-[#B9887B]/10 rounded-full shrink-0">
-                            Khai thác cục bộ
-                          </span>
-                        </div>
-                        <p className="text-xs text-[#0F1A41]/70 leading-relaxed">
-                          Chỉ đăng tin thủ công hoặc phụ thuộc môi giới lẻ, thiếu kết nối mạng lưới khách FDI dài hạn dẫn đến tỷ lệ phòng trống cao vào mùa thấp điểm.
-                        </p>
-                      </div>
-                    </div>
-                  </div>
-
-                  {/* Pain Point 03 */}
-                  <div className="group p-4 rounded-xl bg-[#FAF9F6] border border-[#0F1A41]/8 hover:border-[#B9887B]/40 hover:bg-white hover:shadow-md transition-all duration-300">
-                    <div className="flex items-start gap-3.5">
-                      <div className="w-9 h-9 rounded-lg bg-[#B9887B]/10 text-[#B9887B] flex items-center justify-center shrink-0 mt-0.5 group-hover:bg-[#B9887B] group-hover:text-white transition-colors duration-300">
-                        <LuxuryIcon name="wrench" size={17} strokeWidth={1.3} />
-                      </div>
-                      <div className="flex-1 min-w-0">
-                        <div className="flex items-center justify-between gap-2 mb-1">
-                          <strong className="text-xs sm:text-[13px] font-bold text-[#0F1A41]">
-                            Hạ tầng kỹ thuật MEP không được bảo dưỡng dự phòng
-                          </strong>
-                          <span className="text-[10px] font-bold uppercase tracking-wider text-[#B9887B] px-2.5 py-0.5 bg-[#B9887B]/10 rounded-full shrink-0">
-                            Khấu hao nhanh
-                          </span>
-                        </div>
-                        <p className="text-xs text-[#0F1A41]/70 leading-relaxed">
-                          Chỉ sửa chữa khi máy móc hư hỏng nặng, dẫn đến chi phí phát sinh đột biến, công trình nhanh xuống cấp và làm giảm giá trị chuyển nhượng.
-                        </p>
-                      </div>
-                    </div>
-                  </div>
+                  ))}
                 </div>
               </div>
             </div>
 
-            {/* Cột Phải: Giải pháp Vận hành An nhàn & Minh chứng (6 cols) */}
             <div className="lg:col-span-6 flex flex-col justify-between gap-4">
-              {/* Ảnh dự án vận hành với Badge sang trọng */}
-              <div className="relative rounded-2xl overflow-hidden border border-[#0F1A41]/10 shadow-lg bg-[#0F1A41] group aspect-[16/10] sm:aspect-[16/10] min-h-[260px]">
+              <div className="relative rounded-2xl overflow-hidden border border-[#0F1A41]/10 shadow-lg bg-[#0F1A41] group aspect-[16/10] min-h-[260px]">
                 <img
-                  src="https://cityhousemore.com/uploads/gallery/gallery-1782195854527-583048.webp"
-                  alt="Tư vấn vận hành tòa nhà CityHouse More"
+                  src="https://cityhousemore.com/uploads/gallery/gallery-1786613499840-680885.png"
+                  alt={isEN ? 'CityHouse Operations & Asset Management' : 'Quản lý vận hành tài sản CityHouse'}
                   className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-700"
                 />
                 <div className="absolute inset-0 bg-gradient-to-t from-[#0F1A41]/85 via-[#0F1A41]/20 to-transparent"></div>
 
-                {/* Badge nhận diện dự án góc trên */}
                 <div className="absolute top-4 left-4 bg-[#0F1A41]/80 backdrop-blur-md px-3.5 py-1.5 rounded-full border border-white/15 text-white flex items-center gap-2">
                   <span className="w-1.5 h-1.5 rounded-full bg-[#B9887B] animate-pulse"></span>
                   <span className="font-sans text-[10.5px] uppercase tracking-wider font-bold">
-                    Chuỗi vận hành tiêu biểu: CityHouse Suites
+                    {isEN ? 'Flagship Asset: MARK Atelier Thao Dien' : 'Tài sản tiêu biểu: MARK Atelier Thảo Điền'}
                   </span>
                 </div>
 
-                {/* 3 Metric Pills kết quả thực tế ở chân ảnh */}
                 <div className="absolute bottom-3 left-3 right-3 grid grid-cols-3 gap-2">
                   <div className="bg-[#0F1A41]/85 backdrop-blur-md border border-white/10 rounded-lg p-2 text-center text-white">
-                    <div className="font-serif text-base sm:text-lg font-bold text-[#B9887B] leading-none mb-0.5">92%+</div>
-                    <div className="text-[10px] text-white/70 uppercase tracking-tight">Công suất bình quân</div>
-                  </div>
-                  <div className="bg-[#0F1A41]/85 backdrop-blur-md border border-white/10 rounded-lg p-2 text-center text-white">
-                    <div className="font-serif text-base sm:text-lg font-bold text-[#B9887B] leading-none mb-0.5">Ngày 5</div>
-                    <div className="text-[10px] text-white/70 uppercase tracking-tight">Đối soát dòng tiền</div>
+                    <div className="font-serif text-base sm:text-lg font-bold text-[#B9887B] leading-none mb-0.5">6</div>
+                    <div className="text-[10px] text-white/70 uppercase tracking-tight">
+                      {isEN ? 'Core Functions' : 'Khối chức năng'}
+                    </div>
                   </div>
                   <div className="bg-[#0F1A41]/85 backdrop-blur-md border border-white/10 rounded-lg p-2 text-center text-white">
                     <div className="font-serif text-base sm:text-lg font-bold text-[#B9887B] leading-none mb-0.5">24/7</div>
-                    <div className="text-[10px] text-white/70 uppercase tracking-tight">Giám sát Cloud PMS</div>
+                    <div className="text-[10px] text-white/70 uppercase tracking-tight">
+                      {isEN ? 'Service Standard' : 'Tiêu chuẩn vận hành'}
+                    </div>
+                  </div>
+                  <div className="bg-[#0F1A41]/85 backdrop-blur-md border border-white/10 rounded-lg p-2 text-center text-white">
+                    <div className="font-serif text-base sm:text-lg font-bold text-[#B9887B] leading-none mb-0.5">35+</div>
+                    <div className="text-[10px] text-white/70 uppercase tracking-tight">
+                      {isEN ? 'Active Buildings' : 'Tòa nhà vận hành'}
+                    </div>
                   </div>
                 </div>
               </div>
 
-              {/* Khối Giải pháp Vận hành An nhàn */}
               <div className="p-5 sm:p-6 rounded-2xl bg-[#0F1A41] text-white border border-[#B9887B]/25 shadow-md flex flex-col justify-between">
                 <div>
                   <div className="flex items-center justify-between gap-2 mb-2.5 pb-2.5 border-b border-white/10">
                     <div className="flex items-center gap-2 text-[#B9887B] text-xs font-bold uppercase tracking-wider">
-                      <LuxuryIcon name="concierge" size={15} strokeWidth={1.3} />
-                      <span>Giải pháp vận hành an nhàn</span>
+                      <LuxuryIcon name="shieldCheck" size={15} strokeWidth={1.3} />
+                      <span>{isEN ? 'Dual Operational Objective' : 'Mục tiêu kép trong vận hành'}</span>
                     </div>
                     <span className="text-[10.5px] text-[#B9887B] uppercase tracking-wider font-semibold">
-                      Chuyên nghiệp & Minh bạch
+                      {isEN ? 'Cash Flow & Asset Care' : 'Dòng tiền & Bảo toàn tài sản'}
                     </span>
                   </div>
 
                   <p className="font-serif text-xs sm:text-[13px] text-white/90 italic leading-relaxed mb-3.5">
-                    "Chúng tôi thiết lập bộ máy chuyên nghiệp thay bạn quản lý 365 ngày/năm. Bạn chỉ việc theo dõi doanh thu minh bạch trên ứng dụng và nhận đối soát chuẩn xác vào ngày 5 hàng tháng."
+                    {isEN
+                      ? '"Every operational metric—from guest feedback and direct bookings to preventive maintenance—is tracked to translate daily execution into sustainable asset value."'
+                      : '"Mỗi chỉ số từ trải nghiệm khách hàng, đặt phòng trực tiếp đến bảo trì phòng ngừa đều được theo dõi để biến vận hành hàng ngày thành giá trị tài sản bền vững."'}
                   </p>
                 </div>
 
                 <div className="grid grid-cols-1 sm:grid-cols-2 gap-2 pt-2 border-t border-white/10 text-[11px] text-white/75">
                   <div className="flex items-center gap-2">
                     <span className="w-1.5 h-1.5 rotate-45 bg-[#B9887B] shrink-0"></span>
-                    <span>Minh bạch 100% dòng tiền qua Cloud PMS</span>
+                    <span>{isEN ? 'Transparent owner reporting' : 'Báo cáo minh bạch cho chủ sở hữu'}</span>
                   </div>
                   <div className="flex items-center gap-2">
                     <span className="w-1.5 h-1.5 rotate-45 bg-[#B9887B] shrink-0"></span>
-                    <span>Kỹ thuật MEP xử lý sự cố trong 15 phút</span>
+                    <span>{isEN ? 'Proactive lifecycle maintenance' : 'Bảo trì chủ động theo vòng đời'}</span>
                   </div>
                 </div>
               </div>
@@ -435,89 +686,120 @@ export default function ConsultingModelPage({ onOpenModal }) {
         </div>
       </section>
 
-      {/* ── 3. 4 Core Scopes Of Operations ── */}
-      <section id="hang-muc-van-hanh" className="py-20 md:py-28 text-[#0F1A41]">
+      {/* ── 3. Three Solution Groups (Interactive Tabs) ── */}
+      <section id="ba-nhom-giai-phap" className="py-20 md:py-28 text-[#0F1A41]">
         <div className="max-w-7xl mx-auto px-6">
-          <div className="text-center max-w-2xl mx-auto mb-16">
-            <p className="eyebrow eyebrow-accent flex items-center justify-center gap-1.5 mb-3 text-[#B9887B]">
-              <span className="w-2 h-2 rounded-full bg-[#B9887B]"></span>
-              {isEN ? 'OPERATIONS SETUP & MANAGEMENT SCOPE' : 'HẠNG MỤC THIẾT LẬP VẬN HÀNH'}
-            </p>
-            <h2 className="font-serif text-3xl sm:text-4xl text-[#0F1A41] leading-snug">
-              {isEN ? '24/7 Hospitality Management Engine' : 'Bộ máy điều hành 24/7'}<br />
-              <em>{isEN ? 'Under International 5-Star Benchmarks' : 'chuẩn mực khách sạn quốc tế'}</em>
-            </h2>
+          <div className="flex flex-col lg:flex-row lg:items-end justify-between gap-6 mb-12">
+            <div>
+              <p className="eyebrow eyebrow-accent flex items-center gap-1.5 mb-3 text-[#B9887B]">
+                <span className="w-2 h-2 rounded-full bg-[#B9887B]"></span>
+                {isEN ? 'THREE SOLUTION GROUPS' : 'BA NHÓM GIẢI PHÁP'}
+              </p>
+              <h2 className="font-serif text-3xl sm:text-4xl text-[#0F1A41] leading-snug">
+                {isEN ? 'From operational foundation' : 'Từ nền tảng vận hành'}<br />
+                <em>{isEN ? 'to asset performance.' : 'đến hiệu quả tài sản.'}</em>
+              </h2>
+            </div>
+
+            <div className="flex flex-wrap gap-2">
+              {solutionGroups.map((sg, idx) => (
+                <button
+                  key={idx}
+                  onClick={() => setActiveGroup(idx)}
+                  className={`px-4 py-2.5 rounded-full text-xs font-bold uppercase tracking-wider transition-all cursor-pointer border ${
+                    activeGroup === idx
+                      ? 'bg-[#0F1A41] text-white border-[#0F1A41] shadow-md'
+                      : 'bg-white text-[#0F1A41]/75 border-[#0F1A41]/15 hover:border-[#B9887B] hover:text-[#0F1A41]'
+                  }`}
+                >
+                  {sg.tabLabel}
+                </button>
+              ))}
+            </div>
           </div>
 
-          <div className="grid grid-cols-1 md:grid-cols-2 gap-8">
-            {scopes.map((scope, idx) => (
-              <div
-                key={idx}
-                className="p-8 rounded-2xl bg-white border border-[#0F1A41]/10 hover:border-[#B9887B] hover:shadow-xl transition-all duration-300 flex flex-col justify-between group"
-              >
-                <div>
-                  <div className="flex items-center justify-between mb-4 pb-3 border-b border-[#0F1A41]/10">
-                    <span className="font-serif text-3xl font-bold text-[#B9887B]">
-                      {scope.stepNum}
-                    </span>
-                    <span className="text-[11px] font-sans px-3 py-1 rounded-full bg-[#F4EFEA] text-[#0F1A41]/70 font-semibold border border-[#0F1A41]/5">
-                      {scope.subtitle}
-                    </span>
-                  </div>
+          <div className="grid grid-cols-1 lg:grid-cols-12 rounded-2xl overflow-hidden bg-white border border-[#0F1A41]/10 shadow-xl">
+            <div className="lg:col-span-6 relative min-h-[280px] lg:min-h-[420px] bg-[#0F1A41]">
+              <img
+                src={currentGroup.img}
+                alt={currentGroup.alt}
+                className="w-full h-full object-cover"
+              />
+              <div className="absolute inset-0 bg-gradient-to-t from-[#0F1A41]/60 via-transparent to-transparent"></div>
+              <div className="absolute bottom-5 left-5 bg-[#0F1A41]/85 backdrop-blur-md text-white px-4 py-1.5 rounded-full border border-white/15 text-xs font-bold tracking-widest">
+                0{activeGroup + 1} / 03
+              </div>
+            </div>
 
-                  <h3 className="font-serif text-2xl font-bold text-[#0F1A41] mb-3 leading-snug group-hover:text-[#B9887B] transition-colors">
-                    {scope.title}
-                  </h3>
+            <div className="lg:col-span-6 p-8 sm:p-10 flex flex-col justify-between">
+              <div>
+                <div className="text-xs font-bold uppercase tracking-[0.2em] text-[#B9887B] mb-2">
+                  0{activeGroup + 1} / 03 · {currentGroup.tabLabel}
+                </div>
+                <h3 className="font-serif text-2xl sm:text-3xl font-bold text-[#0F1A41] mb-4 leading-snug">
+                  {currentGroup.title}
+                </h3>
+                <p className="text-sm text-[#0F1A41]/75 leading-relaxed mb-6 font-normal">
+                  {currentGroup.text}
+                </p>
 
-                  <p className="text-xs sm:text-sm text-[#0F1A41]/75 leading-relaxed mb-6 font-normal">
-                    {scope.desc}
-                  </p>
-
-                  <div className="space-y-2.5 pt-4 border-t border-[#0F1A41]/5 mb-6">
-                    {scope.points.map((pt, pIdx) => (
-                      <div key={pIdx} className="flex items-start gap-2.5 text-xs text-[#0F1A41]/85">
-                        <LuxuryCheckBadge size="sm" className="mt-0.5" />
-                        <span className="leading-relaxed">{pt}</span>
-                      </div>
-                    ))}
-                  </div>
+                <div className="space-y-3 pt-5 border-t border-[#0F1A41]/10 mb-8">
+                  {currentGroup.items.map((item, idx) => (
+                    <div key={idx} className="flex items-start gap-2.5 text-xs sm:text-sm text-[#0F1A41]/85">
+                      <LuxuryCheckBadge size="sm" className="mt-0.5" />
+                      <span className="leading-relaxed">{item}</span>
+                    </div>
+                  ))}
                 </div>
               </div>
-            ))}
+
+              <div>
+                <button
+                  onClick={() => scrollToSection('mo-hinh-form')}
+                  className="inline-flex items-center gap-2 px-6 py-3 text-xs font-bold uppercase tracking-[0.15em] rounded-full bg-[#0F1A41] text-white hover:bg-[#B9887B] transition-colors cursor-pointer"
+                >
+                  <span>{isEN ? 'Talk to CityHouse' : 'Trao đổi cùng CityHouse'}</span>
+                  <ArrowUpRight size={15} />
+                </button>
+              </div>
+            </div>
           </div>
         </div>
       </section>
 
-      {/* ── 4. Deliverables Dossier ── */}
-      <section className="py-20 md:py-24 bg-[#0F1A41] text-white border-t border-white/10">
+      {/* ── 4. Operational Ecosystem (6 Departments) ── */}
+      <section className="py-20 md:py-24 bg-white text-[#0F1A41] border-t border-[#0F1A41]/10">
         <div className="max-w-7xl mx-auto px-6">
-          <div className="text-center max-w-2xl mx-auto mb-16">
-            <p className="eyebrow eyebrow-accent flex items-center justify-center gap-1.5 mb-3 text-[#B9887B]">
+          <div className="max-w-2xl mb-14">
+            <p className="eyebrow eyebrow-accent flex items-center gap-1.5 mb-3 text-[#B9887B]">
               <span className="w-2 h-2 rounded-full bg-[#B9887B]"></span>
-              {isEN ? 'STANDARDIZED DELIVERABLES DOSSIER' : 'HỒ SƠ BÀN GIAO THỰC TẾ'}
+              {isEN ? 'OPERATIONAL ECOSYSTEM' : 'HỆ SINH THÁI VẬN HÀNH'}
             </p>
-            <h2 className="font-serif text-3xl sm:text-4xl text-white leading-snug">
-              {isEN ? 'Own a Turnkey Operational Apparatus' : 'Sở hữu hệ thống vận hành'}<br />
-              <em>{isEN ? 'Standardized & Audited End-to-End' : 'chuẩn hóa trọn gói'}</em>
+            <h2 className="font-serif text-3xl sm:text-4xl text-[#0F1A41] leading-snug mb-3">
+              {isEN ? 'Each department serves' : 'Mỗi bộ phận cùng phục vụ'}<br />
+              <em>{isEN ? 'a common goal.' : 'một mục tiêu chung.'}</em>
             </h2>
+            <p className="text-xs sm:text-sm text-[#0F1A41]/75 leading-relaxed">
+              {isEN
+                ? 'CityHouse organizes operational functions into an interconnected system, ensuring seamless information flow from room sales to guest service and asset management.'
+                : 'CityHouse tổ chức các chức năng vận hành thành một hệ thống liên kết, giúp thông tin được xuyên suốt từ bán phòng đến phục vụ khách và quản lý tài sản.'}
+            </p>
           </div>
 
-          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
-            {deliverables.map((item, i) => (
+          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6">
+            {ecosystemModules.map((mod, idx) => (
               <div
-                key={i}
-                className="p-6 rounded-2xl bg-white/[0.04] border border-white/10 hover:border-[#B9887B] transition-all flex flex-col justify-between"
+                key={idx}
+                className="p-6 rounded-2xl bg-[#FAF9F6] border border-[#0F1A41]/10 hover:border-[#B9887B] hover:bg-white hover:shadow-lg transition-all duration-300"
               >
-                <div>
-                  <div className="w-12 h-12 rounded-xl bg-[#B9887B]/20 text-[#B9887B] border border-[#B9887B]/30 flex items-center justify-center mb-5">
-                    <FileText size={22} />
-                  </div>
-                  <h3 className="font-serif text-lg font-bold text-white mb-2 leading-snug">
-                    {item.title}
-                  </h3>
+                <div className="text-[10px] font-bold uppercase tracking-[0.18em] text-[#B9887B] mb-2">
+                  {mod.code}
                 </div>
-                <p className="text-xs text-white/70 leading-relaxed mt-2">
-                  {item.desc}
+                <h3 className="font-serif text-xl font-bold text-[#0F1A41] mb-2">
+                  {mod.title}
+                </h3>
+                <p className="text-xs text-[#0F1A41]/75 leading-relaxed">
+                  {mod.desc}
                 </p>
               </div>
             ))}
@@ -525,52 +807,346 @@ export default function ConsultingModelPage({ onOpenModal }) {
         </div>
       </section>
 
-      {/* ── 5. Dedicated Booking Form ── */}
+      {/* ── 5. Performance Control (ASSET PERFORMANCE OVERVIEW) ── */}
+      <section id="kiem-soat-hieu-qua" className="py-20 md:py-24 bg-[#0B1330] text-white border-t border-white/10">
+        <div className="max-w-7xl mx-auto px-6">
+          <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 items-center">
+            <div className="lg:col-span-5">
+              <p className="eyebrow eyebrow-accent flex items-center gap-1.5 mb-3 text-[#B9887B]">
+                <span className="w-2 h-2 rounded-full bg-[#B9887B]"></span>
+                {isEN ? 'PERFORMANCE CONTROL' : 'KIỂM SOÁT HIỆU QUẢ'}
+              </p>
+              <h2 className="font-serif text-3xl sm:text-4xl text-white leading-snug mb-4">
+                {isEN ? 'Data turned into' : 'Dữ liệu được chuyển'}<br />
+                <em>{isEN ? 'action.' : 'thành hành động.'}</em>
+              </h2>
+              <p className="text-xs sm:text-sm text-white/75 leading-relaxed mb-6">
+                {isEN
+                  ? "Reports don't just record results. Each metric needs to show causes, trends, and next actions to improve revenue, costs, or quality."
+                  : 'Báo cáo không chỉ ghi nhận kết quả. Mỗi chỉ số cần cho thấy nguyên nhân, xu hướng và hành động tiếp theo để cải thiện doanh thu, chi phí hoặc chất lượng.'}
+              </p>
+
+              <div className="p-4 rounded-xl bg-white/[0.05] border border-[#B9887B]/35 text-xs text-white/80 leading-relaxed">
+                {isEN
+                  ? 'Illustrative figures do not represent committed results of any specific asset.'
+                  : 'Các số liệu minh họa không đại diện cho kết quả cam kết của bất kỳ tài sản cụ thể nào.'}
+              </div>
+            </div>
+
+            <div className="lg:col-span-7">
+              <div className="p-6 sm:p-8 rounded-2xl bg-white/[0.04] border border-white/15 shadow-2xl">
+                <div className="flex flex-wrap items-center justify-between gap-2 pb-4 mb-6 border-b border-white/10">
+                  <div className="flex items-center gap-2.5">
+                    <BarChart3 size={18} className="text-[#B9887B]" />
+                    <strong className="text-xs sm:text-sm font-bold uppercase tracking-wider text-white">
+                      ASSET PERFORMANCE OVERVIEW
+                    </strong>
+                  </div>
+                  <span className="text-[10px] font-bold uppercase tracking-widest px-3 py-1 rounded-full bg-[#B9887B]/20 text-[#B9887B] border border-[#B9887B]/30">
+                    {isEN ? 'MONTHLY UPDATE' : 'CẬP NHẬT HÀNG THÁNG'}
+                  </span>
+                </div>
+
+                {/* Top 3 KPIs */}
+                <div className="grid grid-cols-3 gap-4 mb-6 pb-6 border-b border-white/10">
+                  <div className="p-4 rounded-xl bg-white/[0.04] border border-white/10">
+                    <div className="text-[11px] text-white/65 mb-1">
+                      {isEN ? 'Occupancy' : 'Công suất phòng'}
+                    </div>
+                    <div className="font-serif text-2xl sm:text-3xl font-bold text-[#B9887B]">82%</div>
+                  </div>
+                  <div className="p-4 rounded-xl bg-white/[0.04] border border-white/10">
+                    <div className="text-[11px] text-white/65 mb-1">
+                      {isEN ? 'Avg. Daily Rate' : 'Giá bán bình quân'}
+                    </div>
+                    <div className="font-serif text-2xl sm:text-3xl font-bold text-[#B9887B]">1.48M</div>
+                  </div>
+                  <div className="p-4 rounded-xl bg-white/[0.04] border border-white/10">
+                    <div className="text-[11px] text-white/65 mb-1">RevPAR</div>
+                    <div className="font-serif text-2xl sm:text-3xl font-bold text-[#B9887B]">1.21M</div>
+                  </div>
+                </div>
+
+                {/* Progress Bars */}
+                <div className="space-y-4">
+                  {performanceBars.map((bar, idx) => (
+                    <div key={idx}>
+                      <div className="flex items-center justify-between text-xs mb-1.5">
+                        <span className="text-white/85 font-medium">{bar.label}</span>
+                        <span className="font-bold text-[#B9887B]">{bar.value}</span>
+                      </div>
+                      <div className="h-2 w-full rounded-full bg-white/10 overflow-hidden">
+                        <div
+                          className="h-full rounded-full bg-[#B9887B]"
+                          style={{ width: `${bar.value}%` }}
+                        />
+                      </div>
+                    </div>
+                  ))}
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      {/* ── 6. Takeover Roadmap (7 Steps) ── */}
+      <section className="py-20 md:py-28 bg-[#F4EFEA] text-[#0F1A41]">
+        <div className="max-w-7xl mx-auto px-6">
+          <div className="text-center max-w-2xl mx-auto mb-16">
+            <p className="eyebrow eyebrow-accent flex items-center justify-center gap-1.5 mb-3 text-[#B9887B]">
+              <span className="w-2 h-2 rounded-full bg-[#B9887B]"></span>
+              {isEN ? 'TAKEOVER ROADMAP' : 'LỘ TRÌNH TIẾP QUẢN'}
+            </p>
+            <h2 className="font-serif text-3xl sm:text-4xl text-[#0F1A41] leading-snug mb-3">
+              {isEN ? 'Controlled handover,' : 'Chuyển giao có kiểm soát,'}<br />
+              <em>{isEN ? 'goal-driven operations.' : 'vận hành có mục tiêu.'}</em>
+            </h2>
+            <p className="text-xs sm:text-sm text-[#0F1A41]/75 leading-relaxed">
+              {isEN
+                ? 'The process is tailored to the property status—pre-opening, self-operating, or transitioning from another operator.'
+                : 'Quy trình được điều chỉnh theo trạng thái tài sản—chuẩn bị khai trương, đang tự vận hành hoặc chuyển giao từ đơn vị quản lý khác.'}
+            </p>
+          </div>
+
+          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-5">
+            {takeoverSteps.map((st) => (
+              <div
+                key={st.num}
+                className="p-6 rounded-2xl bg-white border border-[#0F1A41]/10 hover:border-[#B9887B] hover:shadow-lg transition-all duration-300 flex flex-col justify-between"
+              >
+                <div>
+                  <span className="inline-block font-serif text-2xl font-bold text-[#B9887B] mb-3">
+                    {st.num}
+                  </span>
+                  <h3 className="font-serif text-lg font-bold text-[#0F1A41] mb-2 leading-snug">
+                    {st.title}
+                  </h3>
+                  <p className="text-xs text-[#0F1A41]/75 leading-relaxed">
+                    {st.desc}
+                  </p>
+                </div>
+              </div>
+            ))}
+          </div>
+        </div>
+      </section>
+
+      {/* ── 7. Cooperation Models (3 Models) ── */}
+      <section className="py-20 md:py-24 bg-[#0F1A41] text-white border-t border-white/10">
+        <div className="max-w-7xl mx-auto px-6">
+          <div className="text-center max-w-2xl mx-auto mb-16">
+            <p className="eyebrow eyebrow-accent flex items-center justify-center gap-1.5 mb-3 text-[#B9887B]">
+              <span className="w-2 h-2 rounded-full bg-[#B9887B]"></span>
+              {isEN ? 'COOPERATION MODELS' : 'MÔ HÌNH HỢP TÁC'}
+            </p>
+            <h2 className="font-serif text-3xl sm:text-4xl text-white leading-snug mb-3">
+              {isEN ? 'Flexible based on owner' : 'Linh hoạt theo mục tiêu'}<br />
+              <em>{isEN ? 'goals and capabilities.' : 'và năng lực của chủ sở hữu.'}</em>
+            </h2>
+            <p className="text-xs sm:text-sm text-white/75 leading-relaxed">
+              {isEN
+                ? 'The scope is defined after assessing the property status, scale, and desired involvement level of the owner.'
+                : 'Phạm vi cụ thể được xác định sau khi đánh giá hiện trạng, quy mô và mức độ tham gia mong muốn của chủ đầu tư.'}
+            </p>
+          </div>
+
+          <div className="grid grid-cols-1 lg:grid-cols-3 gap-8">
+            {cooperationModels.map((m, idx) => (
+              <div
+                key={idx}
+                className={`p-8 rounded-2xl border transition-all flex flex-col justify-between ${
+                  m.featured
+                    ? 'bg-white/[0.08] border-[#B9887B] shadow-2xl'
+                    : 'bg-white/[0.04] border-white/10 hover:border-[#B9887B]/60'
+                }`}
+              >
+                <div>
+                  <div className="text-[10px] font-bold uppercase tracking-[0.18em] text-[#B9887B] mb-2">
+                    {m.badge}
+                  </div>
+                  <h3 className="font-serif text-2xl font-bold text-white mb-3">
+                    {m.title}
+                  </h3>
+                  <p className="text-xs sm:text-sm text-white/75 leading-relaxed mb-6">
+                    {m.desc}
+                  </p>
+
+                  <div className="space-y-2.5 pt-5 border-t border-white/10 mb-8">
+                    {m.items.map((item, iIdx) => (
+                      <div key={iIdx} className="flex items-start gap-2.5 text-xs text-white/85">
+                        <LuxuryCheckBadge size="sm" className="mt-0.5" />
+                        <span className="leading-relaxed">{item}</span>
+                      </div>
+                    ))}
+                  </div>
+                </div>
+
+                <button
+                  onClick={() => scrollToSection('mo-hinh-form')}
+                  className={`w-full py-3 px-4 rounded-full text-xs font-bold uppercase tracking-wider transition-all cursor-pointer flex items-center justify-center gap-1.5 ${
+                    m.featured
+                      ? 'bg-[#B9887B] text-white hover:bg-white hover:text-[#0F1A41]'
+                      : 'border border-white/25 text-white hover:border-[#B9887B] hover:bg-[#B9887B]'
+                  }`}
+                >
+                  <span>{isEN ? 'Discuss this model' : 'Trao đổi mô hình này'}</span>
+                  <ArrowUpRight size={14} />
+                </button>
+              </div>
+            ))}
+          </div>
+        </div>
+      </section>
+
+      {/* ── 8. Operating Properties (Real Operational Proof) ── */}
+      <section className="py-20 md:py-28 bg-white text-[#0F1A41] border-t border-[#0F1A41]/10">
+        <div className="max-w-7xl mx-auto px-6">
+          <div className="flex flex-col md:flex-row md:items-end justify-between gap-6 mb-16">
+            <div>
+              <p className="eyebrow eyebrow-accent flex items-center gap-1.5 mb-3 text-[#B9887B]">
+                <span className="w-2 h-2 rounded-full bg-[#B9887B]"></span>
+                {isEN ? 'OPERATING PROPERTIES' : 'BẤT ĐỘNG SẢN ĐANG VẬN HÀNH'}
+              </p>
+              <h2 className="font-serif text-3xl sm:text-4xl text-[#0F1A41] leading-snug mb-2">
+                {isEN ? 'Experience accumulated' : 'Kinh nghiệm được tích lũy'}<br />
+                <em>{isEN ? 'from actual operations.' : 'từ hoạt động thực tế.'}</em>
+              </h2>
+              <p className="text-xs sm:text-sm text-[#0F1A41]/70 max-w-xl">
+                {isEN
+                  ? 'From long-term serviced apartments to short-stay aparthotels, each property is operated according to its own positioning and market demand.'
+                  : 'Từ căn hộ dịch vụ dài hạn đến aparthotel lưu trú ngắn hạn, mỗi tài sản được vận hành theo định vị và nhu cầu thị trường riêng.'}
+              </p>
+            </div>
+            <button
+              onClick={() => navigate('/danh-muc-tai-san')}
+              className="text-xs font-bold uppercase tracking-wider text-[#0F1A41] hover:text-[#B9887B] transition-colors inline-flex items-center gap-1 self-start md:self-auto cursor-pointer"
+            >
+              <span>{isEN ? 'View all 35+ properties' : 'Xem toàn bộ 35+ dự án'}</span>
+              <ArrowUpRight size={14} />
+            </button>
+          </div>
+
+          <div className="grid grid-cols-1 md:grid-cols-2 gap-8">
+            <div className="rounded-2xl border border-[#0F1A41]/10 overflow-hidden bg-[#F4EFEA]/50 hover:shadow-xl transition-all">
+              <div className="aspect-[16/10] overflow-hidden relative">
+                <img
+                  src="https://cityhousemore.com/uploads/gallery/gallery-1782189975616-358643.webp"
+                  alt="VIBE City Oasis"
+                  className="w-full h-full object-cover hover:scale-105 transition-transform duration-700"
+                />
+                <span className="absolute top-4 left-4 bg-[#0F1A41]/90 text-white text-[10px] uppercase font-bold tracking-wider px-3 py-1 rounded-full">
+                  {isEN ? 'Aparthotel · Operational Repositioning' : 'Aparthotel · Tái định vị vận hành'}
+                </span>
+              </div>
+              <div className="p-6 sm:p-8 flex flex-col justify-between">
+                <div>
+                  <h3 className="font-serif text-2xl font-bold text-[#0F1A41] mb-2">VIBE City Oasis</h3>
+                  <p className="text-xs text-[#0F1A41]/75 leading-relaxed mb-4">
+                    {isEN
+                      ? 'Transitioned into short-term stay exploitation while showcasing an identity-rich architectural experience.'
+                      : 'Chuyển đổi sang khai thác lưu trú ngắn hạn và phát huy trải nghiệm kiến trúc giàu bản sắc.'}
+                  </p>
+                </div>
+                <button
+                  onClick={() => navigate('/danh-muc-tai-san')}
+                  className="inline-flex items-center gap-1.5 text-xs font-bold uppercase tracking-wider text-[#B9887B] hover:text-[#0F1A41] transition-colors cursor-pointer self-start"
+                >
+                  <span>{isEN ? 'View property profile' : 'Xem hồ sơ tài sản'}</span>
+                  <ArrowUpRight size={14} />
+                </button>
+              </div>
+            </div>
+
+            <div className="rounded-2xl border border-[#0F1A41]/10 overflow-hidden bg-[#F4EFEA]/50 hover:shadow-xl transition-all">
+              <div className="aspect-[16/10] overflow-hidden relative">
+                <img
+                  src="https://cityhousemore.com/uploads/gallery/gallery-1786613499840-680885.png"
+                  alt="MARK Atelier Thảo Điền"
+                  className="w-full h-full object-cover hover:scale-105 transition-transform duration-700"
+                />
+                <span className="absolute top-4 left-4 bg-[#0F1A41]/90 text-white text-[10px] uppercase font-bold tracking-wider px-3 py-1 rounded-full">
+                  {isEN ? 'Serviced Apartment · Long-Term Management' : 'Căn hộ dịch vụ · Quản lý dài hạn'}
+                </span>
+              </div>
+              <div className="p-6 sm:p-8 flex flex-col justify-between">
+                <div>
+                  <h3 className="font-serif text-2xl font-bold text-[#0F1A41] mb-2">MARK Atelier Thảo Điền</h3>
+                  <p className="text-xs text-[#0F1A41]/75 leading-relaxed mb-4">
+                    {isEN
+                      ? 'Operated sustainably over multiple years before repositioning into the flagship MARK by CityHouse segment.'
+                      : 'Vận hành bền vững qua nhiều năm trước khi tái định vị vào phân khúc MARK by CityHouse.'}
+                  </p>
+                </div>
+                <button
+                  onClick={() => navigate('/danh-muc-tai-san')}
+                  className="inline-flex items-center gap-1.5 text-xs font-bold uppercase tracking-wider text-[#B9887B] hover:text-[#0F1A41] transition-colors cursor-pointer self-start"
+                >
+                  <span>{isEN ? 'View property profile' : 'Xem hồ sơ tài sản'}</span>
+                  <ArrowUpRight size={14} />
+                </button>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      {/* ── 9. Dedicated Booking Form ── */}
       <section id="mo-hinh-form" className="py-20 md:py-28 bg-[#F4EFEA] text-[#0F1A41]">
         <div className="max-w-5xl mx-auto px-6">
           <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 items-start">
             <div className="lg:col-span-5">
               <p className="eyebrow eyebrow-accent flex items-center gap-1.5 mb-3 text-[#B9887B]">
                 <span className="w-2 h-2 rounded-full bg-[#B9887B]"></span>
-                ĐẶT LỊCH TRAO ĐỔI VẬN HÀNH
+                {isEN ? 'OPERATIONS ASSESSMENT REQUEST' : 'YÊU CẦU ĐÁNH GIÁ VẬN HÀNH'}
               </p>
               <h2 className="font-serif text-3xl sm:text-4xl text-[#0F1A41] leading-tight mb-4">
-                Tối ưu hóa dòng tiền<br />
-                <em>cho tòa nhà của bạn hôm nay</em>
+                {isEN ? 'Determine the optimal operating' : 'Xác định cấu trúc vận hành tối ưu'}<br />
+                <em>{isEN ? 'structure for your property.' : 'cho bất động sản của bạn.'}</em>
               </h2>
               <p className="text-xs sm:text-sm text-[#0F1A41]/75 leading-relaxed mb-6 font-normal">
-                Dù bạn đang sở hữu tòa nhà chuẩn bị đi vào hoạt động hay muốn chuyển đổi đơn vị quản lý, chúng tôi đều sẵn sàng gửi báo cáo đối soát và đề xuất mô hình phù hợp nhất.
+                {isEN
+                  ? 'Receive a preliminary assessment of current status, operating structure, and improvement potential. Please share your details so CityHouse can prepare appropriately.'
+                  : 'Nhận đánh giá sơ bộ về hiện trạng, cấu trúc vận hành và tiềm năng cải thiện của tài sản. Vui lòng cung cấp thông tin để CityHouse có sự chuẩn bị phù hợp.'}
               </p>
 
               <div className="p-5 rounded-2xl bg-white border border-[#0F1A41]/10 space-y-3 mb-6 text-xs text-[#0F1A41]/85">
                 <div className="flex items-center gap-2.5 font-bold text-[#0F1A41]">
                   <Phone size={15} className="text-[#B9887B]" />
-                  <span>Hotline Vận hành 24/7: 0878 253 545</span>
+                  <span>{isEN ? 'Hotline: 0878 253 545' : 'Hotline: 0878 253 545'}</span>
+                </div>
+                <div className="flex items-center gap-2.5 font-medium text-[#0F1A41]">
+                  <Mail size={15} className="text-[#B9887B]" />
+                  <span>info@cityhousemore.com</span>
                 </div>
                 <div className="flex items-center gap-2.5">
                   <ShieldCheck size={15} className="text-[#B9887B]" />
-                  <span>Minh bạch số liệu và cam kết hoàn vốn</span>
+                  <span>
+                    {isEN
+                      ? 'Information is kept strictly confidential and used solely for operational assessment purposes.'
+                      : 'Thông tin được bảo mật và chỉ sử dụng cho mục đích đánh giá vận hành.'}
+                  </span>
                 </div>
               </div>
 
               {/* Cross-Link to other services */}
               <div className="p-5 rounded-2xl bg-[#0F1A41] text-white">
                 <span className="text-[10px] uppercase font-bold tracking-wider text-[#B9887B] block mb-1">
-                  DỊCH VỤ TƯ VẤN KHÁC
+                  {isEN ? 'OTHER ADVISORY SERVICES' : 'DỊCH VỤ TƯ VẤN KHÁC'}
                 </span>
                 <div className="space-y-2 mt-3">
                   <button
                     onClick={() => navigate('/tu-van/dau-tu')}
                     className="w-full text-left p-2.5 rounded-lg bg-white/5 hover:bg-white/10 transition-colors flex items-center justify-between text-xs cursor-pointer"
                   >
-                    <span>Tư vấn Đầu tư &amp; Phát triển Dự án Mới</span>
+                    <span>{isEN ? 'Investment & New Project Development' : 'Tư vấn Đầu tư & Phát triển Dự án Mới'}</span>
                     <ChevronRight size={14} className="text-[#B9887B]" />
                   </button>
                   <button
                     onClick={() => navigate('/tu-van/cai-tao')}
                     className="w-full text-left p-2.5 rounded-lg bg-white/5 hover:bg-white/10 transition-colors flex items-center justify-between text-xs cursor-pointer"
                   >
-                    <span>Tư vấn Cải tạo &amp; Tái định vị Tòa nhà Cũ</span>
+                    <span>{isEN ? 'Renovation & Building Repositioning' : 'Tư vấn Cải tạo & Tái định vị Tòa nhà Cũ'}</span>
                     <ChevronRight size={14} className="text-[#B9887B]" />
                   </button>
                 </div>
@@ -579,9 +1155,13 @@ export default function ConsultingModelPage({ onOpenModal }) {
 
             <div className="lg:col-span-7">
               <ContactForm
-                title="ĐĂNG KÝ TƯ VẤN MÔ HÌNH VẬN HÀNH"
-                subtitle="Cung cấp thông tin quy mô buồng phòng để Chuyên gia CityHouse gửi phương án vận hành chi tiết."
-                submitLabel="GỬI YÊU CẦU TƯ VẤN VẬN HÀNH"
+                title={isEN ? 'REQUEST OPERATIONS ASSESSMENT' : 'GỬI YÊU CẦU ĐÁNH GIÁ'}
+                subtitle={
+                  isEN
+                    ? 'Share your operating status and goals to receive a preliminary assessment of your property.'
+                    : 'Cung cấp thông tin hiện trạng và nhu cầu hợp tác để nhận đánh giá sơ bộ về cấu trúc vận hành.'
+                }
+                submitLabel={isEN ? 'SUBMIT ASSESSMENT REQUEST' : 'GỬI YÊU CẦU ĐÁNH GIÁ'}
               />
             </div>
           </div>
