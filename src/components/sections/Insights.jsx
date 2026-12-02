@@ -1,12 +1,14 @@
 import React from 'react';
-import { insightsArticles } from '../../data/insights.js';
-import { ArrowUpRight, Clock, Calendar, BookOpen } from 'lucide-react';
+import { insightsArticles, insightsArticlesEN } from '../../data/insights.js';
+import { ArrowUpRight, Clock } from 'lucide-react';
 import { useNavigation } from '../../context/NavigationContext.jsx';
+import { useLanguage } from '../../context/LanguageContext.jsx';
 
 export default function Insights() {
   const { navigate } = useNavigation();
+  const { isEN } = useLanguage();
   // Display top 3 flagship articles on the homepage
-  const featuredArticles = insightsArticles.slice(0, 3);
+  const featuredArticles = (isEN ? insightsArticlesEN : insightsArticles).slice(0, 3);
 
   return (
     <section id="insights" className="insights py-16 md:py-24 bg-white text-[#0F1A41]">
@@ -64,9 +66,7 @@ export default function Insights() {
 
                 <div className="p-6 sm:p-7">
                   <div className="flex items-center gap-3 text-[11px] font-sans text-[#101C42]/60 mb-3">
-                    <span className="flex items-center gap-1.5 font-medium">
-                      <Calendar size={12} className="text-[#B9887B]" /> {article.date}
-                    </span>
+                    <span className="font-medium">CityHouse Insights</span>
                     <span className="text-[#101C42]/20">/</span>
                     <span className="flex items-center gap-1.5 font-medium">
                       <Clock size={12} className="text-[#B9887B]" /> {article.readTime}

@@ -97,12 +97,12 @@ const ROUTE_SEO = {
   },
   '/goc-nhin': {
     vi: {
-      title: 'Góc nhìn & Phân tích Thị trường — CityHouse More',
-      description: 'Nghiên cứu thị trường bất động sản lưu trú, phân tích dòng tiền và case study thực tiễn từ đội ngũ chuyên gia CityHouse More.',
+      title: 'Tin Tức CityHouse - Cập Nhật Thị Trường Bất Động Sản',
+      description: 'Cập nhật tin tức, xu hướng thị trường, kinh nghiệm đầu tư và quản lý bất động sản dòng tiền cùng CityHouse nhanh chóng, chính xác.',
     },
     en: {
-      title: 'Insights & Market Perspectives — CityHouse More',
-      description: 'Hospitality real estate market research, cash-flow analysis, and practical case studies from CityHouse More specialists.',
+      title: 'CityHouse Insights — Real Estate Market & Operational Perspectives',
+      description: 'Market analysis, investment strategy, and lessons shaped by real estate development, management, and actual operations at CityHouse.',
     },
   },
   '/careers': {

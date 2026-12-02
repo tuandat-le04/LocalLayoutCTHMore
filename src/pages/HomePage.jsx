@@ -23,6 +23,7 @@ import {
 } from 'lucide-react';
 import { useNavigation } from '../context/NavigationContext.jsx';
 import { useLanguage } from '../context/LanguageContext.jsx';
+import { insightsArticles, insightsArticlesEN } from '../data/insights.js';
 
 // ── 1. Milestones: 15 Năm Phát Triển và Đồng Hành (cityhousemore.com) ──
 const TIMELINE_MILESTONES = [
@@ -226,35 +227,15 @@ const AWARDS_DATA = [
 ];
 
 // ── 5. Góc Nhìn & Phân Tích (Insights) ──
-const INSIGHTS_DATA = [
-  {
-    id: 1,
-    tag: "Thị trường BĐS",
-    title: "Chuyển dịch mô hình lưu trú linh hoạt: Xu hướng tất yếu của BĐS dòng tiền TP.HCM",
-    desc: "Phân tích số liệu khai thác và sự thích ứng giữa căn hộ dịch vụ dài hạn và lưu trú ngắn hạn trong chu kỳ mới.",
-    date: "15/10/2024",
-    readTime: "5 phút đọc",
-    image: "https://cityhousemore.com/uploads/gallery/gallery-1782189975616-358643.webp"
-  },
-  {
-    id: 2,
-    tag: "Kinh nghiệm vận hành",
-    title: "Tối ưu hóa chi phí vận hành (OPEX) bằng chuẩn hóa quy trình và chuyển đổi số",
-    desc: "Làm thế nào để các tòa nhà boutique và căn hộ dịch vụ giảm 30-40% chi phí quản trị mà vẫn nâng cao trải nghiệm khách hàng.",
-    date: "28/09/2024",
-    readTime: "7 phút đọc",
-    image: "https://cityhousemore.com/uploads/gallery/gallery-1782195854527-583048.webp"
-  },
-  {
-    id: 3,
-    tag: "Chiến lược tài sản",
-    title: "Tái định vị tài sản cũ: Bí quyết hồi sinh dòng tiền cho tòa nhà trung tâm",
-    desc: "Nghiên cứu điển hình về các công trình cải tạo thành công từ khách sạn truyền thống sang tổ hợp lưu trú phong cách sống.",
-    date: "10/09/2024",
-    readTime: "6 phút đọc",
-    image: "https://cityhousemore.com/uploads/gallery/gallery-1782195171956-882833.webp"
-  }
-];
+const INSIGHTS_DATA = insightsArticles.slice(0, 3).map((a) => ({
+  id: a.id,
+  tag: a.categoryLabel,
+  title: a.title,
+  desc: a.excerpt,
+  date: 'CityHouse Insights',
+  readTime: a.readTime,
+  image: a.image,
+}));
 
 const TIMELINE_MILESTONES_EN = [
   {
@@ -453,35 +434,15 @@ const AWARDS_DATA_EN = [
   }
 ];
 
-const INSIGHTS_DATA_EN = [
-  {
-    id: 1,
-    tag: "Real Estate Market",
-    title: "The Shift to Flexible Hospitality Models: An Inevitable Trend for Cash-Flow Real Estate in HCMC",
-    desc: "In-depth analysis of operational yields and adaptation between long-term serviced living and short-stay hospitality in the new market cycle.",
-    date: "15/10/2024",
-    readTime: "5 min read",
-    image: "https://cityhousemore.com/uploads/gallery/gallery-1782189975616-358643.webp"
-  },
-  {
-    id: 2,
-    tag: "Operations Insights",
-    title: "Optimizing OPEX Through SOP Standardization and Digital Transformation",
-    desc: "How boutique buildings and serviced apartments reduce administrative costs by 30-40% while elevating guest satisfaction.",
-    date: "28/09/2024",
-    readTime: "7 min read",
-    image: "https://cityhousemore.com/uploads/gallery/gallery-1782195854527-583048.webp"
-  },
-  {
-    id: 3,
-    tag: "Asset Strategy",
-    title: "Repositioning Aging Properties: Secrets to Revitalizing Cash Flow for Prime Central Assets",
-    desc: "Case studies of successful conversions from traditional hospitality buildings into vibrant lifestyle living complexes.",
-    date: "10/09/2024",
-    readTime: "6 min read",
-    image: "https://cityhousemore.com/uploads/gallery/gallery-1782195171956-882833.webp"
-  }
-];
+const INSIGHTS_DATA_EN = insightsArticlesEN.slice(0, 3).map((a) => ({
+  id: a.id,
+  tag: a.categoryLabel,
+  title: a.title,
+  desc: a.excerpt,
+  date: 'CityHouse Insights',
+  readTime: a.readTime,
+  image: a.image,
+}));
 
 export default function HomePage({ onOpenModal }) {
   const { navigate } = useNavigation();
