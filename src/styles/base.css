@@ -1,8 +1,18 @@
 @import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=Playfair+Display:ital,wght@0,400;0,500;0,600;0,700;0,800;1,400;1,500;1,600;1,700&display=swap');
+@import url('https://fonts.googleapis.com/css2?family=Lora:ital,wght@0,400;0,500;0,600;0,700;1,400;1,500;1,600;1,700&text=%26&display=swap');
 @import "tailwindcss";
 
+/* Override only the ampersand (&) glyph so Playfair Display headings stay clean and legible */
+@font-face {
+  font-family: 'AmpersandFallback';
+  src: local('Georgia'), local('Times New Roman'), local('Noto Serif');
+  unicode-range: U+0026;
+  font-weight: 400 800;
+  font-style: normal;
+}
+
 @theme {
-  --font-serif: 'Playfair Display', Georgia, serif;
+  --font-serif: 'Lora', 'AmpersandFallback', 'Playfair Display', Georgia, serif;
   --font-sans: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
   --font-mono: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
 
@@ -31,7 +41,7 @@
 
 :root {
   /* Unified Luxury Typography Stack — Synchronized with cityhousemore.com */
-  --font-serif: 'Playfair Display', Georgia, serif;
+  --font-serif: 'Lora', 'AmpersandFallback', 'Playfair Display', Georgia, serif;
   --font-sans: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
   --font-mono: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
   --font-heading: var(--font-serif);
