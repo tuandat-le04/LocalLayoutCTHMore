@@ -829,7 +829,9 @@ export default function ConsultingInvestmentPage({ onOpenModal }) {
                   </strong>
                 </div>
                 <div className="md:col-span-3">
-                  <span className="font-serif italic text-base text-[#B9887B]">{b.tagline}</span>
+                  <span className="font-sans text-xs sm:text-[13px] font-medium uppercase tracking-[0.16em] text-[#B9887B]">
+                    {b.tagline}
+                  </span>
                 </div>
                 <div className="md:col-span-5">
                   <p className="text-xs sm:text-sm text-white/75 leading-relaxed">{b.desc}</p>
