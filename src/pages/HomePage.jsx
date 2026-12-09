@@ -6,6 +6,7 @@ import {
   ArrowRight,
   ChevronRight,
   ChevronLeft,
+  ChevronDown,
   Building,
   Sparkles,
   Star,
@@ -606,6 +607,9 @@ export default function HomePage({ onOpenModal }) {
   const [currentProjectIndex, setCurrentProjectIndex] = useState(0);
   const carouselTouchStartX = useRef(null);
 
+  // State for Core Advantages FAQ-style expansion
+  const [openAdvantageIdx, setOpenAdvantageIdx] = useState(null);
+
   // State for Form Submission
   const [formData, setFormData] = useState({
     fullName: '',
@@ -1099,71 +1103,12 @@ export default function HomePage({ onOpenModal }) {
       </section>
 
       {/* ══════════════════════════════════════════════════════════
-          SECTION 2: VÌ SAO CHỌN CITYHOUSE? & QUY TRÌNH 5 BƯỚC
+          SECTION 2: QUY TRÌNH 5 BƯỚC ĐỒNG HÀNH CÙNG CHỦ ĐẦU TƯ
       ══════════════════════════════════════════════════════════ */}
       <section className="w-full bg-white py-14 md:py-20 border-t border-[#0F1A41]/10 font-sans">
-        <div className="max-w-[1300px] mx-auto px-6 md:px-8 space-y-16">
-          {/* Why CityHouse */}
-          <div>
-            <div className="max-w-2xl mb-10">
-              <p className="font-sans text-[11px] font-bold uppercase tracking-[0.2em] text-[#8F5B4A] mb-2">
-                {isEN ? 'CORE ADVANTAGES' : 'LỢI THẾ KHÁC BIỆT'}
-              </p>
-              <h2 className="font-serif text-2xl sm:text-3xl md:text-4xl font-normal text-[#0F1A41] tracking-tight">
-                {isEN ? 'Why Choose CityHouse?' : 'Vì sao chọn CityHouse?'}
-              </h2>
-            </div>
-
-            <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 gap-5">
-              {[
-                {
-                  title: isEN ? 'Hands-on Operational Track Record' : 'Kinh nghiệm vận hành thực tế',
-                  desc: isEN
-                    ? 'Over 15 years managing serviced apartments, boutique hotels, and urban hospitality buildings.'
-                    : 'Hơn 15 năm trực tiếp vận hành căn hộ dịch vụ, khách sạn boutique và tòa nhà lưu trú.',
-                },
-                {
-                  title: isEN ? 'Deep HCMC Market Mastery' : 'Hiểu thị trường lưu trú TP.HCM',
-                  desc: isEN
-                    ? 'Granular insight into guest segments, pricing dynamics, and district-level occupancy trends.'
-                    : 'Nắm vững hành vi khách thuê, biên giá và công suất thực tế tại từng quận trung tâm.',
-                },
-                {
-                  title: isEN ? 'End-to-End Execution' : 'Đồng hành từ chiến lược đến vận hành',
-                  desc: isEN
-                    ? 'One accountable partner from feasibility and renovation design to daily guest service.'
-                    : 'Một đầu mối xuyên suốt từ định vị mô hình, cải tạo đến khai thác khách hàng ngày.',
-                },
-                {
-                  title: isEN ? 'Transparent Governance Systems' : 'Có hệ thống quản lý và kiểm soát',
-                  desc: isEN
-                    ? 'Standardized SOPs, P&L reporting, and asset maintenance protocols that protect owner equity.'
-                    : 'Quy trình chuẩn hóa, báo cáo doanh thu minh bạch và bảo trì kỹ thuật định kỳ.',
-                },
-                {
-                  title: isEN ? 'Data-Backed Advisory' : 'Tư vấn dựa trên dữ liệu thực tế',
-                  desc: isEN
-                    ? 'Every recommendation is grounded in live performance benchmarks across 40+ active properties.'
-                    : 'Mọi phương án đều được kiểm chứng từ dữ liệu khai thác của hơn 40 tòa nhà đang chạy.',
-                },
-              ].map((item, idx) => (
-                <div key={idx} className="bg-[#FAF8F5] border border-[#0F1A41]/10 rounded-2xl p-5 flex flex-col gap-2">
-                  <span className="font-sans text-[10px] font-bold text-[#8F5B4A] tracking-widest">
-                    0{idx + 1}
-                  </span>
-                  <h3 className="font-serif text-base font-bold text-[#0F1A41] leading-snug">
-                    {item.title}
-                  </h3>
-                  <p className="font-sans text-xs text-[#0F1A41]/75 leading-relaxed">
-                    {item.desc}
-                  </p>
-                </div>
-              ))}
-            </div>
-          </div>
-
+        <div className="max-w-[1300px] mx-auto px-6 md:px-8">
           {/* 5-Step Process */}
-          <div className="pt-12 border-t border-[#0F1A41]/10">
+          <div>
             <div className="flex flex-col md:flex-row md:items-end justify-between gap-4 mb-10">
               <div className="max-w-2xl">
                 <p className="font-sans text-[11px] font-bold uppercase tracking-[0.2em] text-[#8F5B4A] mb-2">
@@ -1726,6 +1671,139 @@ export default function HomePage({ onOpenModal }) {
             ))}
           </div>
 
+        </div>
+      </section>
+
+      {/* ══════════════════════════════════════════════════════════
+          SECTION 4.5: LỢI THẾ KHÁC BIỆT (FAQ-STYLE EXPANDABLE CARDS)
+      ══════════════════════════════════════════════════════════ */}
+      <section id="core-advantages" className="w-full bg-white py-14 md:py-20 border-t border-[#0F1A41]/10 font-sans">
+        <div className="max-w-[1300px] mx-auto px-6 md:px-8">
+          <div className="flex flex-col md:flex-row md:items-end justify-between gap-4 mb-10">
+            <div className="max-w-2xl">
+              <p className="font-sans text-[11px] font-bold uppercase tracking-[0.2em] text-[#8F5B4A] mb-2">
+                {isEN ? 'CORE ADVANTAGES · FAQ' : 'LỢI THẾ KHÁC BIỆT · GIẢI ĐÁP'}
+              </p>
+              <h2 className="font-serif text-2xl sm:text-3xl md:text-4xl font-normal text-[#0F1A41] tracking-tight">
+                {isEN ? 'Why Choose CityHouse?' : 'Vì sao chọn CityHouse?'}
+              </h2>
+            </div>
+          </div>
+
+          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 gap-5 items-start">
+            {[
+              {
+                title: isEN ? 'Hands-on Operational Track Record' : 'Kinh nghiệm vận hành thực tế',
+                desc: isEN
+                  ? '15+ years operating serviced apartments & boutique hotels.'
+                  : 'Hơn 15 năm vận hành căn hộ dịch vụ & khách sạn.',
+                faqQuestion: isEN
+                  ? 'How does this reduce operational risk for owners?'
+                  : 'Kinh nghiệm này giúp giảm rủi ro gì cho chủ tài sản?',
+                faqAnswer: isEN
+                  ? 'We have navigated multiple market cycles since 2009—optimizing cost structures, staffing ratios, and guest retention so new properties avoid costly trial-and-error.'
+                  : 'Từ năm 2009 đến nay, CityHouse đã đi qua nhiều chu kỳ thị trường, giúp chuẩn hóa định biên nhân sự, kiểm soát chi phí và giữ tỷ lệ lấp đầy ổn định ngay từ giai đoạn đầu.',
+              },
+              {
+                title: isEN ? 'Deep HCMC Market Mastery' : 'Hiểu thị trường lưu trú TP.HCM',
+                desc: isEN
+                  ? 'Deep insight into tenant mix, rates, and district occupancy.'
+                  : 'Nắm rõ tệp khách, biên giá và công suất từng quận.',
+                faqQuestion: isEN
+                  ? 'How is pricing & tenant mix tailored by district?'
+                  : 'Cách định giá và chọn tệp khách theo từng khu vực?',
+                faqAnswer: isEN
+                  ? 'Each district commands a different mix of expats, corporate travelers, and short-stay guests. We calibrate room layout, brand tier, and dynamic rates to match local demand.'
+                  : 'Mỗi quận có đặc thù khác nhau về khách chuyên gia, công tác hay lưu trú ngắn ngày. Chúng tôi thiết kế cơ cấu phòng, thương hiệu và mức giá sát với nhu cầu thực tế từng tuyến đường.',
+              },
+              {
+                title: isEN ? 'End-to-End Execution' : 'Đồng hành từ chiến lược đến vận hành',
+                desc: isEN
+                  ? 'One partner from positioning and fit-out to daily operations.'
+                  : 'Một đầu mối từ định vị, cải tạo đến khai thác.',
+                faqQuestion: isEN
+                  ? 'Do owners need to hire separate consultants & operators?'
+                  : 'Chủ đầu tư có cần thuê nhiều đơn vị tách rời không?',
+                faqAnswer: isEN
+                  ? 'No. CityHouse bridges concept positioning, CapEx optimization, interior fit-out, pre-opening, and ongoing operations—preventing design choices that hurt daily operations.'
+                  : 'Không. CityHouse kết nối liền mạch từ tư vấn mô hình, tối ưu suất đầu tư cải tạo đến vận hành hàng ngày, tránh tình trạng thiết kế đẹp nhưng khó khai thác hoặc tốn phí bảo trì.',
+              },
+              {
+                title: isEN ? 'Transparent Governance Systems' : 'Có hệ thống quản lý và kiểm soát',
+                desc: isEN
+                  ? 'Standardized SOPs, transparent P&L, and upkeep.'
+                  : 'Quy trình chuẩn hóa, báo cáo & bảo trì minh bạch.',
+                faqQuestion: isEN
+                  ? 'How do property owners track revenue & asset condition?'
+                  : 'Chủ đầu tư theo dõi doanh thu và tài sản như thế nào?',
+                faqAnswer: isEN
+                  ? 'Owners receive periodic P&L statements, occupancy & ADR dashboards, and preventive maintenance logs—ensuring both cash flow visibility and long-term building value.'
+                  : 'Chủ tài sản được cập nhật báo cáo tài chính định kỳ, chỉ số công suất – giá phòng và nhật ký bảo trì kỹ thuật, đảm bảo minh bạch dòng tiền lẫn độ bền công trình.',
+              },
+              {
+                title: isEN ? 'Data-Backed Advisory' : 'Tư vấn dựa trên dữ liệu thực tế',
+                desc: isEN
+                  ? 'Grounded in live data from 40+ active properties.'
+                  : 'Kiểm chứng từ dữ liệu hơn 40 tòa nhà đang chạy.',
+                faqQuestion: isEN
+                  ? 'How reliable are financial & payback projections?'
+                  : 'Các dự phóng doanh thu và hoàn vốn dựa trên cơ sở nào?',
+                faqAnswer: isEN
+                  ? 'Instead of theoretical estimates, projections are benchmarked against actual ADR, operating expenses, and renewal rates from comparable buildings in our active portfolio.'
+                  : 'Thay vì ước tính lý thuyết, mọi phương án tài chính đều đối chiếu trực tiếp từ hiệu suất thực tế (ADR, chi phí vận hành, tỷ lệ gia hạn) của các tòa nhà tương đồng trong hệ thống.',
+              },
+            ].map((item, idx) => {
+              const isOpen = openAdvantageIdx === idx;
+              return (
+                <button
+                  key={idx}
+                  type="button"
+                  aria-expanded={isOpen}
+                  onClick={() => setOpenAdvantageIdx(isOpen ? null : idx)}
+                  className={`text-left w-full bg-[#FAF8F5] border rounded-2xl p-5 flex flex-col gap-2 transition-all cursor-pointer ${isOpen
+                      ? 'border-[#8F5B4A] shadow-sm ring-1 ring-[#8F5B4A]/20'
+                      : 'border-[#0F1A41]/10 hover:border-[#8F5B4A]/50'
+                    }`}
+                >
+                  <div className="flex items-center justify-between w-full">
+                    <span className="font-sans text-[10px] font-bold text-[#8F5B4A] tracking-widest">
+                      0{idx + 1}
+                    </span>
+                    <ChevronDown
+                      size={14}
+                      className={`text-[#8F5B4A] transition-transform duration-200 ${isOpen ? 'rotate-180' : ''
+                        }`}
+                    />
+                  </div>
+                  <h3 className="font-serif text-base font-bold text-[#0F1A41] leading-snug">
+                    {item.title}
+                  </h3>
+
+                  {isOpen && (
+                    <div className="pt-3 mt-1 border-t border-[#0F1A41]/10 space-y-2">
+                      <p className="font-sans text-xs text-[#0F1A41]/80 leading-relaxed">
+                        {item.desc}
+                      </p>
+                      <div className="space-y-1">
+                        <p className="font-sans text-[11px] font-semibold text-[#0F1A41] leading-snug">
+                          {item.faqQuestion}
+                        </p>
+                        <p className="font-sans text-xs text-[#0F1A41]/75 leading-relaxed">
+                          {item.faqAnswer}
+                        </p>
+                      </div>
+                    </div>
+                  )}
+
+                  <span className="font-sans text-[10px] font-bold uppercase tracking-wider text-[#8F5B4A] pt-1">
+                    {isOpen
+                      ? (isEN ? 'Show less' : 'Thu gọn')
+                      : (isEN ? 'Learn more' : 'Xem thêm')}
+                  </span>
+                </button>
+              );
+            })}
+          </div>
         </div>
       </section>
 
