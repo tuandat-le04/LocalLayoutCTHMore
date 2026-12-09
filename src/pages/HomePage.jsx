@@ -2,15 +2,15 @@ import React, { useState, useRef } from 'react';
 import LuxuryIcon, { LuxurySuccessMedallion } from '../components/common/LuxuryIcon.jsx';
 import FormPrivilegeBanner from '../components/common/FormPrivilegeBanner.jsx';
 import { validateContactFields, submitContactLead } from '../utils/contactApi.js';
-import { 
-  ArrowRight, 
-  ChevronRight, 
+import {
+  ArrowRight,
+  ChevronRight,
   ChevronLeft,
-  Building, 
-  Sparkles, 
-  Star, 
-  ShieldCheck, 
-  Compass, 
+  Building,
+  Sparkles,
+  Star,
+  ShieldCheck,
+  Compass,
   TrendingUp,
   MapPin,
   CheckCircle2,
@@ -444,6 +444,153 @@ const INSIGHTS_DATA_EN = insightsArticlesEN.slice(0, 3).map((a) => ({
   image: a.image,
 }));
 
+// ── 6. 5 Dòng Thương Hiệu Đặc Trưng (CityHouse Signature Brand Collection) ──
+const SIGNATURE_BRANDS = [
+  {
+    code: "MARK",
+    name: "CityHouse MARK",
+    segment: "Siêu sang · Concierge 24/7",
+    tagline: "Tinh tế · Chuẩn mực · Riêng tư tuyệt đối",
+    desc: "Đỉnh cao lưu trú đương đại với quản gia riêng cho lãnh đạo C-Level, nhà ngoại giao và chuyên gia cấp cao.",
+    priceRange: "2.000 – 5.000 USD/tháng",
+    scaleFit: "10 – 25 căn · Biệt thự / Tòa cao cấp",
+    stat: "9.2 Agoda · 96%+",
+    flagship: "MARK Atelier Thảo Điền",
+    flagshipSlug: "cityhouse-mark-atelier-thao-dien",
+    accent: "#C79A3B",
+    image: "https://cityhousemore.com/uploads/gallery/gallery-1782197864517-764256.webp"
+  },
+  {
+    code: "SOUL",
+    name: "CityHouse SOUL",
+    segment: "Boutique · Di sản bản địa",
+    tagline: "Tĩnh tại · Bản sắc · Cân bằng thân tâm trí",
+    desc: "Khách sạn boutique mang chiều sâu văn hóa, kiến trúc bền vững và mảng xanh sân vườn giữa lòng đô thị.",
+    priceRange: "1.200 – 2.500 USD/tháng",
+    scaleFit: "15 – 35 phòng · Biệt thự sân vườn",
+    stat: "Boutique 5★ · Độc bản",
+    flagship: "SOUL Kabana (Quận 1)",
+    flagshipSlug: "cityhouse-soul-kabana",
+    accent: "#7B9B88",
+    image: "https://cityhousemore.com/uploads/gallery/gallery-1782195854670-640977.webp"
+  },
+  {
+    code: "VIBE",
+    name: "CityHouse VIBE",
+    segment: "Đô thị · Sáng tạo & Hybrid",
+    tagline: "Cảm hứng · Nghệ thuật · Đậm bản sắc thị giác",
+    desc: "Phong cách nhiệt đới đương đại kết hợp lưu trú ngắn và dài hạn, tối ưu hóa giá phòng trên từng đêm.",
+    priceRange: "1.000 – 2.200 USD/tháng",
+    scaleFit: "20 – 50 căn · Trung tâm Q1, Q3",
+    stat: "9.1 Agoda · Gold Circle",
+    flagship: "VIBE City Oasis (Quận 3)",
+    flagshipSlug: "cityhouse-vibe-city-oasis",
+    accent: "#B9887B",
+    image: "https://cityhousemore.com/uploads/gallery/gallery-1782189976085-753167.webp"
+  },
+  {
+    code: "TERA",
+    name: "CityHouse TERA",
+    segment: "Dài hạn · Doanh nghiệp & Gia đình",
+    tagline: "Tiện nghi · Thực tế · Bền vững cùng thời gian",
+    desc: "Căn hộ dịch vụ chuẩn gia đình cho chuyên gia expat, duy trì tỷ lệ gia hạn hợp đồng năm trên 78%.",
+    priceRange: "700 – 1.600 USD/tháng",
+    scaleFit: "25 – 80 căn · Tòa nhà độc lập",
+    stat: "96%+ kín phòng · Gia hạn 78%",
+    flagship: "TERA Kim Nguyen & Villea",
+    flagshipSlug: "cityhouse-tera-kim-nguyen",
+    accent: "#8A5A3D",
+    image: "https://cityhousemore.com/uploads/gallery/gallery-1782195172539-438850.webp"
+  },
+  {
+    code: "NEST",
+    name: "CityHouse NEST",
+    segment: "Studio thông minh · Tối ưu m²",
+    tagline: "Ấm cúng · Linh hoạt · Tối ưu từng mét vuông",
+    desc: "Mô hình studio tinh gọn, tích hợp vận hành số tự động giúp rút ngắn thời gian hoàn vốn cho chủ tài sản.",
+    priceRange: "450 – 900 USD/tháng",
+    scaleFit: "20 – 60 căn · Nhà phố cải tạo",
+    stat: "97% kín phòng · 350+ căn",
+    flagship: "NEST LightHouse & Metro",
+    flagshipSlug: "cityhouse-nest-lighthouse",
+    accent: "#A37367",
+    image: "https://cityhousemore.com/uploads/gallery/gallery-1782196353358-771017.webp"
+  }
+];
+
+const SIGNATURE_BRANDS_EN = [
+  {
+    code: "MARK",
+    name: "CityHouse MARK",
+    segment: "Ultra-Luxury · 24/7 Concierge",
+    tagline: "Exquisite · Benchmark · Absolute Privacy",
+    desc: "Contemporary ultra-luxury residences with dedicated private butler service for C-level executives and diplomats.",
+    priceRange: "$2,000 – $5,000 / mo",
+    scaleFit: "10 – 25 units · Prime Villa / Tower",
+    stat: "9.2 Agoda · 96%+",
+    flagship: "MARK Atelier Thao Dien",
+    flagshipSlug: "cityhouse-mark-atelier-thao-dien",
+    accent: "#C79A3B",
+    image: "https://cityhousemore.com/uploads/gallery/gallery-1782197864517-764256.webp"
+  },
+  {
+    code: "SOUL",
+    name: "CityHouse SOUL",
+    segment: "Boutique · Heritage Soul",
+    tagline: "Serene · Authentic · Holistic Balance",
+    desc: "Cultural boutique hotels blending sustainable architecture, lush tropical courtyards, and serene urban sanctuary.",
+    priceRange: "$1,200 – $2,500 / mo",
+    scaleFit: "15 – 35 rooms · Garden Villa",
+    stat: "Boutique 5★ · Bespoke",
+    flagship: "SOUL Kabana (District 1)",
+    flagshipSlug: "cityhouse-soul-kabana",
+    accent: "#7B9B88",
+    image: "https://cityhousemore.com/uploads/gallery/gallery-1782195854670-640977.webp"
+  },
+  {
+    code: "VIBE",
+    name: "CityHouse VIBE",
+    segment: "Urban Lifestyle · Creative Hybrid",
+    tagline: "Inspired · Artistic · Bold Visual Identity",
+    desc: "Contemporary tropical lifestyle combining short and long stays to maximize ADR and RevPAR performance.",
+    priceRange: "$1,000 – $2,200 / mo",
+    scaleFit: "20 – 50 units · Prime D1, D3",
+    stat: "9.1 Agoda · Gold Circle",
+    flagship: "VIBE City Oasis (District 3)",
+    flagshipSlug: "cityhouse-vibe-city-oasis",
+    accent: "#B9887B",
+    image: "https://cityhousemore.com/uploads/gallery/gallery-1782189976085-753167.webp"
+  },
+  {
+    code: "TERA",
+    name: "CityHouse TERA",
+    segment: "Long-Stay · Corporate & Family",
+    tagline: "Functional · Reliable · Enduring Value",
+    desc: "Benchmark full-kitchen serviced residences for corporate expats, sustaining annual lease renewals above 78%.",
+    priceRange: "$700 – $1,600 / mo",
+    scaleFit: "25 – 80 units · Standalone Bldg",
+    stat: "96%+ Occ · 78% Renewal",
+    flagship: "TERA Kim Nguyen & Villea",
+    flagshipSlug: "cityhouse-tera-kim-nguyen",
+    accent: "#8A5A3D",
+    image: "https://cityhousemore.com/uploads/gallery/gallery-1782195172539-438850.webp"
+  },
+  {
+    code: "NEST",
+    name: "CityHouse NEST",
+    segment: "Smart Studio · Space-Optimized",
+    tagline: "Cozy · Flexible · Optimized per Sqm",
+    desc: "Compact smart studio model with automated digital operations engineered for rapid investor capital payback.",
+    priceRange: "$450 – $900 / mo",
+    scaleFit: "20 – 60 units · Urban Townhouse",
+    stat: "97% Occ · 350+ units",
+    flagship: "NEST LightHouse & Metro",
+    flagshipSlug: "cityhouse-nest-lighthouse",
+    accent: "#A37367",
+    image: "https://cityhousemore.com/uploads/gallery/gallery-1782196353358-771017.webp"
+  }
+];
+
 export default function HomePage({ onOpenModal }) {
   const { navigate } = useNavigation();
   const { t, isEN } = useLanguage();
@@ -453,6 +600,7 @@ export default function HomePage({ onOpenModal }) {
   const typicalProjects = isEN ? TYPICAL_PROJECTS_EN : TYPICAL_PROJECTS;
   const awardsData = isEN ? AWARDS_DATA_EN : AWARDS_DATA;
   const insightsData = isEN ? INSIGHTS_DATA_EN : INSIGHTS_DATA;
+  const signatureBrands = isEN ? SIGNATURE_BRANDS_EN : SIGNATURE_BRANDS;
 
   // State for Project Carousel
   const [currentProjectIndex, setCurrentProjectIndex] = useState(0);
@@ -476,6 +624,18 @@ export default function HomePage({ onOpenModal }) {
     if (!e.metaKey && !e.ctrlKey && !e.shiftKey && !e.altKey) {
       e.preventDefault();
       navigate(path);
+    }
+  };
+
+  const handleBrandLink = (brandCode, e) => {
+    if (!e.metaKey && !e.ctrlKey && !e.shiftKey && !e.altKey) {
+      e.preventDefault();
+      try {
+        window.sessionStorage.setItem('cityhouse_selected_brand', brandCode);
+      } catch {
+        // Ignore storage errors in restricted browsing contexts
+      }
+      navigate('/thuong-hieu');
     }
   };
 
@@ -562,9 +722,9 @@ export default function HomePage({ onOpenModal }) {
     if (!result.ok) {
       setFormSubmitError(
         result.error ||
-          (isEN
-            ? 'Unable to send your request right now. Please try again or call 0878 253 545.'
-            : 'Không thể gửi yêu cầu lúc này. Vui lòng thử lại hoặc gọi 0878 253 545.')
+        (isEN
+          ? 'Unable to send your request right now. Please try again or call 0878 253 545.'
+          : 'Không thể gửi yêu cầu lúc này. Vui lòng thử lại hoặc gọi 0878 253 545.')
       );
       return;
     }
@@ -574,18 +734,18 @@ export default function HomePage({ onOpenModal }) {
 
   return (
     <div className="homepage-cityhouse text-[#0F1A41] bg-[#F4EFEA] overflow-hidden selection:bg-[#B9887B] selection:text-white font-sans">
-      
+
       {/* ══════════════════════════════════════════════════════════
           SECTION 0: HERO (TƯƠNG THÍCH CHUẨN XÁC VỚI CITYHOUSEMORE.COM)
           Split Screen: Left Linen Cream Text | Right Video | Bottom Stats Strip
       ══════════════════════════════════════════════════════════ */}
       <section className="relative w-full min-h-[100dvh] flex flex-col justify-between overflow-hidden bg-[#0F1A41]">
-        
+
         {/* Desktop Split Layout (xl screens) */}
         <div className="absolute inset-0 z-0 hidden xl:flex">
           {/* Left Warm Linen Background */}
           <div className="relative min-w-0 flex-1 bg-[#F4EFEA] shadow-[20px_0_40px_rgba(0,0,0,0.18)] z-10"></div>
-          
+
           {/* Right Video Container */}
           <div className="relative h-full aspect-[3/4] shrink-0 overflow-hidden bg-[#0F1A41] z-0">
             <video
@@ -671,7 +831,7 @@ export default function HomePage({ onOpenModal }) {
                 }}
                 className="font-sans inline-flex items-center justify-center px-6 sm:px-8 py-3.5 text-[11px] font-bold uppercase tracking-[0.14em] bg-[#966453] text-white rounded-full transition-all duration-300 hover:bg-[#7A4E3F] shadow-md active:scale-[0.98] cursor-pointer text-center"
               >
-                {isEN ? 'GET ADVISORY FOR MY PROPERTY' : 'NHẬN TƯ VẤN CHO TÀI SẢN CỦA TÔI'}
+                {isEN ? 'GET ADVISORY FOR MY PROPERTY' : 'ĐẶT LỊCH TƯ VẤN'}
               </a>
 
               <a
@@ -684,7 +844,7 @@ export default function HomePage({ onOpenModal }) {
                 }}
                 className="font-sans inline-flex items-center justify-center sm:justify-start py-2.5 sm:py-0 text-[11px] font-bold uppercase tracking-[0.14em] text-[#101C42] transition-colors duration-300 hover:text-[#8F5B4A] active:text-[#7A4E3F] cursor-pointer"
               >
-                {isEN ? 'SEE HOW CITYHOUSE HELPS' : 'XEM CITYHOUSE CÓ THỂ HỖ TRỢ GÌ'}
+                {isEN ? 'SEE HOW CITYHOUSE HELPS' : 'GIẢI PHÁP TÀI SẢN CITYHOUSE'}
                 <span className="ml-2 font-light text-lg leading-none">→</span>
               </a>
             </div>
@@ -712,7 +872,7 @@ export default function HomePage({ onOpenModal }) {
         <div className="w-full bg-[#101C42] border-t-2 border-[#B9887B] z-30">
           <div className="max-w-[1300px] mx-auto px-4 sm:px-6 md:px-8 w-full">
             <div className="grid grid-cols-1 md:grid-cols-3 divide-y md:divide-y-0 md:divide-x divide-white/10 w-full">
-              
+
               {/* Stat 1 */}
               <div className="py-4 sm:py-5 md:py-6 lg:py-8 flex items-center gap-3.5 sm:gap-4 md:gap-6 md:pr-8">
                 <Building className="w-8 h-8 md:w-10 md:h-10 text-[#B9887B] shrink-0" strokeWidth={1.5} />
@@ -832,6 +992,107 @@ export default function HomePage({ onOpenModal }) {
                   <ArrowRight size={14} className="transition-transform group-hover:translate-x-1" />
                 </a>
               </div>
+            ))}
+          </div>
+        </div>
+      </section>
+
+      {/* ══════════════════════════════════════════════════════════
+          SECTION 1.5: HỆ SINH THÁI 5 DÒNG THƯƠNG HIỆU ĐẶC TRƯNG CITYHOUSE
+      ══════════════════════════════════════════════════════════ */}
+      <section id="brands-collection" className="relative w-full bg-[#0F1A41] text-white py-14 md:py-20 border-t border-[#B9887B]/25 overflow-hidden font-sans">
+        {/* Subtle Architectural Glow */}
+        <div
+          className="pointer-events-none absolute -top-32 right-0 w-[480px] h-[480px] rounded-full opacity-15 blur-3xl"
+          style={{ background: 'radial-gradient(circle, #B9887B 0%, transparent 70%)' }}
+          aria-hidden="true"
+        />
+
+        <div className="relative z-10 max-w-[1300px] mx-auto px-6 md:px-8">
+          {/* Header Row */}
+          <div className="flex flex-col lg:flex-row lg:items-end justify-between gap-5 pb-7 mb-9 border-b border-white/10">
+            <div className="max-w-xl">
+              <p className="font-sans text-[11px] font-bold uppercase tracking-[0.22em] text-[#B9887B] mb-2 flex items-center gap-2">
+                <span className="w-1.5 h-1.5 rotate-45 bg-[#B9887B] inline-block" aria-hidden="true"></span>
+                <span>
+                  {isEN ? '5 SIGNATURE BRAND LINES' : '5 DÒNG THƯƠNG HIỆU ĐẶC TRƯNG'}
+                </span>
+              </p>
+              <h2 className="font-serif text-2xl sm:text-3xl md:text-4xl font-normal text-white leading-[1.2] tracking-tight">
+                {isEN ? (
+                  <>
+                    Every Asset,{' '}
+                    <span className="text-[#B9887B] italic">a Distinct Identity</span>
+                  </>
+                ) : (
+                  <>
+                    Mỗi tài sản,{' '}
+                    <span className="text-[#B9887B] italic">một bản sắc riêng</span>
+                  </>
+                )}
+              </h2>
+              <p className="font-sans text-xs sm:text-sm text-white/70 mt-2.5 leading-relaxed font-light">
+                {isEN
+                  ? 'From private ultra-luxury villas to smart urban studios — explore 5 hospitality standards by CityHouse.'
+                  : 'Từ biệt thự hạng sang đến studio đô thị tinh gọn — khám phá 5 chuẩn mực lưu trú của CityHouse.'}
+              </p>
+            </div>
+
+            <a
+              href="/thuong-hieu"
+              onClick={(e) => handleSpaLink('/thuong-hieu', e)}
+              className="font-sans inline-flex items-center justify-center gap-2 px-5 py-2.5 rounded-full border border-white/25 hover:border-[#B9887B] text-white hover:text-[#B9887B] hover:bg-white/[0.04] text-[11px] font-bold uppercase tracking-[0.15em] transition-all duration-300 self-start lg:self-auto shrink-0 cursor-pointer"
+            >
+              <span>{isEN ? 'Explore 5 brands' : 'Khám phá 5 thương hiệu'}</span>
+              <ArrowUpRight size={14} />
+            </a>
+          </div>
+
+          {/* 5 Concise Brand Teaser Cards */}
+          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 gap-4">
+            {signatureBrands.map((brand) => (
+              <a
+                key={brand.code}
+                href="/thuong-hieu"
+                onClick={(e) => handleBrandLink(brand.code, e)}
+                className="group bg-white/[0.04] hover:bg-white/[0.08] border border-white/10 hover:border-[#B9887B]/70 rounded-2xl overflow-hidden flex flex-col justify-between transition-all duration-300 hover:-translate-y-1 hover:shadow-xl cursor-pointer"
+                style={{ borderTop: `3px solid ${brand.accent}` }}
+              >
+                <div>
+                  <div className="relative aspect-[4/3] overflow-hidden bg-[#080E24]">
+                    <img
+                      src={brand.image}
+                      alt={brand.name}
+                      loading="lazy"
+                      className="w-full h-full object-cover transition-transform duration-700 group-hover:scale-105"
+                    />
+                    <div className="absolute inset-0 bg-gradient-to-t from-[#0F1A41]/90 via-transparent to-black/15" />
+                    <div className="absolute bottom-3 left-3.5 flex items-center gap-2">
+                      <span
+                        className="w-2 h-2 rounded-full shrink-0"
+                        style={{ backgroundColor: brand.accent }}
+                      />
+                      <span className="font-serif text-xl tracking-wide text-white">
+                        {brand.code}
+                      </span>
+                    </div>
+                  </div>
+
+                  <div className="p-4">
+                    <div className="font-sans text-[10px] font-bold uppercase tracking-[0.15em] text-[#B9887B] mb-1 truncate">
+                      {brand.segment}
+                    </div>
+                    <p className="font-serif text-[13px] italic text-white/80 leading-snug line-clamp-2">
+                      “{brand.tagline}”
+                    </p>
+                  </div>
+                </div>
+
+                <div className="mx-4 pb-3.5 pt-2.5 flex items-center justify-between text-[10px] font-bold uppercase tracking-[0.14em] text-white/60 group-hover:text-[#B9887B] transition-colors border-t border-white/10">
+                  <span>{isEN ? 'Discover' : 'Tìm hiểu thêm'}</span>
+                  <ArrowRight size={13} className="transition-transform group-hover:translate-x-1" />
+                </div>
+              </a>
             ))}
           </div>
         </div>
@@ -972,7 +1233,7 @@ export default function HomePage({ onOpenModal }) {
           SECTION 3: DẤU ẤN CITYHOUSE - 15 NĂM PHÁT TRIỂN VÀ ĐỒNG HÀNH
       ══════════════════════════════════════════════════════════ */}
       <section id="milestone" className="relative overflow-hidden bg-[#F5EFE7] py-14 md:py-20 font-sans border-t border-[#E9E1D2]">
-        
+
         {/* Background Decorative Vector Geometry */}
         <div className="pointer-events-none absolute inset-0 opacity-25">
           <svg width="100%" height="100%" xmlns="http://www.w3.org/2000/svg">
@@ -988,7 +1249,7 @@ export default function HomePage({ onOpenModal }) {
         </div>
 
         <div className="relative z-10 mx-auto max-w-[1300px] px-6 md:px-8">
-          
+
           {/* Section Heading */}
           <div className="mx-auto max-w-3xl text-center mb-12 md:mb-16">
             <p className="font-sans mb-2 text-xs font-bold uppercase tracking-widest text-[#B9887B]">
@@ -1002,7 +1263,7 @@ export default function HomePage({ onOpenModal }) {
 
           {/* Desktop Timeline Grid (2 rows x 6 columns) */}
           <div className="hidden lg:block relative mt-8 pb-4">
-            
+
             {/* Timeline Horizontal Line & Dots */}
             <div className="absolute left-0 top-1/2 z-0 h-[1px] w-full -translate-y-1/2 bg-[#B9887B]/40">
               <div className="absolute left-0 top-1/2 h-2.5 w-2.5 -translate-y-1/2 rounded-full border border-[#B9887B]/60 bg-[#F5EFE7]"></div>
@@ -1011,7 +1272,7 @@ export default function HomePage({ onOpenModal }) {
             </div>
 
             <div className="relative z-10 grid grid-cols-6 grid-rows-2 gap-x-4 gap-y-6 lg:gap-x-6">
-              
+
               {/* Milestone 2009 */}
               <div className="flex flex-col justify-end pb-4 pr-2" style={{ gridColumn: '1 / 2', gridRow: '1 / 2' }}>
                 <h3 className="mb-1 font-serif text-[36px] font-normal leading-none text-[#B9887B]">{timelineMilestones[0]?.year}</h3>
@@ -1125,7 +1386,7 @@ export default function HomePage({ onOpenModal }) {
       ══════════════════════════════════════════════════════════ */}
       <section id="giai-phap" className="w-full bg-[#F4EFEA] py-16 md:py-24 border-t border-[#0F1A41]/10 font-sans">
         <div className="max-w-[1300px] mx-auto px-6 md:px-8">
-          
+
           {/* Section Header */}
           <div className="flex flex-col md:flex-row md:items-end justify-between mb-12 pb-6 border-b border-[#0F1A41]/10 gap-6">
             <div>
@@ -1152,8 +1413,8 @@ export default function HomePage({ onOpenModal }) {
           {/* 3 Core Asset Solutions */}
           <div className="grid grid-cols-1 md:grid-cols-3 gap-6 md:gap-8 mb-20">
             {assetSolutions.map((sol) => (
-              <div 
-                key={sol.id} 
+              <div
+                key={sol.id}
                 className="bg-white border border-[#0F1A41]/10 rounded-2xl p-6 sm:p-8 flex flex-col justify-between hover:shadow-lg transition-all duration-300 group"
               >
                 <div>
@@ -1257,9 +1518,8 @@ export default function HomePage({ onOpenModal }) {
                     href={`/dang-hoat-dong/${item.slug}`}
                     onClick={(e) => handleSpaLink(`/dang-hoat-dong/${item.slug}`, e)}
                     aria-current={isLead ? 'true' : undefined}
-                    className={`group block h-full rounded-2xl overflow-hidden border border-[#0F1A41]/10 bg-[#F4EFEA] cursor-pointer transition-all ${
-                      isLead ? 'ring-1 ring-[#966453]/40 shadow-sm' : ''
-                    }`}
+                    className={`group block h-full rounded-2xl overflow-hidden border border-[#0F1A41]/10 bg-[#F4EFEA] cursor-pointer transition-all ${isLead ? 'ring-1 ring-[#966453]/40 shadow-sm' : ''
+                      }`}
                   >
                     <div className="relative aspect-[4/3] overflow-hidden mb-0 bg-[#0F1A41]/5">
                       <img
@@ -1308,9 +1568,8 @@ export default function HomePage({ onOpenModal }) {
                       aria-selected={active}
                       aria-label={`${isEN ? 'Show project' : 'Xem dự án'} ${idx + 1}: ${proj.name}`}
                       onClick={() => setCurrentProjectIndex(idx)}
-                      className={`h-2 rounded-full transition-all duration-300 cursor-pointer ${
-                        active ? 'w-7 bg-[#966453]' : 'w-2 bg-[#0F1A41]/25 hover:bg-[#0F1A41]/45'
-                      }`}
+                      className={`h-2 rounded-full transition-all duration-300 cursor-pointer ${active ? 'w-7 bg-[#966453]' : 'w-2 bg-[#0F1A41]/25 hover:bg-[#0F1A41]/45'
+                        }`}
                     />
                   );
                 })}
@@ -1336,7 +1595,7 @@ export default function HomePage({ onOpenModal }) {
       ══════════════════════════════════════════════════════════ */}
       <section className="overflow-hidden bg-[#F4EFEA] py-14 sm:py-16 lg:py-24 border-t border-[#0F1A41]/10 font-sans">
         <div className="max-w-[1300px] mx-auto px-6 md:px-8">
-          
+
           <div className="max-w-2xl mb-12">
             <p className="font-sans text-[10px] font-bold tracking-[0.2em] text-[#B9887B] uppercase mb-2">
               {t('home.awardsBadge', 'CityHouse Awards')}
@@ -1352,7 +1611,7 @@ export default function HomePage({ onOpenModal }) {
           {/* Awards Cards Grid */}
           <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6">
             {awardsData.map((award, idx) => (
-              <div 
+              <div
                 key={idx}
                 className="bg-white border border-[#E9E1D2] rounded-2xl p-6 hover:shadow-md transition-shadow relative overflow-hidden"
               >
@@ -1398,7 +1657,7 @@ export default function HomePage({ onOpenModal }) {
       ══════════════════════════════════════════════════════════ */}
       <section id="news" className="w-full bg-[#FCFAF7] py-14 md:py-20 border-t border-[#e5dfd5]/60 font-sans">
         <div className="max-w-[1300px] mx-auto px-6 md:px-8">
-          
+
           <div className="mb-10 flex flex-col lg:flex-row lg:items-end lg:justify-between gap-6">
             <div className="max-w-2xl">
               <p className="font-sans text-[10px] font-bold tracking-[0.2em] text-[#B9887B] uppercase mb-2">
@@ -1442,7 +1701,7 @@ export default function HomePage({ onOpenModal }) {
                     {article.tag}
                   </span>
                 </div>
-                
+
                 <div className="p-6 flex flex-col flex-1 justify-between">
                   <div>
                     <div className="font-sans flex items-center gap-3 text-[11px] text-[#0F1A41]/50 mb-3">
@@ -1474,9 +1733,9 @@ export default function HomePage({ onOpenModal }) {
           SECTION 5: TRỞ THÀNH ĐỐI TÁC — XÂY DỰNG GIÁ TRỊ BỀN VỮNG
       ══════════════════════════════════════════════════════════ */}
       <section id="contact" className="relative w-full overflow-hidden bg-[#0F1A41] text-white font-sans">
-        
+
         {/* Desktop Angled Geometry Background */}
-        <div 
+        <div
           className="absolute inset-y-0 right-0 w-full lg:w-[55%] 2xl:w-[58%] bg-[#F4EFEA] z-0 hidden lg:block"
           style={{ clipPath: 'polygon(15% 0, 100% 0, 100% 100%, 0% 100%)' }}
         ></div>
@@ -1484,7 +1743,7 @@ export default function HomePage({ onOpenModal }) {
 
         <div className="max-w-[1280px] mx-auto relative z-10">
           <div className="grid grid-cols-1 lg:grid-cols-12">
-            
+
             {/* Left Column: Brand Keynote */}
             <div className="lg:col-span-5 p-6 md:p-8 lg:py-16 lg:pl-6 lg:pr-8 xl:pr-12 flex flex-col justify-center h-full bg-[#0F1A41] lg:bg-transparent relative z-10">
               <div>
@@ -1573,217 +1832,213 @@ export default function HomePage({ onOpenModal }) {
                       </div>
                     )}
                     <form method="POST" action="/api/v1/contact" noValidate onSubmit={handleSubmit} className="space-y-4">
-                    
-                    {/* Full Name */}
-                    <div className="space-y-1.5">
-                      <label htmlFor="homeFullName" className="font-sans text-[10px] font-bold uppercase tracking-widest text-[#0F1A41]/80">
-                        {t('home.honorific', 'Quý danh *')}
-                      </label>
-                      <input
-                        id="homeFullName"
-                        name="fullName"
-                        type="text"
-                        required
-                        autoComplete="name"
-                        aria-invalid={Boolean(formErrors.fullName)}
-                        aria-describedby={formErrors.fullName ? 'homeFullName-error' : undefined}
-                        placeholder={isEN ? "Full Name" : "Họ và tên"}
-                        value={formData.fullName}
-                        onChange={(e) => {
-                          setFormData({ ...formData, fullName: e.target.value });
-                          if (formErrors.fullName) setFormErrors({ ...formErrors, fullName: '' });
-                        }}
-                        className={`font-sans w-full bg-white border px-4 py-3 text-sm text-[#0F1A41] rounded-xl outline-none transition-all placeholder:text-[#0F1A41]/45 focus:ring-1 min-h-[44px] ${
-                          formErrors.fullName
-                            ? 'border-red-500 focus:border-red-600 focus:ring-red-600'
-                            : 'border-[#0F1A41]/20 focus:border-[#B9887B] focus:ring-[#B9887B]'
-                        }`}
-                      />
-                      {formErrors.fullName && (
-                        <p id="homeFullName-error" role="alert" className="text-[11px] text-red-700 font-medium">
-                          {formErrors.fullName}
-                        </p>
-                      )}
-                    </div>
 
-                    {/* Phone & Email */}
-                    <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
+                      {/* Full Name */}
                       <div className="space-y-1.5">
-                        <label htmlFor="homePhone" className="font-sans text-[10px] font-bold uppercase tracking-widest text-[#0F1A41]/80">
-                          {t('home.phoneLabel', 'Số điện thoại *')}
+                        <label htmlFor="homeFullName" className="font-sans text-[10px] font-bold uppercase tracking-widest text-[#0F1A41]/80">
+                          {t('home.honorific', 'Quý danh *')}
                         </label>
                         <input
-                          id="homePhone"
-                          name="phone"
-                          type="tel"
+                          id="homeFullName"
+                          name="fullName"
+                          type="text"
                           required
-                          autoComplete="tel"
-                          aria-invalid={Boolean(formErrors.phone)}
-                          aria-describedby={formErrors.phone ? 'homePhone-error' : undefined}
-                          placeholder={isEN ? "e.g. +84 901 234 567" : "Ví dụ: 0901 234 567"}
-                          value={formData.phone}
+                          autoComplete="name"
+                          aria-invalid={Boolean(formErrors.fullName)}
+                          aria-describedby={formErrors.fullName ? 'homeFullName-error' : undefined}
+                          placeholder={isEN ? "Full Name" : "Họ và tên"}
+                          value={formData.fullName}
                           onChange={(e) => {
-                            setFormData({ ...formData, phone: e.target.value });
-                            if (formErrors.phone) setFormErrors({ ...formErrors, phone: '' });
+                            setFormData({ ...formData, fullName: e.target.value });
+                            if (formErrors.fullName) setFormErrors({ ...formErrors, fullName: '' });
                           }}
-                          className={`font-sans w-full bg-white border px-4 py-3 text-sm text-[#0F1A41] rounded-xl outline-none transition-all placeholder:text-[#0F1A41]/45 focus:ring-1 min-h-[44px] ${
-                            formErrors.phone
-                              ? 'border-red-500 focus:border-red-600 focus:ring-red-600'
-                              : 'border-[#0F1A41]/20 focus:border-[#B9887B] focus:ring-[#B9887B]'
-                          }`}
-                        />
-                        {formErrors.phone && (
-                          <p id="homePhone-error" role="alert" className="text-[11px] text-red-700 font-medium">
-                            {formErrors.phone}
-                          </p>
-                        )}
-                      </div>
-                      <div className="space-y-1.5">
-                        <label htmlFor="homeEmail" className="font-sans text-[10px] font-bold uppercase tracking-widest text-[#0F1A41]/80">
-                          {isEN ? 'Email (Optional)' : 'Email (Tùy chọn)'}
-                        </label>
-                        <input
-                          id="homeEmail"
-                          name="email"
-                          type="email"
-                          autoComplete="email"
-                          aria-invalid={Boolean(formErrors.email)}
-                          aria-describedby={formErrors.email ? 'homeEmail-error' : undefined}
-                          placeholder="name@example.com"
-                          value={formData.email}
-                          onChange={(e) => {
-                            setFormData({ ...formData, email: e.target.value });
-                            if (formErrors.email) setFormErrors({ ...formErrors, email: '' });
-                          }}
-                          className={`font-sans w-full bg-white border px-4 py-3 text-sm text-[#0F1A41] rounded-xl outline-none transition-all placeholder:text-[#0F1A41]/45 focus:ring-1 min-h-[44px] ${
-                            formErrors.email
-                              ? 'border-red-500 focus:border-red-600 focus:ring-red-600'
-                              : 'border-[#0F1A41]/20 focus:border-[#B9887B] focus:ring-[#B9887B]'
-                          }`}
-                        />
-                        {formErrors.email && (
-                          <p id="homeEmail-error" role="alert" className="text-[11px] text-red-700 font-medium">
-                            {formErrors.email}
-                          </p>
-                        )}
-                      </div>
-                    </div>
-
-                    {/* Property Type */}
-                    <div className="space-y-1.5">
-                      <label htmlFor="homePropertyType" className="font-sans text-[10px] font-bold uppercase tracking-widest text-[#0F1A41]/80">
-                        {t('home.assetTypeLabel', 'Loại tài sản')}
-                      </label>
-                      <select
-                        id="homePropertyType"
-                        name="propertyType"
-                        value={formData.propertyType}
-                        onChange={(e) => setFormData({ ...formData, propertyType: e.target.value })}
-                        className="font-sans w-full bg-white border border-[#0F1A41]/20 px-4 py-3 text-sm text-[#0F1A41] rounded-xl outline-none transition-all focus:border-[#B9887B] focus:ring-1 focus:ring-[#B9887B] min-h-[44px] cursor-pointer"
-                      >
-                        <option value="" disabled>{t('home.selectAssetType', 'Chọn loại tài sản')}</option>
-                        <option value="building">{t('home.assetTypes.building', 'Tòa nhà / Chung cư mini')}</option>
-                        <option value="land">{t('home.assetTypes.land', 'Đất nền / Đất dự án')}</option>
-                        <option value="hotel">{t('home.assetTypes.hotel', 'Khách sạn / Resort')}</option>
-                        <option value="apartment">{t('home.assetTypes.apartment', 'Căn hộ dịch vụ')}</option>
-                      </select>
-                    </div>
-
-                    {/* Interests Checkboxes */}
-                    <fieldset className="space-y-2">
-                      <legend className="font-sans text-[10px] font-bold uppercase tracking-widest text-[#0F1A41]/80">
-                        {t('home.interestsLabel', 'Nhu cầu quan tâm')}
-                      </legend>
-                      <div className="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
-                        {[
-                          { val: 'invest', label: t('home.interestsMap.invest', 'Tư vấn đầu tư và Phát triển') },
-                          { val: 'renovate', label: t('home.interestsMap.renovate', 'Tư vấn cải tạo và Tái định vị') },
-                          { val: 'operate', label: t('home.interestsMap.operate', 'Quản lý khai thác và Vận hành') },
-                          { val: 'other', label: t('home.interestsMap.other', 'Nhu cầu khác') }
-                        ].map((item) => {
-                          const checked = formData.interests.includes(item.val);
-                          return (
-                            <label
-                              key={item.val}
-                              htmlFor={`homeInterest-${item.val}`}
-                              className="flex items-center gap-2.5 cursor-pointer min-h-[42px] select-none px-3 py-2 rounded-xl bg-white/80 hover:bg-white border border-[#0F1A41]/10 hover:border-[#B9887B]/40 transition-all shadow-2xs"
-                            >
-                              <input
-                                id={`homeInterest-${item.val}`}
-                                name="interests"
-                                type="checkbox"
-                                value={item.val}
-                                checked={checked}
-                                onChange={() => handleCheckboxChange(item.val)}
-                                className="sr-only"
-                              />
-                              <div className={`w-4.5 h-4.5 rounded-[5px] flex items-center justify-center border transition-colors shrink-0 ${checked ? 'bg-[#966453] border-[#966453] text-white' : 'bg-white border-[#0F1A41]/25'}`}>
-                                {checked && <LuxuryIcon name="check" size={11} strokeWidth={2.4} />}
-                              </div>
-                              <span className="font-sans text-xs text-[#0F1A41]/85">{item.label}</span>
-                            </label>
-                          );
-                        })}
-                      </div>
-                    </fieldset>
-
-                    {/* Message Note */}
-                    <div className="space-y-1.5">
-                      <label htmlFor="homeMessage" className="font-sans text-[10px] font-bold uppercase tracking-widest text-[#0F1A41]/80">
-                        {isEN ? 'Advisory Notes (Optional)' : 'Nội dung cần tư vấn (Tùy chọn)'}
-                      </label>
-                      <textarea
-                        id="homeMessage"
-                        name="message"
-                        rows={3}
-                        aria-invalid={Boolean(formErrors.message)}
-                        aria-describedby={formErrors.message ? 'homeMessage-error' : undefined}
-                        placeholder={isEN ? 'What would you like to improve about your property?' : 'Bạn đang cần cải thiện điều gì ở tài sản?'}
-                        value={formData.message}
-                        onChange={(e) => {
-                          setFormData({ ...formData, message: e.target.value });
-                          if (formErrors.message) setFormErrors({ ...formErrors, message: '' });
-                        }}
-                        className={`font-sans w-full resize-none bg-white border px-4 py-3 text-sm text-[#0F1A41] rounded-xl outline-none transition-all placeholder:text-[#0F1A41]/45 focus:ring-1 ${
-                          formErrors.message
+                          className={`font-sans w-full bg-white border px-4 py-3 text-sm text-[#0F1A41] rounded-xl outline-none transition-all placeholder:text-[#0F1A41]/45 focus:ring-1 min-h-[44px] ${formErrors.fullName
                             ? 'border-red-500 focus:border-red-600 focus:ring-red-600'
                             : 'border-[#0F1A41]/20 focus:border-[#B9887B] focus:ring-[#B9887B]'
-                        }`}
-                      ></textarea>
-                      {formErrors.message && (
-                        <p id="homeMessage-error" role="alert" className="text-[11px] text-red-700 font-medium">
-                          {formErrors.message}
-                        </p>
-                      )}
-                    </div>
-
-                    {/* Submit Button */}
-                    <button
-                      type="submit"
-                      disabled={formSubmitting}
-                      className="font-sans group flex items-center justify-between gap-4 w-full sm:w-auto bg-[#966453] text-white px-8 py-3.5 text-xs font-bold uppercase tracking-widest rounded-full transition-all hover:bg-[#7A4E3F] disabled:opacity-60 disabled:cursor-not-allowed min-h-[48px] active:scale-[0.98] cursor-pointer shadow-md hover:shadow-lg"
-                    >
-                      <span>{formSubmitting ? (isEN ? 'SENDING...' : 'ĐANG GỬI...') : t('home.submitRequest', 'GỬI YÊU CẦU TƯ VẤN')}</span>
-                      <ArrowRight size={15} className="transition-transform group-hover:translate-x-1 shrink-0" />
-                    </button>
-
-                    {/* Trust Badges */}
-                    <div className="pt-4 space-y-2 border-t border-[#0F1A41]/10">
-                      <div className="flex items-start gap-2 text-[11px] text-[#0F1A41]/70">
-                        <LuxuryIcon name="shieldCheck" size={14} className="shrink-0 mt-0.5" strokeWidth={1.4} />
-                        <span className="font-sans">
-                          {isEN
-                            ? 'Your information is used strictly for advisory purposes and never shared with third parties.'
-                            : 'Thông tin chỉ được sử dụng để tư vấn và không chia sẻ cho bên thứ ba.'}
-                        </span>
+                            }`}
+                        />
+                        {formErrors.fullName && (
+                          <p id="homeFullName-error" role="alert" className="text-[11px] text-red-700 font-medium">
+                            {formErrors.fullName}
+                          </p>
+                        )}
                       </div>
-                      <div className="flex items-start gap-2 text-[11px] text-[#0F1A41]/70">
-                        <Clock size={14} className="shrink-0 mt-0.5" />
-                        <span className="font-sans">{t('home.responseTime', 'Chúng tôi sẽ phản hồi trong vòng 24 giờ làm việc.')}</span>
-                      </div>
-                    </div>
 
-                  </form>
+                      {/* Phone & Email */}
+                      <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
+                        <div className="space-y-1.5">
+                          <label htmlFor="homePhone" className="font-sans text-[10px] font-bold uppercase tracking-widest text-[#0F1A41]/80">
+                            {t('home.phoneLabel', 'Số điện thoại *')}
+                          </label>
+                          <input
+                            id="homePhone"
+                            name="phone"
+                            type="tel"
+                            required
+                            autoComplete="tel"
+                            aria-invalid={Boolean(formErrors.phone)}
+                            aria-describedby={formErrors.phone ? 'homePhone-error' : undefined}
+                            placeholder={isEN ? "e.g. +84 901 234 567" : "Ví dụ: 0901 234 567"}
+                            value={formData.phone}
+                            onChange={(e) => {
+                              setFormData({ ...formData, phone: e.target.value });
+                              if (formErrors.phone) setFormErrors({ ...formErrors, phone: '' });
+                            }}
+                            className={`font-sans w-full bg-white border px-4 py-3 text-sm text-[#0F1A41] rounded-xl outline-none transition-all placeholder:text-[#0F1A41]/45 focus:ring-1 min-h-[44px] ${formErrors.phone
+                              ? 'border-red-500 focus:border-red-600 focus:ring-red-600'
+                              : 'border-[#0F1A41]/20 focus:border-[#B9887B] focus:ring-[#B9887B]'
+                              }`}
+                          />
+                          {formErrors.phone && (
+                            <p id="homePhone-error" role="alert" className="text-[11px] text-red-700 font-medium">
+                              {formErrors.phone}
+                            </p>
+                          )}
+                        </div>
+                        <div className="space-y-1.5">
+                          <label htmlFor="homeEmail" className="font-sans text-[10px] font-bold uppercase tracking-widest text-[#0F1A41]/80">
+                            {isEN ? 'Email (Optional)' : 'Email (Tùy chọn)'}
+                          </label>
+                          <input
+                            id="homeEmail"
+                            name="email"
+                            type="email"
+                            autoComplete="email"
+                            aria-invalid={Boolean(formErrors.email)}
+                            aria-describedby={formErrors.email ? 'homeEmail-error' : undefined}
+                            placeholder="name@example.com"
+                            value={formData.email}
+                            onChange={(e) => {
+                              setFormData({ ...formData, email: e.target.value });
+                              if (formErrors.email) setFormErrors({ ...formErrors, email: '' });
+                            }}
+                            className={`font-sans w-full bg-white border px-4 py-3 text-sm text-[#0F1A41] rounded-xl outline-none transition-all placeholder:text-[#0F1A41]/45 focus:ring-1 min-h-[44px] ${formErrors.email
+                              ? 'border-red-500 focus:border-red-600 focus:ring-red-600'
+                              : 'border-[#0F1A41]/20 focus:border-[#B9887B] focus:ring-[#B9887B]'
+                              }`}
+                          />
+                          {formErrors.email && (
+                            <p id="homeEmail-error" role="alert" className="text-[11px] text-red-700 font-medium">
+                              {formErrors.email}
+                            </p>
+                          )}
+                        </div>
+                      </div>
+
+                      {/* Property Type */}
+                      <div className="space-y-1.5">
+                        <label htmlFor="homePropertyType" className="font-sans text-[10px] font-bold uppercase tracking-widest text-[#0F1A41]/80">
+                          {t('home.assetTypeLabel', 'Loại tài sản')}
+                        </label>
+                        <select
+                          id="homePropertyType"
+                          name="propertyType"
+                          value={formData.propertyType}
+                          onChange={(e) => setFormData({ ...formData, propertyType: e.target.value })}
+                          className="font-sans w-full bg-white border border-[#0F1A41]/20 px-4 py-3 text-sm text-[#0F1A41] rounded-xl outline-none transition-all focus:border-[#B9887B] focus:ring-1 focus:ring-[#B9887B] min-h-[44px] cursor-pointer"
+                        >
+                          <option value="" disabled>{t('home.selectAssetType', 'Chọn loại tài sản')}</option>
+                          <option value="building">{t('home.assetTypes.building', 'Tòa nhà / Chung cư mini')}</option>
+                          <option value="land">{t('home.assetTypes.land', 'Đất nền / Đất dự án')}</option>
+                          <option value="hotel">{t('home.assetTypes.hotel', 'Khách sạn / Resort')}</option>
+                          <option value="apartment">{t('home.assetTypes.apartment', 'Căn hộ dịch vụ')}</option>
+                        </select>
+                      </div>
+
+                      {/* Interests Checkboxes */}
+                      <fieldset className="space-y-2">
+                        <legend className="font-sans text-[10px] font-bold uppercase tracking-widest text-[#0F1A41]/80">
+                          {t('home.interestsLabel', 'Nhu cầu quan tâm')}
+                        </legend>
+                        <div className="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
+                          {[
+                            { val: 'invest', label: t('home.interestsMap.invest', 'Tư vấn đầu tư và Phát triển') },
+                            { val: 'renovate', label: t('home.interestsMap.renovate', 'Tư vấn cải tạo và Tái định vị') },
+                            { val: 'operate', label: t('home.interestsMap.operate', 'Quản lý khai thác và Vận hành') },
+                            { val: 'other', label: t('home.interestsMap.other', 'Nhu cầu khác') }
+                          ].map((item) => {
+                            const checked = formData.interests.includes(item.val);
+                            return (
+                              <label
+                                key={item.val}
+                                htmlFor={`homeInterest-${item.val}`}
+                                className="flex items-center gap-2.5 cursor-pointer min-h-[42px] select-none px-3 py-2 rounded-xl bg-white/80 hover:bg-white border border-[#0F1A41]/10 hover:border-[#B9887B]/40 transition-all shadow-2xs"
+                              >
+                                <input
+                                  id={`homeInterest-${item.val}`}
+                                  name="interests"
+                                  type="checkbox"
+                                  value={item.val}
+                                  checked={checked}
+                                  onChange={() => handleCheckboxChange(item.val)}
+                                  className="sr-only"
+                                />
+                                <div className={`w-4.5 h-4.5 rounded-[5px] flex items-center justify-center border transition-colors shrink-0 ${checked ? 'bg-[#966453] border-[#966453] text-white' : 'bg-white border-[#0F1A41]/25'}`}>
+                                  {checked && <LuxuryIcon name="check" size={11} strokeWidth={2.4} />}
+                                </div>
+                                <span className="font-sans text-xs text-[#0F1A41]/85">{item.label}</span>
+                              </label>
+                            );
+                          })}
+                        </div>
+                      </fieldset>
+
+                      {/* Message Note */}
+                      <div className="space-y-1.5">
+                        <label htmlFor="homeMessage" className="font-sans text-[10px] font-bold uppercase tracking-widest text-[#0F1A41]/80">
+                          {isEN ? 'Advisory Notes (Optional)' : 'Nội dung cần tư vấn (Tùy chọn)'}
+                        </label>
+                        <textarea
+                          id="homeMessage"
+                          name="message"
+                          rows={3}
+                          aria-invalid={Boolean(formErrors.message)}
+                          aria-describedby={formErrors.message ? 'homeMessage-error' : undefined}
+                          placeholder={isEN ? 'What would you like to improve about your property?' : 'Bạn đang cần cải thiện điều gì ở tài sản?'}
+                          value={formData.message}
+                          onChange={(e) => {
+                            setFormData({ ...formData, message: e.target.value });
+                            if (formErrors.message) setFormErrors({ ...formErrors, message: '' });
+                          }}
+                          className={`font-sans w-full resize-none bg-white border px-4 py-3 text-sm text-[#0F1A41] rounded-xl outline-none transition-all placeholder:text-[#0F1A41]/45 focus:ring-1 ${formErrors.message
+                            ? 'border-red-500 focus:border-red-600 focus:ring-red-600'
+                            : 'border-[#0F1A41]/20 focus:border-[#B9887B] focus:ring-[#B9887B]'
+                            }`}
+                        ></textarea>
+                        {formErrors.message && (
+                          <p id="homeMessage-error" role="alert" className="text-[11px] text-red-700 font-medium">
+                            {formErrors.message}
+                          </p>
+                        )}
+                      </div>
+
+                      {/* Submit Button */}
+                      <button
+                        type="submit"
+                        disabled={formSubmitting}
+                        className="font-sans group flex items-center justify-between gap-4 w-full sm:w-auto bg-[#966453] text-white px-8 py-3.5 text-xs font-bold uppercase tracking-widest rounded-full transition-all hover:bg-[#7A4E3F] disabled:opacity-60 disabled:cursor-not-allowed min-h-[48px] active:scale-[0.98] cursor-pointer shadow-md hover:shadow-lg"
+                      >
+                        <span>{formSubmitting ? (isEN ? 'SENDING...' : 'ĐANG GỬI...') : t('home.submitRequest', 'GỬI YÊU CẦU TƯ VẤN')}</span>
+                        <ArrowRight size={15} className="transition-transform group-hover:translate-x-1 shrink-0" />
+                      </button>
+
+                      {/* Trust Badges */}
+                      <div className="pt-4 space-y-2 border-t border-[#0F1A41]/10">
+                        <div className="flex items-start gap-2 text-[11px] text-[#0F1A41]/70">
+                          <LuxuryIcon name="shieldCheck" size={14} className="shrink-0 mt-0.5" strokeWidth={1.4} />
+                          <span className="font-sans">
+                            {isEN
+                              ? 'Your information is used strictly for advisory purposes and never shared with third parties.'
+                              : 'Thông tin chỉ được sử dụng để tư vấn và không chia sẻ cho bên thứ ba.'}
+                          </span>
+                        </div>
+                        <div className="flex items-start gap-2 text-[11px] text-[#0F1A41]/70">
+                          <Clock size={14} className="shrink-0 mt-0.5" />
+                          <span className="font-sans">{t('home.responseTime', 'Chúng tôi sẽ phản hồi trong vòng 24 giờ làm việc.')}</span>
+                        </div>
+                      </div>
+
+                    </form>
                   </div>
                 )}
 

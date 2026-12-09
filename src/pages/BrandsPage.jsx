@@ -1,4 +1,4 @@
-import React, { useState } from 'react';
+import React, { useState, useEffect } from 'react';
 import LuxuryIcon, { LuxuryCheckBadge } from '../components/common/LuxuryIcon.jsx';
 import { 
   ArrowUpRight, 
@@ -235,6 +235,19 @@ export default function BrandsPage({ onOpenModal }) {
 
   const brandList = isEN ? BRAND_PORTFOLIO_EN : BRAND_PORTFOLIO;
   const activeBrand = brandList.find(b => b.code === selectedBrandCode) || brandList[0];
+
+  useEffect(() => {
+    try {
+      const preselected = window.sessionStorage.getItem('cityhouse_selected_brand');
+      if (preselected && brandList.some((b) => b.code === preselected)) {
+        setSelectedBrandCode(preselected);
+        setViewMode('showcase');
+        window.sessionStorage.removeItem('cityhouse_selected_brand');
+      }
+    } catch {
+      // Ignore storage errors in restricted browsing contexts
+    }
+  }, [brandList]);
 
   const handleCtaClick = () => {
     if (onOpenModal) {
