@@ -693,34 +693,36 @@ export default function ConsultingRenovationPage({ onOpenModal }) {
             </div>
 
             <div className="lg:col-span-7">
-              <div className="rounded-2xl bg-white/[0.04] border border-white/15 overflow-hidden">
-                <div className="grid grid-cols-12 gap-3 px-5 py-3.5 bg-white/[0.06] border-b border-white/10 text-[10px] font-bold uppercase tracking-wider text-[#B9887B]">
-                  <span className="col-span-4">{isEN ? 'Item' : 'Hạng mục'}</span>
-                  <span className="col-span-3">{isEN ? 'Impact' : 'Tác động'}</span>
-                  <span className="col-span-2">{isEN ? 'Urgency' : 'Độ gấp'}</span>
-                  <span className="col-span-3 text-right">{isEN ? 'Priority' : 'Ưu tiên'}</span>
-                </div>
+              <div className="rounded-2xl bg-white/[0.04] border border-white/15 overflow-x-auto no-scrollbar">
+                <div className="min-w-[540px]">
+                  <div className="grid grid-cols-12 gap-3 px-5 py-3.5 bg-white/[0.06] border-b border-white/10 text-[10px] font-bold uppercase tracking-wider text-[#B9887B]">
+                    <span className="col-span-4">{isEN ? 'Item' : 'Hạng mục'}</span>
+                    <span className="col-span-3">{isEN ? 'Impact' : 'Tác động'}</span>
+                    <span className="col-span-2">{isEN ? 'Urgency' : 'Độ gấp'}</span>
+                    <span className="col-span-3 text-right">{isEN ? 'Priority' : 'Ưu tiên'}</span>
+                  </div>
 
-                <div className="divide-y divide-white/10">
-                  {matrixRows.map((row, idx) => (
-                    <div key={idx} className="grid grid-cols-12 gap-3 px-5 py-4 items-center text-xs">
-                      <strong className="col-span-4 font-semibold text-white">{row.item}</strong>
-                      <div className="col-span-3">
-                        <div className="h-2 w-full rounded-full bg-white/10 overflow-hidden">
-                          <div
-                            className="h-full rounded-full bg-[#B9887B]"
-                            style={{ width: `${row.impact}%` }}
-                          />
+                  <div className="divide-y divide-white/10">
+                    {matrixRows.map((row, idx) => (
+                      <div key={idx} className="grid grid-cols-12 gap-3 px-5 py-4 items-center text-xs">
+                        <strong className="col-span-4 font-semibold text-white">{row.item}</strong>
+                        <div className="col-span-3">
+                          <div className="h-2 w-full rounded-full bg-white/10 overflow-hidden">
+                            <div
+                              className="h-full rounded-full bg-[#B9887B]"
+                              style={{ width: `${row.impact}%` }}
+                            />
+                          </div>
+                        </div>
+                        <span className="col-span-2 text-white/75">{row.urgency}</span>
+                        <div className="col-span-3 text-right">
+                          <span className="inline-block text-[10px] font-bold uppercase tracking-wider px-2.5 py-1 rounded-full bg-white/10 text-[#B9887B] border border-white/10">
+                            {row.priority}
+                          </span>
                         </div>
                       </div>
-                      <span className="col-span-2 text-white/75">{row.urgency}</span>
-                      <div className="col-span-3 text-right">
-                        <span className="inline-block text-[10px] font-bold uppercase tracking-wider px-2.5 py-1 rounded-full bg-white/10 text-[#B9887B] border border-white/10">
-                          {row.priority}
-                        </span>
-                      </div>
-                    </div>
-                  ))}
+                    ))}
+                  </div>
                 </div>
               </div>
             </div>

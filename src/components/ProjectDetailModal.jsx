@@ -64,7 +64,7 @@ export default function ProjectDetailModal({ project: rawProject, onClose, onCon
       aria-labelledby="modal-project-title"
     >
       <div
-        className="relative w-full max-w-4xl bg-[#F4EFEA] text-[#0F1A41] rounded-2xl shadow-2xl border border-[#0F1A41]/15 my-auto overflow-hidden flex flex-col max-h-[92vh]"
+        className="relative w-full max-w-4xl bg-[#F4EFEA] text-[#0F1A41] rounded-2xl shadow-2xl border border-[#0F1A41]/15 my-auto overflow-hidden flex flex-col max-h-[92dvh]"
         onClick={(e) => e.stopPropagation()}
       >
         {/* Sticky Modal Top Bar */}
@@ -118,7 +118,7 @@ export default function ProjectDetailModal({ project: rawProject, onClose, onCon
               </div>
 
               {/* Photo View Switcher */}
-              <div className="inline-flex p-1 bg-white rounded-lg border border-[#0F1A41]/10 text-xs font-sans">
+              <div className="inline-flex flex-wrap p-1 bg-white rounded-lg border border-[#0F1A41]/10 text-xs font-sans max-w-full">
                 <button
                   type="button"
                   onClick={() => setActiveImageTab('exterior')}

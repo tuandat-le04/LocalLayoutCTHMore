@@ -281,9 +281,10 @@
 .site-shell {
   width: 100%;
   max-width: 100%;
-  overflow-x: hidden;
+  overflow-x: clip;
   position: relative;
   min-height: 100vh;
+  min-height: 100dvh;
 }
 
 /* Mobile & Tablet Full Navigation Drawer */
@@ -291,25 +292,26 @@
   position: fixed;
   left: 0;
   right: 0;
-  top: 52px;
+  top: 60px;
   bottom: 0;
-  height: calc(100vh - 52px);
-  height: calc(100dvh - 52px);
+  height: calc(100vh - 60px);
+  height: calc(100dvh - 60px);
   z-index: 45;
   background-color: #0B1536;
   display: flex;
   flex-direction: column;
   justify-content: space-between;
   overflow-y: auto;
+  overscroll-behavior: contain;
   -webkit-overflow-scrolling: touch;
   border-top: 1px solid rgba(185, 136, 123, 0.2);
 }
 
 @media (min-width: 640px) {
   .mobile-nav-drawer {
-    top: 64px;
-    height: calc(100vh - 64px);
-    height: calc(100dvh - 64px);
+    top: 68px;
+    height: calc(100vh - 68px);
+    height: calc(100dvh - 68px);
   }
 }
 

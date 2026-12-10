@@ -203,8 +203,8 @@ export default function Header({ menuOpen, setMenuOpen, onOpenModal }) {
 
   return (
     <>
-      <header className="sticky top-0 z-50 w-full bg-[#0B1536]/95 backdrop-blur-md border-b border-white/10 px-3.5 sm:px-6 lg:px-12 py-2.5 sm:py-3.5 transition-all">
-        <div className="max-w-7xl mx-auto flex items-center justify-between gap-2 sm:gap-4">
+      <header className="sticky top-0 z-50 w-full h-[60px] sm:h-[68px] flex items-center bg-[#0B1536]/95 backdrop-blur-md border-b border-white/10 px-3.5 sm:px-6 lg:px-8 xl:px-12 transition-all">
+        <div className="w-full max-w-7xl mx-auto flex items-center justify-between gap-2 sm:gap-4">
           
           {/* 1. Official CityHouse Brand Wordmark with Subtitle Badge */}
           <a
@@ -225,7 +225,7 @@ export default function Header({ menuOpen, setMenuOpen, onOpenModal }) {
           </a>
 
           {/* 2. Main Desktop Navigation Menu */}
-          <nav className="hidden lg:flex items-center gap-6 xl:gap-8 mx-auto">
+          <nav className="hidden lg:flex items-center gap-4 xl:gap-8 mx-auto">
             {desktopNavLinks.map((link) => {
               if (link.hasDropdown) {
                 const active = isLinkActive(link);
@@ -381,7 +381,7 @@ export default function Header({ menuOpen, setMenuOpen, onOpenModal }) {
           role="dialog"
           aria-modal="true"
           aria-label={isEN ? 'Mobile navigation menu' : 'Menu điều hướng di động'}
-          className="mobile-nav-drawer text-white animate-fadeIn fixed top-[52px] sm:top-[64px] inset-x-0 bottom-0 z-40 bg-[#0B1536] px-5 sm:px-6 pt-5 pb-8 flex flex-col justify-between overflow-y-auto"
+          className="mobile-nav-drawer text-white animate-fadeIn fixed top-[60px] sm:top-[68px] inset-x-0 bottom-0 z-40 bg-[#0B1536] px-5 sm:px-6 pt-5 pb-[max(2rem,env(safe-area-inset-bottom))] flex flex-col justify-between overflow-y-auto"
         >
           {/* Drawer Menu Links */}
           <div className="flex flex-col gap-2 font-sans">

@@ -94,7 +94,7 @@ export default function QuickModal({ isOpen, onClose }) {
         role="dialog"
         aria-modal="true"
         aria-labelledby="popup-consultation-title"
-        className="fixed z-[70] bottom-0 left-0 right-0 md:bottom-6 md:right-6 md:left-auto md:w-[410px] md:max-w-[calc(100vw-32px)] max-h-[92vh] md:max-h-[calc(100vh-48px)] bg-[#FFFEFB] text-[#0F1A41] rounded-t-2xl md:rounded-2xl shadow-[0_20px_60px_-15px_rgba(15,26,65,0.35)] border border-[#0F1A41]/12 flex flex-col overflow-hidden animate-popup font-sans"
+        className="fixed z-[70] bottom-0 left-0 right-0 md:bottom-6 md:right-6 md:left-auto md:w-[410px] md:max-w-[calc(100vw-32px)] max-h-[92dvh] md:max-h-[calc(100dvh-48px)] bg-[#FFFEFB] text-[#0F1A41] rounded-t-2xl md:rounded-2xl shadow-[0_20px_60px_-15px_rgba(15,26,65,0.35)] border border-[#0F1A41]/12 flex flex-col overflow-hidden animate-popup font-sans"
       >
         {/* Mobile Pull Handle Indicator */}
         <div className="w-10 h-1 bg-gray-300 rounded-full mx-auto my-2 md:hidden" />
@@ -127,7 +127,7 @@ export default function QuickModal({ isOpen, onClose }) {
         </div>
 
         {/* ── Popup Content Body ── */}
-        <div className="p-5 overflow-y-auto space-y-3.5 text-xs">
+        <div className="p-5 pb-[max(1.25rem,env(safe-area-inset-bottom))] overflow-y-auto overscroll-contain space-y-3.5 text-xs">
           {sent ? (
             /* Success State */
             <div role="status" aria-live="polite" className="py-6 px-2 text-center space-y-3">

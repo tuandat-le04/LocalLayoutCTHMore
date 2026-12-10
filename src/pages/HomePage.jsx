@@ -756,7 +756,7 @@ export default function HomePage({ onOpenModal }) {
           <div className="relative min-w-0 flex-1 bg-[#F4EFEA] shadow-[20px_0_40px_rgba(0,0,0,0.18)] z-10"></div>
 
           {/* Right Video Container */}
-          <div className="relative h-full aspect-[3/4] shrink-0 overflow-hidden bg-[#0F1A41] z-0">
+          <div className="relative h-full w-[42vw] max-w-[640px] shrink-0 overflow-hidden bg-[#0F1A41] z-0">
             <video
               className="absolute inset-0 block w-full h-full object-cover object-center"
               autoPlay
@@ -798,7 +798,7 @@ export default function HomePage({ onOpenModal }) {
         </div>
 
         {/* Hero Central Content */}
-        <div className="relative z-20 w-full h-full max-w-[1300px] mx-auto px-4 sm:px-6 md:px-8 flex flex-col justify-center pb-12 sm:pb-20 lg:pb-36 pt-16 sm:pt-24 md:pt-44">
+        <div className="relative z-20 w-full h-full max-w-[1300px] mx-auto px-4 sm:px-6 md:px-8 flex flex-col justify-center pb-12 sm:pb-16 lg:pb-28 pt-14 sm:pt-20 md:pt-24 xl:pt-36">
           <div className="max-w-[500px] text-[#101C42]">
             {/* Tagline */}
             <p className="font-sans text-[11px] font-bold tracking-[0.25em] text-[#8F5B4A] uppercase mb-4">
@@ -1130,7 +1130,7 @@ export default function HomePage({ onOpenModal }) {
               </p>
             </div>
 
-            <div className="grid grid-cols-1 md:grid-cols-5 gap-4">
+            <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 gap-4">
               {[
                 {
                   step: '01',
@@ -1223,10 +1223,10 @@ export default function HomePage({ onOpenModal }) {
                     type="button"
                     aria-expanded={isActive}
                     onClick={() => setActiveMilestoneIdx(isActive ? null : idx)}
-                    className="group relative pb-4 sm:pb-5 pt-1 px-1 sm:px-3 text-center transition-colors cursor-pointer focus:outline-none"
+                    className="group relative pb-3.5 sm:pb-5 pt-1 px-0.5 sm:px-3 text-center transition-colors cursor-pointer focus:outline-none"
                   >
                     <span
-                      className={`block font-serif text-xl sm:text-3xl md:text-[34px] font-light leading-none tracking-tight transition-colors duration-300 ${
+                      className={`block font-serif text-lg sm:text-3xl md:text-[34px] font-light leading-none tracking-tight transition-colors duration-300 ${
                         isActive
                           ? 'text-[#0F1A41]'
                           : 'text-[#0F1A41]/35 group-hover:text-[#0F1A41]/75'
@@ -1854,7 +1854,7 @@ export default function HomePage({ onOpenModal }) {
                 <span className="font-sans mb-3 block text-[11px] font-bold uppercase tracking-[0.25em] text-[#B9887B]">
                   {t('home.partnerBadge', 'TRỞ THÀNH ĐỐI TÁC')}
                 </span>
-                <h2 className="font-serif mb-4 text-[28px] md:text-[54px] font-normal uppercase leading-[1.15] tracking-tight text-white max-w-full">
+                <h2 className="font-serif mb-4 text-[28px] sm:text-[36px] md:text-[44px] lg:text-[48px] xl:text-[54px] font-normal uppercase leading-[1.15] tracking-tight text-white max-w-full">
                   {t('home.partnerTitle1', 'XÂY DỰNG')} <br />
                   {t('home.partnerTitle2', 'GIÁ TRỊ')} <br />
                   <span className="text-[#B9887B] font-serif italic">{t('home.partnerTitle3', 'BỀN VỮNG')}</span>

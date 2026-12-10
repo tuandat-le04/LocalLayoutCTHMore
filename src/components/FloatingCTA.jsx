@@ -39,7 +39,7 @@ export default function FloatingCTA({ onOpenModal, isModalOpen }) {
 
       {/* ── Discreet Luxury Floating Action Widget ── */}
       <aside
-        className="fixed bottom-4 right-4 sm:bottom-7 sm:right-7 z-40 flex flex-col items-end gap-2.5 sm:gap-3 font-sans pointer-events-auto"
+        className="fixed bottom-[max(1rem,env(safe-area-inset-bottom))] right-4 sm:bottom-7 sm:right-7 z-40 flex flex-col items-end gap-2.5 sm:gap-3 font-sans pointer-events-auto"
         aria-label="Liên hệ tư vấn quản lý gia sản"
       >
         {/* ── Unfolded Quick Menu: Minimalist & Understated Elegance ── */}

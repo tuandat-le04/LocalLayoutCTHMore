@@ -591,7 +591,7 @@ export default function ConsultingInvestmentPage({ onOpenModal }) {
 
             {/* Right Column: Featured Project Proof & Operational Commitment */}
             <div className="lg:col-span-6 flex flex-col justify-between gap-4">
-              <div className="relative rounded-2xl overflow-hidden border border-[#0F1A41]/10 shadow-lg bg-[#0F1A41] group aspect-[16/10] min-h-[260px]">
+              <div className="relative rounded-2xl overflow-hidden border border-[#0F1A41]/10 shadow-lg bg-[#0F1A41] group aspect-[16/10] min-h-[280px] sm:min-h-[300px]">
                 <img
                   src="https://cityhousemore.com/uploads/gallery/gallery-1782203499266-983125.webp"
                   alt={isEN ? 'CityHouse More Investment Advisory' : 'Tư vấn đầu tư dự án CityHouse More'}
@@ -606,7 +606,7 @@ export default function ConsultingInvestmentPage({ onOpenModal }) {
                   </span>
                 </div>
 
-                <div className="absolute bottom-3 left-3 right-3 grid grid-cols-3 gap-2">
+                <div className="absolute bottom-2.5 sm:bottom-3 left-2.5 sm:left-3 right-2.5 sm:right-3 grid grid-cols-3 gap-1.5 sm:gap-2">
                   <div className="bg-[#0F1A41]/85 backdrop-blur-md border border-white/10 rounded-lg p-2 text-center text-white">
                     <div className="font-serif text-base sm:text-lg font-bold text-[#B9887B] leading-none mb-0.5">{SYSTEM_METRICS.properties}</div>
                     <div className="text-[10px] text-white/70 uppercase tracking-tight">

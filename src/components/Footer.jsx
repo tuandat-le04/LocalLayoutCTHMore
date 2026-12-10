@@ -47,12 +47,12 @@ export default function Footer({ onOpenModal }) {
             </p>
           </div>
 
-          <div className="flex flex-col sm:flex-row items-center justify-center gap-3 font-sans w-full md:w-auto">
+          <div className="flex flex-col sm:flex-row items-center justify-center gap-3 font-sans w-full md:w-auto shrink-0">
             {/* Action 1: Đặt lịch tư vấn */}
             <a
               href="/contact"
               onClick={(e) => handleLink('/contact', e)}
-              className="w-full sm:w-[260px] max-w-full flex items-center justify-center gap-2 px-6 py-3.5 min-h-[46px] text-xs font-bold uppercase tracking-[0.15em] rounded-full transition-all duration-300 shadow-xl cursor-pointer hover:shadow-2xl whitespace-nowrap"
+              className="w-full sm:w-auto sm:min-w-[230px] max-w-full flex items-center justify-center gap-2 px-6 py-3.5 min-h-[46px] text-xs font-bold uppercase tracking-[0.14em] rounded-full transition-all duration-300 shadow-xl cursor-pointer hover:shadow-2xl whitespace-nowrap"
               style={{
                 backgroundColor: '#966453',
                 color: '#FFFFFF',
@@ -68,7 +68,7 @@ export default function Footer({ onOpenModal }) {
             <button
               type="button"
               onClick={handleDownloadProfile}
-              className={`w-full sm:w-[260px] max-w-full flex items-center justify-center gap-2 px-6 py-3.5 min-h-[46px] text-xs font-bold uppercase tracking-[0.15em] transition-all duration-300 rounded-full cursor-pointer whitespace-nowrap border ${
+              className={`w-full sm:w-auto sm:min-w-[230px] max-w-full flex items-center justify-center gap-2 px-6 py-3.5 min-h-[46px] text-xs font-bold uppercase tracking-[0.14em] transition-all duration-300 rounded-full cursor-pointer whitespace-nowrap border ${
                 downloadSuccess
                   ? 'border-[#B9887B] text-[#B9887B] bg-[#B9887B]/10'
                   : 'text-white border-white/40 hover:border-[#B9887B] hover:text-[#B9887B]'
@@ -91,11 +91,11 @@ export default function Footer({ onOpenModal }) {
       </div>
 
       {/* ── 2. Footer Main Information (Chuẩn theo cityhousemore.com) ── */}
-      <div className="max-w-7xl mx-auto px-6 py-14 font-sans">
-        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-12 gap-10">
+      <div className="max-w-7xl mx-auto px-5 sm:px-6 py-12 sm:py-14 font-sans">
+        <div className="grid grid-cols-2 md:grid-cols-4 lg:grid-cols-12 gap-8 lg:gap-10">
           
-          {/* Brand & Công ty (lg:col-span-4) */}
-          <div className="lg:col-span-4">
+          {/* Brand & Công ty (col-span-2 on mobile, md:col-span-4, lg:col-span-4) */}
+          <div className="col-span-2 md:col-span-4 lg:col-span-4">
             <a
               href="/"
               className="wordmark flex flex-col mb-4 select-none group"

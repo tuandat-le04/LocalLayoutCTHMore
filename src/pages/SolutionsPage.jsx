@@ -916,7 +916,7 @@ export default function SolutionsPage({ onOpenModal }) {
                 </p>
 
                 {/* Technical Specifications */}
-                <div className="pt-6 border-t border-[#0F1A41]/10 grid grid-cols-2 gap-6">
+                <div className="pt-6 border-t border-[#0F1A41]/10 grid grid-cols-1 sm:grid-cols-2 gap-4 sm:gap-6">
                   <div>
                     <p className="font-sans text-[10px] font-bold uppercase tracking-wider text-[#0F1A41]/50 mb-1">
                       {isEN ? 'GROSS FLOOR AREA' : 'DIỆN TÍCH SÀN'}

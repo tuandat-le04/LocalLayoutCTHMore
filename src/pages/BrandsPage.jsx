@@ -568,7 +568,7 @@ export default function BrandsPage({ onOpenModal }) {
 
               {/* Responsive Table Container */}
               <div className="overflow-x-auto no-scrollbar border border-[#0F1A41]/10 rounded-xl">
-                <table className="w-full text-left text-xs border-collapse">
+                <table className="w-full min-w-[760px] text-left text-xs border-collapse">
                   <thead>
                     <tr className="bg-[#FAF9F6] border-b border-[#0F1A41]/10 text-[11px] text-[#0F1A41] uppercase tracking-wider">
                       <th className="p-4 font-bold">{isEN ? 'Brand' : 'Thương hiệu'}</th>

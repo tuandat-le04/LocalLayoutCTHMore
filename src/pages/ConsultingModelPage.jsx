@@ -615,7 +615,7 @@ export default function ConsultingModelPage({ onOpenModal }) {
             </div>
 
             <div className="lg:col-span-6 flex flex-col justify-between gap-4">
-              <div className="relative rounded-2xl overflow-hidden border border-[#0F1A41]/10 shadow-lg bg-[#0F1A41] group aspect-[16/10] min-h-[260px]">
+              <div className="relative rounded-2xl overflow-hidden border border-[#0F1A41]/10 shadow-lg bg-[#0F1A41] group aspect-[16/10] min-h-[280px] sm:min-h-[300px]">
                 <img
                   src="https://cityhousemore.com/uploads/gallery/gallery-1786613499840-680885.png"
                   alt={isEN ? 'CityHouse Operations & Asset Management' : 'Quản lý vận hành tài sản CityHouse'}
@@ -630,7 +630,7 @@ export default function ConsultingModelPage({ onOpenModal }) {
                   </span>
                 </div>
 
-                <div className="absolute bottom-3 left-3 right-3 grid grid-cols-3 gap-2">
+                <div className="absolute bottom-2.5 sm:bottom-3 left-2.5 sm:left-3 right-2.5 sm:right-3 grid grid-cols-3 gap-1.5 sm:gap-2">
                   <div className="bg-[#0F1A41]/85 backdrop-blur-md border border-white/10 rounded-lg p-2 text-center text-white">
                     <div className="font-serif text-base sm:text-lg font-bold text-[#B9887B] leading-none mb-0.5">6</div>
                     <div className="text-[10px] text-white/70 uppercase tracking-tight">
@@ -849,7 +849,7 @@ export default function ConsultingModelPage({ onOpenModal }) {
                 </div>
 
                 {/* Top 3 KPIs */}
-                <div className="grid grid-cols-3 gap-4 mb-6 pb-6 border-b border-white/10">
+                <div className="grid grid-cols-1 sm:grid-cols-3 gap-3 sm:gap-4 mb-6 pb-6 border-b border-white/10">
                   <div className="p-4 rounded-xl bg-white/[0.04] border border-white/10">
                     <div className="text-[11px] text-white/65 mb-1">
                       {isEN ? 'Occupancy' : 'Công suất phòng'}
