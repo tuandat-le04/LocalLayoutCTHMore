@@ -1,6 +1,7 @@
 import React, { useState, useRef } from 'react';
 import { ArrowRight, Calendar } from 'lucide-react';
 import { timelineData, timelineDataEN } from '../../data/timeline.js';
+import { SYSTEM_METRICS } from '../../data/siteConfig.js';
 import { useLanguage } from '../../context/LanguageContext.jsx';
 
 export default function Story() {
@@ -66,8 +67,8 @@ export default function Story() {
           </h2>
           <p className="font-sans text-sm sm:text-base text-white/70 mt-4 leading-relaxed font-normal">
             {isEN
-              ? 'From our inception at Saigon Pavillon in 2009 to a portfolio of 40+ operational assets, CityHouse More safeguards and enhances real estate value across market cycles.'
-              : 'Từ dấu ấn khởi đầu tại Saigon Pavillon năm 2009 đến quy mô 35+ tòa nhà hiện hữu, CityHouse More kiên định bảo toàn và tối ưu giá trị tài sản qua từng thời kỳ thị trường.'}
+              ? `From our inception at Saigon Pavillon in 2009 to a portfolio of ${SYSTEM_METRICS.properties} operational assets, CityHouse More safeguards and enhances real estate value across market cycles.`
+              : `Từ dấu ấn khởi đầu tại Saigon Pavillon năm 2009 đến quy mô ${SYSTEM_METRICS.properties} tòa nhà hiện hữu, CityHouse More kiên định bảo toàn và tối ưu giá trị tài sản qua từng thời kỳ thị trường.`}
           </p>
         </div>
 

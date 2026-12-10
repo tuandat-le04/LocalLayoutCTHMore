@@ -37,7 +37,7 @@ export const timelineData = [
     title: "Hệ sinh thái quản lý gia sản bền vững",
     image: "https://cityhousemore.com/uploads/gallery/gallery-1787394691228-716125.JPG",
     desc: "CityHouse tiếp tục hoàn thiện hệ sinh thái quản lý và vận hành, chuẩn hóa các mô hình bất động sản lưu trú linh hoạt, hướng đến hiệu quả khai thác và giá trị dòng tiền bền vững qua nhiều thế hệ cho Chủ đầu tư.",
-    highlight: "Quản lý gia sản 3.800 tỷ"
+    highlight: "Quản lý gia sản 5.000+ tỷ"
   }
 ];
 

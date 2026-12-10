@@ -1,4 +1,5 @@
 import React, { useState } from 'react';
+import { COMPANY_INFO, SYSTEM_METRICS } from '../data/siteConfig.js';
 import LuxuryIcon, { LuxuryCheckBadge, LuxurySuccessMedallion } from '../components/common/LuxuryIcon.jsx';
 import {
   Briefcase,
@@ -476,8 +477,8 @@ export default function CareersPage({ onOpenModal }) {
               </span>
               <p className="text-xs text-white/80 leading-relaxed">
                 {isEN
-                  ? 'Real-world immersion across our 35+ active hospitality properties.'
-                  : 'Bắt đầu bằng trải nghiệm thực tế trên hệ thống 35+ tòa nhà đang vận hành.'}
+                  ? `Real-world immersion across our ${SYSTEM_METRICS.properties} active hospitality properties.`
+                  : `Bắt đầu bằng trải nghiệm thực tế trên hệ thống ${SYSTEM_METRICS.properties} tòa nhà đang vận hành.`}
               </p>
             </div>
 
@@ -1046,11 +1047,11 @@ export default function CareersPage({ onOpenModal }) {
                 <span>hr@cityhousemore.com</span>
               </a>
               <a
-                href="tel:0966891218"
+                href={COMPANY_INFO.hotlineHref}
                 className="inline-flex items-center gap-2 px-4 py-2.5 rounded-full bg-[#B9887B]/20 border border-[#B9887B]/40 text-[#B9887B] font-bold hover:bg-[#B9887B]/30 transition-colors"
               >
                 <LuxuryIcon name="phone" size={13} />
-                <span>Hotline: 0966 891 218</span>
+                <span>Hotline: {COMPANY_INFO.hotline}</span>
               </a>
             </div>
           </div>

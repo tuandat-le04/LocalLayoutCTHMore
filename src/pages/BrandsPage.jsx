@@ -10,6 +10,7 @@ import {
 } from 'lucide-react';
 import { useNavigation } from '../context/NavigationContext.jsx';
 import { useLanguage } from '../context/LanguageContext.jsx';
+import { SYSTEM_METRICS } from '../data/siteConfig.js';
 
 const BRAND_PORTFOLIO = [
   {
@@ -306,7 +307,7 @@ export default function BrandsPage({ onOpenModal }) {
               </div>
             </div>
             <div>
-              <div className="font-serif text-2xl sm:text-3xl font-bold text-[#B9887B] tracking-tight">35+</div>
+              <div className="font-serif text-2xl sm:text-3xl font-bold text-[#B9887B] tracking-tight">{SYSTEM_METRICS.properties}</div>
               <div className="font-sans text-[10.5px] font-bold tracking-[0.15em] text-white/70 uppercase mt-0.5">
                 {isEN ? 'Properties Managed' : 'Tòa nhà vận hành'}
               </div>

@@ -25,6 +25,7 @@ import {
 import { useNavigation } from '../context/NavigationContext.jsx';
 import { useLanguage } from '../context/LanguageContext.jsx';
 import { insightsArticles, insightsArticlesEN } from '../data/insights.js';
+import { timelineData, timelineDataEN } from '../data/timeline.js';
 
 // ── 1. Milestones: 15 Năm Phát Triển và Đồng Hành (cityhousemore.com) ──
 const TIMELINE_MILESTONES = [
@@ -596,7 +597,7 @@ export default function HomePage({ onOpenModal }) {
   const { navigate } = useNavigation();
   const { t, isEN } = useLanguage();
 
-  const timelineMilestones = isEN ? TIMELINE_MILESTONES_EN : TIMELINE_MILESTONES;
+  const timelineMilestones = isEN ? timelineDataEN : timelineData;
   const assetSolutions = isEN ? ASSET_SOLUTIONS_EN : ASSET_SOLUTIONS;
   const typicalProjects = isEN ? TYPICAL_PROJECTS_EN : TYPICAL_PROJECTS;
   const awardsData = isEN ? AWARDS_DATA_EN : AWARDS_DATA;

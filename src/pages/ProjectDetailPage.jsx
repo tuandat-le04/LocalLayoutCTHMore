@@ -1,5 +1,6 @@
 import React, { useState, useEffect } from 'react';
 import { projects, getLocalizedProjects, getLocalizedProject } from '../data/projects.js';
+import { SYSTEM_METRICS } from '../data/siteConfig.js';
 import { useNavigation } from '../context/NavigationContext.jsx';
 import { useLanguage } from '../context/LanguageContext.jsx';
 import LuxuryIcon, { LuxuryCheckBadge } from '../components/common/LuxuryIcon.jsx';
@@ -829,7 +830,7 @@ export default function ProjectDetailPage({ slug, onOpenModal }) {
             onClick={() => navigate('/danh-muc-tai-san')}
             className="text-xs font-sans font-bold text-[#0F1A41] hover:text-[#B9887B] flex items-center gap-1 cursor-pointer transition-colors"
           >
-            <span>{isEN ? 'View all 40+ properties' : 'Xem tất cả 35+ tòa nhà'}</span>
+            <span>{isEN ? `View all ${SYSTEM_METRICS.properties} properties` : `Xem tất cả ${SYSTEM_METRICS.properties} tòa nhà`}</span>
             <ChevronRight size={14} />
           </button>
         </div>

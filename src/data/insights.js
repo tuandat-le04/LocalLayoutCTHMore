@@ -2338,7 +2338,7 @@ export const insightsArticles = [
     "categoryLabel": "Phân tích",
     "readTime": "5 phút đọc",
     "title": "CITYHOUSE | Quản lý Căn hộ, Khách sạn & Văn phòng",
-    "excerpt": "Khám phá hệ sinh thái quản lý và vận hành căn hộ, khách sạn, văn phòng của CITYHOUSE với hơn 35 tòa nhà và 3.800 tỷ đồng tài sản quản lý.",
+    "excerpt": "Khám phá hệ sinh thái quản lý và vận hành căn hộ, khách sạn, văn phòng của CITYHOUSE với hơn 40 tòa nhà và 5.000 tỷ đồng tài sản quản lý.",
     "image": "https://cityhousemore.com/uploads/042572a97ab3ceb71317c7ad10209fa65.jpg",
     "url": "https://cityhousemore.com/goc-nhin/cityhouse-property-management",
     "blocks": [
@@ -2356,7 +2356,7 @@ export const insightsArticles = [
       },
       {
         "type": "paragraph",
-        "text": "Theo brochure được cập nhật vào tháng 07/2026, CITYHOUSE hiện đang vận hành hơn 35 tòa nhà , phục vụ hơn 127.000 lượt khách mỗi năm và quản lý khối tài sản có tổng giá trị vượt 3.800 tỷ đồng ."
+        "text": "Theo brochure được cập nhật vào tháng 07/2026, CITYHOUSE hiện đang vận hành hơn 40 tòa nhà , phục vụ hơn 200.000 lượt khách mỗi năm và quản lý khối tài sản có tổng giá trị vượt 5.000 tỷ đồng ."
       },
       {
         "type": "heading",
@@ -5015,7 +5015,7 @@ export const insightsArticlesEN = [
     "categoryLabel": "Analysis",
     "readTime": "3 min read",
     "title": "CITYHOUSE | Apartment, Hotel & Office Management",
-    "excerpt": "Discover CITYHOUSE’s sustainable apartment, hotel and office management ecosystem, operating 35+ buildings and managing over VND 3.8 trillion in assets.",
+    "excerpt": "Discover CITYHOUSE’s sustainable apartment, hotel and office management ecosystem, operating 40+ buildings and managing over VND 5 trillion in assets.",
     "image": "https://cityhousemore.com/uploads/042572a97ab3ceb71317c7ad10209fa65.jpg",
     "url": "https://cityhousemore.com/goc-nhin/cityhouse-property-management",
     "blocks": [
@@ -5033,7 +5033,7 @@ export const insightsArticlesEN = [
       },
       {
         "type": "paragraph",
-        "text": "According to the brochure updated in July 2026, CITYHOUSE currently operates more than 35 buildings , serving over 127,000 guests annually and managing assets with a total value exceeding VND 3.8 trillion ."
+        "text": "According to the brochure updated in July 2026, CITYHOUSE currently operates more than 40 buildings , serving over 200,000 guests annually and managing assets with a total value exceeding VND 5 trillion ."
       },
       {
         "type": "heading",

@@ -4,10 +4,10 @@ export const statsData = {
   metrics: [
     {
       id: "rooms",
-      value: "1.850+",
-      unit: "PHÒNG",
-      label: "SỐ PHÒNG ĐÃ VẬN HÀNH",
-      desc: "Trải dài trên 35+ tòa nhà tại các quận trung tâm TP.HCM (Quận 1, 3, Bình Thạnh, Phú Nhuận, Thảo Điền).",
+      value: "1.000+",
+      unit: "ĐƠN VỊ LƯU TRÚ",
+      label: "SỐ ĐƠN VỊ ĐÃ VẬN HÀNH",
+      desc: "Trải dài trên 40+ tòa nhà tại các quận trung tâm TP.HCM (Quận 1, 3, Bình Thạnh, Phú Nhuận, Thảo Điền).",
       highlight: "Quy mô số 1 TP.HCM"
     },
     {
@@ -20,7 +20,7 @@ export const statsData = {
     },
     {
       id: "repositioned",
-      value: "38+",
+      value: "40+",
       unit: "TÒA NHÀ",
       label: "DỰ ÁN ĐÃ TÁI ĐỊNH VỊ",
       desc: "Cải tạo nội thất, nâng cấp chuẩn dịch vụ và gắn thương hiệu thành công, giúp các bất động sản cũ nhân đôi hiệu quả khai thác.",
@@ -44,7 +44,7 @@ export const statsData = {
     },
     {
       id: "asset_value",
-      value: "3.800",
+      value: "5.000+",
       unit: "TỶ VND",
       label: "TỔNG GIÁ TRỊ TÀI SẢN QUẢN LÝ",
       desc: "Quy mô danh mục tài sản được các gia tộc và chủ đầu tư bất động sản cá nhân tin tưởng ủy thác quản lý dài hạn.",

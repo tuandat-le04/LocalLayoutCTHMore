@@ -26,7 +26,7 @@ export const partnerCategories = [
   {
     id: "distribution",
     categoryName: "Đối Tác Phân Phối Lưu Trú Toàn Cầu",
-    roleDesc: "Mạng lưới các kênh OTA lớn nhất thế giới kết nối buồng phòng CityHouse More tới hơn 127.000 lượt khách quốc tế mỗi năm.",
+    roleDesc: "Mạng lưới các kênh OTA lớn nhất thế giới kết nối buồng phòng CityHouse More tới hơn 200.000+ lượt khách mỗi năm.",
     partners: [
       { name: "Agoda", desc: "Đối tác chiến lược - Top Performer và Gold Circle Award liên tiếp nhiều năm" },
       { name: "Booking.com", desc: "Kênh phân phối chủ lực tệp du khách châu Âu và khách công tác quốc tế" },

@@ -1,3 +1,5 @@
+import { COMPANY_INFO, SYSTEM_METRICS } from '../data/siteConfig.js';
+
 function escapePdfText(str) {
   return String(str).replace(/\\/g, '\\\\').replace(/\(/g, '\\(').replace(/\)/g, '\\)');
 }
@@ -44,22 +46,22 @@ export function downloadCompanyProfile(isEN = false) {
         'CITYHOUSE MORE - COMPANY PROFILE',
         'Sustainable Wealth & Hospitality Asset Management',
         ' ',
-        'Portfolio Scale: 40+ Properties | 1,000+ Living Units | 5,000B VND AUM',
-        'Annual Guest Arrivals (2025): 200,000+ across HCMC',
+        `Portfolio Scale: ${SYSTEM_METRICS.properties} Properties | ${SYSTEM_METRICS.units.en} Living Units | ${SYSTEM_METRICS.aum.en} AUM`,
+        `Annual Guest Arrivals (2025): ${SYSTEM_METRICS.guests2025.en} across HCMC`,
         'Core Solutions:',
         '1. Investment & Project Development Advisory',
         '2. Architectural Renovation & Asset Repositioning',
         '3. Full-Cycle Hospitality Operations & Master Lease',
         ' ',
-        'Headquarters: 485B Nguyen Dinh Chieu, Ban Co Ward, District 3, HCMC',
-        'Tax ID: 0316749902 | Hotline 24/7: 0878 253 545',
-        'Email: info@cityhousemore.com | Web: https://cityhousemore.com',
+        `Headquarters: ${COMPANY_INFO.address.en}`,
+        `Tax ID: ${COMPANY_INFO.taxId} | Hotline 24/7: ${COMPANY_INFO.hotline}`,
+        `Email: ${COMPANY_INFO.email} | Web: ${COMPANY_INFO.website}`,
       ]
     : [
         'CITYHOUSE MORE - HO SO NANG LUC DOANH NGHIEP',
         'Quan ly Gia san & Van hanh Bat dong san Luu tru',
         ' ',
-        'Quy mo he thong: 40+ Bat dong san | 1.000+ Don vi luu tru | 5.000 Ty VND',
+        `Quy mo he thong: ${SYSTEM_METRICS.properties} Bat dong san | 1.000+ Don vi luu tru | 5.000 Ty VND`,
         'Luot khach nam 2025: 200.000+ luot khach tai TP.HCM',
         'Giai phap cot loi:',
         '1. Tu van Dau tu va Phat trien Du an',
@@ -67,8 +69,8 @@ export function downloadCompanyProfile(isEN = false) {
         '3. Khai thac Van hanh & Hop tac Thue khoan',
         ' ',
         'Tru so: 485B Nguyen Dinh Chieu, Phuong Ban Co, TP.HCM',
-        'MST: 0316749902 | Hotline 24/7: 0878 253 545',
-        'Email: info@cityhousemore.com | Web: https://cityhousemore.com',
+        `MST: ${COMPANY_INFO.taxId} | Hotline 24/7: ${COMPANY_INFO.hotline}`,
+        `Email: ${COMPANY_INFO.email} | Web: ${COMPANY_INFO.website}`,
       ];
 
   const blob = buildSimplePdfBlob(lines);

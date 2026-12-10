@@ -76,7 +76,7 @@ export const awards = [
     awardName: "Customer Review Award 2025",
     goldCircle: "Gold Circle Award 2023 · Agoda",
     highlight: "Điểm đến hàng đầu của du khách quốc tế",
-    projectSlug: "cityhouse-nest-lighthouse",
+    projectSlug: "cityhouse-nest-lighthouse-saigon",
     agodaUrl: "https://www.agoda.com/cityhouse-lighthouse-sg/hotel/ho-chi-minh-city-vn.html"
   },
   {

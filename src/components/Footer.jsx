@@ -4,6 +4,7 @@ import LuxuryIcon, { LuxuryCheckBadge } from './common/LuxuryIcon.jsx';
 import { useNavigation } from '../context/NavigationContext.jsx';
 import { useLanguage } from '../context/LanguageContext.jsx';
 import { downloadCompanyProfile } from '../utils/profileDownload.js';
+import { COMPANY_INFO } from '../data/siteConfig.js';
 
 export default function Footer({ onOpenModal }) {
   const { navigate } = useNavigation();
@@ -106,7 +107,7 @@ export default function Footer({ onOpenModal }) {
             </a>
             
             <h4 className="font-sans font-bold text-sm uppercase tracking-wider text-white mb-2">
-              {isEN ? 'CITYHOUSE MORE CO., LTD.' : 'CÔNG TY TNHH CITYHOUSE MORE'}
+              {isEN ? COMPANY_INFO.legalName.en : COMPANY_INFO.legalName.vi}
             </h4>
             
             <p className="text-xs text-white/70 leading-relaxed mb-5 max-w-sm font-normal">
@@ -116,19 +117,19 @@ export default function Footer({ onOpenModal }) {
             <div className="flex flex-col gap-2.5 text-xs text-white/80 border-t border-white/10 pt-4 font-sans">
               <div className="flex items-start gap-2">
                 <LuxuryIcon name="mapPin" size={14} className="text-[#B9887B] shrink-0 mt-0.5" strokeWidth={1.35} />
-                <span className="leading-snug">{isEN ? '485B Nguyen Dinh Chieu, Ban Co Ward, District 3, HCMC' : '485B Nguyễn Đình Chiểu, Phường Bàn Cờ, TP.HCM'}</span>
+                <span className="leading-snug">{isEN ? COMPANY_INFO.address.en : COMPANY_INFO.address.viShort}</span>
               </div>
               <div className="flex items-center gap-2">
                 <span className="text-[#B9887B] font-bold text-[11px] uppercase tracking-wider">{isEN ? 'TAX ID:' : 'MÃ SỐ THUẾ:'}</span>
-                <span className="font-mono text-white/90">0316749902</span>
+                <span className="font-mono text-white/90">{COMPANY_INFO.taxId}</span>
               </div>
               <div className="flex items-center gap-2 mt-1">
                 <LuxuryIcon name="phone" size={14} className="text-[#B9887B] shrink-0" strokeWidth={1.35} />
-                <span>{isEN ? 'Direct Hotline:' : 'Tư vấn trực tiếp:'} <a href="tel:0878253545" className="font-bold text-white hover:text-[#B9887B]">0878 253 545</a></span>
+                <span>{isEN ? 'Direct Hotline:' : 'Tư vấn trực tiếp:'} <a href={COMPANY_INFO.hotlineHref} className="font-bold text-white hover:text-[#B9887B]">{COMPANY_INFO.hotline}</a></span>
               </div>
               <div className="flex items-center gap-2">
                 <LuxuryIcon name="mail" size={14} className="text-[#B9887B] shrink-0" strokeWidth={1.35} />
-                <span>Email: <a href="mailto:info@cityhousemore.com" className="hover:text-[#B9887B]">info@cityhousemore.com</a></span>
+                <span>Email: <a href={`mailto:${COMPANY_INFO.email}`} className="hover:text-[#B9887B]">{COMPANY_INFO.email}</a></span>
               </div>
             </div>
           </div>

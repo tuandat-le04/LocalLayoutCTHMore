@@ -1,6 +1,7 @@
 import React, { useState, useEffect } from 'react';
 import { Phone, Calendar, X, MessageSquare } from 'lucide-react';
 import { useLanguage } from '../context/LanguageContext.jsx';
+import { COMPANY_INFO } from '../data/siteConfig.js';
 
 export default function FloatingCTA({ onOpenModal, isModalOpen }) {
   const [isExpanded, setIsExpanded] = useState(false);
@@ -56,13 +57,13 @@ export default function FloatingCTA({ onOpenModal, isModalOpen }) {
 
             {/* 2. Nút Gọi Hotline 24/7 */}
             <a
-              href="tel:0878253545"
+              href={COMPANY_INFO.hotlineHref}
               className="flex items-center gap-2 sm:gap-2.5 px-3.5 sm:px-4.5 py-2 sm:py-2.5 rounded-full text-[11px] sm:text-xs font-medium text-white shadow-md hover:shadow-lg transition-all duration-300 cursor-pointer bg-[#0F1A41] hover:bg-[#18285c] border border-white/15 hover:border-[#B9887B]/50 active:scale-95 max-w-[calc(100vw-32px)]"
               title={t('floatingCTA.call', 'GỌI HOTLINE 24/7')}
             >
               <Phone size={13} className="text-[#B9887B] shrink-0" />
               <span className="whitespace-nowrap text-white/90">
-                {isEN ? '24/7 Hotline:' : 'Hotline 24/7:'} <strong className="text-[#B9887B] font-semibold">0878 253 545</strong>
+                {isEN ? '24/7 Hotline:' : 'Hotline 24/7:'} <strong className="text-[#B9887B] font-semibold">{COMPANY_INFO.hotline}</strong>
               </span>
             </a>
           </div>

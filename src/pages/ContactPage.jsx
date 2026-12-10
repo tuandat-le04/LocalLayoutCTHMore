@@ -2,6 +2,7 @@ import React from 'react';
 import ContactForm from '../components/ContactForm.jsx';
 import { useLanguage } from '../context/LanguageContext.jsx';
 import { Phone, Mail, MapPin, Clock, ShieldCheck, Building2 } from 'lucide-react';
+import { COMPANY_INFO } from '../data/siteConfig.js';
 
 export default function ContactPage() {
   const { isEN } = useLanguage();
@@ -44,7 +45,7 @@ export default function ContactPage() {
                 {isEN ? 'HEADQUARTERS' : 'TRỤ SỞ CHÍNH'}
               </span>
               <h2 className="font-serif text-3xl font-semibold mb-6">
-                {isEN ? 'CITYHOUSE MORE CO., LTD.' : 'CÔNG TY TNHH CITYHOUSE MORE'}
+                {isEN ? COMPANY_INFO.legalName.en : COMPANY_INFO.legalName.vi}
               </h2>
 
               <div className="flex flex-col gap-6 text-sm">
@@ -54,8 +55,8 @@ export default function ContactPage() {
                     <strong className="block text-[#0F1A41]">{isEN ? 'Office Address:' : 'Địa chỉ văn phòng:'}</strong>
                     <span className="text-[#0F1A41]/70">
                       {isEN
-                        ? '485B Nguyen Dinh Chieu, Ban Co Ward, District 3, Ho Chi Minh City, Vietnam'
-                        : '485B Nguyễn Đình Chiểu, Phường Bàn Cờ, Quận 3, TP. Hồ Chí Minh'}
+                        ? COMPANY_INFO.address.enFull
+                        : COMPANY_INFO.address.vi}
                     </span>
                   </div>
                 </div>
@@ -64,7 +65,7 @@ export default function ContactPage() {
                   <Phone size={20} className="text-[#B9887B] shrink-0 mt-1" />
                   <div>
                     <strong className="block text-[#0F1A41]">{isEN ? 'Development Advisory Hotline:' : 'Hotline tư vấn phát triển:'}</strong>
-                    <a href="tel:0878253545" className="text-[#B9887B] font-sans font-bold hover:underline">0878 253 545</a>
+                    <a href={COMPANY_INFO.hotlineHref} className="text-[#B9887B] font-sans font-bold hover:underline">{COMPANY_INFO.hotline}</a>
                   </div>
                 </div>
 
@@ -72,7 +73,7 @@ export default function ContactPage() {
                   <Mail size={20} className="text-[#B9887B] shrink-0 mt-1" />
                   <div>
                     <strong className="block text-[#0F1A41]">{isEN ? 'Email & Property Dossier Submissions:' : 'Email liên hệ và Tiếp nhận hồ sơ:'}</strong>
-                    <a href="mailto:info@cityhousemore.com" className="text-[#0F1A41]/80 hover:text-[#B9887B]">info@cityhousemore.com</a>
+                    <a href={`mailto:${COMPANY_INFO.email}`} className="text-[#0F1A41]/80 hover:text-[#B9887B]">{COMPANY_INFO.email}</a>
                   </div>
                 </div>
 
@@ -92,8 +93,8 @@ export default function ContactPage() {
               <div className="mt-8 pt-6 border-t border-[#0F1A41]/10 text-xs font-sans text-[#0F1A41]/60">
                 <div>
                   {isEN
-                    ? 'Business Registration No.: 0316749902 issued by Department of Planning and Investment of HCMC'
-                    : 'Mã số doanh nghiệp: 0316749902 do Sở Kế hoạch và Đầu tư TP.HCM cấp'}
+                    ? `Business Registration No.: ${COMPANY_INFO.taxId} issued by Department of Planning and Investment of HCMC`
+                    : `Mã số doanh nghiệp: ${COMPANY_INFO.taxId} do Sở Kế hoạch và Đầu tư TP.HCM cấp`}
                 </div>
               </div>
             </div>

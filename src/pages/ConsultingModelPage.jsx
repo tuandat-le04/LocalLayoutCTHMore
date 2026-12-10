@@ -13,6 +13,7 @@ import {
 import { useNavigation } from '../context/NavigationContext.jsx';
 import { useLanguage } from '../context/LanguageContext.jsx';
 import ContactForm from '../components/ContactForm.jsx';
+import { SYSTEM_METRICS } from '../data/siteConfig.js';
 
 const HERO_PILLARS = {
   vi: [
@@ -643,7 +644,7 @@ export default function ConsultingModelPage({ onOpenModal }) {
                     </div>
                   </div>
                   <div className="bg-[#0F1A41]/85 backdrop-blur-md border border-white/10 rounded-lg p-2 text-center text-white">
-                    <div className="font-serif text-base sm:text-lg font-bold text-[#B9887B] leading-none mb-0.5">35+</div>
+                    <div className="font-serif text-base sm:text-lg font-bold text-[#B9887B] leading-none mb-0.5">{SYSTEM_METRICS.properties}</div>
                     <div className="text-[10px] text-white/70 uppercase tracking-tight">
                       {isEN ? 'Active Buildings' : 'Tòa nhà vận hành'}
                     </div>
@@ -1022,7 +1023,7 @@ export default function ConsultingModelPage({ onOpenModal }) {
               onClick={() => navigate('/danh-muc-tai-san')}
               className="text-xs font-bold uppercase tracking-wider text-[#0F1A41] hover:text-[#B9887B] transition-colors inline-flex items-center gap-1 self-start md:self-auto cursor-pointer"
             >
-              <span>{isEN ? 'View all 35+ properties' : 'Xem toàn bộ 35+ dự án'}</span>
+              <span>{isEN ? `View all ${SYSTEM_METRICS.properties} properties` : `Xem toàn bộ ${SYSTEM_METRICS.properties} dự án`}</span>
               <ArrowUpRight size={14} />
             </button>
           </div>
