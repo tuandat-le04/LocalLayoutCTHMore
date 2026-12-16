@@ -10,6 +10,7 @@ import {
 import { ArrowUpRight, ArrowRight, Clock, X, CheckCircle2 } from 'lucide-react';
 import { useNavigation } from '../context/NavigationContext.jsx';
 import { useLanguage } from '../context/LanguageContext.jsx';
+import HeroBackground from '../components/HeroBackground.jsx';
 
 export default function InsightsPage() {
   const [activeTab, setActiveTab] = useState('all');
@@ -59,7 +60,9 @@ export default function InsightsPage() {
   return (
     <div className="insights-page font-sans">
       {/* Hero */}
-      <section className="inner-hero section-pad font-sans">
+      <section className="inner-hero section-pad relative overflow-hidden font-sans">
+        <HeroBackground variant="insights" />
+        <div className="relative z-10">
         <p className="text-[11px] font-bold tracking-[0.22em] text-[#EAB2A2] uppercase mb-4 flex items-center gap-2 font-sans">
           <span className="w-6 h-px bg-[#B9887B]"></span>
           CityHouse Insights
@@ -96,6 +99,7 @@ export default function InsightsPage() {
           <span>›</span>
           <span className="text-white/80">{isEN ? 'Insights' : 'Góc Nhìn'}</span>
         </nav>
+        </div>
       </section>
 
       {/* Insights Library & Filter Tabs */}

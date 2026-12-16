@@ -5,6 +5,7 @@ import { useNavigation } from '../context/NavigationContext.jsx';
 import { useLanguage } from '../context/LanguageContext.jsx';
 import ContactForm from '../components/ContactForm.jsx';
 import ProjectDetailModal from '../components/ProjectDetailModal.jsx';
+import HeroBackground from '../components/HeroBackground.jsx';
 
 export default function ProjectsPage({ onOpenModal }) {
   const [selectedDistrict, setSelectedDistrict] = useState('all');
@@ -72,7 +73,9 @@ export default function ProjectsPage({ onOpenModal }) {
   return (
     <div className="projects-page font-sans">
       {/* Page Hero */}
-      <section className="inner-hero section-pad font-sans">
+      <section className="inner-hero section-pad relative overflow-hidden font-sans">
+        <HeroBackground variant="portfolio" />
+        <div className="relative z-10">
         <p className="text-[11px] font-bold tracking-[0.25em] text-[#B9887B] uppercase mb-4 flex items-center gap-2 font-sans">
           <span className="w-1.5 h-1.5 rotate-45 bg-[#B9887B]"></span>
           {isEN ? 'ASSET PORTFOLIO — CITYHOUSE MORE' : 'DANH MỤC TÀI SẢN — CITYHOUSE MORE'}
@@ -110,6 +113,7 @@ export default function ProjectsPage({ onOpenModal }) {
             <div className="font-serif text-3xl font-bold text-[#B9887B]">95%+</div>
             <div className="font-sans text-[11px] font-bold text-white/70 mt-1 uppercase tracking-wider">{isEN ? 'Average Stable Occupancy' : 'Công suất phòng ổn định'}</div>
           </div>
+        </div>
         </div>
       </section>
 

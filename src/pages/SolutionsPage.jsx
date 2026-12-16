@@ -1,4 +1,5 @@
 import React, { useState } from 'react';
+import HeroBackground from '../components/HeroBackground.jsx';
 import LuxuryIcon, { LuxuryCheckBadge } from '../components/common/LuxuryIcon.jsx';
 import {
   ArrowUpRight,
@@ -513,10 +514,7 @@ export default function SolutionsPage({ onOpenModal }) {
           1. HERO BANNER — QUẢN LÝ GIA SẢN VỮNG BỀN GIA TỘC
       ══════════════════════════════════════════════════════════ */}
       <section className="relative w-full bg-[#0F1A41] text-white pt-24 pb-16 md:pt-32 md:pb-24 overflow-hidden border-b border-[#B9887B]/30">
-        <div className="absolute inset-0 opacity-10 pointer-events-none">
-          <div className="absolute -top-32 -right-32 w-96 h-96 bg-[#B9887B] rounded-full blur-3xl"></div>
-          <div className="absolute -bottom-32 -left-32 w-96 h-96 bg-[#B9887B] rounded-full blur-3xl"></div>
-        </div>
+        <HeroBackground variant="solutions" />
 
         <div className="max-w-[1300px] mx-auto px-6 md:px-8 relative z-10">
           <div className="max-w-3xl">

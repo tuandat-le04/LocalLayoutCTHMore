@@ -11,6 +11,7 @@ import {
 import { useNavigation } from '../context/NavigationContext.jsx';
 import { useLanguage } from '../context/LanguageContext.jsx';
 import { SYSTEM_METRICS } from '../data/siteConfig.js';
+import HeroBackground from '../components/HeroBackground.jsx';
 
 const BRAND_PORTFOLIO = [
   {
@@ -262,6 +263,7 @@ export default function BrandsPage({ onOpenModal }) {
     <div className="brands-page font-sans">
       {/* ── Page Hero: Focused và High Impact ── */}
       <section className="inner-hero section-pad relative overflow-hidden bg-[#101C42] text-white">
+        <HeroBackground variant="brands" />
         <div className="max-w-7xl mx-auto relative z-10">
           <p className="text-[11px] font-bold tracking-[0.25em] text-[#B9887B] uppercase mb-4 flex items-center gap-2">
             <span className="w-1.5 h-1.5 rotate-45 bg-[#B9887B]"></span>

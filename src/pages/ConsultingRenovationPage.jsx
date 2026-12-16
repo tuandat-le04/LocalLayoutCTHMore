@@ -12,6 +12,7 @@ import {
 import { useNavigation } from '../context/NavigationContext.jsx';
 import { useLanguage } from '../context/LanguageContext.jsx';
 import ContactForm from '../components/ContactForm.jsx';
+import HeroBackground from '../components/HeroBackground.jsx';
 import { SYSTEM_METRICS } from '../data/siteConfig.js';
 
 const SIGNS = {
@@ -357,7 +358,7 @@ export default function ConsultingRenovationPage({ onOpenModal }) {
 
       {/* ── 1. Hero Banner + 3 Signs ── */}
       <section className="inner-hero section-pad relative overflow-hidden bg-[#0F1A41] text-white font-sans">
-        <div className="absolute top-0 right-0 w-[500px] h-[500px] bg-[#B9887B]/10 rounded-full blur-3xl pointer-events-none -mr-40 -mt-40"></div>
+        <HeroBackground variant="renovation" />
         <div className="max-w-7xl mx-auto relative z-10">
           <div className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-white/10 text-[#B9887B] text-xs font-bold uppercase tracking-wider mb-5 border border-white/15">
             <span className="w-1.5 h-1.5 rounded-full bg-[#B9887B]"></span>

@@ -1,4 +1,5 @@
 import React, { useEffect, useState } from 'react';
+import HeroBackground from '../components/HeroBackground.jsx';
 import LuxuryIcon, { LuxuryCheckBadge } from '../components/common/LuxuryIcon.jsx';
 import {
   ArrowUpRight,
@@ -207,7 +208,7 @@ export default function ConsultationPage({ onOpenModal }) {
     <div className="consultation-page font-sans bg-[#F4EFEA]">
       {/* ── 1. Page Hero Banner ── */}
       <section className="inner-hero section-pad relative overflow-hidden bg-[#0F1A41] text-white font-sans">
-        <div className="absolute top-0 right-0 w-[500px] h-[500px] bg-[#B9887B]/10 rounded-full blur-3xl pointer-events-none -mr-40 -mt-40"></div>
+        <HeroBackground variant="advisory" />
         <div className="max-w-7xl mx-auto relative z-10">
           <p className="text-[11px] font-bold tracking-[0.25em] text-[#B9887B] uppercase mb-4 flex items-center gap-2 font-sans">
             <span className="w-1.5 h-1.5 rotate-45 bg-[#B9887B]"></span>

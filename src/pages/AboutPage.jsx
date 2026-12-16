@@ -4,6 +4,7 @@ import Awards from '../components/sections/Awards.jsx';
 import { useNavigation } from '../context/NavigationContext.jsx';
 import { useLanguage } from '../context/LanguageContext.jsx';
 import LuxuryIcon from '../components/common/LuxuryIcon.jsx';
+import HeroBackground from '../components/HeroBackground.jsx';
 
 export default function AboutPage() {
   const { navigate } = useNavigation();
@@ -43,7 +44,9 @@ export default function AboutPage() {
   return (
     <div className="about-page font-sans">
       {/* Hero */}
-      <section className="inner-hero section-pad font-sans">
+      <section className="inner-hero section-pad relative overflow-hidden font-sans">
+        <HeroBackground variant="about" />
+        <div className="relative z-10">
         <p className="text-[11px] font-bold tracking-[0.25em] text-[#B9887B] uppercase mb-4 flex items-center gap-2">
           <span className="w-1.5 h-1.5 rotate-45 bg-[#B9887B]"></span>
           {isEN ? 'ABOUT THE ECOSYSTEM — CITYHOUSE MORE' : 'VỀ HỆ THỐNG — CITYHOUSE MORE'}
@@ -66,6 +69,7 @@ export default function AboutPage() {
             ? 'CityHouse More originated from the vision to solve commercial real estate asset management in Vietnam, helping property owners transform static assets into enduring, high-yield cash-flow generators.'
             : 'CityHouse More ra đời từ khát vọng giải quyết bài toán vận hành bất động sản dòng tiền chuyên nghiệp tại Việt Nam, giúp các Chủ đầu tư biến tài sản tĩnh thành những cỗ máy tạo dòng tiền ổn định và trường tồn.'}
         </p>
+        </div>
       </section>
 
       {/* Brand Story và Mission */}

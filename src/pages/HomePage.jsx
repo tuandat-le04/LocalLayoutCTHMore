@@ -1528,7 +1528,7 @@ export default function HomePage({ onOpenModal }) {
 
             {/* Active Pagination Dots & View All CTA */}
             <div className="mt-6 flex flex-col sm:flex-row items-center justify-between gap-4">
-              <div className="flex items-center justify-center gap-2" role="tablist" aria-label={isEN ? 'Project slides' : 'Chọn dự án'}>
+              <div className="hidden sm:flex items-center justify-center gap-2" role="tablist" aria-label={isEN ? 'Project slides' : 'Chọn dự án'}>
                 {typicalProjects.map((proj, idx) => {
                   const active = idx === currentProjectIndex;
                   return (

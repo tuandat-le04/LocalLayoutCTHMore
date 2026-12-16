@@ -3,6 +3,7 @@ import ContactForm from '../components/ContactForm.jsx';
 import { useLanguage } from '../context/LanguageContext.jsx';
 import { Phone, Mail, MapPin, Clock, ShieldCheck, Building2 } from 'lucide-react';
 import { COMPANY_INFO } from '../data/siteConfig.js';
+import HeroBackground from '../components/HeroBackground.jsx';
 
 export default function ContactPage() {
   const { isEN } = useLanguage();
@@ -10,7 +11,9 @@ export default function ContactPage() {
   return (
     <div className="contact-page font-sans">
       {/* Hero */}
-      <section className="inner-hero section-pad font-sans">
+      <section className="inner-hero section-pad relative overflow-hidden font-sans">
+        <HeroBackground variant="contact" />
+        <div className="relative z-10">
         <p className="text-[11px] font-bold tracking-[0.25em] text-[#B9887B] uppercase mb-4 flex items-center gap-2 font-sans">
           <span className="w-1.5 h-1.5 rotate-45 bg-[#B9887B]"></span>
           {isEN ? 'CONNECT WITH US — CITYHOUSE MORE' : 'KẾT NỐI VỚI CHÚNG TÔI — CITYHOUSE MORE'}
@@ -33,6 +36,7 @@ export default function ContactPage() {
             ? 'Our senior team of hospitality and private asset specialists is ready to listen, conduct on-site feasibility surveys, and design sustainable, high-yield solutions for your property.'
             : 'Đội ngũ chuyên gia của CityHouse More luôn sẵn sàng lắng nghe, khảo sát thực tế và đồng hành cùng Quý đối tác để kiến tạo giải pháp sinh lời bền vững nhất cho bất động sản.'}
         </p>
+        </div>
       </section>
 
       {/* Main Contact Section */}

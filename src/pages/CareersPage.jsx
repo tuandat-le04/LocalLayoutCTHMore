@@ -1,4 +1,5 @@
 import React, { useState } from 'react';
+import HeroBackground from '../components/HeroBackground.jsx';
 import { COMPANY_INFO, SYSTEM_METRICS } from '../data/siteConfig.js';
 import LuxuryIcon, { LuxuryCheckBadge, LuxurySuccessMedallion } from '../components/common/LuxuryIcon.jsx';
 import {
@@ -452,6 +453,7 @@ export default function CareersPage({ onOpenModal }) {
     <div className="careers-page text-[#0F1A41] bg-[#F4EFEA] font-sans">
       {/* ── 1. Page Hero Banner ── */}
       <section className="inner-hero section-pad relative overflow-hidden bg-[#0F1A41] text-white font-sans">
+        <HeroBackground variant="careers" />
         <div className="max-w-7xl mx-auto relative z-10">
           <p className="text-[11px] font-bold tracking-[0.25em] text-[#B9887B] uppercase mb-4 flex items-center gap-2 font-sans">
             <span className="w-1.5 h-1.5 rotate-45 bg-[#B9887B]"></span>

@@ -13,6 +13,7 @@ import {
 import { useNavigation } from '../context/NavigationContext.jsx';
 import { useLanguage } from '../context/LanguageContext.jsx';
 import ContactForm from '../components/ContactForm.jsx';
+import HeroBackground from '../components/HeroBackground.jsx';
 import { SYSTEM_METRICS } from '../data/siteConfig.js';
 
 const STARTING_POINTS = {
@@ -460,7 +461,7 @@ export default function ConsultingInvestmentPage({ onOpenModal }) {
 
       {/* ── 1. Hero Banner + 3 Starting Points ── */}
       <section className="inner-hero section-pad relative overflow-hidden bg-[#0F1A41] text-white font-sans">
-        <div className="absolute top-0 right-0 w-[500px] h-[500px] bg-[#B9887B]/10 rounded-full blur-3xl pointer-events-none -mr-40 -mt-40"></div>
+        <HeroBackground variant="investment" />
         <div className="max-w-7xl mx-auto relative z-10">
           <div className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-white/10 text-[#B9887B] text-xs font-bold uppercase tracking-wider mb-5 border border-white/15">
             <span className="w-1.5 h-1.5 rounded-full bg-[#B9887B]"></span>
@@ -563,22 +564,22 @@ export default function ConsultingInvestmentPage({ onOpenModal }) {
                   {valueCards.map((vc) => (
                     <div
                       key={vc.num}
-                      className="group p-4 rounded-xl bg-[#FAF9F6] border border-[#0F1A41]/8 hover:border-[#B9887B]/40 hover:bg-white hover:shadow-md transition-all duration-300"
+                      className="group p-4 sm:p-4.5 rounded-2xl bg-[#FAF8F5] border border-[#0F1A41]/10 hover:border-[#8F5B4A]/45 hover:bg-white hover:shadow-sm transition-all duration-300"
                     >
                       <div className="flex items-start gap-3.5">
-                        <div className="w-9 h-9 rounded-lg bg-[#B9887B]/10 text-[#B9887B] flex items-center justify-center shrink-0 mt-0.5 group-hover:bg-[#B9887B] group-hover:text-white transition-colors duration-300">
-                          <LuxuryIcon name={vc.icon} size={17} strokeWidth={1.3} />
+                        <div className="w-10 h-10 rounded-xl bg-white border border-[#0F1A41]/10 text-[#8F5B4A] flex items-center justify-center shrink-0 mt-0.5 shadow-xs group-hover:border-[#8F5B4A] group-hover:bg-[#8F5B4A] group-hover:text-white transition-all duration-300">
+                          <LuxuryIcon name={vc.icon} size={18} strokeWidth={1.4} />
                         </div>
                         <div className="flex-1 min-w-0">
                           <div className="flex items-center justify-between gap-2 mb-1">
-                            <strong className="text-xs sm:text-[13px] font-bold text-[#0F1A41]">
+                            <strong className="font-serif text-sm sm:text-[15px] font-bold text-[#0F1A41] group-hover:text-[#8F5B4A] transition-colors">
                               {vc.title}
                             </strong>
-                            <span className="text-[10px] font-bold uppercase tracking-wider text-[#B9887B] px-2.5 py-0.5 bg-[#B9887B]/10 rounded-full shrink-0">
+                            <span className="font-sans text-[11px] font-bold tracking-widest text-[#8F5B4A] shrink-0">
                               {vc.num}
                             </span>
                           </div>
-                          <p className="text-xs text-[#0F1A41]/70 leading-relaxed">
+                          <p className="text-xs text-[#0F1A41]/75 leading-relaxed">
                             {vc.desc}
                           </p>
                         </div>
@@ -698,11 +699,11 @@ export default function ConsultingInvestmentPage({ onOpenModal }) {
 
           {/* Active Pillar Card */}
           <div className="grid grid-cols-1 lg:grid-cols-12 rounded-2xl overflow-hidden bg-white border border-[#0F1A41]/10 shadow-xl">
-            <div className="lg:col-span-6 relative min-h-[280px] lg:min-h-[420px] bg-[#0F1A41]">
+            <div className="lg:col-span-6 relative overflow-hidden aspect-[4/3] sm:aspect-[16/10] lg:aspect-auto lg:h-full lg:min-h-[460px] bg-[#0F1A41]">
               <img
                 src={currentPillar.img}
                 alt={currentPillar.title}
-                className="w-full h-full object-cover"
+                className="absolute inset-0 w-full h-full object-cover object-center"
               />
               <div className="absolute inset-0 bg-gradient-to-t from-[#0F1A41]/60 via-transparent to-transparent"></div>
               <div className="absolute bottom-5 left-5 bg-[#0F1A41]/85 backdrop-blur-md text-white px-4 py-1.5 rounded-full border border-white/15 text-xs font-bold tracking-widest">
