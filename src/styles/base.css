@@ -53,6 +53,13 @@
   --ink-deep: #0A1128;        /* Darker Navy for shadows/contrast */
   --ink-soft: #131E3D;        /* Soft Navy for cards/panels */
   --ink-elevated: #1C2D6B;    /* Highlight Navy */
+
+  /* Semantic Hero & Section Aliases */
+  --navy: var(--ink);
+  --navy-deep: var(--ink-deep);
+  --cream: var(--paper);
+  --text-on-dark: #FFFFFF;
+  --text-on-dark-muted: rgba(255, 255, 255, 0.82);
   
   --accent: #B9887B;          /* Warm Terracotta / Luxury Copper */
   --accent-hover: #A37367;    /* Deep Terracotta Hover */

@@ -1,5 +1,5 @@
 import React, { useState } from 'react';
-import HeroBackground from '../components/HeroBackground.jsx';
+import PageHero from '../components/PageHero.jsx';
 import LuxuryIcon, { LuxuryCheckBadge } from '../components/common/LuxuryIcon.jsx';
 import {
   ArrowUpRight,
@@ -513,47 +513,46 @@ export default function SolutionsPage({ onOpenModal }) {
       {/* ══════════════════════════════════════════════════════════
           1. HERO BANNER — QUẢN LÝ GIA SẢN VỮNG BỀN GIA TỘC
       ══════════════════════════════════════════════════════════ */}
-      <section className="relative w-full bg-[#0F1A41] text-white pt-24 pb-16 md:pt-32 md:pb-24 overflow-hidden border-b border-[#B9887B]/30">
-        <HeroBackground variant="solutions" />
+      <PageHero
+        variant="solutions"
+        eyebrow="CITYHOUSE"
+        title={
+          <>
+            {isEN ? 'Generational Wealth' : 'Quản lý gia sản'}
+            <br />
+            <em>{isEN ? 'Sustainable Asset Stewardship' : 'Vững bền gia tộc'}</em>
+          </>
+        }
+        description={
+          isEN
+            ? 'End-to-end cash flow asset management for Serviced Residences – Boutique Hotels – Commercial Offices – Resorts. Partnering with property owners from development, repositioning to sustainable operations.'
+            : 'Nền tảng quản lý bất động sản dòng tiền Căn hộ – Khách sạn – Văn phòng – Resort. Đồng hành cùng Chủ đầu tư từ định hướng phát triển, cải tạo nâng cấp đến khai thác vận hành bền vững.'
+        }
+        actions={
+          <>
+            <button
+              onClick={handleCtaClick}
+              className="font-sans inline-flex items-center justify-center px-8 py-3.5 text-xs font-bold uppercase tracking-[0.15em] bg-[#B9887B] text-white hover:bg-[#A37367] rounded-full transition-all shadow-lg cursor-pointer"
+            >
+              {isEN ? 'EXPLORE SOLUTIONS' : 'KHÁM PHÁ GIẢI PHÁP'}
+            </button>
+            <button
+              onClick={() => {
+                const el = document.getElementById('partnership');
+                if (el) el.scrollIntoView({ behavior: 'smooth' });
+              }}
+              className="font-sans inline-flex items-center justify-center px-8 py-3.5 text-xs font-bold uppercase tracking-[0.15em] border border-white/40 text-white hover:border-[#B9887B] hover:text-[#B9887B] rounded-full transition-all cursor-pointer"
+            >
+              {isEN ? 'PARTNERSHIP MODELS' : 'PHƯƠNG THỨC HỢP TÁC'}
+            </button>
+          </>
+        }
+      />
 
-        <div className="max-w-[1300px] mx-auto px-6 md:px-8 relative z-10">
-          <div className="max-w-3xl">
-            <p className="font-sans text-[11px] font-bold tracking-[0.25em] text-[#B9887B] uppercase mb-4">
-              CITYHOUSE
-            </p>
-            <h1 className="font-serif text-3xl sm:text-4xl md:text-5xl lg:text-6xl font-normal leading-[1.15] mb-6 text-white tracking-tight">
-              <span className="block">{isEN ? 'Generational Wealth' : 'Quản lý gia sản'}</span>{' '}
-              <span className="block text-[#B9887B] font-serif italic">
-                {isEN ? 'Sustainable Asset Stewardship' : 'Vững bền gia tộc'}
-              </span>
-            </h1>
-            <p className="font-sans text-sm md:text-base text-white/80 leading-relaxed mb-8 font-light max-w-2xl">
-              {isEN
-                ? 'End-to-end cash flow asset management for Serviced Residences – Boutique Hotels – Commercial Offices – Resorts. Partnering with property owners from development, repositioning to sustainable operations.'
-                : 'Nền tảng quản lý bất động sản dòng tiền Căn hộ – Khách sạn – Văn phòng – Resort. Đồng hành cùng Chủ đầu tư từ định hướng phát triển, cải tạo nâng cấp đến khai thác vận hành bền vững.'}
-            </p>
-
-            <div className="flex flex-wrap gap-4">
-              <button
-                onClick={handleCtaClick}
-                className="font-sans inline-flex items-center justify-center px-8 py-3.5 text-xs font-bold uppercase tracking-[0.15em] bg-[#B9887B] text-white hover:bg-[#8A5A3D] rounded-full transition-all shadow-lg cursor-pointer"
-              >
-                {isEN ? 'EXPLORE SOLUTIONS' : 'KHÁM PHÁ GIẢI PHÁP'}
-              </button>
-              <button
-                onClick={() => {
-                  const el = document.getElementById('partnership');
-                  if (el) el.scrollIntoView({ behavior: 'smooth' });
-                }}
-                className="font-sans inline-flex items-center justify-center px-8 py-3.5 text-xs font-bold uppercase tracking-[0.15em] border border-white/40 text-white hover:border-[#B9887B] hover:text-[#B9887B] rounded-full transition-all cursor-pointer"
-              >
-                {isEN ? 'PARTNERSHIP MODELS' : 'PHƯƠNG THỨC HỢP TÁC'}
-              </button>
-            </div>
-          </div>
-
-          {/* 3 Large Hero Numbers */}
-          <div className="grid grid-cols-1 md:grid-cols-3 gap-6 mt-16 pt-10 border-t border-white/10">
+      {/* 3 Large Hero Numbers — Navy Deep Strip */}
+      <section className="relative w-full bg-[var(--navy-deep)] text-white border-b border-[#B9887B]/30 py-8 md:py-10">
+        <div className="max-w-7xl mx-auto px-6 md:px-8">
+          <div className="grid grid-cols-1 md:grid-cols-3 gap-6 md:gap-8">
             <div className="flex items-baseline gap-3">
               <span className="font-serif text-4xl sm:text-5xl font-bold text-[#B9887B]">40+</span>
               <div>

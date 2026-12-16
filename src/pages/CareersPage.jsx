@@ -1,5 +1,5 @@
 import React, { useState } from 'react';
-import HeroBackground from '../components/HeroBackground.jsx';
+import PageHero from '../components/PageHero.jsx';
 import { COMPANY_INFO, SYSTEM_METRICS } from '../data/siteConfig.js';
 import LuxuryIcon, { LuxuryCheckBadge, LuxurySuccessMedallion } from '../components/common/LuxuryIcon.jsx';
 import {
@@ -452,86 +452,84 @@ export default function CareersPage({ onOpenModal }) {
   return (
     <div className="careers-page text-[#0F1A41] bg-[#F4EFEA] font-sans">
       {/* ── 1. Page Hero Banner ── */}
-      <section className="inner-hero section-pad relative overflow-hidden bg-[#0F1A41] text-white font-sans">
-        <HeroBackground variant="careers" />
-        <div className="max-w-7xl mx-auto relative z-10">
-          <p className="text-[11px] font-bold tracking-[0.25em] text-[#B9887B] uppercase mb-4 flex items-center gap-2 font-sans">
-            <span className="w-1.5 h-1.5 rotate-45 bg-[#B9887B]"></span>
-            {isEN ? 'CAREER OPPORTUNITIES — CITYHOUSE MORE' : 'CƠ HỘI NGHỀ NGHIỆP — CITYHOUSE MORE'}
-          </p>
-          <h1 className="font-serif text-3xl sm:text-4xl md:text-5xl lg:text-6xl text-white font-normal leading-[1.18] max-w-4xl tracking-tight mb-5">
-            {isEN ? 'Begin Here.' : 'Bắt đầu ở đây.'}<br />
-            <span className="text-[#B9887B] font-serif italic">
-              {isEN ? 'Evolve Beyond.' : 'Phát triển xa hơn.'}
+      <PageHero
+        variant="careers"
+        eyebrow={isEN ? 'CAREER OPPORTUNITIES — CITYHOUSE MORE' : 'CƠ HỘI NGHỀ NGHIỆP — CITYHOUSE MORE'}
+        title={
+          isEN ? (
+            <>
+              Begin Here.
+              <br />
+              <em>Evolve Beyond.</em>
+            </>
+          ) : (
+            <>
+              Bắt đầu ở đây.
+              <br />
+              <em>Phát triển xa hơn.</em>
+            </>
+          )
+        }
+        description={
+          isEN
+            ? 'Empowering professionals seeking hands-on hospitality excellence, deep asset management capabilities, and long-term partnership with CityHouse More.'
+            : 'Cơ hội dành cho những ai muốn học nghề thực chiến, phát triển chuyên môn sâu rộng và đồng hành dài hạn cùng hệ sinh thái quản lý gia sản lưu trú CityHouse More.'
+        }
+      >
+        {/* 3 Candidate Audience Highlights */}
+        <div className="grid grid-cols-1 sm:grid-cols-3 gap-4 mt-10 max-w-3xl">
+          <div className="p-4 rounded-xl bg-white/[0.05] border border-white/10 hover:border-[#B9887B]/50 transition-colors backdrop-blur-[2px]">
+            <span className="text-[11px] font-sans font-bold text-[#B9887B] uppercase tracking-wider block mb-1">
+              {isEN ? '01 · Internships' : '01 · Thực Tập Sinh'}
             </span>
-          </h1>
-          <p className="lead text-base md:text-lg text-[#F4EFEA]/85 max-w-2xl leading-relaxed mt-4 font-normal font-sans">
-            {isEN
-              ? 'Empowering professionals seeking hands-on hospitality excellence, deep asset management capabilities, and long-term partnership with CityHouse More.'
-              : 'Cơ hội dành cho những ai muốn học nghề thực chiến, phát triển chuyên môn sâu rộng và đồng hành dài hạn cùng hệ sinh thái quản lý gia sản lưu trú CityHouse More.'}
-          </p>
-
-          {/* 3 Candidate Audience Highlights */}
-          <div className="grid grid-cols-1 sm:grid-cols-3 gap-4 mt-10 max-w-3xl">
-            <div className="p-4 rounded-xl bg-white/[0.04] border border-white/10 hover:border-[#B9887B]/50 transition-colors">
-              <span className="text-[11px] font-sans font-bold text-[#B9887B] uppercase tracking-wider block mb-1">
-                {isEN ? '01 · Internships' : '01 · Thực Tập Sinh'}
-              </span>
-              <p className="text-xs text-white/80 leading-relaxed">
-                {isEN
-                  ? `Real-world immersion across our ${SYSTEM_METRICS.properties} active hospitality properties.`
-                  : `Bắt đầu bằng trải nghiệm thực tế trên hệ thống ${SYSTEM_METRICS.properties} tòa nhà đang vận hành.`}
-              </p>
-            </div>
-
-            <div className="p-4 rounded-xl bg-white/[0.04] border border-white/10 hover:border-[#B9887B]/50 transition-colors">
-              <span className="text-[11px] font-sans font-bold text-[#B9887B] uppercase tracking-wider block mb-1">
-                {isEN ? '02 · Fresh Graduates' : '02 · Mới Tốt Nghiệp'}
-              </span>
-              <p className="text-xs text-white/80 leading-relaxed">
-                {isEN
-                  ? 'Build robust foundational expertise in asset stewardship and premium operations.'
-                  : 'Xây dựng nền tảng nghề nghiệp vững chắc trong ngành hospitality và quản lý gia sản.'}
-              </p>
-            </div>
-
-            <div className="p-4 rounded-xl bg-white/[0.04] border border-white/10 hover:border-[#B9887B]/50 transition-colors">
-              <span className="text-[11px] font-sans font-bold text-[#B9887B] uppercase tracking-wider block mb-1">
-                {isEN ? '03 · Experienced Professionals' : '03 · Có Kinh Nghiệm'}
-              </span>
-              <p className="text-xs text-white/80 leading-relaxed">
-                {isEN
-                  ? 'Broaden leadership scope, manage asset clusters, and lead high-impact projects.'
-                  : 'Mở rộng chuyên môn, tự chủ quản trị và dẫn dắt các dự án quy mô lớn.'}
-              </p>
-            </div>
+            <p className="text-xs text-white/80 leading-relaxed">
+              {isEN
+                ? `Real-world immersion across our ${SYSTEM_METRICS.properties} active hospitality properties.`
+                : `Bắt đầu bằng trải nghiệm thực tế trên hệ thống ${SYSTEM_METRICS.properties} tòa nhà đang vận hành.`}
+            </p>
           </div>
 
-          <div className="flex flex-wrap items-center gap-3 sm:gap-4 mt-8">
-            <a
-              href="#openings"
-              className="solid-btn w-full sm:w-auto inline-flex items-center justify-center gap-2 px-6 py-3.5 text-xs font-bold uppercase tracking-wider rounded transition-all duration-300 shadow-xl cursor-pointer"
-              style={{
-                backgroundColor: '#B9887B',
-                color: '#FFFFFF',
-                border: '1px solid #B9887B',
-                boxShadow: '0 6px 24px rgba(185, 136, 123, 0.45)',
-              }}
-            >
-              <span>{isEN ? 'VIEW OPEN POSITIONS (10)' : 'XEM VỊ TRÍ ĐANG TUYỂN (10)'}</span>
-              <ChevronDown size={15} />
-            </a>
+          <div className="p-4 rounded-xl bg-white/[0.05] border border-white/10 hover:border-[#B9887B]/50 transition-colors backdrop-blur-[2px]">
+            <span className="text-[11px] font-sans font-bold text-[#B9887B] uppercase tracking-wider block mb-1">
+              {isEN ? '02 · Fresh Graduates' : '02 · Mới Tốt Nghiệp'}
+            </span>
+            <p className="text-xs text-white/80 leading-relaxed">
+              {isEN
+                ? 'Build robust foundational expertise in asset stewardship and premium operations.'
+                : 'Xây dựng nền tảng nghề nghiệp vững chắc trong ngành hospitality và quản lý gia sản.'}
+            </p>
+          </div>
 
-            <a
-              href="#university-partnership"
-              className="outline-btn w-full sm:w-auto inline-flex items-center justify-center gap-2 px-5 py-3.5 text-xs font-semibold uppercase tracking-wider border border-white/30 text-white hover:border-[#B9887B] hover:text-[#B9887B] transition-all rounded"
-            >
-              <School size={15} />
-              <span>{isEN ? 'ACADEMIC PARTNERSHIPS' : 'HỢP TÁC CÙNG NHÀ TRƯỜNG'}</span>
-            </a>
+          <div className="p-4 rounded-xl bg-white/[0.05] border border-white/10 hover:border-[#B9887B]/50 transition-colors backdrop-blur-[2px]">
+            <span className="text-[11px] font-sans font-bold text-[#B9887B] uppercase tracking-wider block mb-1">
+              {isEN ? '03 · Experienced Professionals' : '03 · Có Kinh Nghiệm'}
+            </span>
+            <p className="text-xs text-white/80 leading-relaxed">
+              {isEN
+                ? 'Broaden leadership scope, manage asset clusters, and lead high-impact projects.'
+                : 'Mở rộng chuyên môn, tự chủ quản trị và dẫn dắt các dự án quy mô lớn.'}
+            </p>
           </div>
         </div>
-      </section>
+
+        <div className="flex flex-wrap items-center gap-3 sm:gap-4 mt-8">
+          <a
+            href="#openings"
+            className="solid-btn w-full sm:w-auto inline-flex items-center justify-center gap-2 px-6 py-3.5 text-xs font-bold uppercase tracking-wider rounded transition-all duration-300 shadow-xl cursor-pointer bg-[#B9887B] hover:bg-[#A37367] text-white border border-[#B9887B]"
+          >
+            <span>{isEN ? 'VIEW OPEN POSITIONS (10)' : 'XEM VỊ TRÍ ĐANG TUYỂN (10)'}</span>
+            <ChevronDown size={15} />
+          </a>
+
+          <a
+            href="#university-partnership"
+            className="outline-btn w-full sm:w-auto inline-flex items-center justify-center gap-2 px-5 py-3.5 text-xs font-semibold uppercase tracking-wider border border-white/30 text-white hover:border-[#B9887B] hover:text-[#B9887B] transition-all rounded"
+          >
+            <School size={15} />
+            <span>{isEN ? 'ACADEMIC PARTNERSHIPS' : 'HỢP TÁC CÙNG NHÀ TRƯỜNG'}</span>
+          </a>
+        </div>
+      </PageHero>
 
       {/* ── 2. Ecosystem Work: 6 Connecting Roles ── */}
       <section className="py-16 md:py-24 bg-white text-[#0F1A41] border-b border-[#0F1A41]/10">

@@ -5,7 +5,7 @@ import { useNavigation } from '../context/NavigationContext.jsx';
 import { useLanguage } from '../context/LanguageContext.jsx';
 import ContactForm from '../components/ContactForm.jsx';
 import ProjectDetailModal from '../components/ProjectDetailModal.jsx';
-import HeroBackground from '../components/HeroBackground.jsx';
+import PageHero from '../components/PageHero.jsx';
 
 export default function ProjectsPage({ onOpenModal }) {
   const [selectedDistrict, setSelectedDistrict] = useState('all');
@@ -73,32 +73,30 @@ export default function ProjectsPage({ onOpenModal }) {
   return (
     <div className="projects-page font-sans">
       {/* Page Hero */}
-      <section className="inner-hero section-pad relative overflow-hidden font-sans">
-        <HeroBackground variant="portfolio" />
-        <div className="relative z-10">
-        <p className="text-[11px] font-bold tracking-[0.25em] text-[#B9887B] uppercase mb-4 flex items-center gap-2 font-sans">
-          <span className="w-1.5 h-1.5 rotate-45 bg-[#B9887B]"></span>
-          {isEN ? 'ASSET PORTFOLIO — CITYHOUSE MORE' : 'DANH MỤC TÀI SẢN — CITYHOUSE MORE'}
-        </p>
-        <h1 className="font-serif text-3xl sm:text-4xl md:text-5xl text-white leading-[1.18] font-normal mb-5">
-          {isEN ? (
+      <PageHero
+        variant="portfolio"
+        eyebrow={isEN ? 'ASSET PORTFOLIO — CITYHOUSE MORE' : 'DANH MỤC TÀI SẢN — CITYHOUSE MORE'}
+        title={
+          isEN ? (
             <>
-              <span className="block">Operational Asset Portfolio</span>{' '}
-              <span className="block text-[#B9887B] font-serif italic">delivering stable cash flow</span>
+              Operational Asset Portfolio
+              <br />
+              <em>delivering stable cash flow</em>
             </>
           ) : (
             <>
-              <span className="block">Hệ thống tài sản</span>{' '}
-              <span className="block text-[#B9887B] font-serif italic">đang vận hành hiệu quả</span>
+              Hệ thống tài sản
+              <br />
+              <em>đang vận hành hiệu quả</em>
             </>
-          )}
-        </h1>
-        <p className="lead text-sm sm:text-base md:text-lg text-[#F4EFEA]/80 max-w-2xl leading-relaxed font-normal font-sans">
-          {isEN
+          )
+        }
+        description={
+          isEN
             ? 'Transparent, standardized, and audited data on 40+ hospitality real estate assets operated and managed by CityHouse across prime locations in Ho Chi Minh City.'
-            : 'Thông tin chi tiết, chuẩn hóa và minh bạch về hơn 40 bất động sản lưu trú đang được CityHouse bảo trợ và quản lý dòng tiền tại các vị trí đắc địa nhất TP.HCM.'}
-        </p>
-
+            : 'Thông tin chi tiết, chuẩn hóa và minh bạch về hơn 40 bất động sản lưu trú đang được CityHouse bảo trợ và quản lý dòng tiền tại các vị trí đắc địa nhất TP.HCM.'
+        }
+      >
         {/* Quick Stats Strip */}
         <div className="grid grid-cols-1 sm:grid-cols-3 gap-6 mt-10 max-w-2xl border-t border-white/10 pt-6 font-sans">
           <div>
@@ -114,8 +112,7 @@ export default function ProjectsPage({ onOpenModal }) {
             <div className="font-sans text-[11px] font-bold text-white/70 mt-1 uppercase tracking-wider">{isEN ? 'Average Stable Occupancy' : 'Công suất phòng ổn định'}</div>
           </div>
         </div>
-        </div>
-      </section>
+      </PageHero>
 
       {/* Multi-Filter Section */}
       <section className="section-pad bg-[#F4EFEA] text-[#0F1A41]">

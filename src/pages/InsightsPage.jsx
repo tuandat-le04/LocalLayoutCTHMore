@@ -10,7 +10,7 @@ import {
 import { ArrowUpRight, ArrowRight, Clock, X, CheckCircle2 } from 'lucide-react';
 import { useNavigation } from '../context/NavigationContext.jsx';
 import { useLanguage } from '../context/LanguageContext.jsx';
-import HeroBackground from '../components/HeroBackground.jsx';
+import PageHero from '../components/PageHero.jsx';
 
 export default function InsightsPage() {
   const [activeTab, setActiveTab] = useState('all');
@@ -60,31 +60,30 @@ export default function InsightsPage() {
   return (
     <div className="insights-page font-sans">
       {/* Hero */}
-      <section className="inner-hero section-pad relative overflow-hidden font-sans">
-        <HeroBackground variant="insights" />
-        <div className="relative z-10">
-        <p className="text-[11px] font-bold tracking-[0.22em] text-[#EAB2A2] uppercase mb-4 flex items-center gap-2 font-sans">
-          <span className="w-6 h-px bg-[#B9887B]"></span>
-          CityHouse Insights
-        </p>
-        <h1 className="font-serif text-3xl sm:text-4xl md:text-5xl text-white leading-[1.12] font-normal mb-5">
-          {isEN ? (
+      <PageHero
+        variant="insights"
+        eyebrow="CityHouse Insights"
+        title={
+          isEN ? (
             <>
-              <span className="block">Insights</span>
-              <span className="block text-[#EAB2A2] font-serif italic mt-1">Perspectives from operations.</span>
+              Insights
+              <br />
+              <em>Perspectives from operations.</em>
             </>
           ) : (
             <>
-              <span className="block">Góc Nhìn</span>
-              <span className="block text-[#EAB2A2] font-serif italic mt-1">Góc nhìn từ vận hành.</span>
+              Góc Nhìn
+              <br />
+              <em>Góc nhìn từ vận hành.</em>
             </>
-          )}
-        </h1>
-        <p className="lead text-sm sm:text-base md:text-lg text-white/75 max-w-2xl leading-relaxed font-normal font-sans">
-          {isEN
+          )
+        }
+        description={
+          isEN
             ? 'Market analysis, investment strategy, and lessons shaped by real estate development, management, and actual operations.'
-            : 'Phân tích thị trường, chiến lược đầu tư và những bài học được hình thành từ quá trình phát triển, quản lý và vận hành bất động sản thực tế.'}
-        </p>
+            : 'Phân tích thị trường, chiến lược đầu tư và những bài học được hình thành từ quá trình phát triển, quản lý và vận hành bất động sản thực tế.'
+        }
+      >
         <nav className="mt-8 flex items-center gap-2 text-xs text-white/50">
           <a
             href="/"
@@ -92,15 +91,14 @@ export default function InsightsPage() {
               e.preventDefault();
               navigate('/');
             }}
-            className="hover:text-[#EAB2A2] transition-colors"
+            className="hover:text-[#B9887B] transition-colors"
           >
             {isEN ? 'Home' : 'Trang chủ'}
           </a>
           <span>›</span>
           <span className="text-white/80">{isEN ? 'Insights' : 'Góc Nhìn'}</span>
         </nav>
-        </div>
-      </section>
+      </PageHero>
 
       {/* Insights Library & Filter Tabs */}
       <section className="section-pad bg-[#F4EFEA] text-[#0F1A41]">

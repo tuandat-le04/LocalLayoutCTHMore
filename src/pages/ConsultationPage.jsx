@@ -1,5 +1,5 @@
 import React, { useEffect, useState } from 'react';
-import HeroBackground from '../components/HeroBackground.jsx';
+import PageHero from '../components/PageHero.jsx';
 import LuxuryIcon, { LuxuryCheckBadge } from '../components/common/LuxuryIcon.jsx';
 import {
   ArrowUpRight,
@@ -207,66 +207,65 @@ export default function ConsultationPage({ onOpenModal }) {
   return (
     <div className="consultation-page font-sans bg-[#F4EFEA]">
       {/* ── 1. Page Hero Banner ── */}
-      <section className="inner-hero section-pad relative overflow-hidden bg-[#0F1A41] text-white font-sans">
-        <HeroBackground variant="advisory" />
-        <div className="max-w-7xl mx-auto relative z-10">
-          <p className="text-[11px] font-bold tracking-[0.25em] text-[#B9887B] uppercase mb-4 flex items-center gap-2 font-sans">
-            <span className="w-1.5 h-1.5 rotate-45 bg-[#B9887B]"></span>
-            {isEN ? 'SPECIALIZED STRATEGIC ADVISORY — CITYHOUSE MORE' : 'DỊCH VỤ TƯ VẤN CHUYÊN SÂU — CITYHOUSE MORE'}
-          </p>
-          <h1 className="font-serif text-3xl sm:text-4xl md:text-5xl lg:text-6xl text-white font-normal leading-[1.18] max-w-4xl mb-6">
-            {isEN ? 'Strategic Advisory' : 'Tư vấn chiến lược'}<br />
-            {isEN ? 'for ' : 'cho '}
-            <span className="text-[#B9887B] font-serif italic">
-              {isEN ? 'Hospitality & Commercial Asset Owners' : 'chủ sở hữu bất động sản lưu trú'}
-            </span>
-          </h1>
-          <p className="lead text-base md:text-lg text-[#F4EFEA]/80 max-w-3xl leading-relaxed mt-4 font-normal font-sans">
-            {isEN
-              ? 'CityHouse More senior advisors deliver bespoke solutions grounded in real operational data across 40+ properties throughout Ho Chi Minh City. We assist you in rationalizing CAPEX, revitalizing underperforming assets, and automating peaceful cash flow yields.'
-              : 'Đội ngũ chuyên gia CityHouseMore cung cấp dịch vụ tư vấn đo ni đóng giày dựa trên dữ liệu vận hành thực tế tại 40+ tòa nhà khắp TP.HCM. Chúng tôi đồng hành giúp Quý vị tối ưu hóa suất đầu tư, giải cứu tài sản sa sút và thiết lập bộ máy khai thác dòng tiền an nhàn.'}
-          </p>
-
-          {/* Quick Pillar Direct Links */}
-          <div className="flex flex-wrap gap-3 mt-8 pt-6 border-t border-white/10 font-sans">
-            <button
-              onClick={() => navigate('/tu-van/dau-tu')}
-              className="inline-flex items-center gap-2 px-4 py-2.5 rounded-full text-xs font-semibold uppercase tracking-wider bg-white/10 hover:bg-[#B9887B] text-white hover:text-white transition-all cursor-pointer border border-white/15"
-            >
-              <span>{isEN ? '1. INVESTMENT ADVISORY' : '1. TƯ VẤN ĐẦU TƯ'}</span>
-              <ChevronRight size={13} />
-            </button>
-            <button
-              onClick={() => navigate('/tu-van/cai-tao')}
-              className="inline-flex items-center gap-2 px-4 py-2.5 rounded-full text-xs font-semibold uppercase tracking-wider bg-white/10 hover:bg-[#B9887B] text-white hover:text-white transition-all cursor-pointer border border-white/15"
-            >
-              <span>{isEN ? '2. RENOVATION ADVISORY' : '2. TƯ VẤN CẢI TẠO'}</span>
-              <ChevronRight size={13} />
-            </button>
-            <button
-              onClick={() => navigate('/tu-van/mo-hinh')}
-              className="inline-flex items-center gap-2 px-4 py-2.5 rounded-full text-xs font-semibold uppercase tracking-wider bg-white/10 hover:bg-[#B9887B] text-white hover:text-white transition-all cursor-pointer border border-white/15"
-            >
-              <span>{isEN ? '3. OPERATING MODEL' : '3. TƯ VẤN MÔ HÌNH'}</span>
-              <ChevronRight size={13} />
-            </button>
-            <button
-              onClick={() => scrollToSection('consultation-booking')}
-              className="inline-flex items-center gap-2 px-5 py-2.5 rounded-full text-xs font-bold uppercase tracking-wider transition-all cursor-pointer shadow-lg hover:shadow-xl text-white ml-auto"
-              style={{
-                backgroundColor: '#B9887B',
-                border: '1px solid #B9887B',
-              }}
-            >
-              <span>{isEN ? 'REQUEST ADVISORY SESSION' : 'ĐẶT LỊCH TƯ VẤN'}</span>
-              <ArrowUpRight size={14} />
-            </button>
-          </div>
+      <PageHero
+        variant="advisory"
+        eyebrow={isEN ? 'SPECIALIZED STRATEGIC ADVISORY — CITYHOUSE MORE' : 'DỊCH VỤ TƯ VẤN CHUYÊN SÂU — CITYHOUSE MORE'}
+        title={
+          isEN ? (
+            <>
+              Strategic Advisory
+              <br />
+              for <em>Hospitality &amp; Commercial Asset Owners</em>
+            </>
+          ) : (
+            <>
+              Tư vấn chiến lược
+              <br />
+              cho <em>chủ sở hữu bất động sản lưu{'\u00A0'}trú</em>
+            </>
+          )
+        }
+        description={
+          isEN
+            ? 'CityHouse More senior advisors deliver bespoke solutions grounded in real operational data across 40+ properties throughout Ho Chi Minh City. We assist you in rationalizing CAPEX, revitalizing underperforming assets, and automating peaceful cash flow yields.'
+            : 'Đội ngũ chuyên gia CityHouseMore cung cấp dịch vụ tư vấn đo ni đóng giày dựa trên dữ liệu vận hành thực tế tại 40+ tòa nhà khắp TP.HCM. Chúng tôi đồng hành giúp Quý vị tối ưu hóa suất đầu tư, giải cứu tài sản sa sút và thiết lập bộ máy khai thác dòng tiền an nhàn.'
+        }
+      >
+        {/* Quick Pillar Direct Links */}
+        <div className="flex flex-wrap gap-3 mt-8 pt-6 border-t border-white/10 font-sans">
+          <button
+            onClick={() => navigate('/tu-van/dau-tu')}
+            className="inline-flex items-center gap-2 px-4 py-2.5 rounded-full text-xs font-semibold uppercase tracking-wider bg-white/10 hover:bg-[#B9887B] text-white hover:text-white transition-all cursor-pointer border border-white/15"
+          >
+            <span>{isEN ? '1. INVESTMENT ADVISORY' : '1. TƯ VẤN ĐẦU TƯ'}</span>
+            <ChevronRight size={13} />
+          </button>
+          <button
+            onClick={() => navigate('/tu-van/cai-tao')}
+            className="inline-flex items-center gap-2 px-4 py-2.5 rounded-full text-xs font-semibold uppercase tracking-wider bg-white/10 hover:bg-[#B9887B] text-white hover:text-white transition-all cursor-pointer border border-white/15"
+          >
+            <span>{isEN ? '2. RENOVATION ADVISORY' : '2. TƯ VẤN CẢI TẠO'}</span>
+            <ChevronRight size={13} />
+          </button>
+          <button
+            onClick={() => navigate('/tu-van/mo-hinh')}
+            className="inline-flex items-center gap-2 px-4 py-2.5 rounded-full text-xs font-semibold uppercase tracking-wider bg-white/10 hover:bg-[#B9887B] text-white hover:text-white transition-all cursor-pointer border border-white/15"
+          >
+            <span>{isEN ? '3. OPERATING MODEL' : '3. TƯ VẤN MÔ HÌNH'}</span>
+            <ChevronRight size={13} />
+          </button>
+          <button
+            onClick={() => scrollToSection('consultation-booking')}
+            className="inline-flex items-center gap-2 px-5 py-2.5 rounded-full text-xs font-bold uppercase tracking-wider transition-all cursor-pointer shadow-lg hover:shadow-xl text-white ml-auto bg-[#B9887B] border border-[#B9887B] hover:bg-[#A37367]"
+          >
+            <span>{isEN ? 'REQUEST ADVISORY SESSION' : 'ĐẶT LỊCH TƯ VẤN'}</span>
+            <ArrowUpRight size={14} />
+          </button>
         </div>
-      </section>
+      </PageHero>
 
       {/* ── 2. Why Choose CityHouse Advisory (Prestige Credibility Strip) ── */}
-      <section className="relative w-full bg-[#080E24] text-white border-y border-[#B9887B]/30 font-sans shadow-2xl z-20">
+      <section className="relative w-full bg-[var(--navy-deep)] text-white border-b border-[#B9887B]/30 font-sans shadow-2xl z-20">
         <div className="max-w-7xl mx-auto px-6 md:px-8">
           <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 divide-y sm:divide-y-0 sm:divide-x divide-white/10">
             
