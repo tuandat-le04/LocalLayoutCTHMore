@@ -3,47 +3,47 @@ import React from 'react';
 const HERO_VARIANTS = {
   solutions: {
     image: '/images/hero/solutions.jpg',
-    focus: '75% center',
+    focus: '75% 30%',
   },
   portfolio: {
     image: '/images/hero/portfolio.jpg',
-    focus: 'center',
+    focus: '70% 45%',
   },
   advisory: {
     image: '/images/hero/advisory.jpg',
-    focus: '70% center',
+    focus: '75% 40%',
   },
   investment: {
     image: '/images/hero/investment.jpg',
-    focus: '70% center',
+    focus: '70% 40%',
   },
   renovation: {
     image: '/images/hero/renovation.jpg',
-    focus: '70% center',
+    focus: '60% 40%',
   },
   operations: {
     image: '/images/hero/operations.jpg',
-    focus: '70% center',
+    focus: '75% 30%',
   },
   about: {
     image: '/images/hero/about.jpg',
-    focus: '65% center',
+    focus: '65% 45%',
   },
   insights: {
     image: '/images/hero/insights.jpg',
-    focus: '80% center',
+    focus: 'center 45%',
   },
   careers: {
     image: '/images/hero/careers.jpg',
-    focus: 'center',
+    focus: '60% 55%',
   },
   contact: {
     image: '/images/hero/contact.jpg',
-    focus: '70% center',
+    focus: '65% 55%',
   },
   brands: {
     image: '/images/hero/brands.jpg',
-    focus: '70% center',
+    focus: '65% 35%',
   },
 };
 
