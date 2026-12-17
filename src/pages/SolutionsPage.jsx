@@ -97,7 +97,7 @@ const PERFORMANCE_METRICS = [
     desc: "Tỷ lệ lấp đầy · Tối ưu doanh thu"
   },
   {
-    value: "127k+",
+    value: "200k+",
     desc: "Hệ sinh thái Khách đa dạng & trung thành"
   },
   {
@@ -117,7 +117,7 @@ const PERFORMANCE_METRICS_EN = [
     desc: "Occupancy · Optimized actual revenue"
   },
   {
-    value: "127k+",
+    value: "200k+",
     desc: "Diverse & loyal guest ecosystem"
   },
   {
@@ -549,45 +549,51 @@ export default function SolutionsPage({ onOpenModal }) {
         }
       />
 
-      {/* 3 Large Hero Numbers — Navy Deep Strip */}
-      <section className="relative w-full bg-[var(--navy-deep)] text-white border-b border-[#B9887B]/30 py-8 md:py-10">
+      {/* 3 Large Hero Numbers — Navy Deep Strip (Synced with Home) */}
+      <section className="relative w-full bg-[var(--navy-deep)] text-white border-b border-[#B9887B]/30 py-6 md:py-8">
         <div className="max-w-7xl mx-auto px-6 md:px-8">
-          <div className="grid grid-cols-1 md:grid-cols-3 gap-6 md:gap-8">
-            <div className="flex items-baseline gap-3">
-              <span className="font-serif text-4xl sm:text-5xl font-bold text-[#B9887B]">{SYSTEM_METRICS.properties}</span>
+          <div className="grid grid-cols-1 md:grid-cols-3 divide-y md:divide-y-0 md:divide-x divide-white/10">
+            <div className="py-3 md:py-0 md:pr-8 flex items-center gap-4">
+              <Building className="w-8 h-8 md:w-9 md:h-9 text-[#B9887B] shrink-0" strokeWidth={1.5} />
               <div>
-                <div className="font-sans text-xs uppercase tracking-wider font-bold text-white">
-                  {isEN ? 'PROPERTIES' : 'TÒA NHÀ'}
+                <div className="font-serif text-3xl sm:text-4xl font-normal text-white tracking-wide leading-none mb-1.5">
+                  {SYSTEM_METRICS.properties}
                 </div>
-                <div className="font-sans text-xs text-white/60">
+                <div className="font-sans text-[11px] uppercase tracking-[0.14em] font-bold text-[#B9887B] mb-0.5">
+                  {isEN ? 'PROPERTIES' : 'BẤT ĐỘNG SẢN'}
+                </div>
+                <div className="font-sans text-xs text-white/65">
                   {isEN ? 'Over 1,000 living units' : 'Hơn 1.000 Đơn vị lưu trú'}
                 </div>
               </div>
             </div>
-            <div className="flex items-baseline gap-3">
-              <span className="font-serif text-4xl sm:text-5xl font-bold text-[#B9887B]">
-                {isEN ? SYSTEM_METRICS.units.en : SYSTEM_METRICS.units.vi}
-              </span>
+
+            <div className="py-3 md:py-0 md:px-8 flex items-center gap-4">
+              <Briefcase className="w-8 h-8 md:w-9 md:h-9 text-[#B9887B] shrink-0" strokeWidth={1.5} />
               <div>
-                <div className="font-sans text-xs uppercase tracking-wider font-bold text-white">
-                  {isEN ? 'ROOMS & UNITS' : 'PHÒNG'}
+                <div className="font-serif text-3xl sm:text-4xl font-normal text-white tracking-wide leading-none mb-1.5">
+                  {isEN ? SYSTEM_METRICS.guests2025.en : SYSTEM_METRICS.guests2025.vi}
                 </div>
-                <div className="font-sans text-xs text-white/60">
-                  {isEN ? 'Units portfolio-wide' : 'Đơn vị lưu trú toàn hệ thống'}
+                <div className="font-sans text-[11px] uppercase tracking-[0.14em] font-bold text-[#B9887B] mb-0.5">
+                  {isEN ? '2025 GUEST ARRIVALS' : 'LƯỢT KHÁCH NĂM 2025'}
+                </div>
+                <div className="font-sans text-xs text-white/65">
+                  {isEN ? 'Portfolio-wide guest stays' : 'Khách lưu trú toàn hệ thống'}
                 </div>
               </div>
             </div>
-            <div className="flex items-baseline gap-3">
-              <span className="font-serif text-4xl sm:text-5xl font-bold text-[#B9887B]">
-                {isEN ? SYSTEM_METRICS.aum.enPlus : '3.800+'}
-              </span>
-              <span className="text-xl font-bold text-[#B9887B]">{isEN ? 'Billion VND' : 'tỷ'}</span>
+
+            <div className="py-3 md:py-0 md:pl-8 flex items-center gap-4">
+              <TrendingUp className="w-8 h-8 md:w-9 md:h-9 text-[#B9887B] shrink-0" strokeWidth={1.5} />
               <div>
-                <div className="font-sans text-xs uppercase tracking-wider font-bold text-white">
-                  {isEN ? 'ASSETS UNDER MANAGEMENT' : 'TÀI SẢN ĐANG QUẢN LÝ'}
+                <div className="font-serif text-3xl sm:text-4xl font-normal text-white tracking-wide leading-none mb-1.5">
+                  {isEN ? SYSTEM_METRICS.aum.en : SYSTEM_METRICS.aum.vi}
                 </div>
-                <div className="font-sans text-xs text-white/60">
-                  {isEN ? 'Portfolio value under CityHouse stewardship' : 'Giá trị danh mục CityHouse đang quản lý'}
+                <div className="font-sans text-[11px] uppercase tracking-[0.14em] font-bold text-[#B9887B] mb-0.5">
+                  {isEN ? 'TOTAL ASSETS UNDER MANAGEMENT' : 'TỔNG GIÁ TRỊ TÀI SẢN QUẢN LÝ'}
+                </div>
+                <div className="font-sans text-xs text-white/65">
+                  {isEN ? 'Current portfolio valuation under management' : 'Giá trị danh mục đang quản lý'}
                 </div>
               </div>
             </div>
@@ -612,72 +618,69 @@ export default function SolutionsPage({ onOpenModal }) {
           </div>
 
           <div className="grid grid-cols-1 md:grid-cols-2 gap-8">
-            {challengesList.map((item, idx) => {
-              const cardTheme = getCardStepTheme(idx, challengesList.length, { surface: 'cream' });
-              return (
-                <div
-                  key={item.num}
-                  className={`${cardTheme.card} ${cardTheme.cardHover} border p-6 sm:p-8 flex flex-col justify-between shadow-sm transition-all group rounded-2xl`}
-                >
-                  <div>
-                    <div className={`flex items-center justify-between mb-6 pb-4 border-b ${cardTheme.divider}`}>
-                      <span className={`font-serif text-3xl font-light ${cardTheme.accent}`}>
-                        {item.num}
-                      </span>
-                      <span className={`font-sans text-[10px] font-bold uppercase tracking-widest ${cardTheme.muted}`}>
-                        {isEN ? 'CHALLENGE & SOLUTION' : 'THÁCH THỨC & LỐI THOÁT'}
-                      </span>
-                    </div>
-
-                    {/* Challenge Block */}
-                    <div className="mb-6">
-                      <span className={`text-[10px] font-bold uppercase tracking-wider border px-3 py-1 mb-2 inline-block rounded-full ${cardTheme.tagChip}`}>
-                        {isEN ? 'REALITY & CHALLENGES' : 'THỰC TRẠNG & THÁCH THỨC'}
-                      </span>
-                      <h3 className={`font-serif text-lg font-bold ${cardTheme.title} mb-3`}>
-                        {item.challengeTitle}
-                      </h3>
-                      <ul className={`space-y-2 text-xs ${cardTheme.body} font-sans`}>
-                        {item.challengePoints.map((pt, i) => (
-                          <li key={i} className="flex items-start gap-2">
-                            <span className={`${cardTheme.accent} font-bold shrink-0`}>•</span>
-                            <span>{pt}</span>
-                          </li>
-                        ))}
-                      </ul>
-                    </div>
-
-                    {/* Solution Block */}
-                    <div className="p-5 rounded-xl bg-[#0F1A41] text-white border border-[#B9887B]/30 shadow-sm">
-                      <span className="text-[10px] font-bold uppercase tracking-wider border border-[#B9887B]/40 bg-[#B9887B]/15 text-[#EAB2A2] px-3 py-1 mb-2.5 inline-block rounded-full">
-                        {isEN ? 'CITYHOUSE SOLUTION' : 'GIẢI PHÁP CITYHOUSE'}
-                      </span>
-                      <h4 className="font-serif text-lg font-bold text-white mb-3">
-                        {item.solutionTitle}
-                      </h4>
-                      <ul className="space-y-2 text-xs text-white/85 font-sans">
-                        {item.solutionPoints.map((sPt, i) => (
-                          <li key={i} className="flex items-start gap-2">
-                            <LuxuryCheckBadge size="xs" variant="copper" className="mt-0.5" />
-                            <span className="font-medium">{sPt}</span>
-                          </li>
-                        ))}
-                      </ul>
-                    </div>
+            {challengesList.map((item) => (
+              <div
+                key={item.num}
+                className="bg-[#FFFEFB] border border-[#0F1A41]/10 hover:border-[#B9887B]/60 p-6 sm:p-7 flex flex-col justify-between shadow-sm hover:shadow-xl transition-all duration-300 group rounded-2xl"
+              >
+                <div>
+                  <div className="flex items-center justify-between mb-5 pb-4 border-b border-[#0F1A41]/10">
+                    <span className="font-serif text-3xl font-light text-[#8A5A3D]">
+                      {item.num}
+                    </span>
+                    <span className="font-sans text-[10px] font-bold uppercase tracking-widest text-[#0F1A41]/55">
+                      {isEN ? 'CHALLENGE & SOLUTION' : 'THÁCH THỨC & LỐI THOÁT'}
+                    </span>
                   </div>
 
-                  <div className={`pt-6 mt-6 border-t ${cardTheme.divider}`}>
-                    <button
-                      onClick={() => navigate(item.link)}
-                      className={`font-sans inline-flex items-center gap-2 text-xs font-bold uppercase tracking-wider ${cardTheme.accent} transition-colors cursor-pointer group-hover:translate-x-1 duration-300`}
-                    >
-                      <span>{isEN ? 'Explore detailed solution' : 'Xem giải pháp chi tiết'}</span>
-                      <ArrowRight size={13} />
-                    </button>
+                  {/* Challenge Block (Light Warm Sand) */}
+                  <div className="p-5 rounded-xl bg-[#F7F3EE] border border-[#8A5A3D]/12 mb-4">
+                    <span className="text-[10px] font-bold uppercase tracking-wider border border-[#8A5A3D]/25 bg-white text-[#8A5A3D] px-3 py-1 mb-2.5 inline-block rounded-full">
+                      {isEN ? 'REALITY & CHALLENGES' : 'THỰC TRẠNG & THÁCH THỨC'}
+                    </span>
+                    <h3 className="font-serif text-lg font-bold text-[#0F1A41] mb-3">
+                      {item.challengeTitle}
+                    </h3>
+                    <ul className="space-y-2 text-xs text-[#0F1A41]/80 font-sans">
+                      {item.challengePoints.map((pt, i) => (
+                        <li key={i} className="flex items-start gap-2">
+                          <span className="text-[#8A5A3D] font-bold shrink-0">•</span>
+                          <span>{pt}</span>
+                        </li>
+                      ))}
+                    </ul>
+                  </div>
+
+                  {/* Solution Block (Soft Warm Sand - Gently Darker in Same Tone) */}
+                  <div className="p-5 rounded-xl bg-gradient-to-br from-[#EFE6D8] to-[#E6D9C6] border border-[#8A5A3D]/22">
+                    <span className="text-[10px] font-bold uppercase tracking-wider border border-[#8A5A3D]/30 bg-[#8A5A3D]/12 text-[#6E432A] px-3 py-1 mb-2.5 inline-block rounded-full">
+                      {isEN ? 'CITYHOUSE SOLUTION' : 'GIẢI PHÁP CITYHOUSE'}
+                    </span>
+                    <h4 className="font-serif text-lg font-bold text-[#0F1A41] mb-3">
+                      {item.solutionTitle}
+                    </h4>
+                    <ul className="space-y-2 text-xs text-[#0F1A41]/85 font-sans">
+                      {item.solutionPoints.map((sPt, i) => (
+                        <li key={i} className="flex items-start gap-2">
+                          <LuxuryCheckBadge size="xs" variant="copper" className="mt-0.5" />
+                          <span className="font-medium">{sPt}</span>
+                        </li>
+                      ))}
+                    </ul>
                   </div>
                 </div>
-              );
-            })}
+
+                <div className="pt-5 mt-5 border-t border-[#0F1A41]/10">
+                  <button
+                    onClick={() => navigate(item.link)}
+                    className="font-sans inline-flex items-center gap-2 text-xs font-bold uppercase tracking-wider text-[#8A5A3D] hover:text-[#0F1A41] transition-all cursor-pointer group-hover:translate-x-1 duration-300"
+                  >
+                    <span>{isEN ? 'Explore detailed solution' : 'Xem giải pháp chi tiết'}</span>
+                    <ArrowRight size={13} />
+                  </button>
+                </div>
+              </div>
+            ))}
           </div>
 
         </div>
