@@ -2,8 +2,8 @@ import React from 'react';
 
 const HERO_VARIANTS = {
   solutions: {
-    image: '/images/hero/solutions.jpg',
-    focus: '75% 30%',
+    image: 'https://cityhousemore.com/uploads/gallery/gallery-1782188869260-747061.webp',
+    focus: 'center 45%',
   },
   portfolio: {
     image: '/images/hero/portfolio.jpg',
@@ -34,8 +34,8 @@ const HERO_VARIANTS = {
     focus: 'center 45%',
   },
   careers: {
-    image: '/images/hero/careers.jpg',
-    focus: '60% 55%',
+    image: 'https://cityhousemore.com/uploads/gallery/gallery-1786613499991-195423.png',
+    focus: 'center 50%',
   },
   contact: {
     image: '/images/hero/contact.jpg',

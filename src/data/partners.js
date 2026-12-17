@@ -1,4 +1,4 @@
-export const partnerSummary = "CityHouseMore hợp tác chặt chẽ với các đối tác hàng đầu trong suốt quá trình phát triển, phân phối và vận hành tài sản lưu trú để tối ưu hóa hiệu quả khai thác và bảo tồn giá trị công trình.";
+export const partnerSummary = "CityHouse More hợp tác chặt chẽ với các đối tác hàng đầu trong suốt quá trình phát triển, phân phối và vận hành tài sản lưu trú để tối ưu hóa hiệu quả khai thác và bảo tồn giá trị công trình.";
 
 export const partnerCategories = [
   {

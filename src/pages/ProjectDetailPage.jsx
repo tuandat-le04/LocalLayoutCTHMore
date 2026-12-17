@@ -96,7 +96,7 @@ export default function ProjectDetailPage({ slug, onOpenModal }) {
   const relatedProjects = getLocalizedProjects(isEN).filter((p) => p.id !== project.id).slice(0, 3);
 
   return (
-    <div className="project-detail-page bg-[#FBFBFD] text-[#0F1A41] min-h-screen">
+    <div className="project-detail-page bg-[#FFFEFB] text-[#0F1A41] min-h-screen">
       {/* 1. Breadcrumb Bar */}
       <div className="w-full bg-[#F4EFEA] border-b border-[#0F1A41]/10">
         <div className="max-w-7xl mx-auto px-4 md:px-8 py-3 flex items-center justify-between">
@@ -226,7 +226,7 @@ export default function ProjectDetailPage({ slug, onOpenModal }) {
             </div>
 
             {/* Title */}
-            <h1 className="font-serif text-3xl sm:text-4xl lg:text-5xl font-bold text-[#0F1A41] tracking-tight leading-tight mb-3">
+            <h1 className="font-serif text-3xl sm:text-4xl md:text-5xl lg:text-[52px] font-normal text-[#0F1A41] tracking-tight leading-[1.15] mb-3">
               {project.name}
             </h1>
 
@@ -301,7 +301,7 @@ export default function ProjectDetailPage({ slug, onOpenModal }) {
               { id: 'case-study', label: isEN ? 'Case Study & Financials' : 'Case Study và Dòng tiền' },
               { id: 'gallery', label: isEN ? 'Living Spaces' : 'Không gian' },
               { id: 'contact', label: isEN ? 'Advisory Booking' : 'Đặt lịch tư vấn' }
-            ].map((tab) => (
+            ].filter((tab) => tab.id !== 'case-study' || Boolean(project.caseStudy)).map((tab) => (
               <button
                 key={tab.id}
                 onClick={() => scrollToSection(tab.id)}
@@ -324,7 +324,7 @@ export default function ProjectDetailPage({ slug, onOpenModal }) {
                 scrollToSection('contact');
               }
             }}
-            className="hidden lg:inline-flex items-center gap-1.5 px-4.5 py-2 bg-[#B9887B] hover:bg-[#A37467] text-white text-[11px] font-sans font-bold uppercase tracking-[0.14em] rounded-full transition-colors cursor-pointer"
+            className="hidden lg:inline-flex items-center gap-1.5 px-4.5 py-2 bg-[#B9887B] hover:bg-[#A37367] text-white text-[11px] font-sans font-bold uppercase tracking-[0.14em] rounded-full transition-colors cursor-pointer"
           >
             <span>{isEN ? 'Consult with CityHouse' : 'Trao đổi cùng CityHouse'}</span>
             <ChevronRight size={13} />
@@ -341,7 +341,12 @@ export default function ProjectDetailPage({ slug, onOpenModal }) {
             { label: isEN ? 'Segment' : 'Phân khúc', val: project.tag },
             { label: isEN ? 'Brand' : 'Thương hiệu', val: `${project.brand} Collection` },
             { label: isEN ? 'Service Role' : 'Vai trò', val: project.solutionLabel || (isEN ? 'Full Asset Management' : 'Quản lý toàn diện') },
-            { label: isEN ? 'Status' : 'Trạng thái', val: isEN ? `Operating (${project.occupancy})` : `Đang khai thác (${project.occupancy})` }
+            {
+              label: isEN ? 'Status' : 'Trạng thái',
+              val: project.occupancy
+                ? (isEN ? `Operating (${project.occupancy})` : `Đang khai thác (${project.occupancy})`)
+                : (isEN ? 'Currently Operating' : 'Đang khai thác & vận hành')
+            }
           ].map((item, idx) => (
             <div
               key={idx}
@@ -380,26 +385,26 @@ export default function ProjectDetailPage({ slug, onOpenModal }) {
           {/* 4 Standardized Operational Pillars (2x2 Balanced Minimalist Grid) */}
           <div className="grid grid-cols-1 md:grid-cols-2 gap-5">
             {/* Pillar 1: Quy mô và Kiến trúc */}
-            <div className="p-5 sm:p-6 bg-[#F4EFEA]/50 hover:bg-[#F4EFEA]/80 rounded-xl border border-[#101C42]/10 transition-all flex flex-col justify-between">
+            <div className="p-5 sm:p-6 bg-[#F4EFEA]/50 hover:bg-[#F4EFEA]/80 rounded-xl border border-[#0F1A41]/10 transition-all flex flex-col justify-between">
               <div>
                 <div className="flex items-center justify-between gap-2 mb-3">
                   <div className="flex items-center gap-2">
                     <span className="font-serif italic text-base sm:text-lg font-bold text-[#B9887B] leading-none">
                       01
                     </span>
-                    <span className="text-[#101C42]/20 text-xs">/</span>
-                    <span className="font-sans text-[10.5px] font-bold text-[#101C42]/65 uppercase tracking-[0.16em]">
+                    <span className="text-[#0F1A41]/20 text-xs">/</span>
+                    <span className="font-sans text-[10.5px] font-bold text-[#0F1A41]/65 uppercase tracking-[0.16em]">
                       {isEN ? 'Scale & Architecture' : 'Quy mô & Kiến trúc'}
                     </span>
                   </div>
-                  <Layers size={16} className="text-[#101C42]/35 shrink-0" />
+                  <Layers size={16} className="text-[#0F1A41]/35 shrink-0" />
                 </div>
 
                 <div className="mb-4">
-                  <h3 className="font-serif text-xl sm:text-2xl font-bold text-[#101C42] leading-snug tracking-tight">
+                  <h3 className="font-serif text-xl sm:text-2xl font-bold text-[#0F1A41] leading-snug tracking-tight">
                     {project.rooms}
                   </h3>
-                  <p className="text-xs text-[#101C42]/65 leading-relaxed mt-1.5 font-sans">
+                  <p className="text-xs text-[#0F1A41]/65 leading-relaxed mt-1.5 font-sans">
                     {isEN
                       ? 'Spatial structure optimized for specialized long-stay and boutique hospitality.'
                       : 'Cấu trúc không gian được quy hoạch công năng tối ưu cho lưu trú chuyên sâu'}
@@ -407,38 +412,43 @@ export default function ProjectDetailPage({ slug, onOpenModal }) {
                 </div>
               </div>
 
-              <div className="pt-3.5 border-t border-[#101C42]/8 flex items-center justify-between gap-2 text-xs font-sans">
-                <span className="text-[#101C42]/75 font-medium flex items-center gap-1.5">
+              <div className="pt-3.5 border-t border-[#0F1A41]/8 flex items-center justify-between gap-2 text-xs font-sans">
+                <span className="text-[#0F1A41]/75 font-medium flex items-center gap-1.5">
                   <Maximize2 size={12} className="text-[#B9887B]" />
-                  <span>{isEN ? 'Total Area:' : 'Tổng diện tích:'} <strong className="text-[#101C42] font-semibold">{project.scale}</strong></span>
+                  <span>
+                    {project.scale
+                      ? (isEN ? 'Total Area:' : 'Tổng diện tích:')
+                      : (isEN ? 'District:' : 'Khu vực:')}{' '}
+                    <strong className="text-[#0F1A41] font-semibold">{project.scale || project.district}</strong>
+                  </span>
                 </span>
-                <span className="text-[11px] text-[#101C42]/55 font-medium">
+                <span className="text-[11px] text-[#0F1A41]/55 font-medium">
                   {project.propertyTypeCategory === 'apartment' ? (isEN ? 'Serviced Residences' : 'Căn hộ dịch vụ') : (isEN ? 'Boutique Hospitality' : 'Lưu trú chuyên gia')}
                 </span>
               </div>
             </div>
 
             {/* Pillar 2: Gói giải pháp CityHouse */}
-            <div className="p-5 sm:p-6 bg-[#F4EFEA]/50 hover:bg-[#F4EFEA]/80 rounded-xl border border-[#101C42]/10 transition-all flex flex-col justify-between">
+            <div className="p-5 sm:p-6 bg-[#F4EFEA]/50 hover:bg-[#F4EFEA]/80 rounded-xl border border-[#0F1A41]/10 transition-all flex flex-col justify-between">
               <div>
                 <div className="flex items-center justify-between gap-2 mb-3">
                   <div className="flex items-center gap-2">
                     <span className="font-serif italic text-base sm:text-lg font-bold text-[#B9887B] leading-none">
                       02
                     </span>
-                    <span className="text-[#101C42]/20 text-xs">/</span>
-                    <span className="font-sans text-[10.5px] font-bold text-[#101C42]/65 uppercase tracking-[0.16em]">
+                    <span className="text-[#0F1A41]/20 text-xs">/</span>
+                    <span className="font-sans text-[10.5px] font-bold text-[#0F1A41]/65 uppercase tracking-[0.16em]">
                       {isEN ? 'CityHouse Solution' : 'Gói giải pháp CityHouse'}
                     </span>
                   </div>
-                  <Briefcase size={16} className="text-[#101C42]/35 shrink-0" />
+                  <Briefcase size={16} className="text-[#0F1A41]/35 shrink-0" />
                 </div>
 
                 <div className="mb-4">
-                  <h3 className="font-serif text-xl sm:text-2xl font-bold text-[#101C42] leading-snug tracking-tight">
+                  <h3 className="font-serif text-xl sm:text-2xl font-bold text-[#0F1A41] leading-snug tracking-tight">
                     {project.solutionLabel || (isEN ? 'Asset Management' : 'Quản lý Vận hành')}
                   </h3>
-                  <p className="text-xs text-[#101C42]/65 leading-relaxed mt-1.5 font-sans">
+                  <p className="text-xs text-[#0F1A41]/65 leading-relaxed mt-1.5 font-sans">
                     {isEN
                       ? `Standardized asset positioning aligned with CityHouse ${project.brand} guidelines.`
                       : `Định vị tài sản chuẩn hóa theo tiêu chuẩn thương hiệu CityHouse ${project.brand}`}
@@ -446,38 +456,38 @@ export default function ProjectDetailPage({ slug, onOpenModal }) {
                 </div>
               </div>
 
-              <div className="pt-3.5 border-t border-[#101C42]/8 flex items-center justify-between gap-2 text-xs font-sans">
-                <span className="text-[#101C42]/75 font-medium flex items-center gap-1.5">
+              <div className="pt-3.5 border-t border-[#0F1A41]/8 flex items-center justify-between gap-2 text-xs font-sans">
+                <span className="text-[#0F1A41]/75 font-medium flex items-center gap-1.5">
                   <Building2 size={12} className="text-[#B9887B]" />
-                  <span>{isEN ? 'Segment:' : 'Phân khúc:'} <strong className="text-[#101C42] font-semibold">{project.propertyType}</strong></span>
+                  <span>{isEN ? 'Segment:' : 'Phân khúc:'} <strong className="text-[#0F1A41] font-semibold">{project.propertyType}</strong></span>
                 </span>
-                <span className="text-[11px] text-[#101C42]/55 font-medium">
+                <span className="text-[11px] text-[#0F1A41]/55 font-medium">
                   {project.brand} Collection
                 </span>
               </div>
             </div>
 
             {/* Pillar 3: Mô hình hợp tác */}
-            <div className="p-5 sm:p-6 bg-[#F4EFEA]/50 hover:bg-[#F4EFEA]/80 rounded-xl border border-[#101C42]/10 transition-all flex flex-col justify-between">
+            <div className="p-5 sm:p-6 bg-[#F4EFEA]/50 hover:bg-[#F4EFEA]/80 rounded-xl border border-[#0F1A41]/10 transition-all flex flex-col justify-between">
               <div>
                 <div className="flex items-center justify-between gap-2 mb-3">
                   <div className="flex items-center gap-2">
                     <span className="font-serif italic text-base sm:text-lg font-bold text-[#B9887B] leading-none">
                       03
                     </span>
-                    <span className="text-[#101C42]/20 text-xs">/</span>
-                    <span className="font-sans text-[10.5px] font-bold text-[#101C42]/65 uppercase tracking-[0.16em]">
+                    <span className="text-[#0F1A41]/20 text-xs">/</span>
+                    <span className="font-sans text-[10.5px] font-bold text-[#0F1A41]/65 uppercase tracking-[0.16em]">
                       {isEN ? 'Partnership Model' : 'Mô hình hợp tác'}
                     </span>
                   </div>
-                  <Handshake size={16} className="text-[#101C42]/35 shrink-0" />
+                  <Handshake size={16} className="text-[#0F1A41]/35 shrink-0" />
                 </div>
 
                 <div className="mb-4">
-                  <h3 className="font-serif text-xl sm:text-2xl font-bold text-[#101C42] leading-snug tracking-tight">
+                  <h3 className="font-serif text-xl sm:text-2xl font-bold text-[#0F1A41] leading-snug tracking-tight">
                     {project.model}
                   </h3>
-                  <p className="text-xs text-[#101C42]/65 leading-relaxed mt-1.5 font-sans">
+                  <p className="text-xs text-[#0F1A41]/65 leading-relaxed mt-1.5 font-sans">
                     {isEN
                       ? 'Periodic audits, transparent cash flow reporting, and monthly settlements on the 5th.'
                       : 'Kiểm toán định kỳ, quản trị dòng tiền minh bạch và đối soát ngày 5 hàng tháng'}
@@ -485,12 +495,12 @@ export default function ProjectDetailPage({ slug, onOpenModal }) {
                 </div>
               </div>
 
-              <div className="pt-3.5 border-t border-[#101C42]/8 flex items-center justify-between gap-2 text-xs font-sans">
-                <span className="text-[#101C42]/75 font-medium flex items-center gap-1.5">
+              <div className="pt-3.5 border-t border-[#0F1A41]/8 flex items-center justify-between gap-2 text-xs font-sans">
+                <span className="text-[#0F1A41]/75 font-medium flex items-center gap-1.5">
                   <Calendar size={12} className="text-[#B9887B]" />
-                  <span>{isEN ? 'Period:' : 'Thời gian:'} <strong className="text-[#101C42] font-semibold">{project.accompanied}</strong></span>
+                  <span>{isEN ? 'Period:' : 'Thời gian:'} <strong className="text-[#0F1A41] font-semibold">{project.accompanied}</strong></span>
                 </span>
-                <span className="inline-flex items-center gap-1.5 text-[11px] font-medium text-[#101C42]/65">
+                <span className="inline-flex items-center gap-1.5 text-[11px] font-medium text-[#0F1A41]/65">
                   <span className="w-1.5 h-1.5 rounded-full bg-[#C79A3B]"></span>
                   <span>{isEN ? 'Stable operation' : 'Vận hành ổn định'}</span>
                 </span>
@@ -498,15 +508,15 @@ export default function ProjectDetailPage({ slug, onOpenModal }) {
             </div>
 
             {/* Pillar 4: Vai trò triển khai */}
-            <div className="p-5 sm:p-6 bg-[#F4EFEA]/50 hover:bg-[#F4EFEA]/80 rounded-xl border border-[#101C42]/10 transition-all flex flex-col justify-between">
+            <div className="p-5 sm:p-6 bg-[#F4EFEA]/50 hover:bg-[#F4EFEA]/80 rounded-xl border border-[#0F1A41]/10 transition-all flex flex-col justify-between">
               <div>
                 <div className="flex items-center justify-between gap-2 mb-3">
                   <div className="flex items-center gap-2">
                     <span className="font-serif italic text-base sm:text-lg font-bold text-[#B9887B] leading-none">
                       04
                     </span>
-                    <span className="text-[#101C42]/20 text-xs">/</span>
-                    <span className="font-sans text-[10.5px] font-bold text-[#101C42]/65 uppercase tracking-[0.16em]">
+                    <span className="text-[#0F1A41]/20 text-xs">/</span>
+                    <span className="font-sans text-[10.5px] font-bold text-[#0F1A41]/65 uppercase tracking-[0.16em]">
                       {isEN ? 'Implementation Scope' : 'Vai trò triển khai'}
                     </span>
                   </div>
@@ -514,10 +524,10 @@ export default function ProjectDetailPage({ slug, onOpenModal }) {
                 </div>
 
                 <div className="mb-4">
-                  <h3 className="font-serif text-xl sm:text-2xl font-bold text-[#101C42] leading-snug tracking-tight">
+                  <h3 className="font-serif text-xl sm:text-2xl font-bold text-[#0F1A41] leading-snug tracking-tight">
                     {isEN ? 'End-to-End Execution' : 'Trách nhiệm thực thi toàn diện'}
                   </h3>
-                  <p className="text-xs text-[#101C42]/65 leading-relaxed mt-1.5 font-sans">
+                  <p className="text-xs text-[#0F1A41]/65 leading-relaxed mt-1.5 font-sans">
                     {isEN
                       ? 'Specialized workstreams directly overseen by CityHouse More:'
                       : 'Các hạng mục chuyên môn do CityHouse More trực tiếp đảm trách:'}
@@ -525,12 +535,12 @@ export default function ProjectDetailPage({ slug, onOpenModal }) {
                 </div>
               </div>
 
-              <div className="pt-3.5 border-t border-[#101C42]/8">
+              <div className="pt-3.5 border-t border-[#0F1A41]/8">
                 <div className="flex flex-wrap gap-1.5">
                   {(project.role || '').split(',').map((r, i) => (
                     <span
                       key={i}
-                      className="inline-flex items-center gap-1.5 text-[11px] font-sans bg-white px-2.5 py-1 rounded-full border border-[#101C42]/10 text-[#101C42]/80 font-medium shadow-2xs"
+                      className="inline-flex items-center gap-1.5 text-[11px] font-sans bg-white px-2.5 py-1 rounded-full border border-[#0F1A41]/10 text-[#0F1A41]/80 font-medium shadow-2xs"
                     >
                       <span className="w-1 h-1 rounded-full bg-[#B9887B]"></span>
                       <span>{r.trim()}</span>
@@ -542,7 +552,7 @@ export default function ProjectDetailPage({ slug, onOpenModal }) {
           </div>
 
           {/* Result Highlight Card */}
-          <div className="mt-6 bg-gradient-to-r from-[#0F1A41] to-[#1E2E62] text-white p-5 md:p-6 rounded-xl flex items-start gap-4 shadow-sm">
+          <div className="mt-6 bg-gradient-to-r from-[#0F1A41] to-[#1C2D6B] text-white p-5 md:p-6 rounded-xl flex items-start gap-4 shadow-sm">
             <TrendingUp size={24} className="text-[#B9887B] shrink-0 mt-0.5" />
             <div>
               <span className="font-sans text-xs text-[#B9887B] uppercase tracking-wider font-bold block mb-1">
@@ -663,7 +673,7 @@ export default function ProjectDetailPage({ slug, onOpenModal }) {
 
             {/* Owner Testimonial Quote */}
             {project.caseStudy.ownerFeedback && (
-              <div className="bg-gradient-to-br from-[#0F1A41] to-[#162456] text-white p-6 md:p-8 rounded-xl flex items-start gap-4 shadow-md border border-white/10">
+              <div className="bg-gradient-to-br from-[#0F1A41] to-[#1C2D6B] text-white p-6 md:p-8 rounded-xl flex items-start gap-4 shadow-md border border-white/10">
                 <LuxuryIcon name="quote" size={28} className="text-[#B9887B] shrink-0 opacity-80 mt-1" />
                 <div>
                   <p className="text-sm md:text-base font-serif italic text-white/95 leading-relaxed mb-3">
@@ -765,7 +775,7 @@ export default function ProjectDetailPage({ slug, onOpenModal }) {
             <span className="w-1.5 h-1.5 rotate-45 bg-[#B9887B]"></span>
             {isEN ? 'ASSET VALUE PRESERVATION & MAXIMIZATION' : 'ĐỒNG HÀNH KHAI THÁC & GIA TĂNG GIÁ TRỊ TÀI SẢN'}
           </p>
-          <h2 className="font-serif text-3xl sm:text-4xl lg:text-5xl font-normal leading-[1.25] mb-5 text-white">
+          <h2 className="font-serif text-2xl sm:text-3xl md:text-4xl font-normal leading-[1.2] tracking-tight mb-5 text-white">
             {isEN ? (
               <>
                 Generational Wealth<br />
@@ -787,7 +797,7 @@ export default function ProjectDetailPage({ slug, onOpenModal }) {
           <div className="flex flex-wrap items-center justify-center gap-4 mb-10">
             <button
               onClick={() => onOpenModal ? onOpenModal() : navigate('/contact')}
-              className="bg-[#B9887B] text-white px-8 py-3.5 rounded-full font-sans text-xs tracking-widest uppercase font-semibold hover:bg-[#a6776b] transition-all duration-300 inline-flex items-center gap-2 shadow-lg shadow-[#B9887B]/25"
+              className="bg-[#B9887B] text-white px-8 py-3.5 rounded-full font-sans text-xs tracking-widest uppercase font-semibold hover:bg-[#A37367] transition-all duration-300 inline-flex items-center gap-2 shadow-lg shadow-[#B9887B]/25"
             >
               <span>{isEN ? 'BOOK ASSET ADVISORY' : 'ĐẶT LỊCH TƯ VẤN DỰ ÁN'}</span>
               <ArrowUpRight size={15} />
@@ -821,7 +831,7 @@ export default function ProjectDetailPage({ slug, onOpenModal }) {
             <span className="font-sans text-xs text-[#B9887B] font-bold uppercase tracking-wider block mb-1">
               {isEN ? 'REFERENCE PORTFOLIO' : 'DANH MỤC THAM KHẢO'}
             </span>
-            <h2 className="font-serif text-2xl font-bold text-[#0F1A41]">
+            <h2 className="font-serif text-2xl sm:text-3xl font-normal text-[#0F1A41] leading-[1.2] tracking-tight">
               {isEN ? 'Other Properties in CityHouse Portfolio' : 'Các tài sản khác trong hệ thống CityHouse'}
             </h2>
           </div>

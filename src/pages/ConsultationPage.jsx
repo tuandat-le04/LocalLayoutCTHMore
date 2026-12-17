@@ -24,6 +24,7 @@ import { useNavigation } from '../context/NavigationContext.jsx';
 import { useLanguage } from '../context/LanguageContext.jsx';
 import ContactForm from '../components/ContactForm.jsx';
 import { SYSTEM_METRICS } from '../data/siteConfig.js';
+import { getCardStepTheme } from '../utils/cardProgression.js';
 
 const CONSULTING_PILLARS = [
   {
@@ -31,7 +32,7 @@ const CONSULTING_PILLARS = [
     id: "tu-van-dau-tu",
     path: "/tu-van/dau-tu",
     pillarName: "TRỤ CỘT 01",
-    serviceTitle: "Tư vấn Đầu tư và Phát triển Dự án Mới",
+    serviceTitle: "Tư vấn Đầu tư",
     subtitle: "Xác lập nền móng vững chắc ngay từ quyết định đầu tư ban đầu",
     image: "https://cityhousemore.com/uploads/gallery/gallery-1782203499266-983125.webp",
     badge: "GIAI ĐOẠN KHỞI TẠO",
@@ -69,7 +70,7 @@ const CONSULTING_PILLARS = [
     id: "tu-van-cai-tao",
     path: "/tu-van/cai-tao",
     pillarName: "TRỤ CỘT 02",
-    serviceTitle: "Tư vấn Cải tạo và Tái định vị Tòa nhà Cũ",
+    serviceTitle: "Tư vấn Nâng cấp",
     subtitle: "Hồi sinh tài sản xuống cấp, nhân đôi giá trị khai thác thương mại",
     image: "https://cityhousemore.com/uploads/gallery/gallery-1782202629642-67015.webp",
     badge: "GIAI ĐOẠN NÂNG CẤP",
@@ -107,7 +108,7 @@ const CONSULTING_PILLARS = [
     id: "tu-van-mo-hinh",
     path: "/tu-van/mo-hinh",
     pillarName: "TRỤ CỘT 03",
-    serviceTitle: "Tư vấn Mô hình và Thiết lập Bộ máy Vận hành",
+    serviceTitle: "Tư vấn Vận hành",
     subtitle: "Vận hành chuẩn mực quốc tế, tối đa hóa công suất và bảo toàn tài sản",
     image: "https://cityhousemore.com/uploads/gallery/gallery-1782195854527-583048.webp",
     badge: "GIAI ĐOẠN KHAI THÁC",
@@ -229,7 +230,7 @@ export default function ConsultationPage({ onOpenModal }) {
         description={
           isEN
             ? `CityHouse More senior advisors deliver bespoke solutions grounded in real operational data across ${SYSTEM_METRICS.properties} properties throughout Ho Chi Minh City—helping property owners generate cash flow today and compound multi-generational asset value.`
-            : `Đội ngũ chuyên gia CityHouseMore cung cấp dịch vụ tư vấn dựa trên dữ liệu vận hành thực tế tại ${SYSTEM_METRICS.properties} tòa nhà khắp TP.HCM—giúp Chủ đầu tư tối ưu suất đầu tư, nâng cấp tài sản và thiết lập hệ thống khai thác dòng tiền bền vững.`
+            : `Đội ngũ chuyên gia CityHouse More cung cấp dịch vụ tư vấn dựa trên dữ liệu vận hành thực tế tại ${SYSTEM_METRICS.properties} tòa nhà khắp TP.HCM—giúp Chủ đầu tư tối ưu suất đầu tư, nâng cấp tài sản và thiết lập hệ thống khai thác dòng tiền bền vững.`
         }
       >
         {/* Quick Pillar Direct Links */}
@@ -245,14 +246,14 @@ export default function ConsultationPage({ onOpenModal }) {
             onClick={() => navigate('/tu-van/cai-tao')}
             className="inline-flex items-center gap-2 px-4 py-2.5 rounded-full text-xs font-semibold uppercase tracking-wider bg-white/10 hover:bg-[#B9887B] text-white hover:text-white transition-all cursor-pointer border border-white/15"
           >
-            <span>{isEN ? '2. RENOVATION ADVISORY' : '2. TƯ VẤN CẢI TẠO'}</span>
+            <span>{isEN ? '2. UPGRADE ADVISORY' : '2. TƯ VẤN NÂNG CẤP'}</span>
             <ChevronRight size={13} />
           </button>
           <button
             onClick={() => navigate('/tu-van/mo-hinh')}
             className="inline-flex items-center gap-2 px-4 py-2.5 rounded-full text-xs font-semibold uppercase tracking-wider bg-white/10 hover:bg-[#B9887B] text-white hover:text-white transition-all cursor-pointer border border-white/15"
           >
-            <span>{isEN ? '3. OPERATING MODEL' : '3. TƯ VẤN MÔ HÌNH'}</span>
+            <span>{isEN ? '3. OPERATIONS ADVISORY' : '3. TƯ VẤN VẬN HÀNH'}</span>
             <ChevronRight size={13} />
           </button>
           <button
@@ -356,7 +357,7 @@ export default function ConsultationPage({ onOpenModal }) {
               <span className="w-2 h-2 rounded-full bg-[#B9887B]"></span>
               HỆ THỐNG GÓI TƯ VẤN CHUYÊN SÂU
             </p>
-            <h2 className="font-serif text-3xl sm:text-4xl md:text-5xl text-[#0F1A41] leading-snug mb-3">
+            <h2 className="font-serif text-2xl sm:text-3xl md:text-4xl font-normal text-[#0F1A41] leading-[1.2] tracking-tight mb-3">
               Tư vấn toàn diện<br />
               theo <em>từng giai đoạn của bất động sản</em>
             </h2>
@@ -437,10 +438,10 @@ export default function ConsultationPage({ onOpenModal }) {
                         </div>
 
                         {/* Title */}
-                        <h3 className="font-serif text-2xl sm:text-3xl font-bold text-[#0F1A41] mb-2 leading-snug tracking-tight">
+                        <h3 className="font-serif text-xl sm:text-2xl font-semibold text-[#0F1A41] mb-2 leading-snug tracking-tight">
                           {sol.serviceTitle}
                         </h3>
-                        <p className="text-xs sm:text-sm text-[#B9887B] font-semibold mb-4">
+                        <p className="text-sm text-[#8A5A3D] font-semibold mb-4">
                           {sol.subtitle}
                         </p>
 
@@ -456,24 +457,27 @@ export default function ConsultationPage({ onOpenModal }) {
                             NỘI DUNG TƯ VẤN CHI TIẾT
                           </div>
                           <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
-                            {sol.items.map((item, idx) => (
-                              <div
-                                key={idx}
-                                className="p-4 rounded-xl bg-[#F4EFEA]/70 border border-[#0F1A41]/8 hover:border-[#B9887B]/40 hover:bg-white transition-all duration-300"
-                              >
-                                <div className="flex items-center gap-2 mb-1.5">
-                                  <span className="text-[11px] font-sans font-bold text-[#B9887B]">
-                                    {item.stepNum}
-                                  </span>
-                                  <h4 className="font-serif text-[13.5px] text-[#0F1A41] font-bold leading-tight">
-                                    {item.title}
-                                  </h4>
+                            {sol.items.map((item, idx) => {
+                              const subTheme = getCardStepTheme(idx, sol.items.length, { surface: 'white' });
+                              return (
+                                <div
+                                  key={idx}
+                                  className={`p-4 rounded-xl border transition-all duration-300 ${subTheme.card} ${subTheme.cardHover}`}
+                                >
+                                  <div className="flex items-center gap-2 mb-1.5">
+                                    <span className={`text-[11px] font-sans font-bold ${subTheme.accent}`}>
+                                      {item.stepNum}
+                                    </span>
+                                    <h4 className={`font-serif text-[13.5px] ${subTheme.title} font-bold leading-tight`}>
+                                      {item.title}
+                                    </h4>
+                                  </div>
+                                  <p className={`font-sans text-[13px] sm:text-sm ${subTheme.body} leading-relaxed font-normal`}>
+                                    {item.desc}
+                                  </p>
                                 </div>
-                                <p className="font-sans text-xs text-[#0F1A41]/70 leading-relaxed font-normal">
-                                  {item.desc}
-                                </p>
-                              </div>
-                            ))}
+                              );
+                            })}
                           </div>
                         </div>
 
@@ -530,42 +534,69 @@ export default function ConsultationPage({ onOpenModal }) {
               <span className="w-2 h-2 rounded-full bg-[#B9887B]"></span>
               QUY TRÌNH TIẾP NHẬN TƯ VẤN 4 BƯỚC
             </p>
-            <h2 className="font-serif text-3xl sm:text-4xl text-white leading-snug">
+            <h2 className="font-serif text-2xl sm:text-3xl md:text-4xl font-normal text-white leading-[1.2] tracking-tight">
               Minh bạch, chuẩn xác<br />
               <em>và đồng hành xuyên suốt vòng đời tài sản</em>
             </h2>
-            <p className="text-xs sm:text-sm text-white/70 mt-3 leading-relaxed">
+            <p className="text-sm sm:text-base text-white/75 mt-3 leading-relaxed">
               Mỗi dự án tư vấn đều tuân thủ nguyên tắc khách quan, dựa trên dữ liệu thật và khảo sát hiện trường chuẩn mực.
             </p>
           </div>
 
           <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
-            {CONSULTING_PROCESS.map((step) => (
-              <div
-                key={step.step}
-                className="p-6 bg-white/[0.04] rounded-2xl border border-white/10 hover:border-[#B9887B] transition-all flex flex-col justify-between group"
-              >
-                <div>
-                  <div className="flex items-center justify-between mb-4">
-                    <span className="font-serif text-3xl font-bold text-[#B9887B]">
-                      {step.step}
-                    </span>
-                    <span className="text-[10px] font-sans px-2.5 py-1 rounded-full bg-white/10 text-white/80 font-semibold border border-white/10">
-                      {step.duration}
-                    </span>
+            {CONSULTING_PROCESS.map((step, idx) => {
+              const isDarkStep = idx % 2 === 0; // Đậm - Nhạt - Đậm - Nhạt
+              return (
+                <div
+                  key={step.step}
+                  className={`p-6 rounded-2xl border transition-all flex flex-col justify-between group hover:border-[#B9887B] hover:shadow-xl ${
+                    isDarkStep
+                      ? 'bg-[#1C2D6B] border-[#B9887B]/35 text-white'
+                      : 'bg-[#F4EFEA] border-[#E9E1D2] text-[#0F1A41]'
+                  }`}
+                >
+                  <div>
+                    <div className="flex items-center justify-between mb-4">
+                      <span
+                        className={`font-serif text-3xl font-bold ${
+                          isDarkStep ? 'text-[#B9887B]' : 'text-[#8A5A3D]'
+                        }`}
+                      >
+                        {step.step}
+                      </span>
+                      <span
+                        className={`text-[10px] font-sans px-2.5 py-1 rounded-full font-semibold border ${
+                          isDarkStep
+                            ? 'bg-white/10 text-white/85 border-white/15'
+                            : 'bg-[#0F1A41]/8 text-[#0F1A41]/80 border-[#0F1A41]/15'
+                        }`}
+                      >
+                        {step.duration}
+                      </span>
+                    </div>
+                    <h3
+                      className={`font-serif text-lg sm:text-xl font-semibold mb-2 leading-snug transition-colors ${
+                        isDarkStep
+                          ? 'text-white group-hover:text-[#B9887B]'
+                          : 'text-[#0F1A41] group-hover:text-[#8A5A3D]'
+                      }`}
+                    >
+                      {step.title}
+                    </h3>
                   </div>
-                  <h3 className="font-serif text-lg font-bold text-white mb-2 leading-snug group-hover:text-[#B9887B] transition-colors">
-                    {step.title}
-                  </h3>
+                  <p
+                    className={`text-sm leading-relaxed mt-3 ${
+                      isDarkStep ? 'text-white/80' : 'text-[#0F1A41]/75'
+                    }`}
+                  >
+                    {step.desc}
+                  </p>
                 </div>
-                <p className="text-xs text-white/70 leading-relaxed mt-3">
-                  {step.desc}
-                </p>
-              </div>
-            ))}
+              );
+            })}
           </div>
 
-          <div className="mt-12 p-6 rounded-2xl bg-[#142358] border border-[#B9887B]/30 flex flex-col md:flex-row items-center justify-between gap-6 max-w-4xl mx-auto">
+          <div className="mt-12 p-6 rounded-2xl bg-[#1C2D6B] border border-[#B9887B]/30 flex flex-col md:flex-row items-center justify-between gap-6 max-w-4xl mx-auto">
             <div className="flex items-center gap-4">
               <div className="w-12 h-12 rounded-full bg-[#B9887B]/20 border border-[#B9887B]/40 flex items-center justify-center text-[#B9887B] shrink-0">
                 <LuxuryIcon name="shieldCheck" size={24} strokeWidth={1.4} />
@@ -596,12 +627,12 @@ export default function ConsultationPage({ onOpenModal }) {
                 <span className="w-2 h-2 rounded-full bg-[#B9887B]"></span>
                 ĐẶT LỊCH LÀM VIỆC TRỰC TIẾP
               </p>
-              <h2 className="font-serif text-3xl sm:text-4xl text-[#0F1A41] leading-tight mb-4">
+              <h2 className="font-serif text-2xl sm:text-3xl md:text-4xl font-normal text-[#0F1A41] leading-[1.2] tracking-tight mb-4">
                 Khởi đầu từ một buổi<br />
                 <em>thảo luận chiến lược</em>
               </h2>
-              <p className="text-xs sm:text-sm text-[#0F1A41]/75 leading-relaxed mb-6">
-                Chuyên gia của CityHouseMore sẽ liên hệ lại trong vòng 24 giờ để lắng nghe nhu cầu cụ thể và sắp xếp lịch thẩm định thực địa trực tiếp tại công trình.
+              <p className="text-sm text-[#0F1A41]/75 leading-relaxed mb-6">
+                Chuyên gia của CityHouse More sẽ liên hệ lại trong vòng 24 giờ để lắng nghe nhu cầu cụ thể và sắp xếp lịch thẩm định thực địa trực tiếp tại công trình.
               </p>
 
               <div className="flex flex-col gap-3.5 mb-8 text-xs text-[#0F1A41]/85">
@@ -641,7 +672,7 @@ export default function ConsultationPage({ onOpenModal }) {
             <div className="lg:col-span-7">
               <ContactForm
                 title="ĐĂNG KÝ TƯ VẤN TÀI SẢN CHUYÊN SÂU"
-                subtitle="Vui lòng cung cấp thông tin sơ bộ. Chuyên gia CityHouseMore sẽ liên hệ bảo mật và trao đổi trực tiếp."
+                subtitle="Vui lòng cung cấp thông tin sơ bộ. Chuyên gia CityHouse More sẽ liên hệ bảo mật và trao đổi trực tiếp."
                 submitLabel="GỬI YÊU CẦU TƯ VẤN NGAY"
               />
             </div>

@@ -117,9 +117,9 @@
 
 .page-hero__title {
   font-family: var(--font-serif);
-  font-size: clamp(36px, 4.1vw, 60px);
+  font-size: clamp(30px, 4vw, 52px);
   font-weight: 400;
-  line-height: 1.12;
+  line-height: 1.15;
   letter-spacing: -0.015em;
   color: var(--text-on-dark);
   max-width: 22em;
@@ -139,7 +139,7 @@
   font-size: clamp(14px, 1.1vw, 17px);
   font-weight: 400;
   line-height: 1.7;
-  max-width: 40em;
+  max-width: 42em;
   color: var(--text-on-dark-muted);
   margin-bottom: 0;
 }
@@ -243,14 +243,30 @@
   min-height: 270px;
   padding: 35px 30px;
   border-right: 1px solid var(--line-dark);
-  background: var(--paper-light);
+  background: linear-gradient(135deg, #FFFEFB 0%, #F4EFEA 100%);
   transition: all 0.25s;
 }
 
+.inner-cards article:nth-child(2) {
+  background: linear-gradient(135deg, #F4EFEA 0%, #E5D9C5 100%);
+}
+
+.inner-cards article:nth-child(3) {
+  background: linear-gradient(135deg, #E5D9C5 0%, #CBB89D 100%);
+  color: var(--ink);
+}
+
+.inner-cards article:nth-child(3) span {
+  color: #6E432A;
+}
+
+.inner-cards article:nth-child(3) p {
+  color: rgba(15, 26, 65, 0.85);
+}
+
 .inner-cards article:hover {
-  background: #fff;
   transform: translateY(-3px);
-  box-shadow: 0 12px 30px rgba(15, 26, 65, 0.06);
+  box-shadow: 0 12px 30px rgba(15, 26, 65, 0.1);
 }
 
 .inner-cards article:last-child {

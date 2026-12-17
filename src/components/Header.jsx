@@ -2,6 +2,7 @@ import React, { useState, useRef, useEffect } from 'react';
 import { ChevronDown, ChevronUp, Menu, X, Phone, Calendar, ChevronRight } from 'lucide-react';
 import { useNavigation } from '../context/NavigationContext.jsx';
 import { useLanguage } from '../context/LanguageContext.jsx';
+import BrandLogo from './common/BrandLogo.jsx';
 
 export default function Header({ menuOpen, setMenuOpen, onOpenModal }) {
   const { currentPath, navigate } = useNavigation();
@@ -203,25 +204,20 @@ export default function Header({ menuOpen, setMenuOpen, onOpenModal }) {
 
   return (
     <>
-      <header className="sticky top-0 z-50 w-full h-[60px] sm:h-[68px] flex items-center bg-[#0B1536]/95 backdrop-blur-md border-b border-white/10 px-3.5 sm:px-6 lg:px-8 xl:px-12 transition-all">
+      <header className="sticky top-0 z-50 w-full h-[60px] sm:h-[68px] flex items-center bg-[#0F1A41]/95 backdrop-blur-md border-b border-white/10 px-3.5 sm:px-6 lg:px-8 xl:px-12 transition-all">
         <div className="w-full max-w-7xl mx-auto flex items-center justify-between gap-2 sm:gap-4">
           
           {/* 1. Official CityHouse Brand Wordmark with Subtitle Badge */}
           <a
             href="/"
-            className="flex flex-col items-center select-none group shrink-0"
+            className="inline-flex items-center shrink-0"
             onClick={(e) => {
               e.preventDefault();
               handleNavClick('/');
             }}
             aria-label="CityHouse Apartment - Hotel - Office"
           >
-            <span className="font-sans font-bold tracking-[0.14em] sm:tracking-[0.16em] text-[15px] sm:text-xl md:text-2xl text-white uppercase leading-tight group-hover:text-white/95 transition-colors">
-              CITYHOUSE
-            </span>
-            <span className="mt-0.5 px-1.5 sm:px-2 py-0.5 border border-white/70 rounded text-[7px] sm:text-[8.5px] uppercase tracking-[0.14em] sm:tracking-[0.18em] text-white/90 font-medium whitespace-nowrap leading-none group-hover:border-white transition-colors">
-              APARTMENT - HOTEL - OFFICE
-            </span>
+            <BrandLogo size="header" />
           </a>
 
           {/* 2. Main Desktop Navigation Menu */}
@@ -263,7 +259,7 @@ export default function Header({ menuOpen, setMenuOpen, onOpenModal }) {
                     {/* Dropdown Menu Card */}
                     {dropdownOpen && (
                       <div className="absolute top-full left-1/2 -translate-x-1/2 pt-2 z-50">
-                        <div className="w-56 bg-[#0B1536] border border-white/15 rounded-2xl shadow-2xl p-2 backdrop-blur-xl flex flex-col gap-1 animate-fadeIn">
+                        <div className="w-56 bg-[#0F1A41] border border-white/15 rounded-2xl shadow-2xl p-2 backdrop-blur-xl flex flex-col gap-1 animate-fadeIn">
                           {link.subLinks.map((sub) => {
                             const isSubActive = currentPath === sub.href;
                             return (
@@ -315,13 +311,13 @@ export default function Header({ menuOpen, setMenuOpen, onOpenModal }) {
           {/* 3. Header Actions (Language Toggle, CTA Button & Hamburger) */}
           <div className="flex items-center gap-2 sm:gap-3.5 shrink-0">
             {/* Language Capsule Switcher [ VI | EN ] */}
-            <div className="flex items-center bg-[#070D1E]/80 border border-white/20 rounded-full p-0.5 shadow-inner">
+            <div className="flex items-center bg-[#0A1128]/80 border border-white/20 rounded-full p-0.5 shadow-inner">
               <button
                 type="button"
                 onClick={() => setLang('vi')}
                 className={`px-2 sm:px-2.5 py-0.5 rounded-full text-[10px] sm:text-[10.5px] font-bold tracking-wider transition-all duration-200 cursor-pointer ${
                   lang === 'vi'
-                    ? 'bg-white text-[#0B1536] shadow-sm'
+                    ? 'bg-white text-[#0F1A41] shadow-sm'
                     : 'text-white/70 hover:text-white'
                 }`}
                 aria-label="Tiếng Việt"
@@ -333,7 +329,7 @@ export default function Header({ menuOpen, setMenuOpen, onOpenModal }) {
                 onClick={() => setLang('en')}
                 className={`px-1.5 sm:px-2 py-0.5 rounded-full text-[10px] sm:text-[10.5px] font-bold tracking-wider transition-all duration-200 cursor-pointer ${
                   lang === 'en'
-                    ? 'bg-white text-[#0B1536] shadow-sm'
+                    ? 'bg-white text-[#0F1A41] shadow-sm'
                     : 'text-white/70 hover:text-white'
                 }`}
                 aria-label="English"
@@ -381,20 +377,20 @@ export default function Header({ menuOpen, setMenuOpen, onOpenModal }) {
           role="dialog"
           aria-modal="true"
           aria-label={isEN ? 'Mobile navigation menu' : 'Menu điều hướng di động'}
-          className="mobile-nav-drawer text-white animate-fadeIn fixed top-[60px] sm:top-[68px] inset-x-0 bottom-0 z-40 bg-[#0B1536] px-5 sm:px-6 pt-5 pb-[max(2rem,env(safe-area-inset-bottom))] flex flex-col justify-between overflow-y-auto"
+          className="mobile-nav-drawer text-white animate-fadeIn fixed top-[60px] sm:top-[68px] inset-x-0 bottom-0 z-40 bg-[#0F1A41] px-5 sm:px-6 pt-5 pb-[max(2rem,env(safe-area-inset-bottom))] flex flex-col justify-between overflow-y-auto"
         >
           {/* Drawer Menu Links */}
           <div className="flex flex-col gap-2 font-sans">
             <div className="flex items-center justify-between text-[10px] uppercase tracking-widest text-white/40 mb-2 font-bold">
               <span>{t('nav.directory', 'DANH MỤC TRUY CẬP')}</span>
               {/* Mobile Language Switcher */}
-              <div className="flex items-center bg-[#070D1E]/90 border border-white/20 rounded-full p-0.5">
+              <div className="flex items-center bg-[#0A1128]/90 border border-white/20 rounded-full p-0.5">
                 <button
                   type="button"
                   onClick={() => setLang('vi')}
                   className={`px-2.5 py-0.5 rounded-full text-[10px] font-bold tracking-wider transition-all duration-200 cursor-pointer ${
                     lang === 'vi'
-                      ? 'bg-white text-[#0B1536]'
+                      ? 'bg-white text-[#0F1A41]'
                       : 'text-white/70 hover:text-white'
                   }`}
                 >
@@ -405,7 +401,7 @@ export default function Header({ menuOpen, setMenuOpen, onOpenModal }) {
                   onClick={() => setLang('en')}
                   className={`px-2 py-0.5 rounded-full text-[10px] font-bold tracking-wider transition-all duration-200 cursor-pointer ${
                     lang === 'en'
-                      ? 'bg-white text-[#0B1536]'
+                      ? 'bg-white text-[#0F1A41]'
                       : 'text-white/70 hover:text-white'
                   }`}
                 >

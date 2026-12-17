@@ -58,7 +58,7 @@ export default function FloatingCTA({ onOpenModal, isModalOpen }) {
             {/* 2. Nút Gọi Hotline 24/7 */}
             <a
               href={COMPANY_INFO.hotlineHref}
-              className="flex items-center gap-2 sm:gap-2.5 px-3.5 sm:px-4.5 py-2 sm:py-2.5 rounded-full text-[11px] sm:text-xs font-medium text-white shadow-md hover:shadow-lg transition-all duration-300 cursor-pointer bg-[#0F1A41] hover:bg-[#18285c] border border-white/15 hover:border-[#B9887B]/50 active:scale-95 max-w-[calc(100vw-32px)]"
+              className="flex items-center gap-2 sm:gap-2.5 px-3.5 sm:px-4.5 py-2 sm:py-2.5 rounded-full text-[11px] sm:text-xs font-medium text-white shadow-md hover:shadow-lg transition-all duration-300 cursor-pointer bg-[#0F1A41] hover:bg-[#1C2D6B] border border-white/15 hover:border-[#B9887B]/50 active:scale-95 max-w-[calc(100vw-32px)]"
               title={t('floatingCTA.call', 'GỌI HOTLINE 24/7')}
             >
               <Phone size={13} className="text-[#B9887B] shrink-0" />

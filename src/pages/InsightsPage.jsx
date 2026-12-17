@@ -110,11 +110,11 @@ export default function InsightsPage() {
                 {isEN ? 'Insights Library' : 'Thư viện góc nhìn'}
               </span>
             </div>
-            <h2 className="font-serif text-3xl sm:text-4xl font-medium text-[#0A1128] leading-[1.15]">
+            <h2 className="font-serif text-2xl sm:text-3xl md:text-4xl font-normal text-[#0F1A41] leading-[1.2] tracking-tight">
               {isEN ? 'Explore by topic.' : 'Khám phá theo chủ đề.'}
             </h2>
           </div>
-          <p className="max-w-md text-xs sm:text-sm text-[#0F1A41]/70 leading-relaxed">
+          <p className="max-w-md text-sm sm:text-base text-[#0F1A41]/75 leading-relaxed">
             {isEN
               ? 'Insights for investors, asset owners, partners and real estate management teams.'
               : 'Nội dung dành cho chủ đầu tư, chủ sở hữu tài sản, đối tác và đội ngũ quản lý bất động sản.'}
@@ -142,11 +142,11 @@ export default function InsightsPage() {
         {/* Featured Article Spotlight */}
         {featuredArticle && (
           <div className="mb-12 bg-white border border-[#B9887B]/25 rounded-2xl overflow-hidden grid grid-cols-1 lg:grid-cols-12 shadow-[0_20px_50px_-12px_rgba(16,28,66,0.08)]">
-            <div className="lg:col-span-6 relative min-h-[280px] lg:min-h-[380px] bg-[#0A1128] overflow-hidden">
+            <div className="lg:col-span-6 relative aspect-[16/10] lg:aspect-auto lg:min-h-[380px] bg-[#0A1128] overflow-hidden">
               <img
                 src={featuredArticle.image}
                 alt={featuredArticle.title}
-                className="w-full h-full object-cover transition-transform duration-700 hover:scale-105"
+                className="absolute inset-0 w-full h-full object-cover object-center transition-transform duration-700 hover:scale-105"
                 loading="lazy"
               />
               <span className="absolute top-4 left-4 px-3 py-1 bg-[#0A1128]/90 text-[#F4EFEA] text-[10px] font-bold tracking-[0.14em] uppercase rounded-full border border-white/20">
@@ -164,11 +164,11 @@ export default function InsightsPage() {
                   </span>
                 </div>
 
-                <h3 className="font-serif text-2xl sm:text-3xl font-medium text-[#0A1128] leading-[1.25] mb-4">
+                <h3 className="font-serif text-xl sm:text-2xl font-semibold text-[#0F1A41] leading-snug mb-4">
                   {featuredArticle.title}
                 </h3>
 
-                <p className="text-xs sm:text-sm text-[#0F1A41]/75 leading-relaxed mb-6">
+                <p className="text-sm text-[#0F1A41]/75 leading-relaxed mb-6">
                   {featuredArticle.excerpt}
                 </p>
               </div>
@@ -213,24 +213,24 @@ export default function InsightsPage() {
                 </div>
 
                 <div className="p-6 flex flex-col flex-grow">
-                  <div className="flex justify-between items-center text-[10px] font-sans uppercase text-[#101C42]/60 mb-2.5">
+                  <div className="flex justify-between items-center text-[10px] font-sans uppercase text-[#0F1A41]/60 mb-2.5">
                     <span className="text-[#B9887B] font-bold tracking-wider">{article.categoryLabel}</span>
                     <span className="flex items-center gap-1 font-medium">
                       <Clock size={11} className="text-[#B9887B]" /> {article.readTime}
                     </span>
                   </div>
 
-                  <h3 className="font-serif text-lg font-bold text-[#101C42] mb-2.5 leading-snug group-hover:text-[#8F5B4A] transition-colors">
+                  <h3 className="font-serif text-lg sm:text-xl font-semibold text-[#0F1A41] mb-2.5 leading-snug group-hover:text-[#8A5A3D] transition-colors">
                     {article.title}
                   </h3>
 
-                  <p className="text-xs text-[#101C42]/70 leading-relaxed mb-6 flex-grow line-clamp-3">
+                  <p className="text-sm text-[#0F1A41]/75 leading-relaxed mb-6 flex-grow line-clamp-3">
                     {article.excerpt}
                   </p>
 
-                  <div className="border-t border-[#101C42]/10 pt-3.5 flex justify-between items-center text-xs font-sans">
-                    <span className="text-[#101C42]/50 font-medium">CityHouse Insights</span>
-                    <span className="font-bold flex items-center gap-1 text-[#101C42] group-hover:text-[#8F5B4A] uppercase tracking-wider text-[11px] transition-colors">
+                  <div className="border-t border-[#0F1A41]/10 pt-3.5 flex justify-between items-center text-xs font-sans">
+                    <span className="text-[#0F1A41]/50 font-medium">CityHouse Insights</span>
+                    <span className="font-bold flex items-center gap-1 text-[#0F1A41] group-hover:text-[#8A5A3D] uppercase tracking-wider text-[11px] transition-colors">
                       <span>{isEN ? 'Read article' : 'Đọc bài viết'}</span>
                       <ArrowUpRight size={13} />
                     </span>
@@ -248,25 +248,25 @@ export default function InsightsPage() {
           <div className="lg:col-span-7">
             <div className="mb-4 flex items-center gap-3">
               <span className="h-px w-8 bg-[#B9887B]"></span>
-              <span className="text-[10px] font-bold uppercase tracking-[0.22em] text-[#EAB2A2]">
+              <span className="text-[11px] font-bold uppercase tracking-[0.22em] text-[#B9887B]">
                 {isEN ? 'Proven Impact' : 'Dấu ấn được kiểm chứng'}
               </span>
             </div>
-            <h2 className="font-serif text-3xl sm:text-4xl md:text-5xl font-medium text-[#EAB2A2] leading-[1.12]">
+            <h2 className="font-serif text-2xl sm:text-3xl md:text-4xl font-normal text-white leading-[1.2] tracking-tight">
               {isEN ? (
                 <>
                   Case studies from
-                  <span className="block">operating assets.</span>
+                  <span className="block text-[#B9887B] italic">operating assets.</span>
                 </>
               ) : (
                 <>
                   Case study từ tài sản
-                  <span className="block">đang vận hành.</span>
+                  <span className="block text-[#B9887B] italic">đang vận hành.</span>
                 </>
               )}
             </h2>
           </div>
-          <p className="lg:col-span-5 text-xs sm:text-sm text-slate-300 leading-relaxed font-light">
+          <p className="lg:col-span-5 text-sm sm:text-base text-white/75 leading-relaxed font-normal">
             {isEN
               ? 'Stories showing how CityHouse approaches asset value from different starting points, operating conditions and market contexts.'
               : 'Những câu chuyện cho thấy CityHouse tiếp cận giá trị tài sản theo từng điểm khởi đầu khác nhau.'}
@@ -280,7 +280,7 @@ export default function InsightsPage() {
               className="group grid grid-cols-[36px_1fr_24px] sm:grid-cols-[48px_100px_1fr_26px] lg:grid-cols-[56px_150px_1fr_160px_30px] gap-x-4 sm:gap-x-6 items-center border-b border-white/15 py-6 lg:py-7 hover:bg-white/[0.025] transition-colors"
             >
               <span className="text-xs font-medium text-[#B9887B]">{cs.index}</span>
-              <strong className="hidden sm:block text-sm font-semibold tracking-wide text-[#EAB2A2]">
+              <strong className="hidden sm:block text-sm font-semibold tracking-wide text-[#B9887B]">
                 {cs.brand}
               </strong>
               <div className="min-w-0">
@@ -294,21 +294,21 @@ export default function InsightsPage() {
                     rel="noopener noreferrer"
                     className="block"
                   >
-                    <h3 className="font-serif text-base md:text-lg font-medium text-[#EAB2A2] group-hover:text-white transition-colors leading-snug">
+                    <h3 className="font-serif text-lg sm:text-xl font-medium text-white group-hover:text-[#B9887B] transition-colors leading-snug">
                       {cs.title}
                     </h3>
                   </a>
                 ) : (
-                  <h3 className="font-serif text-base md:text-lg font-medium text-[#EAB2A2] group-hover:text-white transition-colors leading-snug">
+                  <h3 className="font-serif text-lg sm:text-xl font-medium text-white group-hover:text-[#B9887B] transition-colors leading-snug">
                     {cs.title}
                   </h3>
                 )}
-                <p className="mt-1.5 text-xs text-slate-400 font-light leading-relaxed max-w-2xl">
+                <p className="mt-1.5 text-sm text-white/65 font-normal leading-relaxed max-w-2xl">
                   {cs.description}
                 </p>
-                <span className="mt-2 block lg:hidden text-[11px] text-slate-400">{cs.time}</span>
+                <span className="mt-2 block lg:hidden text-xs text-white/60">{cs.time}</span>
               </div>
-              <span className="hidden lg:block text-right text-xs text-slate-400 font-light">
+              <span className="hidden lg:block text-right text-xs text-white/60 font-normal">
                 {cs.time}
               </span>
               <ArrowRight size={18} className="text-[#B9887B] group-hover:translate-x-1 transition-transform" />
@@ -322,32 +322,32 @@ export default function InsightsPage() {
         <div className="max-w-4xl mx-auto text-center">
           <div className="mb-4 inline-flex items-center gap-3">
             <span className="h-px w-8 bg-[#B9887B]"></span>
-            <span className="text-[10px] font-bold uppercase tracking-[0.2em] text-[#EAB2A2]">
+            <span className="text-[11px] font-bold uppercase tracking-[0.22em] text-[#B9887B]">
               CityHouse Monthly Insights
             </span>
             <span className="h-px w-8 bg-[#B9887B]"></span>
           </div>
-          <h2 className="font-serif text-3xl sm:text-4xl md:text-5xl font-medium text-[#EAB2A2] leading-[1.1] mb-4">
+          <h2 className="font-serif text-2xl sm:text-3xl md:text-4xl font-normal text-white leading-[1.2] tracking-tight mb-4">
             {isEN ? (
               <>
                 New perspectives,
-                <span className="block">delivered monthly.</span>
+                <span className="block text-[#B9887B] italic">delivered monthly.</span>
               </>
             ) : (
               <>
                 Nhận góc nhìn mới
-                <span className="block">mỗi tháng.</span>
+                <span className="block text-[#B9887B] italic">mỗi tháng.</span>
               </>
             )}
           </h2>
-          <p className="max-w-xl mx-auto text-xs sm:text-sm text-slate-300 font-light leading-relaxed mb-8">
+          <p className="max-w-xl mx-auto text-sm sm:text-base text-white/75 font-normal leading-relaxed mb-8">
             {isEN
               ? 'Market analysis, operating lessons and case studies for property owners and investors.'
               : 'Phân tích thị trường, bài học vận hành và case study dành cho chủ sở hữu bất động sản.'}
           </p>
 
           {subscribed ? (
-            <div className="inline-flex items-center gap-2 px-6 py-3 rounded-full bg-white/10 border border-[#EAB2A2]/40 text-sm text-[#EAB2A2]">
+            <div className="inline-flex items-center gap-2 px-6 py-3 rounded-full bg-white/10 border border-[#B9887B]/40 text-sm text-[#B9887B]">
               <CheckCircle2 size={16} />
               <span>
                 {isEN ? 'Subscribed successfully!' : 'Đăng ký nhận bản tin thành công!'}
@@ -368,7 +368,7 @@ export default function InsightsPage() {
               />
               <button
                 type="submit"
-                className="px-6 py-3 rounded-full bg-[#B9887B] hover:bg-[#966453] text-white text-xs font-bold uppercase tracking-wider transition-colors inline-flex items-center justify-center gap-2 cursor-pointer"
+                className="px-6 py-3 rounded-full bg-[#B9887B] hover:bg-[#B9887B] text-white text-xs font-bold uppercase tracking-wider transition-colors inline-flex items-center justify-center gap-2 cursor-pointer"
               >
                 <span>{isEN ? 'Subscribe' : 'Đăng ký nhận bản tin'}</span>
                 <ArrowRight size={14} />
@@ -414,7 +414,7 @@ export default function InsightsPage() {
             </div>
 
             <div className="p-6 sm:p-8 space-y-5">
-              <div className="flex flex-wrap items-center gap-3 text-[11px] font-semibold text-[#8F5B4A] uppercase tracking-wider">
+              <div className="flex flex-wrap items-center gap-3 text-[11px] font-semibold text-[#8A5A3D] uppercase tracking-wider">
                 <span>{selectedArticle.categoryLabel}</span>
                 <span>•</span>
                 <span>{selectedArticle.readTime}</span>
@@ -444,7 +444,7 @@ export default function InsightsPage() {
                     if (block.type === 'bullet') {
                       return (
                         <div key={idx} className="flex items-start gap-2.5 text-xs sm:text-sm leading-relaxed">
-                          <CheckCircle2 size={15} className="text-[#8F5B4A] shrink-0 mt-0.5" />
+                          <CheckCircle2 size={15} className="text-[#8A5A3D] shrink-0 mt-0.5" />
                           <span>{block.text}</span>
                         </div>
                       );
@@ -474,7 +474,7 @@ export default function InsightsPage() {
                       navigate('/contact');
                     }
                   }}
-                  className="shrink-0 inline-flex items-center justify-center gap-1.5 px-5 py-2.5 rounded-full bg-[#B9887B] hover:bg-[#966453] text-white text-xs font-bold uppercase tracking-wider transition-colors"
+                  className="shrink-0 inline-flex items-center justify-center gap-1.5 px-5 py-2.5 rounded-full bg-[#B9887B] hover:bg-[#B9887B] text-white text-xs font-bold uppercase tracking-wider transition-colors"
                 >
                   <span>{isEN ? 'Consult Now' : 'Trao đổi ngay'}</span>
                   <ArrowUpRight size={14} />
@@ -493,9 +493,9 @@ export default function InsightsPage() {
                         key={rel.id}
                         type="button"
                         onClick={() => setSelectedArticle(rel)}
-                        className="text-left p-3 rounded-xl border border-[#0F1A41]/10 hover:border-[#966453] transition-colors cursor-pointer"
+                        className="text-left p-3 rounded-xl border border-[#0F1A41]/10 hover:border-[#B9887B] transition-colors cursor-pointer"
                       >
-                        <div className="text-[10px] font-bold uppercase text-[#8F5B4A] mb-1">{rel.categoryLabel}</div>
+                        <div className="text-[10px] font-bold uppercase text-[#8A5A3D] mb-1">{rel.categoryLabel}</div>
                         <div className="font-serif text-sm font-semibold text-[#0F1A41] line-clamp-2">{rel.title}</div>
                       </button>
                     ))}

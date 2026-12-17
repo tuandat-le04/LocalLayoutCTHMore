@@ -20,7 +20,7 @@ const BRAND_PORTFOLIO = [
     tagline: "Tinh tế · Chuẩn mực · Riêng tư tuyệt đối",
     segment: "Lưu trú Siêu sang và Quản gia Riêng",
     shortDesc: "Đỉnh cao lưu trú đương đại kết hợp quản gia cá nhân hóa cho giới tinh hoa và chuyên gia quốc tế cao cấp.",
-    image: "https://cityhousemore.com/uploads/gallery/gallery-1782197864517-764256.webp",
+    image: "https://cityhousemore.com/uploads/gallery/gallery-1782188869260-747061.webp",
     accent: "#C79A3B",
     stats: "Kín phòng 96%+ · 9.2 Agoda",
     priceRange: "2.000 – 5.000 USD / tháng",
@@ -41,7 +41,7 @@ const BRAND_PORTFOLIO = [
     tagline: "Tĩnh tại · Bản sắc · Cân bằng thân tâm trí",
     segment: "Boutique Hotel và Trải nghiệm Di sản",
     shortDesc: "Điểm chạm cảm xúc giữa lòng đô thị với kiến trúc bền vững, mảng xanh nhiệt đới và văn hóa bản địa độc bản.",
-    image: "https://cityhousemore.com/uploads/gallery/gallery-1782195854670-640977.webp",
+    image: "https://cityhousemore.com/uploads/gallery/gallery-1786613499840-680885.png",
     accent: "#7B9B88",
     stats: "Boutique 17 phòng độc bản · 5 Sao",
     priceRange: "1.200 – 2.500 USD/tháng (1.8 – 3.8tr/đêm)",
@@ -68,7 +68,7 @@ const BRAND_PORTFOLIO = [
     priceRange: "1.000 – 2.200 USD/tháng (1.2 – 2.5tr/đêm)",
     assetFit: "Tòa nhà mặt tiền, hẻm lớn Quận 1, Quận 3, Thảo Điền (20 – 50 căn)",
     targetGuests: "Khách du lịch quốc tế tự do (FIT), digital nomads, doanh nhân sáng tạo",
-    flagship: "CityHouse VIBE City Oasis (Quận 3)",
+    flagship: "CityHouse VIBE City Oasis (Quận 1)",
     flagshipSlug: "cityhouse-vibe-city-oasis",
     highlights: [
       "Hồ bơi nhiệt đới / Rooftop lounge",
@@ -83,7 +83,7 @@ const BRAND_PORTFOLIO = [
     tagline: "Tiện nghi · Thực tế · Bền vững cùng thời gian",
     segment: "Lưu trú Dài hạn và Khách Doanh nghiệp",
     shortDesc: "Công năng gia đình hoàn chỉnh, dòng tiền ổn định với tỷ lệ khách gia hạn hợp đồng năm vượt mốc 78%.",
-    image: "https://cityhousemore.com/uploads/gallery/gallery-1782195172539-438850.webp",
+    image: "https://cityhousemore.com/uploads/gallery/gallery-1782195854527-583048.webp",
     accent: "#8A5A3D",
     stats: "Kín phòng 96%+ · Gia hạn 78%+",
     priceRange: "700 – 1.600 USD / tháng",
@@ -104,7 +104,7 @@ const BRAND_PORTFOLIO = [
     tagline: "Ấm cúng · Linh hoạt · Tối ưu từng mét vuông",
     segment: "Căn hộ Studio Thông minh Đô thị",
     shortDesc: "Mô hình căn hộ studio thông minh, thời gian thu hồi vốn nhanh nhất và tối ưu chi phí vận hành nhân sự.",
-    image: "https://cityhousemore.com/uploads/gallery/gallery-1782196353358-771017.webp",
+    image: "https://cityhousemore.com/uploads/gallery/gallery-1782202629485-507494.webp",
     accent: "#A37367",
     stats: "Kín phòng 97% · 350+ Căn hộ",
     priceRange: "450 – 900 USD / tháng (700k – 1.3tr/đêm)",
@@ -128,7 +128,7 @@ const BRAND_PORTFOLIO_EN = [
     tagline: "Exquisite · Benchmark · Absolute Privacy",
     segment: "Ultra-Luxury Living & Private Butler",
     shortDesc: "The pinnacle of contemporary living with bespoke butler services for elites, diplomats, and senior international executives.",
-    image: "https://cityhousemore.com/uploads/gallery/gallery-1782197864517-764256.webp",
+    image: "https://cityhousemore.com/uploads/gallery/gallery-1782188869260-747061.webp",
     accent: "#C79A3B",
     stats: "Occupancy 96%+ · 9.2 Agoda",
     priceRange: "2,000 – 5,000 USD / month",
@@ -149,7 +149,7 @@ const BRAND_PORTFOLIO_EN = [
     tagline: "Serene · Authentic · Holistic Mind-Body Balance",
     segment: "Boutique Hotel & Heritage Experience",
     shortDesc: "An emotional touchpoint in the urban heart, blending sustainable architecture, tropical courtyards, and bespoke local heritage.",
-    image: "https://cityhousemore.com/uploads/gallery/gallery-1782195854670-640977.webp",
+    image: "https://cityhousemore.com/uploads/gallery/gallery-1786613499840-680885.png",
     accent: "#7B9B88",
     stats: "Boutique 17 Unique Rooms · 5-Star",
     priceRange: "1,200 – 2,500 USD/mo (1.8 – 3.8M VND/night)",
@@ -176,7 +176,7 @@ const BRAND_PORTFOLIO_EN = [
     priceRange: "1,000 – 2,200 USD/mo (1.2 – 2.5M VND/night)",
     assetFit: "Corner frontage buildings, major alleyways in D1, D3, Thao Dien (20 – 50 units)",
     targetGuests: "Global independent travelers (FIT), digital nomads, creative entrepreneurs",
-    flagship: "CityHouse VIBE City Oasis (District 3)",
+    flagship: "CityHouse VIBE City Oasis (District 1)",
     flagshipSlug: "cityhouse-vibe-city-oasis",
     highlights: [
       "Tropical pool / Rooftop social lounge",
@@ -191,7 +191,7 @@ const BRAND_PORTFOLIO_EN = [
     tagline: "Functional · Realistic · Enduring Through Time",
     segment: "Long-Stay Serviced Apartments & Corporate Leases",
     shortDesc: "Comprehensive family living functionality, recurring stable cash flows with annual lease renewal rates exceeding 78%.",
-    image: "https://cityhousemore.com/uploads/gallery/gallery-1782195172539-438850.webp",
+    image: "https://cityhousemore.com/uploads/gallery/gallery-1782195854527-583048.webp",
     accent: "#8A5A3D",
     stats: "Occupancy 96%+ · Renewals 78%+",
     priceRange: "700 – 1,600 USD / month",
@@ -212,7 +212,7 @@ const BRAND_PORTFOLIO_EN = [
     tagline: "Cozy · Flexible · Optimized Every Square Meter",
     segment: "Smart Urban Compact Studios",
     shortDesc: "Smart compact studio model delivering fastest capital payback period and lean automated operational overhead.",
-    image: "https://cityhousemore.com/uploads/gallery/gallery-1782196353358-771017.webp",
+    image: "https://cityhousemore.com/uploads/gallery/gallery-1782202629485-507494.webp",
     accent: "#A37367",
     stats: "Occupancy 97% · 350+ Residences",
     priceRange: "450 – 900 USD / mo (700k – 1.3M VND/night)",
@@ -262,14 +262,14 @@ export default function BrandsPage({ onOpenModal }) {
   return (
     <div className="brands-page font-sans">
       {/* ── Page Hero: Focused và High Impact ── */}
-      <section className="inner-hero section-pad relative overflow-hidden bg-[#101C42] text-white">
+      <section className="inner-hero section-pad relative overflow-hidden bg-[#0F1A41] text-white">
         <HeroBackground variant="brands" />
         <div className="max-w-7xl mx-auto relative z-10">
           <p className="text-[11px] font-bold tracking-[0.25em] text-[#B9887B] uppercase mb-4 flex items-center gap-2">
             <span className="w-1.5 h-1.5 rotate-45 bg-[#B9887B]"></span>
             {isEN ? 'BRAND ECOSYSTEM — CITYHOUSE MORE' : 'HỆ SINH THÁI THƯƠNG HIỆU — CITYHOUSE MORE'}
           </p>
-          <h1 className="font-serif text-3xl sm:text-4xl md:text-5xl lg:text-[52px] text-white leading-[1.25] mb-5 font-normal">
+          <h1 className="font-serif text-3xl sm:text-4xl md:text-5xl lg:text-[52px] text-white leading-[1.15] font-normal tracking-tight mb-5">
             {isEN ? (
               <>
                 5 DISTINCT BRANDS<br />
@@ -384,7 +384,7 @@ export default function BrandsPage({ onOpenModal }) {
       </section>
 
       {/* ── Main Content Area ── */}
-      <section className="section-pad bg-[#F9F8F5] text-[#0F1A41]">
+      <section className="section-pad bg-[#F4EFEA] text-[#0F1A41]">
         <div className="max-w-7xl mx-auto">
           {viewMode === 'showcase' ? (
             /* ── VIEW 1: REFINED LUXURY ARCHITECTURAL SHOWCASE ── */
@@ -440,7 +440,7 @@ export default function BrandsPage({ onOpenModal }) {
                     {/* Header: Brand Name + Segment + Tagline */}
                     <div className="border-b border-[#0F1A41]/10 pb-5 mb-6">
                       <div className="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-2.5 mb-2.5">
-                        <h2 className="font-serif text-3xl sm:text-4xl font-normal text-[#0F1A41] tracking-tight">
+                        <h2 className="font-serif text-2xl sm:text-3xl md:text-4xl font-normal text-[#0F1A41] leading-[1.2] tracking-tight">
                           {activeBrand.name}
                         </h2>
                         <span
@@ -473,7 +473,7 @@ export default function BrandsPage({ onOpenModal }) {
 
                       <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
                         {/* Metric 1: Giá thuê kỳ vọng */}
-                        <div className="p-3.5 rounded-xl bg-[#FAF9F6] border border-[#0F1A41]/8 flex flex-col justify-between">
+                        <div className="p-3.5 rounded-xl bg-[#FFFEFB] border border-[#0F1A41]/8 flex flex-col justify-between">
                           <span className="text-[10px] font-bold text-[#0F1A41]/60 uppercase tracking-[0.12em] mb-1">
                             {isEN ? 'TARGET RENTAL RATE' : 'GIÁ CHO THUÊ KỲ VỌNG'}
                           </span>
@@ -482,18 +482,8 @@ export default function BrandsPage({ onOpenModal }) {
                           </span>
                         </div>
 
-                        {/* Metric 2: Quy mô BĐS phù hợp */}
-                        <div className="p-3.5 rounded-xl bg-[#FAF9F6] border border-[#0F1A41]/8 flex flex-col justify-between">
-                          <span className="text-[10px] font-bold text-[#0F1A41]/60 uppercase tracking-[0.12em] mb-1">
-                            {isEN ? 'OPTIMAL PROPERTY SCALE' : 'QUY MÔ BẤT ĐỘNG SẢN PHÙ HỢP'}
-                          </span>
-                          <span className="text-xs sm:text-sm font-medium text-[#0F1A41]">
-                            {activeBrand.assetFit}
-                          </span>
-                        </div>
-
-                        {/* Metric 3: Khách thuê mục tiêu */}
-                        <div className="p-3.5 rounded-xl bg-[#FAF9F6] border border-[#0F1A41]/8 flex flex-col justify-between">
+                        {/* Metric 2: Khách thuê mục tiêu */}
+                        <div className="p-3.5 rounded-xl bg-[#FFFEFB] border border-[#0F1A41]/8 flex flex-col justify-between">
                           <span className="text-[10px] font-bold text-[#0F1A41]/60 uppercase tracking-[0.12em] mb-1">
                             {isEN ? 'TARGET GUEST PROFILE' : 'HỒ SƠ KHÁCH THUÊ CỐT LÕI'}
                           </span>
@@ -501,32 +491,6 @@ export default function BrandsPage({ onOpenModal }) {
                             {activeBrand.targetGuests}
                           </span>
                         </div>
-
-                        {/* Metric 4: Hiệu suất vận hành */}
-                        <div className="p-3.5 rounded-xl bg-[#FAF9F6] border border-[#0F1A41]/8 flex flex-col justify-between">
-                          <span className="text-[10px] font-bold text-[#0F1A41]/60 uppercase tracking-[0.12em] mb-1">
-                            {isEN ? 'OPERATIONAL BENCHMARK' : 'BẢO CHỨNG HIỆU SUẤT'}
-                          </span>
-                          <span className="text-sm font-semibold text-[#B9887B]">
-                            {activeBrand.stats}
-                          </span>
-                        </div>
-                      </div>
-                    </div>
-
-                    {/* Operational Highlights */}
-                    <div className="mb-6 font-sans">
-                      <div className="text-[10.5px] text-[#0F1A41]/60 uppercase tracking-[0.18em] font-bold mb-2.5 flex items-center gap-2">
-                        <span className="w-1.5 h-1.5 rotate-45 bg-[#0F1A41]/40"></span>
-                        {isEN ? 'OPERATIONAL STANDARDS & PRIVILEGES' : 'TIÊU CHUẨN VẬN HÀNH & ĐẶC QUYỀN'}
-                      </div>
-                      <div className="grid grid-cols-1 sm:grid-cols-2 gap-2 text-xs sm:text-[13px] text-[#0F1A41]/80 font-medium">
-                        {activeBrand.highlights.map((item, idx) => (
-                          <div key={idx} className="flex items-center gap-2">
-                            <LuxuryCheckBadge size="xs" />
-                            <span>{item}</span>
-                          </div>
-                        ))}
                       </div>
                     </div>
                   </div>
@@ -535,14 +499,14 @@ export default function BrandsPage({ onOpenModal }) {
                   <div className="pt-5 border-t border-[#0F1A41]/10 flex flex-col sm:flex-row items-center gap-3 font-sans">
                     <button
                       onClick={handleCtaClick}
-                      className="w-full sm:w-auto px-6 py-3.5 bg-[#0F1A41] hover:bg-[#1A2C6B] text-white rounded-full text-xs font-bold uppercase tracking-[0.14em] transition-all duration-200 flex items-center justify-center gap-2 cursor-pointer shadow-sm hover:shadow-md font-sans"
+                      className="w-full sm:w-auto px-6 py-3.5 bg-[#0F1A41] hover:bg-[#1C2D6B] text-white rounded-full text-xs font-bold uppercase tracking-[0.14em] transition-all duration-200 flex items-center justify-center gap-2 cursor-pointer shadow-sm hover:shadow-md font-sans"
                     >
                       <span>{isEN ? 'POSITION YOUR PROPERTY WITH THIS BRAND' : 'TƯ VẤN ĐỊNH VỊ CHO TÒA NHÀ NÀY'}</span>
                       <ArrowUpRight size={14} />
                     </button>
 
                     <button
-                      onClick={() => navigate('/danh-muc-tai-san')}
+                      onClick={() => navigate(`/danh-muc-tai-san?brand=${activeBrand.code}`)}
                       className="w-full sm:w-auto px-5 py-3.5 bg-white hover:bg-[#F4EFEA] text-[#0F1A41] border border-[#0F1A41]/20 hover:border-[#B9887B] hover:text-[#B9887B] rounded-full text-xs font-bold uppercase tracking-[0.14em] transition-all cursor-pointer text-center font-sans"
                     >
                       <span>{isEN ? `VIEW ${activeBrand.code} PROPERTIES` : `XEM DỰ ÁN ${activeBrand.code}`}</span>
@@ -558,10 +522,10 @@ export default function BrandsPage({ onOpenModal }) {
                 <span className="text-xs uppercase tracking-wider text-[#B9887B] font-bold block mb-1">
                   {isEN ? 'OVERVIEW COMPARISON MATRIX' : 'BẢNG ĐỐI CHIẾU TỔNG QUAN'}
                 </span>
-                <h3 className="font-serif text-2xl md:text-3xl font-semibold text-[#0F1A41]">
+                <h3 className="font-serif text-xl sm:text-2xl font-semibold text-[#0F1A41]">
                   {isEN ? 'Compare 5 CityHouse Collection Brands' : 'So sánh 5 thương hiệu CityHouse Collection'}
                 </h3>
-                <p className="text-xs sm:text-sm text-[#0F1A41]/70 mt-1">
+                <p className="text-sm text-[#0F1A41]/75 mt-1">
                   {isEN
                     ? 'Helping property owners quickly identify the ideal model matching their asset area, location, and investment budget.'
                     : 'Giúp Chủ đầu tư nhanh chóng nhận diện mô hình phù hợp nhất với diện tích, vị trí và ngân sách của tài sản.'}
@@ -572,7 +536,7 @@ export default function BrandsPage({ onOpenModal }) {
               <div className="overflow-x-auto no-scrollbar border border-[#0F1A41]/10 rounded-xl">
                 <table className="w-full min-w-[760px] text-left text-xs border-collapse">
                   <thead>
-                    <tr className="bg-[#FAF9F6] border-b border-[#0F1A41]/10 text-[11px] text-[#0F1A41] uppercase tracking-wider">
+                    <tr className="bg-[#FFFEFB] border-b border-[#0F1A41]/10 text-[11px] text-[#0F1A41] uppercase tracking-wider">
                       <th className="p-4 font-bold">{isEN ? 'Brand' : 'Thương hiệu'}</th>
                       <th className="p-4 font-bold">{isEN ? 'Segment' : 'Phân khúc'}</th>
                       <th className="p-4 font-bold">{isEN ? 'Target Rental' : 'Mức giá kỳ vọng'}</th>
@@ -584,7 +548,7 @@ export default function BrandsPage({ onOpenModal }) {
                   </thead>
                   <tbody className="divide-y divide-[#0F1A41]/10">
                     {brandList.map((b) => (
-                      <tr key={b.code} className="hover:bg-[#FAF9F6]/80 transition-colors">
+                      <tr key={b.code} className="hover:bg-[#FFFEFB]/80 transition-colors">
                         <td className="p-4">
                           <div className="flex items-center gap-2">
                             <span className="w-2 h-2 rounded-full" style={{ backgroundColor: b.accent }}></span>

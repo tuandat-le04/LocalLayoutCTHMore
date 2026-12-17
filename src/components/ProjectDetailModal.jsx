@@ -159,7 +159,9 @@ export default function ProjectDetailModal({ project: rawProject, onClose, onCon
                 </span>
                 <span className="bg-[#0F1A41]/90 backdrop-blur-md text-white text-[10px] font-sans px-2.5 py-1 rounded-full border border-[#C79A3B]/40 inline-flex items-center gap-1.5">
                   <span className="w-1.5 h-1.5 rounded-full bg-[#C79A3B]"></span>
-                  {isEN ? `Occupancy ${project.occupancy}` : `Kín phòng ${project.occupancy}`}
+                  {project.occupancy
+                    ? (isEN ? `Occupancy ${project.occupancy}` : `Kín phòng ${project.occupancy}`)
+                    : (isEN ? 'Operational' : 'Đang vận hành')}
                 </span>
               </div>
 
@@ -263,7 +265,7 @@ export default function ProjectDetailModal({ project: rawProject, onClose, onCon
                 <div className="pt-2 border-t border-[#0F1A41]/8 flex items-center justify-between text-xs font-sans">
                   <span className="text-[#0F1A41]/80 font-medium flex items-center gap-1">
                     <Maximize2 size={11} className="text-[#B9887B]" />
-                    {project.scale}
+                    {project.scale || project.district}
                   </span>
                   <span className="text-[10px] text-[#0F1A41]/55">{project.propertyTypeCategory === 'apartment' ? (isEN ? 'Apartment' : 'Căn hộ') : (isEN ? 'Hospitality' : 'Lưu trú')}</span>
                 </div>
@@ -354,7 +356,7 @@ export default function ProjectDetailModal({ project: rawProject, onClose, onCon
             </div>
 
             {/* Operating Result Banner */}
-            <div className="mt-3 bg-gradient-to-r from-[#0F1A41] to-[#1E2E62] text-white p-4 rounded-xl flex items-start gap-3 shadow-sm">
+            <div className="mt-3 bg-gradient-to-r from-[#0F1A41] to-[#1C2D6B] text-white p-4 rounded-xl flex items-start gap-3 shadow-sm">
               <TrendingUp size={20} className="text-[#B9887B] shrink-0 mt-0.5" />
               <div>
                 <strong className="font-sans text-[11px] text-[#B9887B] uppercase tracking-wider block mb-0.5">
@@ -472,7 +474,7 @@ export default function ProjectDetailModal({ project: rawProject, onClose, onCon
 
               {/* Owner Testimonial */}
               {project.caseStudy.ownerFeedback && (
-                <div className="bg-gradient-to-br from-[#0F1A41] to-[#162456] text-white p-5 rounded-xl flex items-start gap-4 shadow-md border border-white/10">
+                <div className="bg-gradient-to-br from-[#0F1A41] to-[#1C2D6B] text-white p-5 rounded-xl flex items-start gap-4 shadow-md border border-white/10">
                   <LuxuryIcon name="quote" size={24} className="text-[#B9887B] shrink-0 opacity-90 mt-0.5" />
                   <div>
                     <p className="text-xs sm:text-sm text-white/95 italic leading-relaxed mb-2 font-serif">
@@ -553,7 +555,7 @@ export default function ProjectDetailModal({ project: rawProject, onClose, onCon
                 onClose();
                 if (onConsult) onConsult(project);
               }}
-              className="w-full sm:w-auto px-6 py-3 bg-[#B9887B] hover:bg-[#A37467] text-white text-xs font-sans font-bold uppercase tracking-wider rounded-full transition-all shadow-sm hover:shadow flex items-center justify-center gap-2 cursor-pointer"
+              className="w-full sm:w-auto px-6 py-3 bg-[#B9887B] hover:bg-[#A37367] text-white text-xs font-sans font-bold uppercase tracking-wider rounded-full transition-all shadow-sm hover:shadow flex items-center justify-center gap-2 cursor-pointer"
             >
               <span>{isEN ? 'SCHEDULE ADVISORY FOR SIMILAR ASSET' : 'ĐẶT LỊCH TƯ VẤN DỰ ÁN TƯƠNG TỰ'}</span>
               <ArrowUpRight size={14} />

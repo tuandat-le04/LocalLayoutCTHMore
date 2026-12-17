@@ -1,399 +1,1129 @@
-import React from 'react';
-import Story from '../components/sections/Story.jsx';
+import React, { useState } from 'react';
+import PageHero from '../components/PageHero.jsx';
 import Awards from '../components/sections/Awards.jsx';
 import { useNavigation } from '../context/NavigationContext.jsx';
 import { useLanguage } from '../context/LanguageContext.jsx';
-import LuxuryIcon from '../components/common/LuxuryIcon.jsx';
-import PageHero from '../components/PageHero.jsx';
+import { SYSTEM_METRICS } from '../data/siteConfig.js';
+import { timelineData, timelineDataEN } from '../data/timeline.js';
+import { getCardStepTheme } from '../utils/cardProgression.js';
+import {
+  ArrowRight,
+  ArrowUpRight,
+  Building2,
+  Compass,
+  Cpu,
+  Layers,
+  Palette,
+  Search,
+  Settings,
+  Tag,
+  TrendingUp,
+  Wallet,
+} from 'lucide-react';
 
-export default function AboutPage() {
+const JOURNEY_STEPS = [
+  {
+    num: '01',
+    label: { vi: 'Khởi đầu', en: 'Beginning' },
+    title: { vi: 'Từ vận hành thực tế', en: 'Built from real operating experience' },
+    desc: {
+      vi: 'Hiểu tài sản từ hoạt động vận hành thực tế, hành vi khách hàng và nhu cầu thị trường.',
+      en: 'Understanding the asset through daily operations, guest behavior and real market demand.',
+    },
+  },
+  {
+    num: '02',
+    label: { vi: 'Tích lũy', en: 'Accumulation' },
+    title: { vi: 'Dữ liệu thị trường & trải nghiệm tài sản', en: 'Market data & asset experience' },
+    desc: {
+      vi: 'Dữ liệu vận hành và hiểu biết thị trường trở thành nền tảng cho các quyết định về sản phẩm và định vị.',
+      en: 'Operating data and market insights become the foundation for better product and positioning decisions.',
+    },
+  },
+  {
+    num: '03',
+    label: { vi: 'Hôm nay', en: 'Today' },
+    title: {
+      vi: 'Đồng hành xuyên suốt vòng đời bất động sản',
+      en: 'Partnering across the real estate lifecycle',
+    },
+    desc: {
+      vi: 'Từ định hướng đầu tư, phát triển sản phẩm đến tái định vị, khai thác và quản lý vận hành dài hạn.',
+      en: 'From investment direction and product development to repositioning, commercialization and long-term operations.',
+    },
+  },
+];
+
+const LIFECYCLE_PILLARS = [
+  {
+    num: '01',
+    title: { vi: 'Tư vấn Đầu tư & Phát triển', en: 'Investment & Development Advisory' },
+    path: '/giai-phap/dau-tu-phat-trien-du-an',
+    items: {
+      vi: [
+        'Đánh giá tiềm năng đầu tư & thị trường',
+        'Xác lập mô hình & định vị sản phẩm',
+        'Định hướng phát triển & hiệu quả tài sản',
+      ],
+      en: [
+        'Investment potential & market assessment',
+        'Business model & product positioning',
+        'Development direction & asset performance',
+      ],
+    },
+  },
+  {
+    num: '02',
+    title: { vi: 'Tư vấn Cải tạo & Tái định vị', en: 'Renovation & Repositioning Advisory' },
+    path: '/giai-phap/cai-tao-tai-dinh-vi',
+    items: {
+      vi: [
+        'Đánh giá hiện trạng & tiềm năng tài sản',
+        'Định hướng cải tạo & nâng cấp sản phẩm',
+        'Tái định vị & nâng cao năng lực khai thác',
+      ],
+      en: [
+        'Current condition & asset potential assessment',
+        'Renovation & product upgrade direction',
+        'Repositioning & commercial performance enhancement',
+      ],
+    },
+  },
+  {
+    num: '03',
+    title: { vi: 'Tư vấn Mô hình & Quản lý Vận hành', en: 'Business Model & Operations Management Advisory' },
+    path: '/giai-phap/khai-thac-van-hanh',
+    items: {
+      vi: [
+        'Đánh giá & tái xác lập mô hình kinh doanh',
+        'Định vị phân khúc & chiến lược khai thác',
+        'Quản lý vận hành & tối ưu hiệu quả',
+      ],
+      en: [
+        'Business model assessment & redefinition',
+        'Segment positioning & commercial strategy',
+        'Operations management & performance optimization',
+      ],
+    },
+  },
+];
+
+const BRAND_ARCHITECTURE = [
+  {
+    code: '01',
+    name: 'SOUL',
+    quest: 'Quest for Balance',
+    desc: {
+      vi: 'Hướng đến sự cân bằng giữa nghỉ ngơi, sức khỏe và nhịp sống đô thị.',
+      en: 'Designed around a balance of rest, wellbeing and urban living.',
+    },
+  },
+  {
+    code: '02',
+    name: 'MARK',
+    quest: 'Quest for Elite',
+    desc: {
+      vi: 'Đề cao sự riêng tư, tinh tế và trải nghiệm cá nhân hóa.',
+      en: 'Focused on privacy, refinement and personalized experiences.',
+    },
+  },
+  {
+    code: '03',
+    name: 'VIBE',
+    quest: 'Quest for Savor',
+    desc: {
+      vi: 'Giàu trải nghiệm, có cá tính thiết kế và kết nối với nhịp sống thành phố.',
+      en: 'Experience-led, design-driven and connected to the rhythm of the city.',
+    },
+  },
+  {
+    code: '04',
+    name: 'NEST',
+    quest: 'Quest for Calmness',
+    desc: {
+      vi: 'Hướng đến cảm giác ổn định, riêng tư và gần gũi như một ngôi nhà.',
+      en: 'Created for stability, privacy and a home-like sense of comfort.',
+    },
+  },
+  {
+    code: '05',
+    name: 'TERA',
+    quest: 'Quest for Reliability',
+    desc: {
+      vi: 'Thực tế, hiệu quả và đáng tin cậy cho nhu cầu lưu trú linh hoạt.',
+      en: 'Practical, efficient and reliable for flexible stay needs.',
+    },
+  },
+];
+
+const OPERATING_MODELS = [
+  {
+    since: 'FROM 2013',
+    title: 'SERVICED APARTMENT',
+    desc: {
+      vi: 'Không gian căn hộ dành cho lưu trú dài hạn. Đầy đủ công năng sinh hoạt và dịch vụ thiết yếu, hướng đến chuyên gia, nhân sự doanh nghiệp và khách hàng cần một nơi ở ổn định như ngôi nhà.',
+      en: 'Apartment-style spaces designed for long-term stays. Fully equipped for everyday living with essential services, tailored to professionals, corporate employees and guests seeking a stable home-like residence.',
+    },
+  },
+  {
+    since: 'FROM 2021',
+    title: 'APARTHOTEL',
+    desc: {
+      vi: 'Không gian căn hộ. Linh hoạt thời gian lưu trú. Kết hợp công năng căn hộ với dịch vụ lưu trú chuyên nghiệp, phục vụ linh hoạt từ khách ngắn hạn đến dài hạn.',
+      en: 'Apartment-style spaces with flexible lengths of stay. Combining the functionality of an apartment with professional hospitality services, serving both short- and long-stay guests.',
+    },
+  },
+  {
+    since: 'FROM 2025',
+    title: 'HYBRID HOTEL',
+    desc: {
+      vi: 'Không gian căn hộ. Vận hành như khách sạn. Tập trung hoàn toàn vào lưu trú ngắn hạn, kết hợp không gian sống trọn vẹn, dịch vụ.',
+      en: 'Apartment-style spaces operated like a hotel. Focused entirely on short stays, combining a complete living environment with professional hospitality services.',
+    },
+  },
+];
+
+const CORPORATE_NETWORK = [
+  'THACO',
+  'SUZUKI',
+  'SHOPEE',
+  'FPT',
+  'SUMITOMO',
+  'PwC',
+  'DELOITTE',
+  'KPMG',
+  'ADIDAS',
+  'NIKE',
+  'CORPORATE',
+  '300+',
+];
+
+const TRACK_RECORD_CASES = [
+  {
+    title: 'CityHouse VIBE City Oasis',
+    flow: {
+      vi: 'Tư vấn Đầu tư & Phát triển → Khai thác & Vận hành',
+      en: 'Investment & Development Advisory → Commercial Operation & Management',
+    },
+    desc: {
+      vi: 'Đồng hành từ định hướng mô hình đến xây dựng một sản phẩm lưu trú có khả năng khai thác ổn định tại khu vực trung tâm TP.HCM.',
+      en: 'Partnering from business model direction to building a hospitality product with stable operating potential in central Ho Chi Minh City.',
+    },
+    path: '/dang-hoat-dong/cityhouse-vibe-city-oasis',
+  },
+  {
+    title: 'CityHouse NEST MK Urban Quarter',
+    flow: {
+      vi: 'Quản lý Vận hành → Tư vấn Cải tạo & Nâng cấp → Tiếp tục Vận hành',
+      en: 'Operations Management → Renovation & Upgrade Advisory → Continued Operations',
+    },
+    desc: {
+      vi: 'Từ vận hành thực tế, CityHouse nhận diện những điểm cần thay đổi và tiếp tục đồng hành cùng Chủ sở hữu trong quá trình nâng cấp tài sản.',
+      en: 'Through hands-on operations, CityHouse identifies areas for improvement and continues partnering with the Property Owner throughout the asset upgrade process.',
+    },
+    path: '/dang-hoat-dong',
+  },
+  {
+    title: 'CityHouse NEST DC Urban Lumen',
+    flow: {
+      vi: 'Tư vấn Đầu tư & Phát triển → Vận hành → Cải tạo & Tái định vị → Vận hành',
+      en: 'Investment & Development Advisory → Operations → Renovation & Repositioning → Operations',
+    },
+    desc: {
+      vi: 'Một ví dụ về cách CityHouse có thể đồng hành với cùng một tài sản qua nhiều chu kỳ phát triển khác nhau.',
+      en: 'An example of how CityHouse can accompany the same asset through multiple development cycles.',
+    },
+    path: '/dang-hoat-dong/cityhouse-nest-dc-urban-lumen',
+  },
+];
+
+const CORE_CAPABILITIES = [
+  {
+    title: 'Market Research',
+    Icon: Search,
+    desc: {
+      vi: 'Nghiên cứu thị trường & phân tích tiềm năng',
+      en: 'Market research & potential analysis',
+    },
+  },
+  {
+    title: 'Product Development',
+    Icon: Layers,
+    desc: {
+      vi: 'Phát triển sản phẩm & mô hình kinh doanh',
+      en: 'Product development & business model',
+    },
+  },
+  {
+    title: 'Design',
+    Icon: Palette,
+    desc: {
+      vi: 'Thiết kế trải nghiệm & không gian',
+      en: 'Experience & spatial design',
+    },
+  },
+  {
+    title: 'Finance',
+    Icon: Wallet,
+    desc: {
+      vi: 'Tài chính, thẩm định & hiệu quả đầu tư',
+      en: 'Finance, appraisal & investment efficiency',
+    },
+  },
+  {
+    title: 'Brand',
+    Icon: Tag,
+    desc: {
+      vi: 'Xây dựng thương hiệu & định vị tài sản',
+      en: 'Brand building & asset positioning',
+    },
+  },
+  {
+    title: 'Revenue Management',
+    Icon: TrendingUp,
+    desc: {
+      vi: 'Quản trị doanh thu & tối ưu hiệu quả',
+      en: 'Revenue management & performance optimization',
+    },
+  },
+  {
+    title: 'Technology',
+    Icon: Cpu,
+    desc: {
+      vi: 'Công nghệ, hệ thống & dữ liệu vận hành',
+      en: 'Technology, systems & operating data',
+    },
+  },
+  {
+    title: 'Operations',
+    Icon: Settings,
+    desc: {
+      vi: 'Quản lý vận hành & chất lượng dịch vụ',
+      en: 'Operations management & service quality',
+    },
+  },
+];
+
+export default function AboutPage({ onOpenModal }) {
   const { navigate } = useNavigation();
   const { isEN } = useLanguage();
+  const [activeMilestone, setActiveMilestone] = useState(0);
 
-  const coreValues = [
-    {
-      icon: 'shield',
-      title: isEN ? 'Wealth Preservation & Enhancement' : 'Bảo tồn và Gia tăng gia sản',
-      desc: isEN
-        ? 'Protecting real estate integrity while multiplying recurring cash flows across generations.'
-        : 'Bảo vệ nguyên vẹn giá trị công trình và nhân bội dòng tiền theo thời gian qua các thế hệ.'
-    },
-    {
-      icon: 'target',
-      title: isEN ? 'Absolute Transparency' : 'Minh bạch tuyệt đối',
-      desc: isEN
-        ? 'Real-time Cloud PMS and itemized financial reconciliation on the 5th of every month.'
-        : 'Hệ thống PMS số hóa cập nhật thời gian thực, đối soát chi tiết từng đồng vào ngày 5 hàng tháng.'
-    },
-    {
-      icon: 'compass',
-      title: isEN ? 'International Hospitality Benchmarks' : 'Tiêu chuẩn vận hành quốc tế',
-      desc: isEN
-        ? '5-star SOPs from housekeeping to engineering, sustaining 9.0+ review ratings globally.'
-        : 'Quy chuẩn SOP 5 sao từ buồng phòng đến kỹ thuật, duy trì điểm đánh giá 9.0+ từ du khách toàn cầu.'
-    },
-    {
-      icon: 'handshake',
-      title: isEN ? 'Enduring Partnership' : 'Đồng hành thủy chung',
-      desc: isEN
-        ? "Treating owners' properties as our own, sharing risks, and building mutual generational prosperity."
-        : 'Xem tài sản của Chủ đầu tư như của chính mình, cùng chia sẻ rủi ro và gắn bó bền vững.'
+  const handleBookClick = () => {
+    if (onOpenModal) {
+      onOpenModal();
+    } else {
+      navigate('/tu-van');
     }
-  ];
+  };
+
+  const scrollToTrackRecord = () => {
+    const el = document.getElementById('track-record');
+    if (el) {
+      el.scrollIntoView({ behavior: 'smooth', block: 'start' });
+    } else {
+      navigate('/dang-hoat-dong');
+    }
+  };
+
+  const milestones = isEN ? timelineDataEN : timelineData;
+  const selectedMilestone = milestones[activeMilestone] || milestones[0];
+  const milestoneCounter = `${String(activeMilestone + 1).padStart(2, '0')} / ${String(milestones.length).padStart(2, '0')}`;
 
   return (
-    <div className="about-page font-sans">
-      {/* Hero */}
+    <div className="about-page font-sans bg-[#F4EFEA] text-[#0F1A41]">
+      {/* ── 1. Hero ── */}
       <PageHero
         variant="about"
-        eyebrow={isEN ? 'ABOUT THE ECOSYSTEM — CITYHOUSE MORE' : 'VỀ HỆ THỐNG — CITYHOUSE MORE'}
+        eyebrow="CityHouse"
         title={
           isEN ? (
             <>
-              A Journey of Creating
+              SUSTAINABLE ASSET MANAGEMENT
               <br />
-              <em>sustainable cash flow value</em>
+              <em>FOR GENERATIONS</em>
             </>
           ) : (
             <>
-              Hành trình kiến tạo
+              QUẢN LÝ GIA SẢN
               <br />
-              <em>giá trị dòng tiền bền vững</em>
+              <em>VỮNG BỀN GIA TỘC</em>
             </>
           )
         }
         description={
           isEN
-            ? 'CityHouse More originated from the vision to solve commercial real estate asset management in Vietnam, helping property owners transform static assets into enduring, high-yield cash-flow generators.'
-            : 'CityHouse More ra đời từ khát vọng giải quyết bài toán vận hành bất động sản dòng tiền chuyên nghiệp tại Việt Nam, giúp các Chủ đầu tư biến tài sản tĩnh thành những cỗ máy tạo dòng tiền ổn định và trường tồn.'
+            ? 'CityHouse partners with Property Owners throughout the real estate lifecycle — from investment direction and product development to renovation, repositioning, commercial operation and management. Pursuing one consistent objective: helping each asset generate effective cash flow today while building sustainable value for generations.'
+            : 'CityHouse đồng hành cùng Chủ đầu tư xuyên suốt vòng đời bất động sản — từ định hướng đầu tư, phát triển sản phẩm, cải tạo và tái định vị đến khai thác và quản lý vận hành. Với mục tiêu nhất quán: giúp mỗi tài sản tạo dòng tiền hiệu quả hôm nay và bồi đắp giá trị bền vững qua nhiều thế hệ.'
         }
-      />
+        actions={
+          <>
+            <button
+              onClick={handleBookClick}
+              className="font-sans inline-flex items-center gap-2 px-7 py-3.5 text-xs font-bold uppercase tracking-[0.15em] bg-[#B9887B] text-white hover:bg-[#A37367] rounded-full transition-all shadow-lg cursor-pointer"
+            >
+              <span>{isEN ? 'Schedule a Consultation' : 'Đặt lịch tư vấn'}</span>
+              <ArrowUpRight size={15} />
+            </button>
+            <button
+              onClick={scrollToTrackRecord}
+              className="font-sans inline-flex items-center gap-2 px-7 py-3.5 text-xs font-bold uppercase tracking-[0.15em] border border-white/40 text-white hover:border-[#B9887B] hover:text-[#B9887B] rounded-full transition-all cursor-pointer"
+            >
+              <span>{isEN ? 'Explore CityHouse Projects' : 'Khám phá dấu ấn CityHouse'}</span>
+              <ArrowRight size={15} />
+            </button>
+          </>
+        }
+      >
+        <p className="mt-8 text-[11px] font-serif italic tracking-[0.18em] text-[#B9887B]/90">
+          Distinctive Stays, Uniquely Crafted.
+        </p>
+      </PageHero>
 
-      {/* Brand Story và Mission */}
-      <section className="section-pad bg-[#F9F8F5] text-[#0F1A41]">
-        {/* Section Header */}
-        <div className="max-w-3xl mb-10">
-          <p className="eyebrow eyebrow-accent flex items-center gap-2 mb-2">
-            <span className="w-1.5 h-1.5 rotate-45 bg-[#B9887B]"></span>
-            {isEN ? 'STRATEGIC STORY & VISION' : 'CÂU CHUYỆN VÀ TẦM NHÌN CHIẾN LƯỢC'}
-          </p>
-          <h2 className="font-serif text-3xl sm:text-4xl md:text-5xl font-semibold leading-[1.2] mb-3">
-            {isEN ? (
-              <>
-                From Proven Operational Track Record<br />
-                to <em>Private Wealth Stewardship</em>
-              </>
-            ) : (
-              <>
-                Từ kinh nghiệm thực chiến<br />
-                đến nền tảng <em>quản lý gia sản</em>
-              </>
-            )}
-          </h2>
-          <p className="text-sm sm:text-base text-[#0F1A41]/80 leading-relaxed font-normal">
-            {isEN
-              ? 'Starting with the iconic Saigon Pavillon in 2009, CityHouse More currently oversees 40+ properties with over 1,000 units, stewarding over 5,000+ billion VND in real estate value across Ho Chi Minh City.'
-              : 'Bắt đầu từ dự án biểu tượng Saigon Pavillon năm 2009, CityHouse More hiện quản lý danh mục hơn 40 tòa nhà với trên 1.000 đơn vị lưu trú, bảo toàn giá trị tài sản hơn 5.000 tỷ đồng tại TP.HCM.'}
-          </p>
-        </div>
-
-        {/* Master Balanced Grid: Left = Visual Anchor và Factsheet; Right = Strategic Vision, Commitments và Operational Edge */}
-        <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-10 items-stretch">
-          {/* Left Column (5 cols): Headquarters Visual + 3 Heritage Milestones */}
-          <div className="lg:col-span-5 flex flex-col gap-4 justify-between">
-            {/* Headquarters Photo */}
-            <div className="relative aspect-[16/10] sm:aspect-[4/3] w-full rounded-2xl overflow-hidden border border-[#0F1A41]/10 shadow-sm group bg-[#0F1A41]">
-              <img
-                src="https://cityhousemore.com/uploads/b810c46ef2e5a1410010b30aac5981d6a1.jpeg"
-                alt={isEN ? 'CityHouse More Operations & Executive Headquarters' : 'Không gian làm việc và điều hành CityHouse More'}
-                className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-700"
-                loading="lazy"
-              />
-              <div className="absolute inset-0 bg-gradient-to-t from-[#0F1A41]/90 via-[#0F1A41]/25 to-transparent"></div>
-              <div className="absolute bottom-3 left-3 right-3 bg-[#0F1A41]/90 backdrop-blur-md text-white p-3.5 rounded-xl border border-white/10">
-                <span className="font-sans text-[10px] text-[#B9887B] uppercase tracking-wider font-bold block mb-0.5">
-                  {isEN ? 'Central Executive Headquarters' : 'Trụ sở điều hành trung tâm'}
-                </span>
-                <div className="text-xs font-semibold">
-                  {isEN
-                    ? 'CityHouse More Operations & Partner Reception Center (District 3)'
-                    : 'Trung tâm Điều hành và Tiếp đón đối tác CityHouse More (Quận 3)'}
-                </div>
-              </div>
-            </div>
-
-            {/* 3 Heritage Milestone Cards */}
-            <div className="flex flex-col gap-3 flex-grow justify-between">
-              <div className="bg-white p-4.5 rounded-2xl border border-[#0F1A41]/10 shadow-sm hover:shadow-md transition-shadow">
-                <div className="flex items-baseline justify-between mb-1.5">
-                  <span className="font-serif text-2xl font-bold text-[#0F1A41]">2009</span>
-                  <span className="font-sans text-[10px] uppercase tracking-wider text-[#B9887B] font-bold px-2.5 py-0.5 bg-[#B9887B]/10 rounded-full">
-                    {isEN ? 'Foundation' : 'Khởi nguồn năng lực'}
-                  </span>
-                </div>
-                <div className="text-xs font-bold text-[#0F1A41] mb-0.5">Saigon Pavillon Coteccons</div>
-                <p className="text-[11.5px] text-[#0F1A41]/70 leading-relaxed">
-                  {isEN
-                    ? 'Established benchmarks in premium serviced apartment development and operations in HCMC.'
-                    : 'Đặt nền móng chuyên sâu về phát triển và quản lý căn hộ dịch vụ cao cấp bậc nhất TP.HCM.'}
-                </p>
-              </div>
-
-              <div className="bg-white p-4.5 rounded-2xl border border-[#0F1A41]/10 shadow-sm hover:shadow-md transition-shadow">
-                <div className="flex items-baseline justify-between mb-1.5">
-                  <span className="font-serif text-2xl font-bold text-[#0F1A41]">40+</span>
-                  <span className="font-sans text-[10px] uppercase tracking-wider text-[#B9887B] font-bold px-2.5 py-0.5 bg-[#B9887B]/10 rounded-full">
-                    {isEN ? 'Scale' : 'Quy mô vận hành'}
-                  </span>
-                </div>
-                <div className="text-xs font-bold text-[#0F1A41] mb-0.5">
-                  {isEN ? '1,000+ Serviced Units & Boutique Rooms' : 'Hơn 1.000 căn hộ và phòng khách sạn'}
-                </div>
-                <p className="text-[11.5px] text-[#0F1A41]/70 leading-relaxed">
-                  {isEN
-                    ? 'Present in central business districts and multinational expat communities (Districts 1, 3, Binh Thanh, Thao Dien).'
-                    : 'Hiện diện tại các quận trung tâm và cộng đồng chuyên gia quốc tế (Quận 1, 3, Bình Thạnh, Thảo Điền).'}
-                </p>
-              </div>
-
-              <div className="bg-white p-4.5 rounded-2xl border border-[#0F1A41]/10 shadow-sm hover:shadow-md transition-shadow">
-                <div className="flex items-baseline justify-between mb-1.5">
-                  <span className="font-serif text-2xl font-bold text-[#0F1A41]">5.000+ Tỷ</span>
-                  <span className="font-sans text-[10px] uppercase tracking-wider text-[#B9887B] font-bold px-2.5 py-0.5 bg-[#B9887B]/10 rounded-full">
-                    {isEN ? 'Stewardship' : 'Bảo toàn gia sản'}
-                  </span>
-                </div>
-                <div className="text-xs font-bold text-[#0F1A41] mb-0.5">
-                  {isEN ? 'Total Asset Value Under Management' : 'Tổng giá trị tài sản đang quản lý'}
-                </div>
-                <p className="text-[11.5px] text-[#0F1A41]/70 leading-relaxed">
-                  {isEN
-                    ? 'Ensuring safe annualized returns, resilient cash flow, and intergenerational asset appreciation.'
-                    : 'Đảm bảo tỷ suất sinh lời an toàn, dòng tiền ổn định và giữ gìn giá trị tài sản truyền đời.'}
-                </p>
-              </div>
-            </div>
+      {/* ── 2. Lịch sử phát triển (15 năm phát triển và đồng hành — 5 mốc thời gian) ── */}
+      <section className="py-16 md:py-24 bg-[#F4EFEA] text-[#0F1A41] border-b border-[#0F1A41]/10">
+        <div className="max-w-7xl mx-auto px-6 md:px-8">
+          <div className="text-center max-w-3xl mx-auto mb-12">
+            <p className="text-[11px] font-bold tracking-[0.25em] text-[#B9887B] uppercase mb-3">
+              {isEN ? 'CITYHOUSE MILESTONES' : 'DẤU ẤN CITYHOUSE'}
+            </p>
+            <h2 className="font-serif text-3xl sm:text-4xl md:text-[42px] font-normal text-[#0F1A41] uppercase tracking-tight mb-4">
+              {isEN ? '15 Years of Growth & Partnership' : '15 năm phát triển và đồng hành'}
+            </h2>
+            <div className="w-10 h-[1px] bg-[#B9887B] mx-auto mb-5"></div>
+            <p className="text-sm sm:text-base text-[#0F1A41]/75 leading-relaxed">
+              {isEN
+                ? 'From hands-on hospitality operations to an ecosystem of income-generating real estate, CityHouse has steadily expanded its capabilities in development, commercialization and asset management.'
+                : 'Từ nền tảng vận hành lưu trú thực tế đến hệ sinh thái bất động sản dòng tiền, CityHouse từng bước mở rộng năng lực phát triển, khai thác và quản lý tài sản.'}
+            </p>
           </div>
 
-          {/* Right Column (7 cols): Strategic Vision, Commitments, 4 Operational Pillars và Signature Pledge */}
-          <div className="lg:col-span-7 bg-white p-6 sm:p-8 md:p-9 rounded-2xl border border-[#0F1A41]/10 shadow-sm flex flex-col justify-between gap-5">
-            <div className="space-y-4.5">
-              {/* Header */}
-              <div className="border-b border-[#0F1A41]/10 pb-3.5">
-                <div className="inline-flex items-center gap-2 font-sans text-[11px] uppercase tracking-widest text-[#B9887B] font-bold mb-1">
-                  <span className="w-1.5 h-1.5 rotate-45 bg-[#B9887B]"></span>
-                  {isEN ? 'DEVELOPMENT DIRECTION & COMMITMENT' : 'ĐỊNH HƯỚNG PHÁT TRIỂN VÀ CAM KẾT ĐỒNG HÀNH'}
+          {/* 5-Milestone Horizontal Tab Bar */}
+          <div className="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-5 border-b border-[#0F1A41]/15 mb-10">
+            {milestones.map((item, idx) => {
+              const isActive = activeMilestone === idx;
+              return (
+                <button
+                  key={item.year}
+                  type="button"
+                  onClick={() => setActiveMilestone(idx)}
+                  className={`relative py-4 px-3 text-center transition-all duration-300 cursor-pointer group ${
+                    idx === milestones.length - 1 ? 'col-span-2 sm:col-span-1' : ''
+                  }`}
+                >
+                  <span
+                    className={`font-serif text-2xl sm:text-3xl font-normal block transition-colors ${
+                      isActive ? 'text-[#0F1A41]' : 'text-[#0F1A41]/35 group-hover:text-[#0F1A41]/70'
+                    }`}
+                  >
+                    {item.year}
+                  </span>
+                  <span
+                    className={`mt-1 block font-sans text-[10px] font-bold uppercase tracking-[0.18em] transition-colors ${
+                      isActive ? 'text-[#B9887B]' : 'text-[#0F1A41]/40 group-hover:text-[#0F1A41]/70'
+                    }`}
+                  >
+                    {item.tag}
+                  </span>
+                  <span
+                    className={`absolute bottom-0 left-0 right-0 h-[2px] transition-all duration-300 ${
+                      isActive ? 'bg-[#8A5A3D] opacity-100' : 'bg-transparent opacity-0'
+                    }`}
+                  />
+                </button>
+              );
+            })}
+          </div>
+
+          {/* Active Milestone Showcase Card */}
+          <div className="grid grid-cols-1 lg:grid-cols-12 bg-white rounded-2xl border border-[#0F1A41]/10 shadow-sm overflow-hidden items-stretch">
+            <div className="lg:col-span-5 relative aspect-[16/10] lg:aspect-auto lg:min-h-[340px] bg-[#0F1A41] overflow-hidden">
+              {selectedMilestone.image && (
+                <img
+                  key={selectedMilestone.year}
+                  src={selectedMilestone.image}
+                  alt={`${selectedMilestone.year} - ${selectedMilestone.title}`}
+                  className="absolute inset-0 w-full h-full object-cover object-center transition-transform duration-700"
+                  loading="lazy"
+                />
+              )}
+              <div className="absolute inset-0 bg-gradient-to-t from-[#0F1A41]/80 via-transparent to-transparent" />
+              <div className="absolute bottom-4 left-4 right-4 flex items-center justify-between text-white">
+                <span className="px-3 py-1 rounded-full bg-[#0F1A41]/90 border border-[#B9887B]/40 text-[10px] font-bold uppercase tracking-wider text-[#B9887B]">
+                  {selectedMilestone.highlight}
+                </span>
+                <span className="text-[11px] font-bold tracking-widest text-white/80">
+                  {milestoneCounter}
+                </span>
+              </div>
+            </div>
+
+            <div className="lg:col-span-7 p-7 sm:p-10 flex flex-col justify-between">
+              <div>
+                <div className="flex items-center justify-between gap-4 mb-4">
+                  <span className="font-sans text-[11px] font-bold uppercase tracking-[0.2em] text-[#B9887B]">
+                    {selectedMilestone.year} · {selectedMilestone.tag}
+                  </span>
+                  <span className="text-[11px] font-semibold tracking-widest text-[#0F1A41]/45">
+                    {milestoneCounter}
+                  </span>
                 </div>
-                <h3 className="font-serif text-2xl md:text-3xl font-bold text-[#0F1A41]">
-                  {isEN ? 'Foundational Vision & Service Mission' : 'Tầm nhìn kiến tạo và Sứ mệnh phụng sự'}
+                <h3 className="font-serif text-xl sm:text-2xl font-semibold text-[#0F1A41] mb-4 leading-snug">
+                  {selectedMilestone.title}
                 </h3>
-              </div>
-
-              {/* 1. Tầm nhìn và Sứ mệnh (Compact 2-col) */}
-              <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
-                <div className="bg-[#FAF9F6] p-4 rounded-xl border border-[#0F1A41]/8">
-                  <div className="flex items-center gap-2 mb-1">
-                    <span className="w-1.5 h-1.5 rotate-45 bg-[#B9887B] shrink-0"></span>
-                    <span className="font-sans text-[11px] text-[#0F1A41] uppercase tracking-wider font-bold">
-                      {isEN ? 'VISION 2030' : 'TẦM NHÌN 2030'}
-                    </span>
-                  </div>
-                  <p className="text-xs text-[#0F1A41]/80 leading-relaxed font-normal">
-                    {isEN
-                      ? 'To become the leading trusted commercial real estate stewardship platform for family offices, property owners, and institutional investors.'
-                      : 'Trở thành hệ sinh thái quản lý bất động sản dòng tiền được tin cậy hàng đầu cho các gia tộc và nhà đầu tư.'}
-                  </p>
-                </div>
-
-                <div className="bg-[#FAF9F6] p-4 rounded-xl border border-[#0F1A41]/8">
-                  <div className="flex items-center gap-2 mb-1">
-                    <span className="w-1.5 h-1.5 rotate-45 bg-[#B9887B] shrink-0"></span>
-                    <span className="font-sans text-[11px] text-[#0F1A41] uppercase tracking-wider font-bold">
-                      {isEN ? 'PARTNERSHIP MISSION' : 'SỨ MỆNH ĐỒNG HÀNH'}
-                    </span>
-                  </div>
-                  <p className="text-xs text-[#0F1A41]/80 leading-relaxed font-normal">
-                    {isEN
-                      ? 'Transforming every square meter of real estate into safe, resilient passive income and long-term generational wealth.'
-                      : 'Biến mỗi mét vuông bất động sản thành nguồn thu nhập thụ động an toàn, bền bỉ và gia tăng giá trị truyền đời.'}
-                  </p>
-                </div>
-              </div>
-
-              {/* 2. Ba cam kết bảo tồn gia sản */}
-              <div>
-                <span className="font-sans text-[11px] text-[#B9887B] uppercase tracking-[0.16em] block font-bold mb-2 flex items-center gap-2">
-                  <span className="w-1.5 h-1.5 rotate-45 bg-[#B9887B]"></span>
-                  {isEN ? '3 PRINCIPLES OF RESILIENT ASSET STEWARDSHIP:' : '3 NGUYÊN TẮC BẢO TOÀN GIA SẢN VỮNG BỀN:'}
-                </span>
-                <div className="grid grid-cols-1 sm:grid-cols-3 gap-3">
-                  <div className="p-3.5 bg-[#FAF9F6] rounded-xl border border-[#0F1A41]/8">
-                    <div className="font-serif text-2xl font-bold text-[#B9887B] mb-0.5">92%+</div>
-                    <span className="text-xs font-bold text-[#0F1A41] block mb-1">
-                      {isEN ? 'Stable Occupancy' : 'Công suất ổn định'}
-                    </span>
-                    <p className="text-[11px] text-[#0F1A41]/70 leading-relaxed font-normal">
-                      {isEN
-                        ? 'Distributed across 8+ global OTA channels and 120+ multinational corporate leases.'
-                        : 'Phân phối 8+ kênh OTA toàn cầu và mạng lưới 120+ tập đoàn FDI.'}
-                    </p>
-                  </div>
-
-                  <div className="p-3.5 bg-[#FAF9F6] rounded-xl border border-[#0F1A41]/8">
-                    <div className="font-serif text-2xl font-bold text-[#B9887B] mb-0.5">100%</div>
-                    <span className="text-xs font-bold text-[#0F1A41] block mb-1">
-                      {isEN ? 'Financial Transparency' : 'Minh bạch tài chính'}
-                    </span>
-                    <p className="text-[11px] text-[#0F1A41]/70 leading-relaxed font-normal">
-                      {isEN
-                        ? 'Real-time Cloud PMS monitoring and audited monthly reconciliations on the 5th.'
-                        : 'Cloud PMS giám sát thời gian thực, đối soát dòng tiền chuẩn xác ngày 5 hàng tháng.'}
-                    </p>
-                  </div>
-
-                  <div className="p-3.5 bg-[#FAF9F6] rounded-xl border border-[#0F1A41]/8">
-                    <div className="font-serif text-2xl font-bold text-[#B9887B] mb-0.5">24/7</div>
-                    <span className="text-xs font-bold text-[#0F1A41] block mb-1">
-                      {isEN ? 'Preventative Maintenance' : 'Bảo dưỡng công trình'}
-                    </span>
-                    <p className="text-[11px] text-[#0F1A41]/70 leading-relaxed font-normal">
-                      {isEN
-                        ? 'Rigorous preventative MEP engineering protocols keeping assets in showroom condition.'
-                        : 'Quy trình bảo trì kỹ thuật MEP phòng ngừa giữ tài sản luôn bền mới theo năm tháng.'}
-                    </p>
-                  </div>
-                </div>
-              </div>
-
-              {/* 3. Bốn trụ cột năng lực vận hành thực chiến */}
-              <div>
-                <span className="font-sans text-[11px] text-[#B9887B] uppercase tracking-[0.16em] block font-bold mb-2 flex items-center gap-2">
-                  <span className="w-1.5 h-1.5 rotate-45 bg-[#B9887B]"></span>
-                  {isEN ? '4 OPERATIONAL COMPETENCY PILLARS:' : '4 TRỤ CỘT NĂNG LỰC VẬN HÀNH THỰC CHIẾN:'}
-                </span>
-                <div className="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
-                  <div className="p-3 bg-[#FAF9F6] rounded-xl border border-[#0F1A41]/8 flex items-start gap-3">
-                    <div className="w-8 h-8 rounded-lg bg-[#B9887B]/10 text-[#B9887B] flex items-center justify-center shrink-0 mt-0.5">
-                      <LuxuryIcon name="growth" size={15} strokeWidth={1.3} />
-                    </div>
-                    <div>
-                      <div className="text-xs font-bold text-[#0F1A41] mb-0.5">
-                        {isEN ? 'Omnichannel Revenue Management' : 'Quản trị Doanh thu Đa kênh'}
-                      </div>
-                      <p className="text-[11px] text-[#0F1A41]/70 leading-relaxed">
-                        {isEN
-                          ? 'Dynamic pricing, 8+ global OTAs, and 120+ corporate tenant contracts.'
-                          : 'Dynamic pricing tối ưu theo mùa vụ, 8+ kênh OTA quốc tế và 120+ hợp đồng FDI.'}
-                      </p>
-                    </div>
-                  </div>
-
-                  <div className="p-3 bg-[#FAF9F6] rounded-xl border border-[#0F1A41]/8 flex items-start gap-3">
-                    <div className="w-8 h-8 rounded-lg bg-[#B9887B]/10 text-[#B9887B] flex items-center justify-center shrink-0 mt-0.5">
-                      <LuxuryIcon name="laptop" size={15} strokeWidth={1.3} />
-                    </div>
-                    <div>
-                      <div className="text-xs font-bold text-[#0F1A41] mb-0.5">
-                        {isEN ? 'Cloud PMS Digitization' : 'Hệ thống Số hóa Cloud PMS'}
-                      </div>
-                      <p className="text-[11px] text-[#0F1A41]/70 leading-relaxed">
-                        {isEN
-                          ? 'Real-time occupancy tracking and 24/7 transparent owner financial dashboard.'
-                          : 'Kiểm soát công suất theo thời gian thực, chủ nhà theo dõi doanh thu minh bạch 24/7.'}
-                      </p>
-                    </div>
-                  </div>
-
-                  <div className="p-3 bg-[#FAF9F6] rounded-xl border border-[#0F1A41]/8 flex items-start gap-3">
-                    <div className="w-8 h-8 rounded-lg bg-[#B9887B]/10 text-[#B9887B] flex items-center justify-center shrink-0 mt-0.5">
-                      <LuxuryIcon name="concierge" size={15} strokeWidth={1.3} />
-                    </div>
-                    <div>
-                      <div className="text-xs font-bold text-[#0F1A41] mb-0.5">
-                        {isEN ? '5-Star SOP Hospitality Standards' : 'Chuẩn mực Dịch vụ SOP 5 Sao'}
-                      </div>
-                      <p className="text-[11px] text-[#0F1A41]/70 leading-relaxed">
-                        {isEN
-                          ? 'Professional concierge and housekeeping maintaining 9.0+ Agoda scores.'
-                          : 'Đội ngũ quản gia & buồng phòng chuyên nghiệp, duy trì điểm đánh giá 9.0+ từ du khách.'}
-                      </p>
-                    </div>
-                  </div>
-
-                  <div className="p-3 bg-[#FAF9F6] rounded-xl border border-[#0F1A41]/8 flex items-start gap-3">
-                    <div className="w-8 h-8 rounded-lg bg-[#B9887B]/10 text-[#B9887B] flex items-center justify-center shrink-0 mt-0.5">
-                      <LuxuryIcon name="wrench" size={15} strokeWidth={1.3} />
-                    </div>
-                    <div>
-                      <div className="text-xs font-bold text-[#0F1A41] mb-0.5">
-                        {isEN ? 'Preventative MEP Maintenance' : 'Bảo trì Kỹ thuật MEP Dự phòng'}
-                      </div>
-                      <p className="text-[11px] text-[#0F1A41]/70 leading-relaxed">
-                        {isEN
-                          ? 'Periodic MEP and fire safety audits preserving enduring structural integrity.'
-                          : 'Kiểm tra định kỳ hệ MEP và PCCC, bảo toàn giá trị công trình bền vững qua các năm.'}
-                      </p>
-                    </div>
-                  </div>
-                </div>
-              </div>
-            </div>
-
-            {/* Executive Pledge Signature Quote */}
-            <div className="pt-3.5 border-t border-[#0F1A41]/10 bg-gradient-to-r from-[#FAF9F6] to-[#F4EFEA] p-4 rounded-xl flex items-start gap-3.5 border border-[#B9887B]/20 shadow-sm">
-              <div className="w-8 h-8 rounded-full bg-[#B9887B]/15 text-[#B9887B] flex items-center justify-center shrink-0 mt-0.5">
-                <LuxuryIcon name="quote" size={15} strokeWidth={1.3} />
-              </div>
-              <div className="flex-1">
-                <p className="font-serif text-xs sm:text-[13px] italic text-[#0F1A41] leading-relaxed">
-                  {isEN
-                    ? '"Building an exquisite property is only the first step. Knowing how to infuse life and operate it to yield resilient cash flow is the true secret to preserving generational wealth."'
-                    : '"Xây dựng một tòa nhà đẹp là chưa đủ, biết cách thổi hồn và vận hành để tạo ra dòng tiền bền bỉ mới là chìa khóa giữ gìn gia sản truyền đời."'}
+                <p className="text-sm sm:text-base text-[#0F1A41]/75 leading-relaxed">
+                  {selectedMilestone.desc}
                 </p>
-                <div className="flex items-center gap-2 mt-1.5">
-                  <span className="w-1.5 h-1.5 rotate-45 bg-[#B9887B]"></span>
-                  <span className="font-sans text-[10.5px] uppercase tracking-wider text-[#B9887B] font-bold">
-                    {isEN ? 'CityHouse More Founding Board' : 'Ban Sáng Lập CityHouse More'}
-                  </span>
+              </div>
+
+              <div className="mt-8 pt-5 border-t border-[#0F1A41]/10 flex items-center justify-between gap-4">
+                <div className="flex items-center gap-2">
+                  {milestones.map((m, i) => (
+                    <button
+                      key={m.year}
+                      type="button"
+                      onClick={() => setActiveMilestone(i)}
+                      aria-label={`${m.year} - ${m.tag}`}
+                      className={`h-1.5 rounded-full transition-all cursor-pointer ${
+                        i === activeMilestone ? 'w-8 bg-[#B9887B]' : 'w-2.5 bg-[#0F1A41]/20 hover:bg-[#0F1A41]/40'
+                      }`}
+                    />
+                  ))}
                 </div>
+                <button
+                  type="button"
+                  onClick={() => setActiveMilestone((activeMilestone + 1) % milestones.length)}
+                  className="inline-flex items-center gap-1.5 text-xs font-bold uppercase tracking-wider text-[#0F1A41] hover:text-[#B9887B] transition-colors cursor-pointer"
+                >
+                  <span>{isEN ? 'Next milestone' : 'Cột mốc tiếp theo'}</span>
+                  <ArrowRight size={13} />
+                </button>
               </div>
             </div>
           </div>
         </div>
       </section>
 
-      {/* 4 Core Values */}
-      <section className="section-pad bg-[#0B1330] text-white">
-        <div className="section-heading text-center max-w-2xl mx-auto">
-          <p className="eyebrow eyebrow-accent">{isEN ? 'OPERATIONAL PHILOSOPHY' : 'TRIẾT LÝ HÀNH ĐỘNG'}</p>
-          <h2>
-            {isEN ? (
-              <>4 Core Values<br /><em>defining our excellence</em></>
-            ) : (
-              <>4 Giá trị cốt lõi<br /><em>làm nên sự khác biệt</em></>
-            )}
-          </h2>
-        </div>
+      {/* ── 3. Hành trình CityHouse ── */}
+      <section className="py-16 md:py-24 bg-[#FFFEFB] text-[#0F1A41] border-b border-[#0F1A41]/10">
+        <div className="max-w-7xl mx-auto px-6 md:px-8">
+          <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-12 items-start">
+            <div className="lg:col-span-6 space-y-6">
+              <div>
+                <p className="text-[11px] font-bold tracking-[0.22em] text-[#B9887B] uppercase mb-3 flex items-center gap-2">
+                  <span className="w-1.5 h-1.5 rotate-45 bg-[#B9887B]"></span>
+                  {isEN ? 'CityHouse Journey' : 'Hành trình CityHouse'}
+                </p>
+                <h2 className="font-serif text-2xl sm:text-3xl md:text-4xl font-normal text-[#0F1A41] leading-[1.2] tracking-tight mb-5">
+                  {isEN
+                    ? 'More than a decade alongside hospitality real estate'
+                    : 'Hơn một thập kỷ đồng hành cùng bất động sản lưu trú'}
+                </h2>
+              </div>
 
-        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6 mt-12">
-          {coreValues.map((val, idx) => (
-            <div key={idx} className="p-8 border border-white/10 bg-white/[0.02] hover:border-[#B9887B]/40 hover:bg-white/[0.04] transition-all duration-300 rounded-2xl flex flex-col group">
-              <span className="font-serif text-3xl font-normal text-[#B9887B] mb-5 block">
-                0{idx + 1}
-              </span>
-              <h3 className="font-serif text-xl font-semibold mb-3 group-hover:text-[#B9887B] transition-colors">{val.title}</h3>
-              <p className="text-xs text-white/70 leading-relaxed">{val.desc}</p>
+              <div className="grid grid-cols-1 sm:grid-cols-3 gap-3.5">
+                {[
+                  {
+                    num: '01',
+                    vi: 'Đầu tư & Phát triển',
+                    en: 'Investment & Development',
+                    path: '/giai-phap/dau-tu-phat-trien-du-an',
+                  },
+                  {
+                    num: '02',
+                    vi: 'Cải tạo & Tái định vị',
+                    en: 'Renovation & Repositioning',
+                    path: '/giai-phap/cai-tao-tai-dinh-vi',
+                  },
+                  {
+                    num: '03',
+                    vi: 'Khai thác & Quản lý vận hành',
+                    en: 'Operations & Management',
+                    path: '/giai-phap/khai-thac-van-hanh',
+                  },
+                ].map((cap, idx, arr) => {
+                  const cardTheme = getCardStepTheme(idx, arr.length, { surface: 'white' });
+                  return (
+                    <button
+                      key={cap.num}
+                      type="button"
+                      onClick={() => navigate(cap.path)}
+                      className={`flex flex-col justify-start items-start h-full text-left p-4 rounded-xl ${cardTheme.card} ${cardTheme.cardHover} border shadow-[0_6px_22px_-8px_rgba(15,26,65,0.06)] hover:-translate-y-0.5 transition-all duration-300 cursor-pointer group`}
+                    >
+                      <span className={`font-serif text-xl font-bold ${cardTheme.accent} block mb-1.5`}>
+                        {cap.num}
+                      </span>
+                      <span className={`text-xs font-semibold ${cardTheme.title} ${cardTheme.titleHover} transition-colors leading-snug block`}>
+                        {isEN ? cap.en : cap.vi}
+                      </span>
+                    </button>
+                  );
+                })}
+              </div>
+
+              <div className="space-y-4 text-sm text-[#0F1A41]/80 leading-relaxed">
+                <p>
+                  {isEN
+                    ? 'CityHouse began with hands-on experience in developing and operating hospitality real estate in Ho Chi Minh City.'
+                    : 'Hành trình CityHouse bắt đầu từ kinh nghiệm phát triển và vận hành bất động sản lưu trú tại TP.HCM.'}
+                </p>
+                <p>
+                  {isEN
+                    ? 'From its first properties, CityHouse gradually built capabilities in product development, market positioning, branding, commercial exploitation and operations management.'
+                    : 'Từ những tài sản đầu tiên, CityHouse từng bước tích lũy năng lực về phát triển sản phẩm, định vị thị trường, xây dựng thương hiệu, khai thác kinh doanh và quản lý vận hành.'}
+                </p>
+                <p>
+                  {isEN ? (
+                    <>
+                      Over time, CityHouse has evolved from an{' '}
+                      <strong className="text-[#0F1A41]">operator</strong> into a{' '}
+                      <strong className="text-[#0F1A41]">
+                        long-term partner accompanying Property Owners throughout multiple stages of the real estate lifecycle.
+                      </strong>
+                    </>
+                  ) : (
+                    <>
+                      Qua thời gian, vai trò của CityHouse cũng mở rộng: từ{' '}
+                      <strong className="text-[#0F1A41]">đơn vị vận hành</strong>, trở thành{' '}
+                      <strong className="text-[#0F1A41]">
+                        đối tác đồng hành cùng Chủ đầu tư trong nhiều giai đoạn của vòng đời bất động sản.
+                      </strong>
+                    </>
+                  )}
+                </p>
+              </div>
             </div>
-          ))}
+
+            <div className="lg:col-span-6 space-y-4">
+              {JOURNEY_STEPS.map((step, idx) => {
+                const cardTheme = getCardStepTheme(idx, JOURNEY_STEPS.length, { surface: 'white' });
+                return (
+                  <div
+                    key={step.num}
+                    className={`p-6 rounded-2xl ${cardTheme.card} ${cardTheme.cardHover} border flex items-start gap-5 transition-all duration-300 shadow-[0_8px_28px_-10px_rgba(15,26,65,0.06)]`}
+                  >
+                    <div className="shrink-0 flex flex-col items-center">
+                      <div className={`w-12 h-12 rounded-xl flex items-center justify-center font-serif text-xl font-bold border ${cardTheme.iconBox}`}>
+                        {step.num}
+                      </div>
+                      <span className={`text-[9.5px] font-bold uppercase tracking-[0.16em] mt-2 block ${cardTheme.accent}`}>
+                        {isEN ? step.label.en : step.label.vi}
+                      </span>
+                    </div>
+
+                    <div className={`pl-5 border-l ${cardTheme.divider}`}>
+                      <h3 className={`font-serif text-lg sm:text-xl font-semibold mb-1.5 ${cardTheme.title}`}>
+                        {isEN ? step.title.en : step.title.vi}
+                      </h3>
+                      <p className={`text-xs sm:text-sm leading-relaxed ${cardTheme.body}`}>
+                        {isEN ? step.desc.en : step.desc.vi}
+                      </p>
+                    </div>
+                  </div>
+                );
+              })}
+            </div>
+          </div>
         </div>
       </section>
 
-      {/* 15 Years Story Component */}
-      <Story />
+      {/* ── 4. CityHouse hôm nay (An ecosystem built from real operating assets) ── */}
+      <section className="py-16 md:py-24 bg-[#0F1A41] text-white border-b border-white/10">
+        <div className="max-w-7xl mx-auto px-6 md:px-8">
+          <div className="max-w-3xl mb-12">
+            <p className="text-[11px] font-bold tracking-[0.22em] text-[#B9887B] uppercase mb-3 flex items-center gap-2">
+              <span className="w-1.5 h-1.5 rotate-45 bg-[#B9887B]"></span>
+              {isEN ? 'CityHouse Today' : 'CityHouse hôm nay'}
+            </p>
+            <h2 className="font-serif text-2xl sm:text-3xl md:text-4xl font-normal text-white leading-[1.2] tracking-tight mb-4">
+              {isEN
+                ? 'An ecosystem built from real operating assets'
+                : 'Một hệ sinh thái được xây dựng từ những tài sản thực'}
+            </h2>
+            <p className="text-sm sm:text-base text-white/75 leading-relaxed">
+              {isEN
+                ? "CityHouse does not measure its journey by the number of locations alone. What matters more is the value of the assets under management, the operating performance created and each property's ability to continue growing over time."
+                : 'CityHouse không đo hành trình phát triển chỉ bằng số lượng địa điểm. Điều chúng tôi coi trọng hơn là giá trị bất động sản đang được quản lý, hiệu quả khai thác được tạo ra và khả năng tiếp tục phát triển của mỗi tài sản theo thời gian.'}
+            </p>
+          </div>
+
+          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
+            <div className="p-6 rounded-2xl bg-white/[0.04] border border-white/10 hover:border-[#B9887B]/50 transition-colors">
+              <div className="font-serif text-4xl font-bold text-[#B9887B] mb-2">
+                {SYSTEM_METRICS.properties}
+              </div>
+              <p className="text-xs font-semibold uppercase tracking-wider text-white/85">
+                {isEN ? 'Operating Properties' : 'Bất động sản đang hoạt động'}
+              </p>
+            </div>
+
+            <div className="p-6 rounded-2xl bg-white/[0.04] border border-white/10 hover:border-[#B9887B]/50 transition-colors">
+              <div className="font-serif text-4xl font-bold text-[#B9887B] mb-2">
+                {isEN ? SYSTEM_METRICS.units.en : SYSTEM_METRICS.units.vi}
+              </div>
+              <p className="text-xs font-semibold uppercase tracking-wider text-white/85">
+                {isEN ? 'Units Across the Portfolio' : 'Units trong hệ thống'}
+              </p>
+            </div>
+
+            <div className="p-6 rounded-2xl bg-white/[0.04] border border-white/10 hover:border-[#B9887B]/50 transition-colors">
+              <div className="font-serif text-4xl font-bold text-[#B9887B] mb-2">
+                {isEN ? SYSTEM_METRICS.aum.enPlus : '3.800+'}
+              </div>
+              <p className="text-xs font-semibold uppercase tracking-wider text-white/85">
+                {isEN ? 'Billion VND in Assets Under Management' : 'Tỷ VNĐ giá trị tài sản đang quản lý'}
+              </p>
+            </div>
+
+            <div className="p-6 rounded-2xl bg-white/[0.04] border border-white/10 hover:border-[#B9887B]/50 transition-colors">
+              <div className="font-serif text-4xl font-bold text-[#B9887B] mb-2">
+                {isEN ? SYSTEM_METRICS.guests2025.en : SYSTEM_METRICS.guests2025.vi}
+              </div>
+              <p className="text-xs font-semibold uppercase tracking-wider text-white/85">
+                {isEN ? 'Guest Stays in 2025' : 'Lượt khách trong năm 2025'}
+              </p>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      {/* ── 5. Đồng hành xuyên suốt vòng đời bất động sản ── */}
+      <section className="py-16 md:py-24 bg-[#F4EFEA] text-[#0F1A41] border-b border-[#0F1A41]/10">
+        <div className="max-w-7xl mx-auto px-6 md:px-8">
+          <div className="max-w-3xl mb-12">
+            <p className="text-[11px] font-bold tracking-[0.22em] text-[#B9887B] uppercase mb-3 flex items-center gap-2">
+              <span className="w-1.5 h-1.5 rotate-45 bg-[#B9887B]"></span>
+              CityHouse
+            </p>
+            <h2 className="font-serif text-2xl sm:text-3xl md:text-4xl font-normal text-[#0F1A41] leading-[1.2] tracking-tight mb-4">
+              {isEN ? 'Partnering across the real estate lifecycle' : 'Đồng hành xuyên suốt vòng đời bất động sản'}
+            </h2>
+            <p className="text-sm sm:text-base text-[#0F1A41]/75 leading-relaxed">
+              {isEN ? (
+                <>
+                  Not every property requires the same solution. That is why CityHouse approaches each asset from{' '}
+                  <strong className="text-[#0F1A41]">its own specific equation</strong>.
+                </>
+              ) : (
+                <>
+                  Không phải mọi bất động sản đều cần cùng một giải pháp. Vì vậy, CityHouse tiếp cận mỗi bất động sản từ{' '}
+                  <strong className="text-[#0F1A41]">bài toán riêng của chính tài sản đó</strong>.
+                </>
+              )}
+            </p>
+          </div>
+
+          <div className="grid grid-cols-1 lg:grid-cols-3 gap-6">
+            {LIFECYCLE_PILLARS.map((pillar, idx) => {
+              const cardTheme = getCardStepTheme(idx, LIFECYCLE_PILLARS.length, { surface: 'cream' });
+              return (
+                <div
+                  key={pillar.num}
+                  onClick={() => navigate(pillar.path)}
+                  className={`${cardTheme.card} ${cardTheme.cardHover} p-7 rounded-2xl border shadow-sm transition-all duration-300 flex flex-col justify-between cursor-pointer group`}
+                >
+                  <div>
+                    <span className={`font-serif text-3xl font-light ${cardTheme.accent} block mb-4`}>
+                      {pillar.num}
+                    </span>
+                    <h3 className={`font-serif text-lg sm:text-xl font-semibold ${cardTheme.title} mb-4 ${cardTheme.titleHover} transition-colors`}>
+                      {isEN ? pillar.title.en : pillar.title.vi}
+                    </h3>
+                    <ul className={`space-y-2.5 text-sm ${cardTheme.body}`}>
+                      {(isEN ? pillar.items.en : pillar.items.vi).map((item, i) => (
+                        <li key={i} className="flex items-start gap-2.5">
+                          <span className={`w-1.5 h-1.5 rounded-full ${cardTheme.dot} mt-2 shrink-0`}></span>
+                          <span>{item}</span>
+                        </li>
+                      ))}
+                    </ul>
+                  </div>
+                  <div className={`mt-6 pt-4 border-t ${cardTheme.divider} flex items-center justify-between text-xs font-bold uppercase tracking-wider ${cardTheme.accent}`}>
+                    <span>{isEN ? 'Explore scope' : 'Khám phá giải pháp'}</span>
+                    <ArrowRight size={14} className="group-hover:translate-x-1 transition-transform" />
+                  </div>
+                </div>
+              );
+            })}
+          </div>
+
+          <p className="mt-8 text-center font-serif italic text-base text-[#0F1A41]/75">
+            {isEN
+              ? 'One asset. One strategy across its lifecycle.'
+              : 'Một tài sản. Một chiến lược xuyên suốt vòng đời.'}
+          </p>
+        </div>
+      </section>
+
+      {/* ── 6. Brand Architecture (5 thương hiệu — 5 chiến lược định vị) ── */}
+      <section className="py-16 md:py-24 bg-[#0A1128] text-white border-b border-white/10">
+        <div className="max-w-7xl mx-auto px-6 md:px-8">
+          <div className="max-w-3xl mb-12">
+            <p className="text-[11px] font-bold tracking-[0.22em] text-[#B9887B] uppercase mb-3 flex items-center gap-2">
+              <span className="w-1.5 h-1.5 rotate-45 bg-[#B9887B]"></span>
+              Brand Architecture
+            </p>
+            <h2 className="font-serif text-2xl sm:text-3xl md:text-4xl font-normal text-white leading-[1.2] tracking-tight mb-4">
+              {isEN ? '5 brands — 5 positioning strategies' : '5 thương hiệu — 5 chiến lược định vị'}
+            </h2>
+            <p className="text-sm sm:text-base text-white/75 leading-relaxed">
+              {isEN
+                ? 'CityHouse has developed a multi-brand architecture so each property can be positioned according to its characteristics, target market and commercial strategy — rather than applying one formula to every asset.'
+                : 'CityHouse phát triển hệ thống đa thương hiệu để lựa chọn định vị phù hợp với đặc tính tài sản, thị trường mục tiêu và chiến lược khai thác — thay vì áp một công thức cho mọi bất động sản.'}
+            </p>
+          </div>
+
+          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 gap-5">
+            {BRAND_ARCHITECTURE.map((brand) => (
+              <div
+                key={brand.name}
+                onClick={() => navigate('/thuong-hieu')}
+                className="p-6 rounded-2xl bg-white/[0.04] border border-white/10 hover:border-[#B9887B] transition-all flex flex-col justify-between cursor-pointer group"
+              >
+                <div>
+                  <span className="font-serif text-xl font-light text-[#B9887B]/60 group-hover:text-[#B9887B] transition-colors block mb-3">
+                    {brand.code}
+                  </span>
+                  <h3 className="font-serif text-xl font-semibold text-white mb-1">{brand.name}</h3>
+                  <div className="text-xs font-semibold text-[#B9887B] mb-3">{brand.quest}</div>
+                  <p className="text-[13px] sm:text-sm text-white/75 leading-relaxed">
+                    {isEN ? brand.desc.en : brand.desc.vi}
+                  </p>
+                </div>
+                <div className="mt-5 pt-3 border-t border-white/10 flex items-center justify-between text-[10px] font-bold uppercase tracking-wider text-white/60 group-hover:text-[#B9887B]">
+                  <span>{isEN ? 'Brand Profile' : 'Xem thương hiệu'}</span>
+                  <ArrowRight size={12} />
+                </div>
+              </div>
+            ))}
+          </div>
+
+          <div className="mt-8 p-6 rounded-2xl bg-white/[0.03] border border-[#B9887B]/25">
+            <h4 className="font-serif text-lg font-semibold text-[#B9887B] mb-1.5">
+              {isEN
+                ? 'A brand is never chosen before the asset.'
+                : 'Thương hiệu không được lựa chọn trước tài sản.'}
+            </h4>
+            <p className="text-xs sm:text-sm text-white/75 leading-relaxed">
+              {isEN
+                ? 'CityHouse starts from location, architecture, scale, market, target guests and commercial potential before determining the most fitting brand and operating model.'
+                : 'CityHouse bắt đầu từ vị trí, kiến trúc, quy mô, thị trường, khách hàng mục tiêu và tiềm năng khai thác, sau đó mới xác lập thương hiệu và mô hình phù hợp.'}
+            </p>
+          </div>
+        </div>
+      </section>
+
+      {/* ── 7. Mô hình khai thác (Serviced Apartment · Aparthotel · Hybrid Hotel) ── */}
+      <section className="py-16 md:py-24 bg-[#F4EFEA] text-[#0F1A41] border-b border-[#0F1A41]/10">
+        <div className="max-w-7xl mx-auto px-6 md:px-8">
+          <div className="max-w-3xl mb-12">
+            <p className="text-[11px] font-bold tracking-[0.22em] text-[#B9887B] uppercase mb-3 flex items-center gap-2">
+              <span className="w-1.5 h-1.5 rotate-45 bg-[#B9887B]"></span>
+              {isEN ? 'Operating Models' : 'Mô hình khai thác'}
+            </p>
+            <h2 className="font-serif text-2xl sm:text-3xl md:text-4xl font-normal text-[#0F1A41] leading-[1.2] tracking-tight mb-4">
+              {isEN ? 'One asset — multiple operating possibilities' : 'Một tài sản — nhiều khả năng khai thác'}
+            </h2>
+            <p className="text-sm sm:text-base text-[#0F1A41]/75 leading-relaxed">
+              {isEN
+                ? 'Not every hospitality property should become a hotel. CityHouse evaluates actual market demand to define the most suitable operating structure for each asset.'
+                : 'Không phải mọi bất động sản lưu trú đều nên trở thành khách sạn. CityHouse đánh giá nhu cầu thực tế của từng thị trường để xác lập cấu trúc khai thác phù hợp.'}
+            </p>
+          </div>
+
+          <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
+            {OPERATING_MODELS.map((model, idx) => {
+              const cardTheme = getCardStepTheme(idx, OPERATING_MODELS.length, { surface: 'cream' });
+              return (
+                <div
+                  key={model.title}
+                  className={`${cardTheme.card} ${cardTheme.cardHover} p-7 rounded-2xl border shadow-sm transition-all flex flex-col justify-between`}
+                >
+                  <div>
+                    <span className={`inline-block text-[10px] font-bold tracking-[0.2em] uppercase px-3 py-1 rounded-full border mb-4 ${cardTheme.tagChip}`}>
+                      {model.since}
+                    </span>
+                    <h3 className={`font-serif text-xl font-semibold ${cardTheme.title} mb-3`}>{model.title}</h3>
+                    <p className={`text-sm ${cardTheme.body} leading-relaxed`}>
+                      {isEN ? model.desc.en : model.desc.vi}
+                    </p>
+                  </div>
+                </div>
+              );
+            })}
+          </div>
+
+          <blockquote className="mt-10 p-6 rounded-2xl bg-white border-l-4 border-[#B9887B] font-serif italic text-base sm:text-lg text-[#0F1A41] shadow-sm">
+            {isEN
+              ? '“The operating model must serve the asset — not force the asset to serve a predefined model.”'
+              : '“Mô hình vận hành phải phục vụ tài sản — không phải tài sản phục vụ một mô hình có sẵn.”'}
+          </blockquote>
+        </div>
+      </section>
+
+      {/* ── 8. Demand Network (300+ Doanh nghiệp & tập đoàn) ── */}
+      <section className="py-16 md:py-24 bg-[#FFFEFB] text-[#0F1A41] border-b border-[#0F1A41]/10">
+        <div className="max-w-7xl mx-auto px-6 md:px-8">
+          <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 items-center">
+            <div className="lg:col-span-6 space-y-5">
+              <p className="text-[11px] font-bold tracking-[0.22em] text-[#B9887B] uppercase flex items-center gap-2">
+                <span className="w-1.5 h-1.5 rotate-45 bg-[#B9887B]"></span>
+                Demand Network
+              </p>
+              <h2 className="font-serif text-2xl sm:text-3xl md:text-4xl font-normal text-[#0F1A41] leading-[1.2] tracking-tight">
+                {isEN
+                  ? 'Commercial capabilities built from real market demand'
+                  : 'Năng lực khai thác được xây dựng từ thị trường thực'}
+              </h2>
+              <p className="text-sm text-[#0F1A41]/80 leading-relaxed">
+                {isEN
+                  ? 'Through years of operations, CityHouse has built a corporate client network serving the accommodation needs of professionals, managers, employees and business partners in Ho Chi Minh City.'
+                  : 'Qua nhiều năm vận hành, CityHouse xây dựng mạng lưới khách hàng doanh nghiệp phục vụ nhu cầu lưu trú của chuyên gia, quản lý, nhân sự và đối tác tại TP.HCM.'}
+              </p>
+
+              <div className="p-5 rounded-2xl bg-white border border-[#B9887B]/40 flex items-center gap-5 shadow-[0_8px_26px_-10px_rgba(15,26,65,0.08)]">
+                <span className="font-serif text-4xl font-bold text-[#B9887B] shrink-0">300+</span>
+                <p className="text-xs sm:text-sm font-medium text-[#0F1A41]/85 leading-relaxed">
+                  {isEN
+                    ? 'Companies & corporations in the CityHouse client network'
+                    : 'Doanh nghiệp & tập đoàn trong mạng lưới khách hàng CityHouse'}
+                </p>
+              </div>
+
+              <p className="text-xs sm:text-sm text-[#0F1A41]/75 leading-relaxed">
+                {isEN
+                  ? 'Market data and hands-on experience help us make product, positioning, pricing and operating-model decisions that are more closely aligned with real demand.'
+                  : 'Từ các tập đoàn quốc tế đến những doanh nghiệp hàng đầu Việt Nam, mạng lưới này không chỉ tạo nên nguồn khách cho hệ thống mà còn giúp CityHouse liên tục hiểu rõ nhu cầu thực tế của thị trường lưu trú đô thị để đưa ra quyết định sát thực tế hơn.'}
+              </p>
+            </div>
+
+            <div className="lg:col-span-6">
+              <div className="grid grid-cols-2 sm:grid-cols-3 gap-3">
+                {CORPORATE_NETWORK.map((partner) => (
+                  <div
+                    key={partner}
+                    className={`py-4 px-4 rounded-xl border text-center font-sans text-xs font-bold tracking-[0.15em] uppercase transition-colors ${
+                      partner === '300+'
+                        ? 'bg-[#F4EFEA] text-[#B9887B] border-[#B9887B]/50 shadow-xs'
+                        : 'bg-white text-[#0F1A41] border-[#0F1A41]/12 shadow-[0_4px_14px_rgba(15,26,65,0.04)] hover:border-[#B9887B]/60'
+                    }`}
+                  >
+                    {partner}
+                  </div>
+                ))}
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      {/* ── 9. Dấu ấn CityHouse (Mỗi tài sản là một bài toán khác nhau) ── */}
+      <section id="track-record" className="py-16 md:py-24 bg-[#F4EFEA] text-[#0F1A41] border-b border-[#0F1A41]/10">
+        <div className="max-w-7xl mx-auto px-6 md:px-8">
+          <div className="max-w-3xl mb-12">
+            <p className="text-[11px] font-bold tracking-[0.22em] text-[#B9887B] uppercase mb-3 flex items-center gap-2">
+              <span className="w-1.5 h-1.5 rotate-45 bg-[#B9887B]"></span>
+              {isEN ? 'CityHouse Track Record' : 'Dấu ấn CityHouse'}
+            </p>
+            <h2 className="font-serif text-2xl sm:text-3xl md:text-4xl font-normal text-[#0F1A41] leading-[1.2] tracking-tight mb-4">
+              {isEN ? 'Every asset presents a different challenge' : 'Mỗi tài sản là một bài toán khác nhau'}
+            </h2>
+            <p className="text-sm sm:text-base text-[#0F1A41]/75 leading-relaxed">
+              {isEN
+                ? "CityHouse's capabilities are reflected not only in the number of properties under operation, but in how we participate and create value at different stages of each asset."
+                : 'Năng lực của CityHouse không chỉ được thể hiện qua số lượng bất động sản đang vận hành, mà qua cách chúng tôi tham gia và tạo giá trị tại từng giai đoạn khác nhau của tài sản.'}
+            </p>
+          </div>
+
+          <div className="grid grid-cols-1 lg:grid-cols-3 gap-6">
+            {TRACK_RECORD_CASES.map((item) => (
+              <div
+                key={item.title}
+                className="bg-white p-7 rounded-2xl border border-[#0F1A41]/10 shadow-sm hover:shadow-xl transition-all flex flex-col justify-between"
+              >
+                <div>
+                  <span className="text-[10px] font-bold uppercase tracking-[0.2em] text-[#B9887B] block mb-2">
+                    Selected Project
+                  </span>
+                  <h3 className="font-serif text-xl font-semibold text-[#0F1A41] mb-3">{item.title}</h3>
+                  <div className="p-3 rounded-xl bg-[#F4EFEA] border border-[#0F1A41]/8 text-xs font-semibold text-[#0F1A41] mb-4 leading-relaxed">
+                    {isEN ? item.flow.en : item.flow.vi}
+                  </div>
+                  <p className="text-sm text-[#0F1A41]/75 leading-relaxed">
+                    {isEN ? item.desc.en : item.desc.vi}
+                  </p>
+                </div>
+                <div className="mt-6 pt-4 border-t border-[#0F1A41]/10">
+                  <button
+                    onClick={() => navigate(item.path)}
+                    className="inline-flex items-center gap-2 text-xs font-bold uppercase tracking-wider text-[#0F1A41] hover:text-[#B9887B] transition-colors cursor-pointer"
+                  >
+                    <span>{isEN ? 'View Project' : 'Xem dự án'}</span>
+                    <ArrowRight size={14} />
+                  </button>
+                </div>
+              </div>
+            ))}
+          </div>
+        </div>
+      </section>
+
+      {/* ── 10. Đội ngũ đồng hành & 8 Năng lực cốt lõi ── */}
+      <section className="py-16 md:py-24 bg-[#FFFEFB] text-[#0F1A41] border-b border-[#0F1A41]/10">
+        <div className="max-w-7xl mx-auto px-6 md:px-8">
+          <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 items-center mb-14">
+            <div className="lg:col-span-6 space-y-4">
+              <p className="text-[11px] font-bold tracking-[0.22em] text-[#B9887B] uppercase flex items-center gap-2">
+                <span className="w-1.5 h-1.5 rotate-45 bg-[#B9887B]"></span>
+                {isEN ? 'Integrated Team' : 'Đội ngũ đồng hành'}
+              </p>
+              <h2 className="font-serif text-2xl sm:text-3xl md:text-4xl font-normal text-[#0F1A41] leading-[1.2] tracking-tight">
+                {isEN ? 'More than an operator' : 'Không chỉ là một đơn vị vận hành'}
+              </h2>
+              <p className="text-sm text-[#0F1A41]/80 leading-relaxed">
+                {isEN
+                  ? 'Behind every asset is the coordination of multiple capabilities: market research, product development, design, finance, branding, commercial strategy, revenue management, technology and operations.'
+                  : 'Phía sau mỗi tài sản là sự phối hợp giữa nhiều năng lực: nghiên cứu thị trường, phát triển sản phẩm, thiết kế, tài chính, thương hiệu, kinh doanh, quản trị doanh thu, công nghệ và vận hành.'}
+              </p>
+              <p className="text-sm text-[#0F1A41]/80 leading-relaxed">
+                {isEN ? (
+                  <>
+                    The CityHouse team partners with Property Owners from asset direction to development, commercialization and operations management — with one shared objective:{' '}
+                    <strong className="text-[#0F1A41]">
+                      generating commercial performance today without compromising the long-term value of the asset.
+                    </strong>
+                  </>
+                ) : (
+                  <>
+                    Đội ngũ CityHouse đồng hành cùng Chủ đầu tư từ định hướng tài sản đến phát triển, khai thác và quản lý vận hành — với cùng một mục tiêu:{' '}
+                    <strong className="text-[#0F1A41]">
+                      tạo ra hiệu quả kinh doanh trong hiện tại nhưng không đánh đổi giá trị dài hạn của bất động sản.
+                    </strong>
+                  </>
+                )}
+              </p>
+            </div>
+
+            <div className="lg:col-span-6">
+              <div className="relative aspect-[16/10] w-full rounded-2xl overflow-hidden border border-[#0F1A41]/10 shadow-md bg-[#0F1A41]">
+                <img
+                  src="https://cityhousemore.com/uploads/b810c46ef2e5a1410010b30aac5981d6a1.jpeg"
+                  alt={isEN ? 'CityHouse space' : 'Không gian CityHouse'}
+                  className="w-full h-full object-cover"
+                  loading="lazy"
+                />
+                <div className="absolute inset-0 bg-gradient-to-t from-[#0F1A41]/90 via-[#0F1A41]/25 to-transparent" />
+                <div className="absolute bottom-4 left-4 right-4 text-white">
+                  <div className="inline-flex items-center gap-2 text-[10px] font-bold uppercase tracking-[0.2em] text-[#B9887B] mb-1">
+                    <Building2 size={13} />
+                    <span>CH · {isEN ? 'One team – Multiple capabilities – One goal' : 'Một đội ngũ – Nhiều năng lực – Cùng một mục tiêu'}</span>
+                  </div>
+                  <p className="font-serif text-base sm:text-lg font-medium">
+                    {isEN
+                      ? 'Turning real estate potential into sustainable value.'
+                      : 'Biến tiềm năng của bất động sản thành giá trị bền vững.'}
+                  </p>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <div>
+            <h3 className="font-serif text-2xl font-bold text-[#0F1A41] mb-6">
+              {isEN ? 'CityHouse Core Capabilities' : 'Các năng lực cốt lõi của CityHouse'}
+            </h3>
+            <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
+              {CORE_CAPABILITIES.map(({ title, Icon, desc }, idx) => {
+                const cardTheme = getCardStepTheme(idx, CORE_CAPABILITIES.length, { surface: 'white' });
+                return (
+                  <div
+                    key={title}
+                    className={`p-5 rounded-2xl ${cardTheme.card} ${cardTheme.cardHover} border shadow-[0_6px_22px_-8px_rgba(15,26,65,0.08)] transition-all`}
+                  >
+                    <div className={`w-9 h-9 rounded-xl border flex items-center justify-center mb-3 ${cardTheme.iconBox}`}>
+                      <Icon size={17} strokeWidth={1.5} />
+                    </div>
+                    <h4 className={`font-serif text-base font-semibold ${cardTheme.title} mb-1.5`}>{title}</h4>
+                    <p className={`text-sm ${cardTheme.body} leading-relaxed`}>
+                      {isEN ? desc.en : desc.vi}
+                    </p>
+                  </div>
+                );
+              })}
+            </div>
+          </div>
+        </div>
+      </section>
+
+      {/* ── 11. CityHouse Philosophy & Start with the Asset CTA ── */}
+      <section className="py-16 md:py-24 bg-[#0A1128] text-white border-b border-white/10">
+        <div className="max-w-5xl mx-auto px-6 md:px-8 text-center">
+          <p className="text-[11px] font-bold tracking-[0.25em] text-[#B9887B] uppercase mb-3">
+            CityHouse Philosophy
+          </p>
+          <h2 className="font-serif text-3xl sm:text-4xl font-normal text-white mb-6">
+            Distinctive Stays, Uniquely Crafted.
+          </h2>
+          <p className="text-sm sm:text-base text-white/75 max-w-2xl mx-auto leading-relaxed mb-8">
+            {isEN
+              ? 'Every asset has a different location, architecture, customer profile — and a different potential.'
+              : 'Mỗi tài sản có một vị trí khác nhau, một kiến trúc khác nhau, một nhóm khách hàng khác nhau — và một tiềm năng khác nhau.'}
+          </p>
+
+          <div className="grid grid-cols-1 md:grid-cols-2 gap-4 max-w-3xl mx-auto text-left mb-14">
+            <div className="p-6 rounded-2xl bg-[#1E2F6B] border border-white/15">
+              <div className="text-[11px] uppercase tracking-wider text-white/65 mb-2">
+                {isEN ? 'CityHouse does not begin with the question' : 'CityHouse không bắt đầu bằng câu hỏi'}
+              </div>
+              <p className="font-serif italic text-lg text-white/85">
+                {isEN ? '“How should we operate this asset?”' : '“Chúng ta sẽ vận hành tài sản này như thế nào?”'}
+              </p>
+            </div>
+            <div className="p-6 rounded-2xl bg-[#0F1A41] border border-[#B9887B]/50">
+              <div className="text-[11px] uppercase tracking-wider text-[#B9887B] font-bold mb-2">
+                {isEN ? 'Instead, we begin by asking' : 'Mà bắt đầu bằng câu hỏi'}
+              </div>
+              <p className="font-serif italic text-lg text-white">
+                {isEN ? '“What could this asset become?”' : '“Tài sản này có thể trở thành điều gì?”'}
+              </p>
+            </div>
+          </div>
+
+          <div className="pt-10 border-t border-white/10">
+            <p className="text-[11px] font-bold tracking-[0.22em] text-[#B9887B] uppercase mb-3">
+              {isEN ? 'Start with the Asset' : 'Bắt đầu từ tài sản'}
+            </p>
+            <h3 className="font-serif text-2xl sm:text-3xl font-normal text-white mb-4">
+              {isEN ? "Start with the asset's potential value" : 'Bắt đầu từ giá trị tiềm năng của tài sản'}
+            </h3>
+            <p className="text-xs sm:text-sm text-white/75 max-w-2xl mx-auto leading-relaxed mb-8">
+              {isEN
+                ? "Whether a property is in the idea stage, under development, already operating or in need of repositioning, CityHouse can work with Property Owners to reassess the asset's current position, market potential and next stage of growth."
+                : 'Dù bất động sản đang ở giai đoạn ý tưởng, phát triển, vận hành hay cần được tái định vị, CityHouse có thể cùng Chủ đầu tư đánh giá lại vị trí hiện tại của tài sản, tiềm năng thị trường và những lựa chọn phát triển tiếp theo.'}
+            </p>
+
+            <div className="flex flex-wrap items-center justify-center gap-4">
+              <button
+                onClick={handleBookClick}
+                className="inline-flex items-center gap-2 px-7 py-3.5 rounded-full bg-[#B9887B] hover:bg-[#A37367] text-white text-xs font-bold uppercase tracking-[0.15em] transition-all cursor-pointer shadow-lg"
+              >
+                <span>{isEN ? 'Schedule an Asset Consultation' : 'Đặt lịch tham vấn tài sản'}</span>
+                <ArrowUpRight size={15} />
+              </button>
+              <button
+                onClick={() => navigate('/dang-hoat-dong')}
+                className="inline-flex items-center gap-2 px-7 py-3.5 rounded-full border border-white/35 hover:border-[#B9887B] text-white hover:text-[#B9887B] text-xs font-bold uppercase tracking-[0.15em] transition-all cursor-pointer"
+              >
+                <span>{isEN ? 'Explore CityHouse Projects' : 'Khám phá dấu ấn CityHouse'}</span>
+                <Compass size={15} />
+              </button>
+            </div>
+          </div>
+        </div>
+      </section>
 
       {/* CityHouse Awards Component */}
       <Awards />
     </div>
   );
 }
-

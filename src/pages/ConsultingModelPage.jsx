@@ -15,6 +15,7 @@ import { useLanguage } from '../context/LanguageContext.jsx';
 import ContactForm from '../components/ContactForm.jsx';
 import HeroBackground from '../components/HeroBackground.jsx';
 import { SYSTEM_METRICS } from '../data/siteConfig.js';
+import { getCardStepTheme } from '../utils/cardProgression.js';
 
 const HERO_PILLARS = {
   vi: [
@@ -114,7 +115,7 @@ const SOLUTION_GROUPS = {
       tabLabel: 'Hệ thống vận hành',
       title: 'Thiết Lập Hệ Thống Vận Hành',
       text: 'Thiết kế nền tảng quản trị phù hợp với quy mô, phân khúc và mô hình khai thác của từng bất động sản.',
-      img: 'https://cityhousemore.com/uploads/gallery/gallery-1784272224094-150091.webp',
+      img: 'https://cityhousemore.com/uploads/gallery/gallery-1782188870146-53781.webp',
       alt: 'Không gian Atelier Thảo Điền thuộc hệ thống CityHouse',
       items: [
         'Cơ cấu tổ chức và phân quyền trách nhiệm',
@@ -128,7 +129,7 @@ const SOLUTION_GROUPS = {
       tabLabel: 'Kinh doanh & phân phối',
       title: 'Tổ Chức Kinh Doanh & Phân Phối',
       text: 'Kết nối định vị sản phẩm với dữ liệu thị trường để đưa đúng phòng, đúng mức giá đến đúng nhóm khách hàng trên từng kênh.',
-      img: 'https://cityhousemore.com/uploads/gallery/gallery-1784272586309-243597.jpg',
+      img: 'https://cityhousemore.com/uploads/gallery/gallery-1782189976085-753167.webp',
       alt: 'Không gian City Oasis thuộc hệ thống CityHouse',
       items: [
         'Chiến lược giá và quản trị doanh thu',
@@ -158,7 +159,7 @@ const SOLUTION_GROUPS = {
       tabLabel: 'Operating System',
       title: 'Set Up Operating System',
       text: 'Design a management platform suitable for the scale, segment, and operating model of each property.',
-      img: 'https://cityhousemore.com/uploads/gallery/gallery-1784272224094-150091.webp',
+      img: 'https://cityhousemore.com/uploads/gallery/gallery-1782188870146-53781.webp',
       alt: 'Atelier Thao Dien space within CityHouse system',
       items: [
         'Organizational structure and responsibility delegation',
@@ -172,7 +173,7 @@ const SOLUTION_GROUPS = {
       tabLabel: 'Business & Distribution',
       title: 'Business & Distribution Organization',
       text: 'Connect product positioning with market data to deliver the right room, right price to the right customer segment on each channel.',
-      img: 'https://cityhousemore.com/uploads/gallery/gallery-1784272586309-243597.jpg',
+      img: 'https://cityhousemore.com/uploads/gallery/gallery-1782189976085-753167.webp',
       alt: 'City Oasis space within CityHouse system',
       items: [
         'Pricing strategy and revenue management',
@@ -468,7 +469,7 @@ export default function ConsultingModelPage({ onOpenModal }) {
   return (
     <div className="consulting-model-page font-sans bg-[#F4EFEA]">
       {/* ── Breadcrumb ── */}
-      <div className="bg-[#0B1536] border-b border-white/10 py-3 px-6 text-xs text-white/60 font-sans">
+      <div className="bg-[#0F1A41] border-b border-white/10 py-3 px-6 text-xs text-white/60 font-sans">
         <div className="max-w-7xl mx-auto flex items-center gap-2">
           <button onClick={() => navigate('/')} className="hover:text-white flex items-center gap-1 cursor-pointer">
             <Home size={12} />
@@ -494,14 +495,14 @@ export default function ConsultingModelPage({ onOpenModal }) {
             {isEN ? 'EXPLOITATION & OPERATIONS SOLUTIONS' : 'GIẢI PHÁP KHAI THÁC & VẬN HÀNH'}
           </div>
 
-          <h1 className="font-serif text-3xl sm:text-4xl md:text-5xl lg:text-6xl text-white font-normal leading-[1.18] max-w-4xl mb-4">
+          <h1 className="font-serif text-3xl sm:text-4xl md:text-5xl lg:text-[52px] text-white font-normal leading-[1.15] tracking-tight max-w-4xl mb-4">
             {isEN ? 'Operations drive cash flow.' : 'Vận hành tạo dòng tiền.'}<br />
             <span className="text-[#B9887B] font-serif italic">
               {isEN ? 'Governance builds value.' : 'Quản trị bồi đắp giá trị.'}
             </span>
           </h1>
 
-          <p className="lead text-base md:text-lg text-[#F4EFEA]/80 max-w-3xl leading-relaxed mt-4 font-normal font-sans">
+          <p className="lead text-sm sm:text-base md:text-[17px] text-[#F4EFEA]/80 max-w-3xl leading-[1.7] mt-4 font-normal font-sans">
             {isEN
               ? 'CityHouse connects products, people, technology, and commerce into a unified operating system—helping properties deliver consistent experiences, boost efficiency, and sustain long-term competitiveness.'
               : 'CityHouse kết nối sản phẩm, con người, công nghệ và thương mại trong một hệ thống vận hành thống nhất—giúp bất động sản tạo trải nghiệm ổn định, nâng cao hiệu suất và duy trì sức cạnh tranh dài hạn.'}
@@ -531,29 +532,32 @@ export default function ConsultingModelPage({ onOpenModal }) {
 
           {/* 3 Hero Pillars Grid */}
           <div className="grid grid-cols-1 md:grid-cols-3 gap-4 mt-10 pt-8 border-t border-white/10">
-            {heroPillars.map((hp, idx) => (
-              <button
-                key={idx}
-                onClick={() => scrollToSection(hp.target)}
-                className="text-left p-5 rounded-2xl bg-white/5 border border-white/10 hover:border-[#B9887B]/60 hover:bg-white/[0.08] backdrop-blur-sm transition-all duration-300 flex flex-col justify-between group cursor-pointer"
-              >
-                <div>
-                  <div className="text-[10px] font-bold uppercase tracking-[0.18em] text-[#B9887B] mb-2">
-                    {hp.badge}
+            {heroPillars.map((hp, idx) => {
+              const cardTheme = getCardStepTheme(idx, heroPillars.length, { surface: 'dark' });
+              return (
+                <button
+                  key={idx}
+                  onClick={() => scrollToSection(hp.target)}
+                  className={`text-left p-5 rounded-2xl border backdrop-blur-sm transition-all duration-300 flex flex-col justify-between group cursor-pointer ${cardTheme.card} ${cardTheme.cardHover}`}
+                >
+                  <div>
+                    <div className="text-[10px] font-bold uppercase tracking-[0.18em] text-[#B9887B] mb-2">
+                      {hp.badge}
+                    </div>
+                    <h2 className="font-serif text-lg sm:text-xl font-bold text-white mb-2 group-hover:text-[#B9887B] transition-colors">
+                      {hp.title}
+                    </h2>
+                    <p className="text-xs text-white/75 leading-relaxed mb-4">
+                      {hp.desc}
+                    </p>
                   </div>
-                  <h2 className="font-serif text-lg sm:text-xl font-bold text-white mb-2 group-hover:text-[#B9887B] transition-colors">
-                    {hp.title}
-                  </h2>
-                  <p className="text-xs text-white/75 leading-relaxed mb-4">
-                    {hp.desc}
-                  </p>
-                </div>
-                <div className="inline-flex items-center gap-1.5 text-[11px] font-bold uppercase tracking-wider text-[#B9887B]">
-                  <span>{hp.cta}</span>
-                  <ChevronRight size={14} className="group-hover:translate-x-1 transition-transform" />
-                </div>
-              </button>
-            ))}
+                  <div className="inline-flex items-center gap-1.5 text-[11px] font-bold uppercase tracking-wider text-[#B9887B]">
+                    <span>{hp.cta}</span>
+                    <ChevronRight size={14} className="group-hover:translate-x-1 transition-transform" />
+                  </div>
+                </button>
+              );
+            })}
           </div>
         </div>
       </section>
@@ -586,31 +590,34 @@ export default function ConsultingModelPage({ onOpenModal }) {
                 </p>
 
                 <div className="space-y-3.5">
-                  {managementValues.map((mv) => (
-                    <div
-                      key={mv.num}
-                      className="group p-4 rounded-xl bg-[#FAF9F6] border border-[#0F1A41]/8 hover:border-[#B9887B]/40 hover:bg-white hover:shadow-md transition-all duration-300"
-                    >
-                      <div className="flex items-start gap-3.5">
-                        <div className="w-9 h-9 rounded-lg bg-[#B9887B]/10 text-[#B9887B] flex items-center justify-center shrink-0 mt-0.5 group-hover:bg-[#B9887B] group-hover:text-white transition-colors duration-300">
-                          <LuxuryIcon name={mv.icon} size={17} strokeWidth={1.3} />
-                        </div>
-                        <div className="flex-1 min-w-0">
-                          <div className="flex items-center justify-between gap-2 mb-1">
-                            <strong className="text-xs sm:text-[13px] font-bold text-[#0F1A41]">
-                              {mv.title}
-                            </strong>
-                            <span className="text-[10px] font-bold uppercase tracking-wider text-[#B9887B] px-2.5 py-0.5 bg-[#B9887B]/10 rounded-full shrink-0">
-                              {mv.num}
-                            </span>
+                  {managementValues.map((mv, idx) => {
+                    const cardTheme = getCardStepTheme(idx, managementValues.length, { surface: 'white' });
+                    return (
+                      <div
+                        key={mv.num}
+                        className={`group p-4 rounded-xl border transition-all duration-300 ${cardTheme.card} ${cardTheme.cardHover}`}
+                      >
+                        <div className="flex items-start gap-3.5">
+                          <div className={`w-9 h-9 rounded-lg border flex items-center justify-center shrink-0 mt-0.5 transition-colors duration-300 ${cardTheme.iconBox}`}>
+                            <LuxuryIcon name={mv.icon} size={17} strokeWidth={1.3} />
                           </div>
-                          <p className="text-xs text-[#0F1A41]/70 leading-relaxed">
-                            {mv.desc}
-                          </p>
+                          <div className="flex-1 min-w-0">
+                            <div className="flex items-center justify-between gap-2 mb-1">
+                              <strong className={`text-xs sm:text-[13px] font-bold ${cardTheme.title}`}>
+                                {mv.title}
+                              </strong>
+                              <span className={`text-[10px] font-bold uppercase tracking-wider px-2.5 py-0.5 rounded-full border shrink-0 ${cardTheme.tagChip}`}>
+                                {mv.num}
+                              </span>
+                            </div>
+                            <p className={`text-xs ${cardTheme.body} leading-relaxed`}>
+                              {mv.desc}
+                            </p>
+                          </div>
                         </div>
                       </div>
-                    </div>
-                  ))}
+                    );
+                  })}
                 </div>
               </div>
             </div>
@@ -618,8 +625,8 @@ export default function ConsultingModelPage({ onOpenModal }) {
             <div className="lg:col-span-6 flex flex-col justify-between gap-4">
               <div className="relative rounded-2xl overflow-hidden border border-[#0F1A41]/10 shadow-lg bg-[#0F1A41] group aspect-[16/10] min-h-[280px] sm:min-h-[300px]">
                 <img
-                  src="https://cityhousemore.com/uploads/gallery/gallery-1786613499840-680885.png"
-                  alt={isEN ? 'CityHouse Operations & Asset Management' : 'Quản lý vận hành tài sản CityHouse'}
+                  src="https://cityhousemore.com/uploads/gallery/gallery-1782188869260-747061.webp"
+                  alt={isEN ? 'CityHouse MARK Atelier Thao Dien Operations' : 'Quản lý vận hành CityHouse MARK Atelier Thảo Điền'}
                   className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-700"
                 />
                 <div className="absolute inset-0 bg-gradient-to-t from-[#0F1A41]/85 via-[#0F1A41]/20 to-transparent"></div>
@@ -721,11 +728,11 @@ export default function ConsultingModelPage({ onOpenModal }) {
           </div>
 
           <div className="grid grid-cols-1 lg:grid-cols-12 rounded-2xl overflow-hidden bg-white border border-[#0F1A41]/10 shadow-xl">
-            <div className="lg:col-span-6 relative min-h-[280px] lg:min-h-[420px] bg-[#0F1A41]">
+            <div className="lg:col-span-6 relative aspect-[16/10] lg:aspect-auto lg:h-full lg:min-h-[460px] bg-[#0F1A41] overflow-hidden">
               <img
                 src={currentGroup.img}
                 alt={currentGroup.alt}
-                className="w-full h-full object-cover"
+                className="absolute inset-0 w-full h-full object-cover object-center"
               />
               <div className="absolute inset-0 bg-gradient-to-t from-[#0F1A41]/60 via-transparent to-transparent"></div>
               <div className="absolute bottom-5 left-5 bg-[#0F1A41]/85 backdrop-blur-md text-white px-4 py-1.5 rounded-full border border-white/15 text-xs font-bold tracking-widest">
@@ -777,11 +784,11 @@ export default function ConsultingModelPage({ onOpenModal }) {
               <span className="w-2 h-2 rounded-full bg-[#B9887B]"></span>
               {isEN ? 'OPERATIONAL ECOSYSTEM' : 'HỆ SINH THÁI VẬN HÀNH'}
             </p>
-            <h2 className="font-serif text-3xl sm:text-4xl text-[#0F1A41] leading-snug mb-3">
+            <h2 className="font-serif text-2xl sm:text-3xl md:text-4xl font-normal text-[#0F1A41] leading-[1.2] tracking-tight mb-3">
               {isEN ? 'Each department serves' : 'Mỗi bộ phận cùng phục vụ'}<br />
               <em>{isEN ? 'a common goal.' : 'một mục tiêu chung.'}</em>
             </h2>
-            <p className="text-xs sm:text-sm text-[#0F1A41]/75 leading-relaxed">
+            <p className="text-sm sm:text-base text-[#0F1A41]/75 leading-relaxed">
               {isEN
                 ? 'CityHouse organizes operational functions into an interconnected system, ensuring seamless information flow from room sales to guest service and asset management.'
                 : 'CityHouse tổ chức các chức năng vận hành thành một hệ thống liên kết, giúp thông tin được xuyên suốt từ bán phòng đến phục vụ khách và quản lý tài sản.'}
@@ -789,28 +796,31 @@ export default function ConsultingModelPage({ onOpenModal }) {
           </div>
 
           <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6">
-            {ecosystemModules.map((mod, idx) => (
-              <div
-                key={idx}
-                className="p-6 rounded-2xl bg-[#FAF9F6] border border-[#0F1A41]/10 hover:border-[#B9887B] hover:bg-white hover:shadow-lg transition-all duration-300"
-              >
-                <div className="text-[10px] font-bold uppercase tracking-[0.18em] text-[#B9887B] mb-2">
-                  {mod.code}
+            {ecosystemModules.map((mod, idx) => {
+              const cardTheme = getCardStepTheme(idx, ecosystemModules.length, { surface: 'white' });
+              return (
+                <div
+                  key={idx}
+                  className={`p-6 rounded-2xl border transition-all duration-300 ${cardTheme.card} ${cardTheme.cardHover}`}
+                >
+                  <div className={`text-[10px] font-bold uppercase tracking-[0.18em] ${cardTheme.accent} mb-2`}>
+                    {mod.code}
+                  </div>
+                  <h3 className={`font-serif text-lg sm:text-xl font-semibold ${cardTheme.title} mb-2`}>
+                    {mod.title}
+                  </h3>
+                  <p className={`text-sm ${cardTheme.body} leading-relaxed`}>
+                    {mod.desc}
+                  </p>
                 </div>
-                <h3 className="font-serif text-xl font-bold text-[#0F1A41] mb-2">
-                  {mod.title}
-                </h3>
-                <p className="text-xs text-[#0F1A41]/75 leading-relaxed">
-                  {mod.desc}
-                </p>
-              </div>
-            ))}
+              );
+            })}
           </div>
         </div>
       </section>
 
       {/* ── 5. Performance Control (ASSET PERFORMANCE OVERVIEW) ── */}
-      <section id="kiem-soat-hieu-qua" className="py-20 md:py-24 bg-[#0B1330] text-white border-t border-white/10">
+      <section id="kiem-soat-hieu-qua" className="py-20 md:py-24 bg-[#0A1128] text-white border-t border-white/10">
         <div className="max-w-7xl mx-auto px-6">
           <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 items-center">
             <div className="lg:col-span-5">
@@ -818,11 +828,11 @@ export default function ConsultingModelPage({ onOpenModal }) {
                 <span className="w-2 h-2 rounded-full bg-[#B9887B]"></span>
                 {isEN ? 'PERFORMANCE CONTROL' : 'KIỂM SOÁT HIỆU QUẢ'}
               </p>
-              <h2 className="font-serif text-3xl sm:text-4xl text-white leading-snug mb-4">
+              <h2 className="font-serif text-2xl sm:text-3xl md:text-4xl font-normal text-white leading-[1.2] tracking-tight mb-4">
                 {isEN ? 'Data turned into' : 'Dữ liệu được chuyển'}<br />
                 <em>{isEN ? 'action.' : 'thành hành động.'}</em>
               </h2>
-              <p className="text-xs sm:text-sm text-white/75 leading-relaxed mb-6">
+              <p className="text-sm sm:text-base text-white/75 leading-relaxed mb-6">
                 {isEN
                   ? "Reports don't just record results. Each metric needs to show causes, trends, and next actions to improve revenue, costs, or quality."
                   : 'Báo cáo không chỉ ghi nhận kết quả. Mỗi chỉ số cần cho thấy nguyên nhân, xu hướng và hành động tiếp theo để cải thiện doanh thu, chi phí hoặc chất lượng.'}
@@ -900,11 +910,11 @@ export default function ConsultingModelPage({ onOpenModal }) {
               <span className="w-2 h-2 rounded-full bg-[#B9887B]"></span>
               {isEN ? 'TAKEOVER ROADMAP' : 'LỘ TRÌNH TIẾP QUẢN'}
             </p>
-            <h2 className="font-serif text-3xl sm:text-4xl text-[#0F1A41] leading-snug mb-3">
+            <h2 className="font-serif text-2xl sm:text-3xl md:text-4xl font-normal text-[#0F1A41] leading-[1.2] tracking-tight mb-3">
               {isEN ? 'Controlled handover,' : 'Chuyển giao có kiểm soát,'}<br />
               <em>{isEN ? 'goal-driven operations.' : 'vận hành có mục tiêu.'}</em>
             </h2>
-            <p className="text-xs sm:text-sm text-[#0F1A41]/75 leading-relaxed">
+            <p className="text-sm sm:text-base text-[#0F1A41]/75 leading-relaxed">
               {isEN
                 ? 'The process is tailored to the property status—pre-opening, self-operating, or transitioning from another operator.'
                 : 'Quy trình được điều chỉnh theo trạng thái tài sản—chuẩn bị khai trương, đang tự vận hành hoặc chuyển giao từ đơn vị quản lý khác.'}
@@ -912,24 +922,27 @@ export default function ConsultingModelPage({ onOpenModal }) {
           </div>
 
           <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-5">
-            {takeoverSteps.map((st) => (
-              <div
-                key={st.num}
-                className="p-6 rounded-2xl bg-white border border-[#0F1A41]/10 hover:border-[#B9887B] hover:shadow-lg transition-all duration-300 flex flex-col justify-between"
-              >
-                <div>
-                  <span className="inline-block font-serif text-2xl font-bold text-[#B9887B] mb-3">
-                    {st.num}
-                  </span>
-                  <h3 className="font-serif text-lg font-bold text-[#0F1A41] mb-2 leading-snug">
-                    {st.title}
-                  </h3>
-                  <p className="text-xs text-[#0F1A41]/75 leading-relaxed">
-                    {st.desc}
-                  </p>
+            {takeoverSteps.map((st, idx) => {
+              const cardTheme = getCardStepTheme(idx, takeoverSteps.length, { surface: 'cream' });
+              return (
+                <div
+                  key={st.num}
+                  className={`p-6 rounded-2xl border transition-all duration-300 flex flex-col justify-between ${cardTheme.card} ${cardTheme.cardHover}`}
+                >
+                  <div>
+                    <span className={`inline-block font-serif text-2xl font-bold ${cardTheme.accent} mb-3`}>
+                      {st.num}
+                    </span>
+                    <h3 className={`font-serif text-lg sm:text-xl font-semibold ${cardTheme.title} mb-2 leading-snug`}>
+                      {st.title}
+                    </h3>
+                    <p className={`text-sm ${cardTheme.body} leading-relaxed`}>
+                      {st.desc}
+                    </p>
+                  </div>
                 </div>
-              </div>
-            ))}
+              );
+            })}
           </div>
         </div>
       </section>
@@ -942,11 +955,11 @@ export default function ConsultingModelPage({ onOpenModal }) {
               <span className="w-2 h-2 rounded-full bg-[#B9887B]"></span>
               {isEN ? 'COOPERATION MODELS' : 'MÔ HÌNH HỢP TÁC'}
             </p>
-            <h2 className="font-serif text-3xl sm:text-4xl text-white leading-snug mb-3">
+            <h2 className="font-serif text-2xl sm:text-3xl md:text-4xl font-normal text-white leading-[1.2] tracking-tight mb-3">
               {isEN ? 'Flexible based on owner' : 'Linh hoạt theo mục tiêu'}<br />
               <em>{isEN ? 'goals and capabilities.' : 'và năng lực của chủ sở hữu.'}</em>
             </h2>
-            <p className="text-xs sm:text-sm text-white/75 leading-relaxed">
+            <p className="text-sm sm:text-base text-white/75 leading-relaxed">
               {isEN
                 ? 'The scope is defined after assessing the property status, scale, and desired involvement level of the owner.'
                 : 'Phạm vi cụ thể được xác định sau khi đánh giá hiện trạng, quy mô và mức độ tham gia mong muốn của chủ đầu tư.'}
@@ -954,15 +967,15 @@ export default function ConsultingModelPage({ onOpenModal }) {
           </div>
 
           <div className="grid grid-cols-1 lg:grid-cols-3 gap-8">
-            {cooperationModels.map((m, idx) => (
-              <div
-                key={idx}
-                className={`p-8 rounded-2xl border transition-all flex flex-col justify-between ${
-                  m.featured
-                    ? 'bg-white/[0.08] border-[#B9887B] shadow-2xl'
-                    : 'bg-white/[0.04] border-white/10 hover:border-[#B9887B]/60'
-                }`}
-              >
+            {cooperationModels.map((m, idx) => {
+              const cardTheme = getCardStepTheme(idx, cooperationModels.length, { surface: 'dark' });
+              return (
+                <div
+                  key={idx}
+                  className={`p-8 rounded-2xl border transition-all flex flex-col justify-between ${cardTheme.card} ${
+                    m.featured ? 'border-[#B9887B] shadow-2xl' : cardTheme.cardHover
+                  }`}
+                >
                 <div>
                   <div className="text-[10px] font-bold uppercase tracking-[0.18em] text-[#B9887B] mb-2">
                     {m.badge}
@@ -996,7 +1009,8 @@ export default function ConsultingModelPage({ onOpenModal }) {
                   <ArrowUpRight size={14} />
                 </button>
               </div>
-            ))}
+              );
+            })}
           </div>
         </div>
       </section>
@@ -1043,8 +1057,8 @@ export default function ConsultingModelPage({ onOpenModal }) {
               </div>
               <div className="p-6 sm:p-8 flex flex-col justify-between">
                 <div>
-                  <h3 className="font-serif text-2xl font-bold text-[#0F1A41] mb-2">VIBE City Oasis</h3>
-                  <p className="text-xs text-[#0F1A41]/75 leading-relaxed mb-4">
+                  <h3 className="font-serif text-xl sm:text-2xl font-semibold text-[#0F1A41] mb-2">VIBE City Oasis</h3>
+                  <p className="text-sm text-[#0F1A41]/75 leading-relaxed mb-4">
                     {isEN
                       ? 'Transitioned into short-term stay exploitation while showcasing an identity-rich architectural experience.'
                       : 'Chuyển đổi sang khai thác lưu trú ngắn hạn và phát huy trải nghiệm kiến trúc giàu bản sắc.'}
@@ -1063,7 +1077,7 @@ export default function ConsultingModelPage({ onOpenModal }) {
             <div className="rounded-2xl border border-[#0F1A41]/10 overflow-hidden bg-[#F4EFEA]/50 hover:shadow-xl transition-all">
               <div className="aspect-[16/10] overflow-hidden relative">
                 <img
-                  src="https://cityhousemore.com/uploads/gallery/gallery-1786613499840-680885.png"
+                  src="https://cityhousemore.com/uploads/gallery/gallery-1782188869260-747061.webp"
                   alt="MARK Atelier Thảo Điền"
                   className="w-full h-full object-cover hover:scale-105 transition-transform duration-700"
                 />
@@ -1073,8 +1087,8 @@ export default function ConsultingModelPage({ onOpenModal }) {
               </div>
               <div className="p-6 sm:p-8 flex flex-col justify-between">
                 <div>
-                  <h3 className="font-serif text-2xl font-bold text-[#0F1A41] mb-2">MARK Atelier Thảo Điền</h3>
-                  <p className="text-xs text-[#0F1A41]/75 leading-relaxed mb-4">
+                  <h3 className="font-serif text-xl sm:text-2xl font-semibold text-[#0F1A41] mb-2">MARK Atelier Thảo Điền</h3>
+                  <p className="text-sm text-[#0F1A41]/75 leading-relaxed mb-4">
                     {isEN
                       ? 'Operated sustainably over multiple years before repositioning into the flagship MARK by CityHouse segment.'
                       : 'Vận hành bền vững qua nhiều năm trước khi tái định vị vào phân khúc MARK by CityHouse.'}
@@ -1102,11 +1116,11 @@ export default function ConsultingModelPage({ onOpenModal }) {
                 <span className="w-2 h-2 rounded-full bg-[#B9887B]"></span>
                 {isEN ? 'OPERATIONS ASSESSMENT REQUEST' : 'YÊU CẦU ĐÁNH GIÁ VẬN HÀNH'}
               </p>
-              <h2 className="font-serif text-3xl sm:text-4xl text-[#0F1A41] leading-tight mb-4">
+              <h2 className="font-serif text-2xl sm:text-3xl md:text-4xl font-normal text-[#0F1A41] leading-[1.2] tracking-tight mb-4">
                 {isEN ? 'Determine the optimal operating' : 'Xác định cấu trúc vận hành tối ưu'}<br />
                 <em>{isEN ? 'structure for your property.' : 'cho bất động sản của bạn.'}</em>
               </h2>
-              <p className="text-xs sm:text-sm text-[#0F1A41]/75 leading-relaxed mb-6 font-normal">
+              <p className="text-sm text-[#0F1A41]/75 leading-relaxed mb-6 font-normal">
                 {isEN
                   ? 'Receive a preliminary assessment of current status, operating structure, and improvement potential. Please share your details so CityHouse can prepare appropriately.'
                   : 'Nhận đánh giá sơ bộ về hiện trạng, cấu trúc vận hành và tiềm năng cải thiện của tài sản. Vui lòng cung cấp thông tin để CityHouse có sự chuẩn bị phù hợp.'}

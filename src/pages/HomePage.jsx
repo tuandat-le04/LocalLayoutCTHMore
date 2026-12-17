@@ -26,6 +26,7 @@ import { useNavigation } from '../context/NavigationContext.jsx';
 import { useLanguage } from '../context/LanguageContext.jsx';
 import { insightsArticles, insightsArticlesEN } from '../data/insights.js';
 import { timelineData, timelineDataEN } from '../data/timeline.js';
+import { getCardStepTheme } from '../utils/cardProgression.js';
 
 // ── 1. Milestones: 15 Năm Phát Triển và Đồng Hành (cityhousemore.com) ──
 const TIMELINE_MILESTONES = [
@@ -460,7 +461,7 @@ const SIGNATURE_BRANDS = [
     flagship: "MARK Atelier Thảo Điền",
     flagshipSlug: "cityhouse-mark-atelier-thao-dien",
     accent: "#C79A3B",
-    image: "https://cityhousemore.com/uploads/gallery/gallery-1782197864517-764256.webp"
+    image: "https://cityhousemore.com/uploads/gallery/gallery-1782188869260-747061.webp"
   },
   {
     code: "SOUL",
@@ -474,7 +475,7 @@ const SIGNATURE_BRANDS = [
     flagship: "SOUL Kabana (Quận 1)",
     flagshipSlug: "cityhouse-soul-kabana",
     accent: "#7B9B88",
-    image: "https://cityhousemore.com/uploads/gallery/gallery-1782195854670-640977.webp"
+    image: "https://cityhousemore.com/uploads/gallery/gallery-1786613499840-680885.png"
   },
   {
     code: "VIBE",
@@ -485,10 +486,10 @@ const SIGNATURE_BRANDS = [
     priceRange: "1.000 – 2.200 USD/tháng",
     scaleFit: "20 – 50 căn · Trung tâm Q1, Q3",
     stat: "9.1 Agoda · Gold Circle",
-    flagship: "VIBE City Oasis (Quận 3)",
+    flagship: "VIBE City Oasis (Quận 1)",
     flagshipSlug: "cityhouse-vibe-city-oasis",
     accent: "#B9887B",
-    image: "https://cityhousemore.com/uploads/gallery/gallery-1782189976085-753167.webp"
+    image: "https://cityhousemore.com/uploads/gallery/gallery-1782189975616-358643.webp"
   },
   {
     code: "TERA",
@@ -502,7 +503,7 @@ const SIGNATURE_BRANDS = [
     flagship: "TERA Kim Nguyen & Villea",
     flagshipSlug: "cityhouse-tera-kim-nguyen",
     accent: "#8A5A3D",
-    image: "https://cityhousemore.com/uploads/gallery/gallery-1782195172539-438850.webp"
+    image: "https://cityhousemore.com/uploads/gallery/gallery-1782195854527-583048.webp"
   },
   {
     code: "NEST",
@@ -514,9 +515,9 @@ const SIGNATURE_BRANDS = [
     scaleFit: "20 – 60 căn · Nhà phố cải tạo",
     stat: "97% kín phòng · 350+ căn",
     flagship: "NEST LightHouse & Metro",
-    flagshipSlug: "cityhouse-nest-lighthouse",
+    flagshipSlug: "cityhouse-nest-lighthouse-saigon",
     accent: "#A37367",
-    image: "https://cityhousemore.com/uploads/gallery/gallery-1782196353358-771017.webp"
+    image: "https://cityhousemore.com/uploads/gallery/gallery-1782202629485-507494.webp"
   }
 ];
 
@@ -533,7 +534,7 @@ const SIGNATURE_BRANDS_EN = [
     flagship: "MARK Atelier Thao Dien",
     flagshipSlug: "cityhouse-mark-atelier-thao-dien",
     accent: "#C79A3B",
-    image: "https://cityhousemore.com/uploads/gallery/gallery-1782197864517-764256.webp"
+    image: "https://cityhousemore.com/uploads/gallery/gallery-1782188869260-747061.webp"
   },
   {
     code: "SOUL",
@@ -547,7 +548,7 @@ const SIGNATURE_BRANDS_EN = [
     flagship: "SOUL Kabana (District 1)",
     flagshipSlug: "cityhouse-soul-kabana",
     accent: "#7B9B88",
-    image: "https://cityhousemore.com/uploads/gallery/gallery-1782195854670-640977.webp"
+    image: "https://cityhousemore.com/uploads/gallery/gallery-1786613499840-680885.png"
   },
   {
     code: "VIBE",
@@ -558,10 +559,10 @@ const SIGNATURE_BRANDS_EN = [
     priceRange: "$1,000 – $2,200 / mo",
     scaleFit: "20 – 50 units · Prime D1, D3",
     stat: "9.1 Agoda · Gold Circle",
-    flagship: "VIBE City Oasis (District 3)",
+    flagship: "VIBE City Oasis (District 1)",
     flagshipSlug: "cityhouse-vibe-city-oasis",
     accent: "#B9887B",
-    image: "https://cityhousemore.com/uploads/gallery/gallery-1782189976085-753167.webp"
+    image: "https://cityhousemore.com/uploads/gallery/gallery-1782189975616-358643.webp"
   },
   {
     code: "TERA",
@@ -575,7 +576,7 @@ const SIGNATURE_BRANDS_EN = [
     flagship: "TERA Kim Nguyen & Villea",
     flagshipSlug: "cityhouse-tera-kim-nguyen",
     accent: "#8A5A3D",
-    image: "https://cityhousemore.com/uploads/gallery/gallery-1782195172539-438850.webp"
+    image: "https://cityhousemore.com/uploads/gallery/gallery-1782195854527-583048.webp"
   },
   {
     code: "NEST",
@@ -587,9 +588,9 @@ const SIGNATURE_BRANDS_EN = [
     scaleFit: "20 – 60 units · Urban Townhouse",
     stat: "97% Occ · 350+ units",
     flagship: "NEST LightHouse & Metro",
-    flagshipSlug: "cityhouse-nest-lighthouse",
+    flagshipSlug: "cityhouse-nest-lighthouse-saigon",
     accent: "#A37367",
-    image: "https://cityhousemore.com/uploads/gallery/gallery-1782196353358-771017.webp"
+    image: "https://cityhousemore.com/uploads/gallery/gallery-1782202629485-507494.webp"
   }
 ];
 
@@ -748,7 +749,7 @@ export default function HomePage({ onOpenModal }) {
           SECTION 0: HERO (TƯƠNG THÍCH CHUẨN XÁC VỚI CITYHOUSEMORE.COM)
           Split Screen: Left Linen Cream Text | Right Video | Bottom Stats Strip
       ══════════════════════════════════════════════════════════ */}
-      <section className="relative w-full min-h-[100dvh] flex flex-col justify-between overflow-hidden bg-[#0F1A41]">
+      <section className="relative w-full min-h-[540px] lg:h-[calc(100dvh-68px)] lg:max-h-[700px] flex flex-col justify-center overflow-hidden bg-[#0F1A41]">
 
         {/* Desktop Split Layout (xl screens) */}
         <div className="absolute inset-0 z-0 hidden xl:flex">
@@ -771,7 +772,7 @@ export default function HomePage({ onOpenModal }) {
           </div>
 
           {/* Right Edge Architectural Vertical Tag */}
-          <div className="relative w-12 shrink-0 bg-[#101C42] flex items-center justify-center border-l border-white/10 shadow-2xl z-20">
+          <div className="relative w-12 shrink-0 bg-[#0F1A41] flex items-center justify-center border-l border-white/10 shadow-2xl z-20">
             <span className="font-sans text-white/60 text-[10px] font-semibold tracking-[0.4em] uppercase -rotate-90 whitespace-nowrap">
               HO CHI MINH CITY
             </span>
@@ -798,35 +799,35 @@ export default function HomePage({ onOpenModal }) {
         </div>
 
         {/* Hero Central Content */}
-        <div className="relative z-20 w-full h-full max-w-[1300px] mx-auto px-4 sm:px-6 md:px-8 flex flex-col justify-center pb-12 sm:pb-16 lg:pb-28 pt-14 sm:pt-20 md:pt-24 xl:pt-36">
-          <div className="max-w-[500px] text-[#101C42]">
+        <div className="relative z-20 w-full max-w-[1300px] mx-auto px-4 sm:px-6 md:px-8 py-8 sm:py-10 lg:py-12">
+          <div className="max-w-[580px] text-[#0F1A41]">
             {/* Tagline */}
-            <p className="font-sans text-[11px] font-bold tracking-[0.25em] text-[#8F5B4A] uppercase mb-4">
+            <p className="font-sans text-[11px] font-bold tracking-[0.25em] text-[#8A5A3D] uppercase mb-2.5 sm:mb-3">
               {t('home.heroTag', 'CITYHOUSE')}
             </p>
 
             {/* Headline (Playfair Display) */}
-            <h1 className="font-serif text-3xl sm:text-4xl md:text-5xl lg:text-[52px] font-normal leading-[1.15] mb-4 md:mb-5 text-[#101C42] tracking-tight">
+            <h1 className="font-serif text-3xl sm:text-4xl md:text-[44px] lg:text-[48px] font-normal leading-[1.12] mb-3 md:mb-3.5 text-[#0F1A41] tracking-tight">
               <span className="block">{t('home.heroTitle1', 'QUẢN LÝ GIA SẢN')}</span>{' '}
-              <span className="block text-[#8F5B4A] font-serif italic">{t('home.heroTitle2', 'VỮNG BỀN GIA TỘC')}</span>
+              <span className="block text-[#8A5A3D] font-serif italic">{t('home.heroTitle2', 'VỮNG BỀN GIA TỘC')}</span>
             </h1>
 
             {/* Direct Service Description */}
-            <p className="font-sans text-[14px] md:text-[15px] font-normal leading-[1.75] text-[#101C42]/90 mb-3 text-left">
+            <p className="font-sans text-sm sm:text-[15px] font-normal leading-relaxed text-[#0F1A41]/90 mb-2.5 text-left">
               {isEN
                 ? 'CityHouse helps property owners develop, renovate, and operate hospitality real estate—generating stable cash flow and compounding long-term asset value.'
                 : 'CityHouse giúp chủ đầu tư phát triển, cải tạo và vận hành bất động sản lưu trú để tạo dòng tiền ổn định và gia tăng giá trị tài sản.'}
             </p>
 
             {/* Target Audience */}
-            <p className="font-sans text-xs md:text-[13px] font-medium text-[#8F5B4A] mb-7 md:mb-8 leading-relaxed">
+            <p className="font-sans text-xs sm:text-sm font-medium text-[#8A5A3D] mb-5 md:mb-6 leading-relaxed">
               {isEN
                 ? 'For owners of apartment buildings, boutique hotels, serviced residences, resorts, and hospitality assets seeking repositioning.'
                 : 'Dành cho chủ tòa nhà, khách sạn, căn hộ dịch vụ, resort và tài sản lưu trú cần tái định vị.'}
             </p>
 
             {/* Action Links: Clear Primary & Secondary Hierarchy */}
-            <div className="flex flex-col sm:flex-row gap-3.5 sm:gap-6 items-stretch sm:items-center">
+            <div className="flex flex-col sm:flex-row gap-3 sm:gap-6 items-stretch sm:items-center">
               <a
                 href="#contact"
                 onClick={(e) => {
@@ -838,7 +839,7 @@ export default function HomePage({ onOpenModal }) {
                     navigate('/contact');
                   }
                 }}
-                className="font-sans inline-flex items-center justify-center px-6 sm:px-8 py-3.5 text-[11px] font-bold uppercase tracking-[0.14em] bg-[#966453] text-white rounded-full transition-all duration-300 hover:bg-[#7A4E3F] shadow-md active:scale-[0.98] cursor-pointer text-center"
+                className="font-sans inline-flex items-center justify-center px-6 sm:px-8 py-3 text-[11px] font-bold uppercase tracking-[0.14em] bg-[#B9887B] text-white rounded-full transition-all duration-300 hover:bg-[#A37367] shadow-md active:scale-[0.98] cursor-pointer text-center"
               >
                 {isEN ? 'GET ADVISORY FOR MY PROPERTY' : 'ĐẶT LỊCH TƯ VẤN'}
               </a>
@@ -851,7 +852,7 @@ export default function HomePage({ onOpenModal }) {
                   if (el) el.scrollIntoView({ behavior: 'smooth', block: 'start' });
                   else navigate('/giai-phap');
                 }}
-                className="font-sans inline-flex items-center justify-center sm:justify-start py-2.5 sm:py-0 text-[11px] font-bold uppercase tracking-[0.14em] text-[#101C42] transition-colors duration-300 hover:text-[#8F5B4A] active:text-[#7A4E3F] cursor-pointer"
+                className="font-sans inline-flex items-center justify-center sm:justify-start py-2 sm:py-0 text-[11px] font-bold uppercase tracking-[0.14em] text-[#0F1A41] transition-colors duration-300 hover:text-[#8A5A3D] active:text-[#A37367] cursor-pointer"
               >
                 {isEN ? 'SEE HOW CITYHOUSE HELPS' : 'GIẢI PHÁP TÀI SẢN CITYHOUSE'}
                 <span className="ml-2 font-light text-lg leading-none">→</span>
@@ -859,77 +860,71 @@ export default function HomePage({ onOpenModal }) {
             </div>
 
             {/* Supporting Micro-copy */}
-            <p className="mt-3.5 font-sans text-[11.5px] font-medium text-[#101C42]/70">
+            <p className="mt-2.5 font-sans text-[11.5px] font-medium text-[#0F1A41]/70">
               {isEN
                 ? 'Complimentary preliminary assessment · Response within 24 business hours'
                 : 'Tư vấn sơ bộ miễn phí · Phản hồi trong 24 giờ làm việc'}
             </p>
 
             {/* Sub-badge */}
-            <div className="mt-6 md:mt-8 flex items-center gap-3.5 sm:gap-4">
-              <div className="w-9 h-9 sm:w-10 sm:h-10 rounded-full border border-[#101C42]/30 flex items-center justify-center shrink-0">
-                <Flag className="w-3.5 h-3.5 sm:w-4 sm:h-4 text-[#101C42]" />
+            <div className="mt-4 md:mt-5 flex items-center gap-3 sm:gap-3.5">
+              <div className="w-8 h-8 sm:w-9 sm:h-9 rounded-full border border-[#0F1A41]/30 flex items-center justify-center shrink-0">
+                <Flag className="w-3.5 h-3.5 sm:w-4 sm:h-4 text-[#0F1A41]" />
               </div>
-              <span className="font-sans text-xs sm:text-[13px] font-medium text-[#101C42]/80">
+              <span className="font-sans text-xs sm:text-[13px] font-medium text-[#0F1A41]/80">
                 {t('home.heroCompanion', 'Đồng hành từ chiến lược đến vận hành')}
               </span>
             </div>
-          </div>
-        </div>
 
-        {/* Hero Bottom Stats Strip (Official Brand Navy Strip) */}
-        <div className="w-full bg-[#101C42] border-t-2 border-[#B9887B] z-30">
-          <div className="max-w-[1300px] mx-auto px-4 sm:px-6 md:px-8 w-full">
-            <div className="grid grid-cols-1 md:grid-cols-3 divide-y md:divide-y-0 md:divide-x divide-white/10 w-full">
-
+            {/* Integrated Key Metrics Row (40+ | 200.000+ | 5.000 Tỷ) */}
+            <div className="mt-6 pt-5 border-t border-[#0F1A41]/15 grid grid-cols-1 sm:grid-cols-3 gap-4 sm:gap-5">
               {/* Stat 1 */}
-              <div className="py-4 sm:py-5 md:py-6 lg:py-8 flex items-center gap-3.5 sm:gap-4 md:gap-6 md:pr-8">
-                <Building className="w-8 h-8 md:w-10 md:h-10 text-[#B9887B] shrink-0" strokeWidth={1.5} />
+              <div className="flex items-start gap-2.5">
+                <Building className="w-5 h-5 text-[#8A5A3D] shrink-0 mt-0.5" strokeWidth={1.6} />
                 <div>
-                  <div className="font-serif text-2xl md:text-3xl lg:text-[40px] font-normal text-white tracking-wide leading-none mb-1 md:mb-2">
+                  <div className="font-serif text-xl sm:text-2xl font-normal text-[#0F1A41] tracking-wide leading-none mb-1">
                     {renderStatWithPlus(t('home.heroStat1Val', '40+'))}
                   </div>
-                  <div className="font-sans text-[10px] md:text-[11px] font-semibold uppercase tracking-[0.15em] text-white/90 mb-0.5 md:mb-1">
+                  <div className="font-sans text-[9.5px] font-bold uppercase tracking-[0.12em] text-[#8A5A3D] mb-0.5">
                     {t('home.heroStat1Label', 'BẤT ĐỘNG SẢN')}
                   </div>
-                  <div className="font-sans text-[12px] md:text-[13px] text-white/60 font-light">
+                  <div className="font-sans text-[11px] text-[#0F1A41]/65 leading-snug">
                     {t('home.heroStat1Sub', 'Hơn 1.000 Đơn vị lưu trú')}
                   </div>
                 </div>
               </div>
 
               {/* Stat 2 */}
-              <div className="py-4 sm:py-5 md:py-6 lg:py-8 flex items-center gap-3.5 sm:gap-4 md:gap-6 md:px-8">
-                <Briefcase className="w-8 h-8 md:w-10 md:h-10 text-[#B9887B] shrink-0" strokeWidth={1.5} />
+              <div className="flex items-start gap-2.5 sm:border-l sm:border-[#0F1A41]/10 sm:pl-4">
+                <Briefcase className="w-5 h-5 text-[#8A5A3D] shrink-0 mt-0.5" strokeWidth={1.6} />
                 <div>
-                  <div className="font-serif text-2xl md:text-3xl lg:text-[40px] font-normal text-white tracking-wide leading-none mb-1 md:mb-2">
+                  <div className="font-serif text-xl sm:text-2xl font-normal text-[#0F1A41] tracking-wide leading-none mb-1">
                     {renderStatWithPlus(t('home.heroStat2Val', '200.000+'))}
                   </div>
-                  <div className="font-sans text-[10px] md:text-[11px] font-semibold uppercase tracking-[0.15em] text-white/90 mb-0.5 md:mb-1">
+                  <div className="font-sans text-[9.5px] font-bold uppercase tracking-[0.12em] text-[#8A5A3D] mb-0.5">
                     {t('home.heroStat2Label', 'LƯỢT KHÁCH NĂM 2025')}
                   </div>
-                  <div className="font-sans text-[12px] md:text-[13px] text-white/60 font-light">
+                  <div className="font-sans text-[11px] text-[#0F1A41]/65 leading-snug">
                     {t('home.heroStat2Sub', 'Khách lưu trú toàn hệ thống')}
                   </div>
                 </div>
               </div>
 
               {/* Stat 3 */}
-              <div className="py-4 sm:py-5 md:py-6 lg:py-8 flex items-center gap-3.5 sm:gap-4 md:gap-6 md:pl-8">
-                <TrendingUp className="w-8 h-8 md:w-10 md:h-10 text-[#B9887B] shrink-0" strokeWidth={1.5} />
+              <div className="flex items-start gap-2.5 sm:border-l sm:border-[#0F1A41]/10 sm:pl-4">
+                <TrendingUp className="w-5 h-5 text-[#8A5A3D] shrink-0 mt-0.5" strokeWidth={1.6} />
                 <div>
-                  <div className="font-serif text-2xl md:text-3xl lg:text-[40px] font-normal text-white tracking-wide leading-none mb-1 md:mb-2">
+                  <div className="font-serif text-xl sm:text-2xl font-normal text-[#0F1A41] tracking-wide leading-none mb-1">
                     {t('home.heroStat3Val', '5.000 Tỷ')}
                   </div>
-                  <div className="font-sans text-[10px] md:text-[11px] font-semibold uppercase tracking-[0.15em] text-white/90 mb-0.5 md:mb-1">
+                  <div className="font-sans text-[9.5px] font-bold uppercase tracking-[0.12em] text-[#8A5A3D] mb-0.5">
                     {t('home.heroStat3Label', 'TỔNG GIÁ TRỊ TÀI SẢN QUẢN LÝ')}
                   </div>
-                  <div className="font-sans text-[12px] md:text-[13px] text-white/60 font-light">
-                    {t('home.heroStat3Sub', 'Giá trị danh mục CityHouse đang quản lý')}
+                  <div className="font-sans text-[11px] text-[#0F1A41]/65 leading-snug">
+                    {t('home.heroStat3Sub', 'Giá trị danh mục đang quản lý')}
                   </div>
                 </div>
               </div>
-
             </div>
           </div>
         </div>
@@ -939,13 +934,13 @@ export default function HomePage({ onOpenModal }) {
       {/* ══════════════════════════════════════════════════════════
           SECTION 1: BẠN ĐANG Ở GIAI ĐOẠN NÀO? (ĐỊNH HƯỚNG NHANH)
       ══════════════════════════════════════════════════════════ */}
-      <section id="stage-selector" className="w-full bg-[#F5EFE7] py-14 md:py-20 border-t border-[#E9E1D2] font-sans">
+      <section id="stage-selector" className="w-full bg-[#0F1A41] text-white py-14 md:py-20 border-t border-[#B9887B]/25 font-sans">
         <div className="max-w-[1300px] mx-auto px-6 md:px-8">
           <div className="max-w-2xl mb-10">
-            <p className="font-sans text-[11px] font-bold uppercase tracking-[0.2em] text-[#8F5B4A] mb-2">
+            <p className="font-sans text-[11px] font-bold uppercase tracking-[0.2em] text-[#B9887B] mb-2">
               {isEN ? 'WHAT SUPPORT DO YOU NEED?' : 'BẠN ĐANG CẦN HỖ TRỢ ĐIỀU GÌ?'}
             </p>
-            <h2 className="font-serif text-2xl sm:text-3xl md:text-4xl font-normal text-[#0F1A41] tracking-tight">
+            <h2 className="font-serif text-2xl sm:text-3xl md:text-4xl font-normal text-white leading-[1.2] tracking-tight">
               {isEN ? 'Which stage is your property at?' : 'Bạn đang ở giai đoạn nào?'}
             </h2>
           </div>
@@ -976,32 +971,35 @@ export default function HomePage({ onOpenModal }) {
                   : 'Thiết lập hệ thống vận hành, kinh doanh đa kênh và kiểm soát doanh thu minh bạch.',
                 href: '/giai-phap/khai-thac-van-hanh',
               },
-            ].map((stage) => (
-              <div
-                key={stage.num}
-                className="bg-white border border-[#0F1A41]/10 rounded-2xl p-6 sm:p-7 flex flex-col justify-between hover:shadow-md transition-all group"
-              >
-                <div>
-                  <span className="font-sans text-[11px] font-bold tracking-[0.2em] text-[#8F5B4A] block mb-3">
-                    {stage.num}
-                  </span>
-                  <h3 className="font-serif text-xl font-bold text-[#0F1A41] mb-3 leading-snug">
-                    {stage.title}
-                  </h3>
-                  <p className="font-sans text-xs sm:text-[13px] text-[#0F1A41]/75 leading-relaxed mb-6">
-                    {stage.desc}
-                  </p>
-                </div>
-                <a
-                  href={stage.href}
-                  onClick={(e) => handleSpaLink(stage.href, e)}
-                  className="inline-flex items-center gap-2 text-[11px] font-bold uppercase tracking-[0.14em] text-[#0F1A41] group-hover:text-[#8F5B4A] transition-colors mt-auto"
+            ].map((stage, idx, arr) => {
+              const cardTheme = getCardStepTheme(idx, arr.length, { surface: 'dark' });
+              return (
+                <div
+                  key={stage.num}
+                  className={`${cardTheme.card} ${cardTheme.cardHover} border rounded-2xl p-6 sm:p-7 flex flex-col justify-between transition-all group`}
                 >
-                  <span>{isEN ? 'View matching solution' : 'Xem giải pháp phù hợp'}</span>
-                  <ArrowRight size={14} className="transition-transform group-hover:translate-x-1" />
-                </a>
-              </div>
-            ))}
+                  <div>
+                    <span className={`font-sans text-[11px] font-bold tracking-[0.2em] ${cardTheme.accent} block mb-3`}>
+                      {stage.num}
+                    </span>
+                    <h3 className={`font-serif text-lg sm:text-xl font-semibold ${cardTheme.title} mb-3 leading-snug`}>
+                      {stage.title}
+                    </h3>
+                    <p className={`font-sans text-sm ${cardTheme.body} leading-relaxed mb-6`}>
+                      {stage.desc}
+                    </p>
+                  </div>
+                  <a
+                    href={stage.href}
+                    onClick={(e) => handleSpaLink(stage.href, e)}
+                    className={`inline-flex items-center gap-2 text-[11px] font-bold uppercase tracking-[0.14em] ${cardTheme.cta} transition-colors mt-auto`}
+                  >
+                    <span>{isEN ? 'View matching solution' : 'Xem giải pháp phù hợp'}</span>
+                    <ArrowRight size={14} className="transition-transform group-hover:translate-x-1" />
+                  </a>
+                </div>
+              );
+            })}
           </div>
         </div>
       </section>
@@ -1009,38 +1007,38 @@ export default function HomePage({ onOpenModal }) {
       {/* ══════════════════════════════════════════════════════════
           SECTION 1.5: HỆ SINH THÁI 5 DÒNG THƯƠNG HIỆU ĐẶC TRƯNG CITYHOUSE
       ══════════════════════════════════════════════════════════ */}
-      <section id="brands-collection" className="relative w-full bg-[#0F1A41] text-white py-14 md:py-20 border-t border-[#B9887B]/25 overflow-hidden font-sans">
+      <section id="brands-collection" className="relative w-full bg-[#F4EFEA] text-[#0F1A41] py-14 md:py-20 border-t border-[#E9E1D2] overflow-hidden font-sans">
         {/* Subtle Architectural Glow */}
         <div
-          className="pointer-events-none absolute -top-32 right-0 w-[480px] h-[480px] rounded-full opacity-15 blur-3xl"
+          className="pointer-events-none absolute -top-32 right-0 w-[480px] h-[480px] rounded-full opacity-20 blur-3xl"
           style={{ background: 'radial-gradient(circle, #B9887B 0%, transparent 70%)' }}
           aria-hidden="true"
         />
 
         <div className="relative z-10 max-w-[1300px] mx-auto px-6 md:px-8">
           {/* Header Row */}
-          <div className="flex flex-col lg:flex-row lg:items-end justify-between gap-5 pb-7 mb-9 border-b border-white/10">
+          <div className="flex flex-col lg:flex-row lg:items-end justify-between gap-5 pb-7 mb-9 border-b border-[#0F1A41]/10">
             <div className="max-w-xl">
-              <p className="font-sans text-[11px] font-bold uppercase tracking-[0.22em] text-[#B9887B] mb-2 flex items-center gap-2">
-                <span className="w-1.5 h-1.5 rotate-45 bg-[#B9887B] inline-block" aria-hidden="true"></span>
+              <p className="font-sans text-[11px] font-bold uppercase tracking-[0.22em] text-[#8A5A3D] mb-2 flex items-center gap-2">
+                <span className="w-1.5 h-1.5 rotate-45 bg-[#8A5A3D] inline-block" aria-hidden="true"></span>
                 <span>
                   {isEN ? '5 SIGNATURE BRAND LINES' : '5 DÒNG THƯƠNG HIỆU ĐẶC TRƯNG'}
                 </span>
               </p>
-              <h2 className="font-serif text-2xl sm:text-3xl md:text-4xl font-normal text-white leading-[1.2] tracking-tight">
+              <h2 className="font-serif text-2xl sm:text-3xl md:text-4xl font-normal text-[#0F1A41] leading-[1.2] tracking-tight">
                 {isEN ? (
                   <>
                     Every Asset,{' '}
-                    <span className="text-[#B9887B] italic">a Distinct Identity</span>
+                    <span className="text-[#8A5A3D] italic">a Distinct Identity</span>
                   </>
                 ) : (
                   <>
                     Mỗi tài sản,{' '}
-                    <span className="text-[#B9887B] italic">một bản sắc riêng</span>
+                    <span className="text-[#8A5A3D] italic">một bản sắc riêng</span>
                   </>
                 )}
               </h2>
-              <p className="font-sans text-xs sm:text-sm text-white/70 mt-2.5 leading-relaxed font-light">
+              <p className="font-sans text-sm sm:text-base text-[#0F1A41]/75 mt-2.5 leading-relaxed font-normal">
                 {isEN
                   ? 'From private ultra-luxury villas to smart urban studios — explore 5 hospitality standards by CityHouse.'
                   : 'Từ biệt thự hạng sang đến studio đô thị tinh gọn — khám phá 5 chuẩn mực lưu trú của CityHouse.'}
@@ -1050,7 +1048,7 @@ export default function HomePage({ onOpenModal }) {
             <a
               href="/thuong-hieu"
               onClick={(e) => handleSpaLink('/thuong-hieu', e)}
-              className="font-sans inline-flex items-center justify-center gap-2 px-5 py-2.5 rounded-full border border-white/25 hover:border-[#B9887B] text-white hover:text-[#B9887B] hover:bg-white/[0.04] text-[11px] font-bold uppercase tracking-[0.15em] transition-all duration-300 self-start lg:self-auto shrink-0 cursor-pointer"
+              className="font-sans inline-flex items-center justify-center gap-2 px-5 py-2.5 rounded-full border border-[#0F1A41]/25 hover:border-[#8A5A3D] text-[#0F1A41] hover:text-[#8A5A3D] bg-white hover:bg-[#FFFEFB] text-[11px] font-bold uppercase tracking-[0.15em] transition-all duration-300 self-start lg:self-auto shrink-0 cursor-pointer shadow-2xs"
             >
               <span>{isEN ? 'Explore 5 brands' : 'Khám phá 5 thương hiệu'}</span>
               <ArrowUpRight size={14} />
@@ -1064,18 +1062,18 @@ export default function HomePage({ onOpenModal }) {
                 key={brand.code}
                 href="/thuong-hieu"
                 onClick={(e) => handleBrandLink(brand.code, e)}
-                className="group bg-white/[0.04] hover:bg-white/[0.08] border border-white/10 hover:border-[#B9887B]/70 rounded-2xl overflow-hidden flex flex-col justify-between transition-all duration-300 hover:-translate-y-1 hover:shadow-xl cursor-pointer"
+                className="group bg-white hover:bg-[#FFFEFB] border border-[#0F1A41]/10 hover:border-[#B9887B] rounded-2xl overflow-hidden flex flex-col justify-between transition-all duration-300 hover:-translate-y-1 hover:shadow-xl cursor-pointer shadow-sm"
                 style={{ borderTop: `3px solid ${brand.accent}` }}
               >
                 <div>
-                  <div className="relative aspect-[4/3] overflow-hidden bg-[#080E24]">
+                  <div className="relative aspect-[16/10] overflow-hidden bg-[#0F1A41]">
                     <img
                       src={brand.image}
                       alt={brand.name}
                       loading="lazy"
                       className="w-full h-full object-cover transition-transform duration-700 group-hover:scale-105"
                     />
-                    <div className="absolute inset-0 bg-gradient-to-t from-[#0F1A41]/90 via-transparent to-black/15" />
+                    <div className="absolute inset-0 bg-gradient-to-t from-[#0F1A41]/85 via-transparent to-black/15" />
                     <div className="absolute bottom-3 left-3.5 flex items-center gap-2">
                       <span
                         className="w-2 h-2 rounded-full shrink-0"
@@ -1088,16 +1086,16 @@ export default function HomePage({ onOpenModal }) {
                   </div>
 
                   <div className="p-4">
-                    <div className="font-sans text-[10px] font-bold uppercase tracking-[0.15em] text-[#B9887B] mb-1 truncate">
+                    <div className="font-sans text-[10px] font-bold uppercase tracking-[0.15em] text-[#8A5A3D] mb-1 truncate">
                       {brand.segment}
                     </div>
-                    <p className="font-serif text-[13px] italic text-white/80 leading-snug line-clamp-2">
+                    <p className="font-serif text-[13px] italic text-[#0F1A41]/75 leading-snug line-clamp-2">
                       “{brand.tagline}”
                     </p>
                   </div>
                 </div>
 
-                <div className="mx-4 pb-3.5 pt-2.5 flex items-center justify-between text-[10px] font-bold uppercase tracking-[0.14em] text-white/60 group-hover:text-[#B9887B] transition-colors border-t border-white/10">
+                <div className="mx-4 pb-3.5 pt-2.5 flex items-center justify-between text-[10px] font-bold uppercase tracking-[0.14em] text-[#0F1A41]/60 group-hover:text-[#8A5A3D] transition-colors border-t border-[#0F1A41]/10">
                   <span>{isEN ? 'Discover' : 'Tìm hiểu thêm'}</span>
                   <ArrowRight size={13} className="transition-transform group-hover:translate-x-1" />
                 </div>
@@ -1116,14 +1114,14 @@ export default function HomePage({ onOpenModal }) {
           <div>
             <div className="flex flex-col md:flex-row md:items-end justify-between gap-4 mb-10">
               <div className="max-w-2xl">
-                <p className="font-sans text-[11px] font-bold uppercase tracking-[0.2em] text-[#8F5B4A] mb-2">
+                <p className="font-sans text-[11px] font-bold uppercase tracking-[0.2em] text-[#8A5A3D] mb-2">
                   {isEN ? 'HOW WE WORK' : 'QUY TRÌNH LÀM VIỆC'}
                 </p>
                 <h2 className="font-serif text-2xl sm:text-3xl md:text-4xl font-normal text-[#0F1A41] tracking-tight">
                   {isEN ? 'Partnering Process with Property Owners' : 'Quy trình đồng hành cùng chủ đầu tư'}
                 </h2>
               </div>
-              <p className="font-sans text-xs text-[#0F1A41]/70 max-w-sm">
+              <p className="font-sans text-sm sm:text-base text-[#0F1A41]/75 max-w-sm leading-relaxed">
                 {isEN
                   ? 'Clear milestones from initial inquiry to live operations—with no obligation after preliminary assessment.'
                   : 'Lộ trình minh bạch từ lúc tiếp nhận thông tin đến khi vận hành - không ràng buộc sau tư vấn sơ bộ.'}
@@ -1167,13 +1165,16 @@ export default function HomePage({ onOpenModal }) {
                     ? 'Monitor KPIs, uphold service quality, and compound recurring cash flow.'
                     : 'Theo dõi hiệu quả, kiểm soát chất lượng và cải thiện dòng tiền.',
                 },
-              ].map((p) => (
-                <div key={p.step} className="border border-[#0F1A41]/12 bg-[#F4EFEA]/50 rounded-2xl p-5 flex flex-col gap-2">
-                  <span className="font-serif text-2xl font-bold text-[#8F5B4A]">{p.step}</span>
-                  <h3 className="font-serif text-sm font-bold text-[#0F1A41] leading-snug">{p.title}</h3>
-                  <p className="font-sans text-xs text-[#0F1A41]/75 leading-relaxed">{p.desc}</p>
-                </div>
-              ))}
+              ].map((p, idx, arr) => {
+                const cardTheme = getCardStepTheme(idx, arr.length, { surface: 'white' });
+                return (
+                  <div key={p.step} className={`border ${cardTheme.card} ${cardTheme.cardHover} rounded-2xl p-5 flex flex-col gap-2 transition-all`}>
+                    <span className={`font-serif text-2xl font-bold ${cardTheme.accent}`}>{p.step}</span>
+                    <h3 className={`font-serif text-base sm:text-lg font-semibold ${cardTheme.title} leading-snug`}>{p.title}</h3>
+                    <p className={`font-sans text-[13px] sm:text-sm ${cardTheme.body} leading-relaxed`}>{p.desc}</p>
+                  </div>
+                );
+              })}
             </div>
           </div>
         </div>
@@ -1182,7 +1183,7 @@ export default function HomePage({ onOpenModal }) {
       {/* ══════════════════════════════════════════════════════════
           SECTION 3: DẤU ẤN CITYHOUSE - 15 NĂM PHÁT TRIỂN VÀ ĐỒNG HÀNH
       ══════════════════════════════════════════════════════════ */}
-      <section id="milestone" className="relative overflow-hidden bg-[#F5EFE7] py-14 md:py-20 font-sans border-t border-[#E9E1D2]">
+      <section id="milestone" className="relative overflow-hidden bg-[#F4EFEA] py-14 md:py-20 font-sans border-t border-[#E9E1D2]">
 
         {/* Background Decorative Vector Geometry */}
         <div className="pointer-events-none absolute inset-0 opacity-25">
@@ -1237,7 +1238,7 @@ export default function HomePage({ onOpenModal }) {
                     <span
                       className={`hidden md:block font-sans mt-2 text-[10px] font-bold uppercase tracking-[0.16em] line-clamp-1 transition-colors duration-300 ${
                         isActive
-                          ? 'text-[#8F5B4A]'
+                          ? 'text-[#8A5A3D]'
                           : 'text-[#0F1A41]/40 group-hover:text-[#0F1A41]/70'
                       }`}
                     >
@@ -1248,8 +1249,8 @@ export default function HomePage({ onOpenModal }) {
                     <span
                       className={`absolute left-2 right-2 sm:left-4 sm:right-4 -bottom-[1px] h-[2px] transition-all duration-300 ${
                         isActive
-                          ? 'bg-[#8F5B4A] opacity-100'
-                          : 'bg-[#8F5B4A]/40 opacity-0 group-hover:opacity-60'
+                          ? 'bg-[#8A5A3D] opacity-100'
+                          : 'bg-[#8A5A3D]/40 opacity-0 group-hover:opacity-60'
                       }`}
                       aria-hidden="true"
                     />
@@ -1272,7 +1273,7 @@ export default function HomePage({ onOpenModal }) {
                         <button
                           type="button"
                           onClick={() => setActiveMilestoneIdx(null)}
-                          className="font-sans inline-flex items-center gap-1 text-[10px] font-bold uppercase tracking-[0.18em] text-[#0F1A41]/45 hover:text-[#8F5B4A] transition-colors cursor-pointer"
+                          className="font-sans inline-flex items-center gap-1 text-[10px] font-bold uppercase tracking-[0.18em] text-[#0F1A41]/45 hover:text-[#8A5A3D] transition-colors cursor-pointer"
                         >
                           <span>{isEN ? 'Close' : 'Thu gọn'}</span>
                           <ChevronDown size={13} className="rotate-180" />
@@ -1295,7 +1296,7 @@ export default function HomePage({ onOpenModal }) {
                         <button
                           type="button"
                           onClick={() => setActiveMilestoneIdx(activeMilestoneIdx - 1)}
-                          className="font-sans inline-flex items-center gap-1.5 text-[11px] font-bold uppercase tracking-[0.16em] text-[#0F1A41]/60 hover:text-[#8F5B4A] transition-colors cursor-pointer"
+                          className="font-sans inline-flex items-center gap-1.5 text-[11px] font-bold uppercase tracking-[0.16em] text-[#0F1A41]/60 hover:text-[#8A5A3D] transition-colors cursor-pointer"
                         >
                           <ChevronLeft size={14} />
                           <span>{isEN ? 'Previous' : 'Mốc trước'}</span>
@@ -1308,7 +1309,7 @@ export default function HomePage({ onOpenModal }) {
                         <button
                           type="button"
                           onClick={() => setActiveMilestoneIdx(activeMilestoneIdx + 1)}
-                          className="font-sans inline-flex items-center gap-1.5 text-[11px] font-bold uppercase tracking-[0.16em] text-[#0F1A41]/60 hover:text-[#8F5B4A] transition-colors cursor-pointer"
+                          className="font-sans inline-flex items-center gap-1.5 text-[11px] font-bold uppercase tracking-[0.16em] text-[#0F1A41]/60 hover:text-[#8A5A3D] transition-colors cursor-pointer"
                         >
                           <span>{isEN ? 'Next' : 'Mốc tiếp theo'}</span>
                           <ChevronRight size={14} />
@@ -1320,7 +1321,7 @@ export default function HomePage({ onOpenModal }) {
                   </div>
 
                   {/* Architectural Photo (Fixed synchronized frame across all milestones) */}
-                  <div className="md:col-span-5 relative h-[220px] sm:h-[250px] md:h-[300px] w-full overflow-hidden bg-[#E9E1D2]">
+                  <div className="md:col-span-5 relative aspect-[16/10] md:aspect-auto md:min-h-[300px] w-full overflow-hidden bg-[#E9E1D2]">
                     <img
                       key={activeMilestone.year}
                       src={activeMilestone.image}
@@ -1339,12 +1340,12 @@ export default function HomePage({ onOpenModal }) {
             <a
               href="/dang-hoat-dong"
               onClick={(e) => handleSpaLink('/dang-hoat-dong', e)}
-              className="font-sans inline-flex items-center gap-3 bg-[#966453] px-8 py-3 text-sm font-semibold uppercase tracking-widest text-white rounded-full transition-colors hover:bg-[#7A4E3F] active:scale-[0.98] cursor-pointer shadow-md"
+              className="font-sans inline-flex items-center gap-3 bg-[#B9887B] px-8 py-3 text-sm font-semibold uppercase tracking-widest text-white rounded-full transition-colors hover:bg-[#A37367] active:scale-[0.98] cursor-pointer shadow-md"
             >
               {t('home.viewProject', 'Xem dự án')}
               <ArrowRight size={18} />
             </a>
-            <p className="font-sans mt-4 text-[13px] font-medium text-[#131E3D]">
+            <p className="font-sans mt-4 text-[13px] font-medium text-[#0F1A41]">
               {isEN ? 'Properties defining CityHouse legacy' : 'Những công trình tạo nên dấu ấn CityHouse'}
             </p>
           </div>
@@ -1361,20 +1362,20 @@ export default function HomePage({ onOpenModal }) {
           {/* Section Header */}
           <div className="flex flex-col md:flex-row md:items-end justify-between mb-12 pb-6 border-b border-[#0F1A41]/10 gap-6">
             <div>
-              <p className="font-sans text-[11px] font-bold uppercase tracking-[0.2em] text-[#B9887B] mb-2">
+              <p className="font-sans text-[11px] font-bold uppercase tracking-[0.22em] text-[#8A5A3D] mb-2">
                 {t('home.solutionsBadge', 'GIẢI PHÁP TOÀN DIỆN')}
               </p>
-              <h2 className="font-serif text-2xl sm:text-3xl md:text-4xl font-normal text-[#0F1A41] uppercase tracking-wide">
+              <h2 className="font-serif text-2xl sm:text-3xl md:text-4xl font-normal text-[#0F1A41] leading-[1.2] tracking-tight uppercase">
                 {t('home.solutionsTitle', 'GIẢI PHÁP TÀI SẢN CITYHOUSE')}
               </h2>
-              <p className="font-sans text-[#0F1A41]/70 mt-2 text-sm max-w-xl font-light leading-relaxed">
+              <p className="font-sans text-[#0F1A41]/75 mt-2 text-sm sm:text-base max-w-xl font-normal leading-relaxed">
                 {t('home.solutionsDesc', 'Mô hình tư vấn và vận hành trọn vòng đời, tối đa hóa dòng tiền và giá trị thặng dư của bất động sản.')}
               </p>
             </div>
             <a
               href="/dang-hoat-dong"
               onClick={(e) => handleSpaLink('/dang-hoat-dong', e)}
-              className="font-sans inline-flex items-center gap-2 text-[11px] font-bold uppercase tracking-[0.15em] text-[#0F1A41] hover:text-[#8F5B4A] transition-colors whitespace-nowrap cursor-pointer"
+              className="font-sans inline-flex items-center gap-2 text-[11px] font-bold uppercase tracking-[0.15em] text-[#0F1A41] hover:text-[#8A5A3D] transition-colors whitespace-nowrap cursor-pointer"
             >
               {t('home.viewAll', 'XEM TẤT CẢ DỰ ÁN')}
               <ArrowRight size={14} />
@@ -1383,43 +1384,46 @@ export default function HomePage({ onOpenModal }) {
 
           {/* 3 Core Asset Solutions */}
           <div className="grid grid-cols-1 md:grid-cols-3 gap-6 md:gap-8 mb-20">
-            {assetSolutions.map((sol) => (
-              <div
-                key={sol.id}
-                className="bg-white border border-[#0F1A41]/10 rounded-2xl p-6 sm:p-8 flex flex-col justify-between hover:shadow-lg transition-all duration-300 group"
-              >
-                <div>
-                  <div className="flex items-center justify-between mb-6 pb-4 border-b border-[#0F1A41]/10">
-                    <span className="font-sans text-[10px] font-bold tracking-[0.2em] text-[#B9887B] uppercase">
-                      {sol.code}
-                    </span>
-                    <span className="font-serif text-3xl text-[#0F1A41]/20 font-light group-hover:text-[#B9887B] transition-colors">
-                      {sol.id}
-                    </span>
-                  </div>
-                  <h3 className="font-serif text-lg font-bold text-[#0F1A41] mb-6 leading-snug group-hover:text-[#B9887B] transition-colors">
-                    {sol.title}
-                  </h3>
-                  <ul className="space-y-3 mb-8">
-                    {sol.items.map((item, idx) => (
-                      <li key={idx} className="font-sans flex items-start gap-2.5 text-xs text-[#0F1A41]/80 leading-relaxed font-normal">
-                        <span className="w-1.5 h-1.5 rounded-full bg-[#B9887B] mt-1.5 shrink-0"></span>
-                        <span>{item}</span>
-                      </li>
-                    ))}
-                  </ul>
-                </div>
-
-                <a
-                  href={sol.path}
-                  onClick={(e) => handleSpaLink(sol.path, e)}
-                  className="font-sans inline-flex items-center gap-2 text-[11px] font-bold uppercase tracking-[0.14em] text-[#0F1A41] group-hover:text-[#8F5B4A] transition-colors cursor-pointer mt-auto"
+            {assetSolutions.map((sol, idx) => {
+              const cardTheme = getCardStepTheme(idx, assetSolutions.length, { surface: 'cream' });
+              return (
+                <div
+                  key={sol.id}
+                  className={`${cardTheme.card} ${cardTheme.cardHover} border rounded-2xl p-6 sm:p-8 flex flex-col justify-between transition-all duration-300 group`}
                 >
-                  {t('home.exploreSolution', 'KHÁM PHÁ GIẢI PHÁP')}
-                  <ArrowRight size={13} className="transition-transform group-hover:translate-x-1" />
-                </a>
-              </div>
-            ))}
+                  <div>
+                    <div className={`flex items-center justify-between mb-6 pb-4 border-b ${cardTheme.divider}`}>
+                      <span className={`font-sans text-[10px] font-bold tracking-[0.2em] ${cardTheme.accent} uppercase`}>
+                        {sol.code}
+                      </span>
+                      <span className={`font-serif text-3xl ${cardTheme.numGhost} font-light transition-colors`}>
+                        {sol.id}
+                      </span>
+                    </div>
+                    <h3 className={`font-serif text-lg sm:text-xl font-semibold ${cardTheme.title} mb-6 leading-snug ${cardTheme.titleHover} transition-colors`}>
+                      {sol.title}
+                    </h3>
+                    <ul className="space-y-3 mb-8">
+                      {sol.items.map((item, itemIdx) => (
+                        <li key={itemIdx} className={`font-sans flex items-start gap-2.5 text-sm ${cardTheme.body} leading-relaxed font-normal`}>
+                          <span className={`w-1.5 h-1.5 rounded-full ${cardTheme.dot} mt-2 shrink-0`}></span>
+                          <span>{item}</span>
+                        </li>
+                      ))}
+                    </ul>
+                  </div>
+
+                  <a
+                    href={sol.path}
+                    onClick={(e) => handleSpaLink(sol.path, e)}
+                    className={`font-sans inline-flex items-center gap-2 text-[11px] font-bold uppercase tracking-[0.14em] ${cardTheme.cta} transition-colors cursor-pointer mt-auto`}
+                  >
+                    {t('home.exploreSolution', 'KHÁM PHÁ GIẢI PHÁP')}
+                    <ArrowRight size={13} className="transition-transform group-hover:translate-x-1" />
+                  </a>
+                </div>
+              );
+            })}
           </div>
 
           {/* ── Sub-component: DỰ ÁN TIÊU BIỂU ── */}
@@ -1456,7 +1460,7 @@ export default function HomePage({ onOpenModal }) {
                 <button
                   type="button"
                   onClick={prevProject}
-                  className="text-[#0F1A41] hover:text-[#8F5B4A] hover:-translate-x-1 transition-all duration-300 p-2 cursor-pointer"
+                  className="text-[#0F1A41] hover:text-[#8A5A3D] hover:-translate-x-1 transition-all duration-300 p-2 cursor-pointer"
                   aria-label={isEN ? 'Previous project' : 'Dự án trước'}
                 >
                   <ChevronLeft size={28} />
@@ -1470,7 +1474,7 @@ export default function HomePage({ onOpenModal }) {
                 <button
                   type="button"
                   onClick={nextProject}
-                  className="text-[#0F1A41] hover:text-[#8F5B4A] hover:translate-x-1 transition-all duration-300 p-2 cursor-pointer"
+                  className="text-[#0F1A41] hover:text-[#8A5A3D] hover:translate-x-1 transition-all duration-300 p-2 cursor-pointer"
                   aria-label={isEN ? 'Next project' : 'Dự án tiếp theo'}
                 >
                   <ChevronRight size={28} />
@@ -1489,34 +1493,34 @@ export default function HomePage({ onOpenModal }) {
                     href={`/dang-hoat-dong/${item.slug}`}
                     onClick={(e) => handleSpaLink(`/dang-hoat-dong/${item.slug}`, e)}
                     aria-current={isLead ? 'true' : undefined}
-                    className={`group block h-full rounded-2xl overflow-hidden border border-[#0F1A41]/10 bg-[#F4EFEA] cursor-pointer transition-all ${isLead ? 'ring-1 ring-[#966453]/40 shadow-sm' : ''
+                    className={`group block h-full rounded-2xl overflow-hidden border border-[#0F1A41]/10 bg-white cursor-pointer transition-all hover:shadow-md ${isLead ? 'ring-1 ring-[#B9887B]/40 shadow-sm' : ''
                       }`}
                   >
-                    <div className="relative aspect-[4/3] overflow-hidden mb-0 bg-[#0F1A41]/5">
+                    <div className="relative aspect-[16/10] overflow-hidden mb-0 bg-[#0F1A41]/5">
                       <img
                         src={item.image}
                         alt={item.name}
                         className="w-full h-full object-cover transition-transform duration-700 group-hover:scale-105"
                       />
                       <div className="absolute top-2 left-2 right-2 flex justify-between items-start z-10">
-                        <span className="font-sans bg-[#966453] text-white text-[8px] font-bold uppercase tracking-wider px-2.5 py-1 rounded-full shadow-sm">
+                        <span className="font-sans bg-[#B9887B] text-white text-[8px] font-bold uppercase tracking-wider px-2.5 py-1 rounded-full shadow-sm">
                           {item.tag}
                         </span>
                       </div>
                     </div>
-                    <div className="border-t border-[#0F1A41]/10 p-4 bg-[#F4EFEA]">
-                      <h4 className="font-serif text-base font-normal text-[#0F1A41] uppercase tracking-wide group-hover:text-[#8F5B4A] transition-colors mb-1.5 line-clamp-1">
+                    <div className="border-t border-[#0F1A41]/10 p-4 bg-white">
+                      <h4 className="font-serif text-base font-normal text-[#0F1A41] uppercase tracking-wide group-hover:text-[#8A5A3D] transition-colors mb-1.5 line-clamp-1">
                         {item.name}
                       </h4>
                       <div className="flex items-center justify-between gap-1 text-[#0F1A41]/70 text-[11px] border-b border-[#0F1A41]/10 pb-2 mb-2 font-sans">
                         <span className="font-medium truncate">{item.service}</span>
                         {item.companionYear && (
-                          <span className="text-[9.5px] font-bold text-[#8F5B4A] uppercase tracking-wider shrink-0 bg-[#B9887B]/15 px-1.5 py-0.5 rounded">
+                          <span className="text-[9.5px] font-bold text-[#8A5A3D] uppercase tracking-wider shrink-0 bg-[#B9887B]/15 px-1.5 py-0.5 rounded">
                             {t('home.accompaniedFrom', 'ĐỒNG HÀNH TỪ')} {item.companionYear}
                           </span>
                         )}
                       </div>
-                      <div className="font-sans flex justify-between items-center text-[10px] font-bold uppercase tracking-wider text-[#8F5B4A]">
+                      <div className="font-sans flex justify-between items-center text-[10px] font-bold uppercase tracking-wider text-[#8A5A3D]">
                         <span>{t('home.viewProject', 'Xem dự án')}</span>
                         <ArrowRight size={12} className="transition-transform group-hover:translate-x-1" />
                       </div>
@@ -1539,7 +1543,7 @@ export default function HomePage({ onOpenModal }) {
                       aria-selected={active}
                       aria-label={`${isEN ? 'Show project' : 'Xem dự án'} ${idx + 1}: ${proj.name}`}
                       onClick={() => setCurrentProjectIndex(idx)}
-                      className={`h-2 rounded-full transition-all duration-300 cursor-pointer ${active ? 'w-7 bg-[#966453]' : 'w-2 bg-[#0F1A41]/25 hover:bg-[#0F1A41]/45'
+                      className={`h-2 rounded-full transition-all duration-300 cursor-pointer ${active ? 'w-7 bg-[#B9887B]' : 'w-2 bg-[#0F1A41]/25 hover:bg-[#0F1A41]/45'
                         }`}
                     />
                   );
@@ -1549,7 +1553,7 @@ export default function HomePage({ onOpenModal }) {
               <a
                 href="/dang-hoat-dong"
                 onClick={(e) => handleSpaLink('/dang-hoat-dong', e)}
-                className="font-sans inline-flex items-center gap-2 px-5 py-2.5 rounded-full border border-[#0F1A41]/20 hover:border-[#966453] text-[11px] font-bold uppercase tracking-[0.14em] text-[#0F1A41] hover:text-[#8F5B4A] transition-colors"
+                className="font-sans inline-flex items-center gap-2 px-5 py-2.5 rounded-full border border-[#0F1A41]/20 hover:border-[#B9887B] text-[11px] font-bold uppercase tracking-[0.14em] text-[#0F1A41] hover:text-[#8A5A3D] transition-colors"
               >
                 <span>{isEN ? 'VIEW ALL PROPERTIES' : 'XEM TẤT CẢ DỰ ÁN'}</span>
                 <ArrowRight size={13} />
@@ -1568,13 +1572,13 @@ export default function HomePage({ onOpenModal }) {
         <div className="max-w-[1300px] mx-auto px-6 md:px-8">
 
           <div className="max-w-2xl mb-12">
-            <p className="font-sans text-[10px] font-bold tracking-[0.2em] text-[#B9887B] uppercase mb-2">
+            <p className="font-sans text-[11px] font-bold tracking-[0.22em] text-[#8A5A3D] uppercase mb-2">
               {t('home.awardsBadge', 'CityHouse Awards')}
             </p>
-            <h2 className="font-serif text-3xl md:text-4xl font-normal text-[#0F1A41] mb-3 tracking-tight">
+            <h2 className="font-serif text-2xl sm:text-3xl md:text-4xl font-normal text-[#0F1A41] mb-3 leading-[1.2] tracking-tight">
               {t('home.awardsTitle', 'Dấu ấn được ghi nhận')}
             </h2>
-            <p className="font-sans text-sm text-slate-500 font-light leading-relaxed">
+            <p className="font-sans text-sm sm:text-base text-[#0F1A41]/70 font-normal leading-relaxed">
               {t('home.awardsDesc', 'Sự ghi nhận từ Agoda và khách lưu trú tại các cơ sở trong hệ thống CityHouse.')}
             </p>
           </div>
@@ -1626,18 +1630,18 @@ export default function HomePage({ onOpenModal }) {
       {/* ══════════════════════════════════════════════════════════
           SECTION 4: GÓC NHÌN VÀ PHÂN TÍCH (INSIGHTS)
       ══════════════════════════════════════════════════════════ */}
-      <section id="news" className="w-full bg-[#FCFAF7] py-14 md:py-20 border-t border-[#e5dfd5]/60 font-sans">
+      <section id="news" className="w-full bg-[#F4EFEA] py-14 md:py-20 border-t border-[#e5dfd5]/60 font-sans">
         <div className="max-w-[1300px] mx-auto px-6 md:px-8">
 
           <div className="mb-10 flex flex-col lg:flex-row lg:items-end lg:justify-between gap-6">
             <div className="max-w-2xl">
-              <p className="font-sans text-[10px] font-bold tracking-[0.2em] text-[#B9887B] uppercase mb-2">
+              <p className="font-sans text-[11px] font-bold tracking-[0.22em] text-[#8A5A3D] uppercase mb-2">
                 {t('home.insightsBadge', 'CityHouse Insights')}
               </p>
-              <h2 className="font-serif text-3xl md:text-4xl font-normal text-[#0F1A41] mb-3 tracking-tight">
+              <h2 className="font-serif text-2xl sm:text-3xl md:text-4xl font-normal text-[#0F1A41] mb-3 leading-[1.2] tracking-tight">
                 {t('home.insightsTitle', 'GÓC NHÌN VÀ PHÂN TÍCH')}
               </h2>
-              <p className="font-sans text-sm text-slate-500 font-light leading-relaxed">
+              <p className="font-sans text-sm sm:text-base text-[#0F1A41]/70 font-normal leading-relaxed">
                 {t('home.insightsDesc', 'Cập nhật những chuyển động mới nhất của thị trường bất động sản lưu trú, đồng thời chia sẻ kiến thức, kinh nghiệm và các nghiên cứu thực tiễn.')}
               </p>
             </div>
@@ -1645,7 +1649,7 @@ export default function HomePage({ onOpenModal }) {
               <a
                 href="/goc-nhin"
                 onClick={(e) => handleSpaLink('/goc-nhin', e)}
-                className="font-sans inline-flex items-center gap-2 text-[11px] font-bold uppercase tracking-[0.15em] text-[#0F1A41] hover:text-[#8F5B4A] transition-colors cursor-pointer group whitespace-nowrap"
+                className="font-sans inline-flex items-center gap-2 text-[11px] font-bold uppercase tracking-[0.15em] text-[#0F1A41] hover:text-[#8A5A3D] transition-colors cursor-pointer group whitespace-nowrap"
               >
                 {t('home.viewAll', 'XEM TẤT CẢ')}
                 <ArrowRight size={13} className="transition-transform group-hover:translate-x-1" />
@@ -1662,7 +1666,7 @@ export default function HomePage({ onOpenModal }) {
                 onClick={(e) => handleSpaLink('/goc-nhin', e)}
                 className="bg-white border border-[#E9E1D2] rounded-2xl overflow-hidden hover:shadow-md transition-all cursor-pointer group flex flex-col justify-between"
               >
-                <div className="relative aspect-[16/9] overflow-hidden bg-gray-100">
+                <div className="relative aspect-[16/10] overflow-hidden bg-gray-100">
                   <img
                     src={article.image}
                     alt={article.title}
@@ -1680,15 +1684,15 @@ export default function HomePage({ onOpenModal }) {
                       <span>•</span>
                       <span>{article.readTime}</span>
                     </div>
-                    <h3 className="font-serif text-base font-bold text-[#0F1A41] group-hover:text-[#8F5B4A] transition-colors mb-3 leading-snug">
+                    <h3 className="font-serif text-lg sm:text-xl font-semibold text-[#0F1A41] group-hover:text-[#8A5A3D] transition-colors mb-3 leading-snug">
                       {article.title}
                     </h3>
-                    <p className="font-sans text-xs text-[#0F1A41]/70 leading-relaxed font-light mb-6 line-clamp-2">
+                    <p className="font-sans text-sm text-[#0F1A41]/75 leading-relaxed font-normal mb-6 line-clamp-2">
                       {article.desc}
                     </p>
                   </div>
 
-                  <div className="font-sans flex items-center gap-1.5 text-[11px] font-bold text-[#8F5B4A] uppercase tracking-wider pt-3 border-t border-[#0F1A41]/10">
+                  <div className="font-sans flex items-center gap-1.5 text-[11px] font-bold text-[#8A5A3D] uppercase tracking-wider pt-3 border-t border-[#0F1A41]/10">
                     <span>{t('home.readMore', 'Đọc tiếp')}</span>
                     <ArrowRight size={12} className="transition-transform group-hover:translate-x-1" />
                   </div>
@@ -1707,7 +1711,7 @@ export default function HomePage({ onOpenModal }) {
         <div className="max-w-[1300px] mx-auto px-6 md:px-8">
           <div className="flex flex-col md:flex-row md:items-end justify-between gap-4 mb-10">
             <div className="max-w-2xl">
-              <p className="font-sans text-[11px] font-bold uppercase tracking-[0.2em] text-[#8F5B4A] mb-2">
+              <p className="font-sans text-[11px] font-bold uppercase tracking-[0.2em] text-[#8A5A3D] mb-2">
                 {isEN ? 'CORE ADVANTAGES · FAQ' : 'LỢI THẾ KHÁC BIỆT · GIẢI ĐÁP'}
               </p>
               <h2 className="font-serif text-2xl sm:text-3xl md:text-4xl font-normal text-[#0F1A41] tracking-tight">
@@ -1778,50 +1782,51 @@ export default function HomePage({ onOpenModal }) {
                   ? 'Instead of theoretical estimates, projections are benchmarked against actual ADR, operating expenses, and renewal rates from comparable buildings in our active portfolio.'
                   : 'Thay vì ước tính lý thuyết, mọi phương án tài chính đều đối chiếu trực tiếp từ hiệu suất thực tế (ADR, chi phí vận hành, tỷ lệ gia hạn) của các tòa nhà tương đồng trong hệ thống.',
               },
-            ].map((item, idx) => {
+            ].map((item, idx, arr) => {
               const isOpen = openAdvantageIdx === idx;
+              const cardTheme = getCardStepTheme(idx, arr.length, { surface: 'white' });
               return (
                 <button
                   key={idx}
                   type="button"
                   aria-expanded={isOpen}
                   onClick={() => setOpenAdvantageIdx(isOpen ? null : idx)}
-                  className={`text-left w-full bg-[#FAF8F5] border rounded-2xl p-5 flex flex-col gap-2 transition-all cursor-pointer ${isOpen
-                    ? 'border-[#8F5B4A] shadow-sm ring-1 ring-[#8F5B4A]/20'
-                    : 'border-[#0F1A41]/10 hover:border-[#8F5B4A]/50'
+                  className={`text-left w-full ${cardTheme.card} border rounded-2xl p-5 flex flex-col gap-2 transition-all cursor-pointer ${isOpen
+                    ? 'border-[#B9887B] shadow-sm ring-1 ring-[#B9887B]/30'
+                    : 'hover:border-[#B9887B]/60'
                     }`}
                 >
                   <div className="flex items-center justify-between w-full">
-                    <span className="font-sans text-[10px] font-bold text-[#8F5B4A] tracking-widest">
+                    <span className={`font-sans text-[10px] font-bold ${cardTheme.accent} tracking-widest`}>
                       0{idx + 1}
                     </span>
                     <ChevronDown
                       size={14}
-                      className={`text-[#8F5B4A] transition-transform duration-200 ${isOpen ? 'rotate-180' : ''
+                      className={`${cardTheme.accent} transition-transform duration-200 ${isOpen ? 'rotate-180' : ''
                         }`}
                     />
                   </div>
-                  <h3 className="font-serif text-base font-bold text-[#0F1A41] leading-snug">
+                  <h3 className={`font-serif text-base font-bold ${cardTheme.title} leading-snug`}>
                     {item.title}
                   </h3>
 
                   {isOpen && (
-                    <div className="pt-3 mt-1 border-t border-[#0F1A41]/10 space-y-2">
-                      <p className="font-sans text-xs text-[#0F1A41]/80 leading-relaxed">
+                    <div className={`pt-3 mt-1 border-t ${cardTheme.divider} space-y-2`}>
+                      <p className={`font-sans text-xs ${cardTheme.body} leading-relaxed`}>
                         {item.desc}
                       </p>
                       <div className="space-y-1">
-                        <p className="font-sans text-[11px] font-semibold text-[#0F1A41] leading-snug">
+                        <p className={`font-sans text-[11px] font-semibold ${cardTheme.title} leading-snug`}>
                           {item.faqQuestion}
                         </p>
-                        <p className="font-sans text-xs text-[#0F1A41]/75 leading-relaxed">
+                        <p className={`font-sans text-xs ${cardTheme.body} leading-relaxed`}>
                           {item.faqAnswer}
                         </p>
                       </div>
                     </div>
                   )}
 
-                  <span className="font-sans text-[10px] font-bold uppercase tracking-wider text-[#8F5B4A] pt-1">
+                  <span className={`font-sans text-[10px] font-bold uppercase tracking-wider ${cardTheme.accent} pt-1`}>
                     {isOpen
                       ? (isEN ? 'Show less' : 'Thu gọn')
                       : (isEN ? 'Learn more' : 'Xem thêm')}
@@ -1854,13 +1859,13 @@ export default function HomePage({ onOpenModal }) {
                 <span className="font-sans mb-3 block text-[11px] font-bold uppercase tracking-[0.25em] text-[#B9887B]">
                   {t('home.partnerBadge', 'TRỞ THÀNH ĐỐI TÁC')}
                 </span>
-                <h2 className="font-serif mb-4 text-[28px] sm:text-[36px] md:text-[44px] lg:text-[48px] xl:text-[54px] font-normal uppercase leading-[1.15] tracking-tight text-white max-w-full">
+                <h2 className="font-serif mb-4 text-3xl sm:text-4xl lg:text-[42px] font-normal uppercase leading-[1.18] tracking-tight text-white max-w-full">
                   {t('home.partnerTitle1', 'XÂY DỰNG')} <br />
                   {t('home.partnerTitle2', 'GIÁ TRỊ')} <br />
                   <span className="text-[#B9887B] font-serif italic">{t('home.partnerTitle3', 'BỀN VỮNG')}</span>
                 </h2>
                 <div className="w-12 h-[1px] bg-[#B9887B]/40 mb-6"></div>
-                <p className="font-sans text-xs md:text-sm leading-relaxed text-white/70 font-light mb-8 max-w-sm">
+                <p className="font-sans text-sm leading-relaxed text-white/75 font-normal mb-8 max-w-sm">
                   {t('home.partnerDesc', 'Để lại thông tin, CityHouse sẽ liên hệ để đề xuất giải pháp giúp tối ưu hiệu quả khai thác và giá trị dài hạn của bất động sản.')}
                 </p>
                 <div className="flex items-center gap-2.5 text-[#B9887B] mb-8">
@@ -1921,7 +1926,7 @@ export default function HomePage({ onOpenModal }) {
                           message: ''
                         });
                       }}
-                      className="font-sans px-7 py-3 bg-[#0F1A41] hover:bg-[#1A2C6B] text-white text-xs font-bold uppercase tracking-wider rounded-full transition-all cursor-pointer shadow-md"
+                      className="font-sans px-7 py-3 bg-[#0F1A41] hover:bg-[#1C2D6B] text-white text-xs font-bold uppercase tracking-wider rounded-full transition-all cursor-pointer shadow-md"
                     >
                       {t('home.sendAnother', 'Gửi yêu cầu khác')}
                     </button>
@@ -2077,7 +2082,7 @@ export default function HomePage({ onOpenModal }) {
                                   onChange={() => handleCheckboxChange(item.val)}
                                   className="sr-only"
                                 />
-                                <div className={`w-4.5 h-4.5 rounded-[5px] flex items-center justify-center border transition-colors shrink-0 ${checked ? 'bg-[#966453] border-[#966453] text-white' : 'bg-white border-[#0F1A41]/25'}`}>
+                                <div className={`w-4.5 h-4.5 rounded-[5px] flex items-center justify-center border transition-colors shrink-0 ${checked ? 'bg-[#B9887B] border-[#B9887B] text-white' : 'bg-white border-[#0F1A41]/25'}`}>
                                   {checked && <LuxuryIcon name="check" size={11} strokeWidth={2.4} />}
                                 </div>
                                 <span className="font-sans text-xs text-[#0F1A41]/85">{item.label}</span>
@@ -2120,7 +2125,7 @@ export default function HomePage({ onOpenModal }) {
                       <button
                         type="submit"
                         disabled={formSubmitting}
-                        className="font-sans group flex items-center justify-between gap-4 w-full sm:w-auto bg-[#966453] text-white px-8 py-3.5 text-xs font-bold uppercase tracking-widest rounded-full transition-all hover:bg-[#7A4E3F] disabled:opacity-60 disabled:cursor-not-allowed min-h-[48px] active:scale-[0.98] cursor-pointer shadow-md hover:shadow-lg"
+                        className="font-sans group flex items-center justify-between gap-4 w-full sm:w-auto bg-[#B9887B] text-white px-8 py-3.5 text-xs font-bold uppercase tracking-widest rounded-full transition-all hover:bg-[#A37367] disabled:opacity-60 disabled:cursor-not-allowed min-h-[48px] active:scale-[0.98] cursor-pointer shadow-md hover:shadow-lg"
                       >
                         <span>{formSubmitting ? (isEN ? 'SENDING...' : 'ĐANG GỬI...') : t('home.submitRequest', 'GỬI YÊU CẦU TƯ VẤN')}</span>
                         <ArrowRight size={15} className="transition-transform group-hover:translate-x-1 shrink-0" />

@@ -90,7 +90,7 @@ export default function HistoryHighlight() {
                 className="bg-white/[0.04] border border-white/10 rounded overflow-hidden hover:border-[#B9887B] transition-all duration-300 flex flex-col group shadow-sm"
               >
                 {/* Milestone Image */}
-                <div className="relative h-32 sm:h-36 overflow-hidden bg-gray-900">
+                <div className="relative aspect-[16/10] overflow-hidden bg-gray-900">
                   <img
                     src={item.image}
                     alt={item.title}

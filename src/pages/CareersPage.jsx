@@ -1,6 +1,7 @@
 import React, { useState } from 'react';
 import PageHero from '../components/PageHero.jsx';
 import { COMPANY_INFO, SYSTEM_METRICS } from '../data/siteConfig.js';
+import { getCardStepTheme } from '../utils/cardProgression.js';
 import LuxuryIcon, { LuxuryCheckBadge, LuxurySuccessMedallion } from '../components/common/LuxuryIcon.jsx';
 import {
   Briefcase,
@@ -539,7 +540,7 @@ export default function CareersPage({ onOpenModal }) {
               <span className="w-2 h-2 rounded-full bg-[#B9887B]"></span>
               HỆ SINH THÁI KHÉP KÍN
             </p>
-            <h2 className="font-serif text-3xl sm:text-4xl font-semibold text-[#0F1A41] leading-snug tracking-tight mb-3">
+            <h2 className="font-serif text-2xl sm:text-3xl md:text-4xl font-normal text-[#0F1A41] leading-[1.2] tracking-tight mb-3">
               Làm việc trong một hệ sinh thái
             </h2>
             <p className="text-sm sm:text-base text-[#0F1A41]/75 leading-relaxed">
@@ -556,10 +557,10 @@ export default function CareersPage({ onOpenModal }) {
                 <span className="text-xs font-sans font-bold text-[#B9887B] tracking-wider block mb-2">
                   {role.step} // VAI TRÒ
                 </span>
-                <h3 className="font-serif text-lg font-bold text-[#0F1A41] mb-2">
+                <h3 className="font-serif text-lg sm:text-xl font-semibold text-[#0F1A41] mb-2">
                   {role.title}
                 </h3>
-                <p className="text-xs text-[#0F1A41]/70 leading-relaxed">
+                <p className="text-sm text-[#0F1A41]/75 leading-relaxed">
                   {role.desc}
                 </p>
               </div>
@@ -577,34 +578,37 @@ export default function CareersPage({ onOpenModal }) {
                 <span className="w-2 h-2 rounded-full bg-[#B9887B]"></span>
                 LỘ TRÌNH PHÁT TRIỂN NGHỀ NGHIỆP
               </p>
-              <h2 className="font-serif text-3xl sm:text-4xl font-semibold text-[#0F1A41] leading-snug tracking-tight mb-2">
+              <h2 className="font-serif text-2xl sm:text-3xl md:text-4xl font-normal text-[#0F1A41] leading-[1.2] tracking-tight mb-2">
                 Phát triển từng bước qua thực chiến
               </h2>
             </div>
-            <p className="text-xs sm:text-sm text-[#0F1A41]/75 max-w-md leading-relaxed self-start md:self-auto">
+            <p className="text-sm text-[#0F1A41]/75 max-w-md leading-relaxed self-start md:self-auto">
               Không đánh giá qua lý thuyết suông; CityHouse tạo điều kiện để bạn thử thách, học hỏi từ phản hồi thực tế và tự chủ công việc.
             </p>
           </div>
 
           <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 gap-4">
-            {CAREER_ROADMAP.map((step) => (
-              <div
-                key={step.step}
-                className="p-5 rounded-lg bg-white border border-[#0F1A41]/10 shadow-xs hover:border-[#B9887B]/40 hover:shadow-md transition-all flex flex-col justify-between"
-              >
-                <div>
-                  <div className="text-sm font-sans font-bold text-[#B9887B] tracking-wider mb-3">
-                    BƯỚC {step.step}
+            {CAREER_ROADMAP.map((step, idx) => {
+              const cardTheme = getCardStepTheme(idx, CAREER_ROADMAP.length, { surface: 'cream' });
+              return (
+                <div
+                  key={step.step}
+                  className={`p-5 rounded-lg border shadow-xs transition-all flex flex-col justify-between ${cardTheme.card} ${cardTheme.cardHover}`}
+                >
+                  <div>
+                    <div className={`text-sm font-sans font-bold ${cardTheme.accent} tracking-wider mb-3`}>
+                      BƯỚC {step.step}
+                    </div>
+                    <h3 className={`font-serif text-base sm:text-lg font-semibold ${cardTheme.title} mb-2`}>
+                      {step.title}
+                    </h3>
                   </div>
-                  <h3 className="font-serif text-base font-bold text-[#0F1A41] mb-2">
-                    {step.title}
-                  </h3>
+                  <p className={`text-[13px] sm:text-sm ${cardTheme.body} leading-relaxed mt-2`}>
+                    {step.desc}
+                  </p>
                 </div>
-                <p className="text-xs text-[#0F1A41]/70 leading-relaxed mt-2">
-                  {step.desc}
-                </p>
-              </div>
-            ))}
+              );
+            })}
           </div>
         </div>
       </section>
@@ -617,7 +621,7 @@ export default function CareersPage({ onOpenModal }) {
               <span className="w-2 h-2 rounded-full bg-[#B9887B]"></span>
               VĂN HÓA LÀM VIỆC TẠI CITYHOUSE
             </p>
-            <h2 className="font-serif text-3xl sm:text-4xl font-semibold text-[#0F1A41] leading-snug tracking-tight mb-3">
+            <h2 className="font-serif text-2xl sm:text-3xl md:text-4xl font-normal text-[#0F1A41] leading-[1.2] tracking-tight mb-3">
               Cách chúng tôi làm việc
             </h2>
             <p className="text-sm sm:text-base text-[#0F1A41]/75 leading-relaxed">
@@ -634,10 +638,10 @@ export default function CareersPage({ onOpenModal }) {
                 <div className="text-xs font-sans font-bold text-[#B9887B] tracking-wider mb-3">
                   0{val.step} // NGUYÊN TẮC
                 </div>
-                <h3 className="font-serif text-lg font-bold text-[#0F1A41] mb-2">
+                <h3 className="font-serif text-lg sm:text-xl font-semibold text-[#0F1A41] mb-2">
                   {val.title}
                 </h3>
-                <p className="text-xs text-[#0F1A41]/70 leading-relaxed">
+                <p className="text-sm text-[#0F1A41]/75 leading-relaxed">
                   {val.desc}
                 </p>
               </div>
@@ -655,10 +659,10 @@ export default function CareersPage({ onOpenModal }) {
                 <span className="w-2 h-2 rounded-full bg-[#B9887B]"></span>
                 CÁC VAI TRÒ ĐANG MỞ TẠI CITYHOUSE
               </p>
-              <h2 className="font-serif text-3xl sm:text-4xl md:text-5xl font-semibold text-[#0F1A41] leading-snug tracking-tight mb-2.5">
+              <h2 className="font-serif text-2xl sm:text-3xl md:text-4xl font-normal text-[#0F1A41] leading-[1.2] tracking-tight mb-2.5">
                 Vị trí đang tuyển dụng
               </h2>
-              <p className="text-xs sm:text-sm text-[#0F1A41]/75 max-w-xl leading-relaxed">
+              <p className="text-sm text-[#0F1A41]/75 max-w-xl leading-relaxed">
                 Chọn vị trí phù hợp bên dưới để xem mô tả chi tiết, quyền lợi đãi ngộ và nộp hồ sơ ứng tuyển trực tiếp đến Phòng Nhân sự.
               </p>
             </div>
@@ -723,11 +727,11 @@ export default function CareersPage({ onOpenModal }) {
                         <span className="text-gray-500 font-sans text-[11px]">SL: {job.quantity}</span>
                       </div>
 
-                      <h3 className="font-serif text-xl sm:text-2xl font-bold text-[#0F1A41] mb-2">
+                      <h3 className="font-serif text-xl sm:text-2xl font-semibold text-[#0F1A41] mb-2">
                         {job.title}
                       </h3>
 
-                      <p className="text-xs sm:text-sm text-[#0F1A41]/75 leading-relaxed max-w-3xl">
+                      <p className="text-sm text-[#0F1A41]/75 leading-relaxed max-w-3xl">
                         {job.summary}
                       </p>
 
@@ -856,11 +860,11 @@ export default function CareersPage({ onOpenModal }) {
                   <LuxuryIcon name="landmark" size={15} className="text-[#B9887B]" />
                   <span>KẾT NỐI CÙNG NHÀ TRƯỜNG VÀ HỌC VIỆN</span>
                 </p>
-                <h2 className="font-serif text-3xl sm:text-4xl font-normal text-white leading-[1.22] mb-4 tracking-tight">
+                <h2 className="font-serif text-2xl sm:text-3xl md:text-4xl font-normal text-white leading-[1.2] mb-4 tracking-tight">
                   Hợp tác thực tập, tuyển dụng<br />
                   và <span className="text-[#B9887B] font-serif italic">định hướng nghề nghiệp</span>
                 </h2>
-                <p className="text-xs sm:text-sm text-white/75 leading-relaxed mb-6 font-normal">
+                <p className="text-sm text-white/75 leading-relaxed mb-6 font-normal">
                   CityHouse More chủ động kết nối cùng các trường Đại học, Cao đẳng đào tạo ngành Quản trị Khách sạn, Du lịch, Quản trị Kinh doanh và Bất động sản để tạo môi trường trải nghiệm thực chiến cho sinh viên.
                 </p>
               </div>
@@ -920,7 +924,7 @@ export default function CareersPage({ onOpenModal }) {
               </div>
 
               {uniSuccess ? (
-                <div className="p-8 text-center bg-[#FAF9F6] border border-[#0F1A41]/10 rounded-2xl shadow-xs my-auto">
+                <div className="p-8 text-center bg-[#FFFEFB] border border-[#0F1A41]/10 rounded-2xl shadow-xs my-auto">
                   <LuxurySuccessMedallion />
                   <h4 className="font-serif text-lg font-bold text-[#0F1A41] mb-2">
                     GỬI ĐỀ NGHỊ HỢP TÁC THÀNH CÔNG
@@ -939,7 +943,7 @@ export default function CareersPage({ onOpenModal }) {
                       type="text"
                       required
                       placeholder="Ví dụ: Đại học Kinh tế TP.HCM (UEH)..."
-                      className="w-full px-3.5 py-2.5 bg-[#FCFBF9] rounded-xl border border-[#0F1A41]/15 text-[#0F1A41] placeholder:text-[#0F1A41]/35 focus:outline-none focus:bg-white focus:border-[#101C42] focus:ring-1 focus:ring-[#101C42] transition-all"
+                      className="w-full px-3.5 py-2.5 bg-[#FFFEFB] rounded-xl border border-[#0F1A41]/15 text-[#0F1A41] placeholder:text-[#0F1A41]/35 focus:outline-none focus:bg-white focus:border-[#0F1A41] focus:ring-1 focus:ring-[#0F1A41] transition-all"
                       value={uniForm.schoolName}
                       onChange={(e) => setUniForm({ ...uniForm, schoolName: e.target.value })}
                     />
@@ -953,7 +957,7 @@ export default function CareersPage({ onOpenModal }) {
                       <input
                         type="text"
                         placeholder="Khoa Du lịch - Khách sạn..."
-                        className="w-full px-3.5 py-2.5 bg-[#FCFBF9] rounded-xl border border-[#0F1A41]/15 text-[#0F1A41] placeholder:text-[#0F1A41]/35 focus:outline-none focus:bg-white focus:border-[#101C42] focus:ring-1 focus:ring-[#101C42] transition-all"
+                        className="w-full px-3.5 py-2.5 bg-[#FFFEFB] rounded-xl border border-[#0F1A41]/15 text-[#0F1A41] placeholder:text-[#0F1A41]/35 focus:outline-none focus:bg-white focus:border-[#0F1A41] focus:ring-1 focus:ring-[#0F1A41] transition-all"
                         value={uniForm.department}
                         onChange={(e) => setUniForm({ ...uniForm, department: e.target.value })}
                       />
@@ -966,7 +970,7 @@ export default function CareersPage({ onOpenModal }) {
                         type="text"
                         required
                         placeholder="Thầy/Cô phụ trách..."
-                        className="w-full px-3.5 py-2.5 bg-[#FCFBF9] rounded-xl border border-[#0F1A41]/15 text-[#0F1A41] placeholder:text-[#0F1A41]/35 focus:outline-none focus:bg-white focus:border-[#101C42] focus:ring-1 focus:ring-[#101C42] transition-all"
+                        className="w-full px-3.5 py-2.5 bg-[#FFFEFB] rounded-xl border border-[#0F1A41]/15 text-[#0F1A41] placeholder:text-[#0F1A41]/35 focus:outline-none focus:bg-white focus:border-[#0F1A41] focus:ring-1 focus:ring-[#0F1A41] transition-all"
                         value={uniForm.contactPerson}
                         onChange={(e) => setUniForm({ ...uniForm, contactPerson: e.target.value })}
                       />
@@ -982,7 +986,7 @@ export default function CareersPage({ onOpenModal }) {
                         type="tel"
                         required
                         placeholder="09xx xxx xxx"
-                        className="w-full px-3.5 py-2.5 bg-[#FCFBF9] rounded-xl border border-[#0F1A41]/15 text-[#0F1A41] placeholder:text-[#0F1A41]/35 focus:outline-none focus:bg-white focus:border-[#101C42] focus:ring-1 focus:ring-[#101C42] transition-all"
+                        className="w-full px-3.5 py-2.5 bg-[#FFFEFB] rounded-xl border border-[#0F1A41]/15 text-[#0F1A41] placeholder:text-[#0F1A41]/35 focus:outline-none focus:bg-white focus:border-[#0F1A41] focus:ring-1 focus:ring-[#0F1A41] transition-all"
                         value={uniForm.phone}
                         onChange={(e) => setUniForm({ ...uniForm, phone: e.target.value })}
                       />
@@ -995,7 +999,7 @@ export default function CareersPage({ onOpenModal }) {
                         type="email"
                         required
                         placeholder="email@ueh.edu.vn"
-                        className="w-full px-3.5 py-2.5 bg-[#FCFBF9] rounded-xl border border-[#0F1A41]/15 text-[#0F1A41] placeholder:text-[#0F1A41]/35 focus:outline-none focus:bg-white focus:border-[#101C42] focus:ring-1 focus:ring-[#101C42] transition-all"
+                        className="w-full px-3.5 py-2.5 bg-[#FFFEFB] rounded-xl border border-[#0F1A41]/15 text-[#0F1A41] placeholder:text-[#0F1A41]/35 focus:outline-none focus:bg-white focus:border-[#0F1A41] focus:ring-1 focus:ring-[#0F1A41] transition-all"
                         value={uniForm.email}
                         onChange={(e) => setUniForm({ ...uniForm, email: e.target.value })}
                       />
@@ -1009,7 +1013,7 @@ export default function CareersPage({ onOpenModal }) {
                     <textarea
                       rows={2}
                       placeholder="Chia sẻ số lượng sinh viên thực tập dự kiến, thời gian hoặc chương trình Ngày hội việc làm..."
-                      className="w-full px-3.5 py-2 bg-[#FCFBF9] rounded-xl border border-[#0F1A41]/15 text-[#0F1A41] placeholder:text-[#0F1A41]/35 focus:outline-none focus:bg-white focus:border-[#101C42] focus:ring-1 focus:ring-[#101C42] resize-none transition-all"
+                      className="w-full px-3.5 py-2 bg-[#FFFEFB] rounded-xl border border-[#0F1A41]/15 text-[#0F1A41] placeholder:text-[#0F1A41]/35 focus:outline-none focus:bg-white focus:border-[#0F1A41] focus:ring-1 focus:ring-[#0F1A41] resize-none transition-all"
                       value={uniForm.notes}
                       onChange={(e) => setUniForm({ ...uniForm, notes: e.target.value })}
                     />
@@ -1066,10 +1070,10 @@ export default function CareersPage({ onOpenModal }) {
               <span className="w-2 h-2 rounded-full bg-[#B9887B]"></span>
               QUY TRÌNH ỨNG TUYỂN RÕ RÀNG
             </p>
-            <h2 className="font-serif text-3xl sm:text-4xl font-semibold text-[#0F1A41] leading-snug tracking-tight mb-3">
+            <h2 className="font-serif text-2xl sm:text-3xl md:text-4xl font-normal text-[#0F1A41] leading-[1.2] tracking-tight mb-3">
               6 bước gia nhập CityHouse More
             </h2>
-            <p className="text-xs sm:text-sm text-[#0F1A41]/75 leading-relaxed">
+            <p className="text-sm text-[#0F1A41]/75 leading-relaxed">
               Quy trình tuyển dụng ngắn gọn, minh bạch và phản hồi nhanh chóng trong vòng 3 ngày làm việc.
             </p>
           </div>
@@ -1082,24 +1086,27 @@ export default function CareersPage({ onOpenModal }) {
               { step: "04", title: "Chuyên môn", desc: "Kiểm tra kỹ năng nghiệp vụ thực tế (nếu cần)." },
               { step: "05", title: "Gặp đội ngũ", desc: "Gặp Quản lý bộ phận và tham quan cơ sở." },
               { step: "06", title: "Thư mời (Offer)", desc: "Thống nhất chế độ đãi ngộ và bắt đầu." },
-            ].map((p) => (
-              <div
-                key={p.step}
-                className="p-4 rounded-lg bg-[#F4EFEA]/60 border border-[#0F1A41]/10 flex flex-col justify-between"
-              >
-                <div>
-                  <span className="font-sans font-bold text-sm text-[#B9887B] block mb-2">
-                    {p.step}
-                  </span>
-                  <h3 className="font-serif text-base sm:text-lg font-bold text-[#0F1A41] mb-1.5">
-                    {p.title}
-                  </h3>
+            ].map((p, idx, arr) => {
+              const cardTheme = getCardStepTheme(idx, arr.length, { surface: 'white' });
+              return (
+                <div
+                  key={p.step}
+                  className={`p-4 rounded-lg border flex flex-col justify-between transition-all ${cardTheme.card} ${cardTheme.cardHover}`}
+                >
+                  <div>
+                    <span className={`font-sans font-bold text-sm ${cardTheme.accent} block mb-2`}>
+                      {p.step}
+                    </span>
+                    <h3 className={`font-serif text-base sm:text-lg font-bold ${cardTheme.title} mb-1.5`}>
+                      {p.title}
+                    </h3>
+                  </div>
+                  <p className={`text-[11px] ${cardTheme.body} leading-relaxed mt-1`}>
+                    {p.desc}
+                  </p>
                 </div>
-                <p className="text-[11px] text-[#0F1A41]/75 leading-relaxed mt-1">
-                  {p.desc}
-                </p>
-              </div>
-            ))}
+              );
+            })}
           </div>
         </div>
       </section>
@@ -1110,10 +1117,10 @@ export default function CareersPage({ onOpenModal }) {
           <span className="text-xs font-sans font-bold text-[#B9887B] uppercase tracking-wider block mb-3">
             MẠNG LƯỚI TÀI NĂNG LƯU TRÚ
           </span>
-          <h2 className="font-serif text-2xl sm:text-3xl font-bold text-[#0F1A41] mb-3.5 leading-snug">
+          <h2 className="font-serif text-2xl sm:text-3xl font-normal text-[#0F1A41] mb-3.5 leading-[1.2] tracking-tight">
             Chưa tìm thấy vị trí phù hợp với bạn?
           </h2>
-          <p className="text-xs sm:text-sm text-[#0F1A41]/75 max-w-xl mx-auto leading-relaxed mb-8">
+          <p className="text-sm text-[#0F1A41]/75 max-w-xl mx-auto leading-relaxed mb-8">
             Hãy gửi CV và thông tin liên hệ về hòm thư của chúng tôi. Phòng Nhân sự CityHouse More sẽ liên hệ ngay khi có cơ hội tương thích với năng lực của bạn.
           </p>
 
@@ -1162,7 +1169,7 @@ export default function CareersPage({ onOpenModal }) {
             </div>
 
             {applySuccess ? (
-              <div className="p-6 text-center bg-[#FAF9F6] border border-[#0F1A41]/10 rounded-2xl shadow-xs">
+              <div className="p-6 text-center bg-[#FFFEFB] border border-[#0F1A41]/10 rounded-2xl shadow-xs">
                 <LuxurySuccessMedallion />
                 <h4 className="font-serif text-lg font-bold text-[#0F1A41] mb-2">
                   NỘP HỒ SƠ THÀNH CÔNG!

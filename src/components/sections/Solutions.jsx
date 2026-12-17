@@ -116,7 +116,7 @@ export default function Solutions({ onOpenModal }) {
             </button>
             <button
               onClick={() => navigate('/tu-van')}
-              className="inline-flex items-center gap-2 px-5 py-3 rounded-full text-xs font-bold uppercase tracking-[0.15em] transition-all duration-300 cursor-pointer shadow-sm hover:shadow-md bg-[#B9887B] text-white hover:bg-[#a57467] font-sans"
+              className="inline-flex items-center gap-2 px-5 py-3 rounded-full text-xs font-bold uppercase tracking-[0.15em] transition-all duration-300 cursor-pointer shadow-sm hover:shadow-md bg-[#B9887B] text-white hover:bg-[#A37367] font-sans"
               aria-label="Đặt lịch tư vấn"
             >
               <span>Đặt lịch tư vấn</span>

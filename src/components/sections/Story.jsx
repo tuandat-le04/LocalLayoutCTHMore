@@ -38,7 +38,7 @@ export default function Story() {
   };
 
   return (
-    <section id="about" className="section-pad bg-[#0B1330] text-[#F4EFEA] relative overflow-hidden border-t border-[#B9887B]/20">
+    <section id="about" className="section-pad bg-[#0A1128] text-[#F4EFEA] relative overflow-hidden border-t border-[#B9887B]/20">
       {/* Background Decorative Glow */}
       <div
         className="absolute top-1/4 left-1/2 -translate-x-1/2 w-[700px] h-[350px] bg-[#B9887B]/10 rounded-full blur-[140px] pointer-events-none"
@@ -141,7 +141,7 @@ export default function Story() {
                 }`}
               >
                 {/* 1. Milestone Photo with Year Badge */}
-                <div className="relative h-48 sm:h-52 w-full overflow-hidden bg-[#080E24]">
+                <div className="relative aspect-[16/10] w-full overflow-hidden bg-[#0A1128]">
                   {item.image ? (
                     <img
                       src={item.image}

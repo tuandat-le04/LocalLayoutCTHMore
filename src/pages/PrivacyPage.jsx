@@ -53,17 +53,17 @@ export default function PrivacyPage({ onOpenModal }) {
   return (
     <div className="privacy-page font-sans bg-[#F4EFEA] min-h-screen">
       {/* ── 1. Hero Section ── */}
-      <section className="inner-hero section-pad font-sans relative overflow-hidden bg-gradient-to-b from-[#080E24] via-[#0F1A41] to-[#080E24] text-white">
+      <section className="inner-hero section-pad font-sans relative overflow-hidden bg-gradient-to-b from-[#0A1128] via-[#0F1A41] to-[#0A1128] text-white">
         <div className="max-w-6xl mx-auto px-6 relative z-10 pt-28 pb-16">
           <p className="text-[11px] font-bold tracking-[0.25em] text-[#B9887B] uppercase mb-4 flex items-center gap-2">
             <span className="w-1.5 h-1.5 rotate-45 bg-[#B9887B]"></span>
             TIÊU CHUẨN AN NINH THÔNG TIN — CITYHOUSE MORE
           </p>
-          <h1 className="font-serif text-3xl sm:text-4xl md:text-5xl text-white leading-[1.2] font-normal mb-5">
+          <h1 className="font-serif text-3xl sm:text-4xl md:text-5xl lg:text-[52px] text-white leading-[1.15] font-normal tracking-tight mb-5">
             Chính sách bảo mật<br />
             <span className="text-[#B9887B] font-serif italic">& quyền riêng tư dữ liệu</span>
           </h1>
-          <p className="lead text-sm sm:text-base md:text-lg text-[#F4EFEA]/80 max-w-2xl leading-relaxed font-normal mb-6">
+          <p className="lead text-sm sm:text-base md:text-[17px] text-[#F4EFEA]/80 max-w-2xl leading-[1.7] font-normal mb-6">
             CityHouse More coi sự riêng tư của gia tộc Chủ sở hữu và thông tin cá nhân của Quý khách hàng là ưu tiên hàng đầu, tuân thủ nghiêm ngặt Nghị định 13/2023/NĐ-CP về bảo vệ dữ liệu cá nhân.
           </p>
 
@@ -156,10 +156,10 @@ export default function PrivacyPage({ onOpenModal }) {
 
             {/* Section 1 */}
             <div id="priv-1" className="mb-12 scroll-mt-32">
-              <h2 className="font-serif text-2xl font-bold text-[#0F1A41] mb-4 pb-2 border-b border-[#0F1A41]/10">
+              <h2 className="font-serif text-xl sm:text-2xl font-semibold text-[#0F1A41] mb-4 pb-2 border-b border-[#0F1A41]/10">
                 1. Cam kết bảo mật gia sản
               </h2>
-              <p className="text-xs sm:text-sm mb-3">
+              <p className="text-sm mb-3">
                 Chính sách này công bố phương thức <strong>Công ty TNHH CityHouse More</strong> thu thập, lưu trữ, sử dụng và bảo vệ thông tin nhận dạng cá nhân cũng như các dữ liệu kinh doanh của Chủ tài sản và Khách lưu trú.
               </p>
               <p className="text-xs sm:text-sm">
@@ -169,7 +169,7 @@ export default function PrivacyPage({ onOpenModal }) {
 
             {/* Section 2 */}
             <div id="priv-2" className="mb-12 scroll-mt-32">
-              <h2 className="font-serif text-2xl font-bold text-[#0F1A41] mb-4 pb-2 border-b border-[#0F1A41]/10">
+              <h2 className="font-serif text-xl sm:text-2xl font-semibold text-[#0F1A41] mb-4 pb-2 border-b border-[#0F1A41]/10">
                 2. Các loại dữ liệu được thu thập
               </h2>
               <div className="space-y-3 text-xs sm:text-sm">
@@ -186,7 +186,7 @@ export default function PrivacyPage({ onOpenModal }) {
 
             {/* Section 3 */}
             <div id="priv-3" className="mb-12 scroll-mt-32">
-              <h2 className="font-serif text-2xl font-bold text-[#0F1A41] mb-4 pb-2 border-b border-[#0F1A41]/10">
+              <h2 className="font-serif text-xl sm:text-2xl font-semibold text-[#0F1A41] mb-4 pb-2 border-b border-[#0F1A41]/10">
                 3. Phương thức thu thập thông tin
               </h2>
               <ul className="list-disc pl-5 space-y-2 text-xs sm:text-sm">
@@ -198,10 +198,10 @@ export default function PrivacyPage({ onOpenModal }) {
 
             {/* Section 4 */}
             <div id="priv-4" className="mb-12 scroll-mt-32">
-              <h2 className="font-serif text-2xl font-bold text-[#0F1A41] mb-4 pb-2 border-b border-[#0F1A41]/10">
+              <h2 className="font-serif text-xl sm:text-2xl font-semibold text-[#0F1A41] mb-4 pb-2 border-b border-[#0F1A41]/10">
                 4. Mục đích sử dụng dữ liệu
               </h2>
-              <p className="text-xs sm:text-sm mb-3">
+              <p className="text-sm mb-3">
                 Chúng tôi chỉ sử dụng thông tin của Quý vị cho các mục đích thiết thực và hợp pháp sau:
               </p>
               <div className="grid grid-cols-1 md:grid-cols-2 gap-3 text-xs">
@@ -226,10 +226,10 @@ export default function PrivacyPage({ onOpenModal }) {
 
             {/* Section 5 */}
             <div id="priv-5" className="mb-12 scroll-mt-32">
-              <h2 className="font-serif text-2xl font-bold text-[#0F1A41] mb-4 pb-2 border-b border-[#0F1A41]/10">
+              <h2 className="font-serif text-xl sm:text-2xl font-semibold text-[#0F1A41] mb-4 pb-2 border-b border-[#0F1A41]/10">
                 5. Bảo mật dữ liệu tài chính & Doanh thu
               </h2>
-              <p className="text-xs sm:text-sm mb-3">
+              <p className="text-sm mb-3">
                 Mọi số liệu về dòng tiền cho thuê, doanh thu buồng phòng thực tế, tỷ suất hoàn vốn (ROI) và danh sách chi phí vận hành đều được xếp vào loại <strong>TÀI LIỆU TUYỆT MẬT</strong>.
               </p>
               <p className="text-xs sm:text-sm">
@@ -239,10 +239,10 @@ export default function PrivacyPage({ onOpenModal }) {
 
             {/* Section 6 */}
             <div id="priv-6" className="mb-12 scroll-mt-32">
-              <h2 className="font-serif text-2xl font-bold text-[#0F1A41] mb-4 pb-2 border-b border-[#0F1A41]/10">
+              <h2 className="font-serif text-xl sm:text-2xl font-semibold text-[#0F1A41] mb-4 pb-2 border-b border-[#0F1A41]/10">
                 6. Nguyên tắc chia sẻ với bên thứ ba
               </h2>
-              <p className="text-xs sm:text-sm mb-3">
+              <p className="text-sm mb-3">
                 Dữ liệu cá nhân chỉ có thể được chia sẻ trong các trường hợp giới hạn sau:
               </p>
               <ul className="list-disc pl-5 space-y-2 text-xs sm:text-sm">
@@ -254,10 +254,10 @@ export default function PrivacyPage({ onOpenModal }) {
 
             {/* Section 7 */}
             <div id="priv-7" className="mb-12 scroll-mt-32">
-              <h2 className="font-serif text-2xl font-bold text-[#0F1A41] mb-4 pb-2 border-b border-[#0F1A41]/10">
+              <h2 className="font-serif text-xl sm:text-2xl font-semibold text-[#0F1A41] mb-4 pb-2 border-b border-[#0F1A41]/10">
                 7. Thời hạn lưu trữ & Biện pháp an ninh
               </h2>
-              <p className="text-xs sm:text-sm mb-3">
+              <p className="text-sm mb-3">
                 Thông tin được lưu trữ trong suốt thời gian hợp đồng ủy thác có hiệu lực và tiếp tục lưu trữ tối thiểu 05 (năm) năm sau khi kết thúc hợp đồng để phục vụ công tác thanh kiểm tra thuế và kiểm toán theo quy định của pháp luật Việt Nam.
               </p>
               <p className="text-xs sm:text-sm">
@@ -267,10 +267,10 @@ export default function PrivacyPage({ onOpenModal }) {
 
             {/* Section 8 */}
             <div id="priv-8" className="mb-12 scroll-mt-32">
-              <h2 className="font-serif text-2xl font-bold text-[#0F1A41] mb-4 pb-2 border-b border-[#0F1A41]/10">
+              <h2 className="font-serif text-xl sm:text-2xl font-semibold text-[#0F1A41] mb-4 pb-2 border-b border-[#0F1A41]/10">
                 8. Quyền của Chủ thể dữ liệu
               </h2>
-              <p className="text-xs sm:text-sm mb-3">
+              <p className="text-sm mb-3">
                 Căn cứ theo Nghị định 13/2023/NĐ-CP, Quý vị có đầy đủ các quyền:
               </p>
               <div className="grid grid-cols-1 sm:grid-cols-3 gap-3 text-xs text-center my-4">
@@ -291,20 +291,20 @@ export default function PrivacyPage({ onOpenModal }) {
 
             {/* Section 9 */}
             <div id="priv-9" className="mb-12 scroll-mt-32">
-              <h2 className="font-serif text-2xl font-bold text-[#0F1A41] mb-4 pb-2 border-b border-[#0F1A41]/10">
+              <h2 className="font-serif text-xl sm:text-2xl font-semibold text-[#0F1A41] mb-4 pb-2 border-b border-[#0F1A41]/10">
                 9. Sử dụng Cookies & Công nghệ theo dõi
               </h2>
-              <p className="text-xs sm:text-sm mb-3">
+              <p className="text-sm mb-3">
                 Website <em>cityhousemore.com</em> sử dụng cookies chức năng nhằm ghi nhớ tùy chọn ngôn ngữ (VI/EN), tối ưu tốc độ tải trang và phân tích lưu lượng truy cập ẩn danh (Google Analytics). Quý vị có thể cấu hình từ chối lưu cookies trong phần cài đặt trình duyệt web mà không ảnh hưởng đến nội dung cốt lõi của website.
               </p>
             </div>
 
             {/* Section 10 */}
             <div id="priv-10" className="mb-6 scroll-mt-32">
-              <h2 className="font-serif text-2xl font-bold text-[#0F1A41] mb-4 pb-2 border-b border-[#0F1A41]/10">
+              <h2 className="font-serif text-xl sm:text-2xl font-semibold text-[#0F1A41] mb-4 pb-2 border-b border-[#0F1A41]/10">
                 10. Cán bộ bảo vệ dữ liệu (DPO) & Thông tin liên hệ
               </h2>
-              <p className="text-xs sm:text-sm mb-3">
+              <p className="text-sm mb-3">
                 Nếu Quý đối tác/Quý khách hàng có bất kỳ câu hỏi nào về chính sách bảo mật này hoặc mong muốn thực hiện các quyền bảo vệ dữ liệu cá nhân của mình, vui lòng liên hệ:
               </p>
               <div className="p-5 rounded-2xl bg-[#0F1A41]/5 border border-[#0F1A41]/10 text-xs text-[#0F1A41]">

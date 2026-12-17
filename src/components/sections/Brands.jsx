@@ -42,7 +42,7 @@ export default function Brands({ onContactClick }) {
           >
             <div>
               {/* Brand Representative Visual Image */}
-              <div className="relative h-44 sm:h-48 overflow-hidden bg-gray-900">
+              <div className="relative aspect-[16/10] overflow-hidden bg-gray-900">
                 <img
                   src={brand.image}
                   alt={brand.name}

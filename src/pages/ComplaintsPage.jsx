@@ -18,6 +18,7 @@ import {
 } from 'lucide-react';
 import { projects } from '../data/projects.js';
 import { useNavigation } from '../context/NavigationContext.jsx';
+import { getCardStepTheme } from '../utils/cardProgression.js';
 
 const SLA_STEPS = [
   {
@@ -105,17 +106,17 @@ export default function ComplaintsPage({ onOpenModal }) {
   return (
     <div className="complaints-page font-sans bg-[#F4EFEA] min-h-screen">
       {/* ── 1. Hero Section ── */}
-      <section className="inner-hero section-pad font-sans relative overflow-hidden bg-gradient-to-b from-[#080E24] via-[#0F1A41] to-[#080E24] text-white">
+      <section className="inner-hero section-pad font-sans relative overflow-hidden bg-gradient-to-b from-[#0A1128] via-[#0F1A41] to-[#0A1128] text-white">
         <div className="max-w-6xl mx-auto px-6 relative z-10 pt-28 pb-16">
           <p className="text-[11px] font-bold tracking-[0.25em] text-[#B9887B] uppercase mb-4 flex items-center gap-2">
             <span className="w-1.5 h-1.5 rotate-45 bg-[#B9887B]"></span>
             TRỰC TIẾP TỚI BAN GIÁM ĐỐC & KIỂM SOÁT CHẤT LƯỢNG — CITYHOUSE MORE
           </p>
-          <h1 className="font-serif text-3xl sm:text-4xl md:text-5xl text-white leading-[1.2] font-normal mb-5">
+          <h1 className="font-serif text-3xl sm:text-4xl md:text-5xl lg:text-[52px] text-white leading-[1.15] font-normal tracking-tight mb-5">
             Tiếp nhận khiếu nại<br />
             <span className="text-[#B9887B] font-serif italic">& giải quyết dứt điểm</span>
           </h1>
-          <p className="lead text-sm sm:text-base md:text-lg text-[#F4EFEA]/80 max-w-2xl leading-relaxed font-normal mb-6">
+          <p className="lead text-sm sm:text-base md:text-[17px] text-[#F4EFEA]/80 max-w-2xl leading-[1.7] font-normal mb-6">
             Mọi ý kiến không hài lòng về chất lượng quản lý, vận hành buồng phòng, bảo trì kỹ thuật hay tính chính xác của báo cáo tài chính đều được tiếp nhận với tinh thần trách nhiệm cao nhất.
           </p>
 
@@ -143,39 +144,42 @@ export default function ComplaintsPage({ onOpenModal }) {
           <span className="text-[11px] font-sans font-bold uppercase tracking-[0.25em] text-[#B9887B] block mb-2">
             QUY TRÌNH MINH BẠCH & TRÁCH NHIỆM
           </span>
-          <h2 className="font-serif text-2xl sm:text-3xl font-semibold text-[#0F1A41]">
+          <h2 className="font-serif text-2xl sm:text-3xl md:text-4xl font-normal text-[#0F1A41] leading-[1.2] tracking-tight">
             Quy chuẩn 4 bước giải quyết khiếu nại
           </h2>
-          <p className="text-xs sm:text-sm text-[#0F1A41]/70 mt-2">
+          <p className="text-sm sm:text-base text-[#0F1A41]/75 mt-2">
             CityHouse More áp dụng quy chuẩn xử lý khép kín, minh bạch và có thời hạn cam kết (SLA) rõ ràng cho từng giai đoạn.
           </p>
         </div>
 
         <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6">
-          {SLA_STEPS.map((s, idx) => (
-            <div
-              key={s.step}
-              className="bg-white rounded-2xl p-6 border border-[#0F1A41]/10 shadow-sm relative overflow-hidden flex flex-col justify-between"
-            >
-              <div className="absolute top-4 right-4 text-4xl font-serif font-bold text-[#0F1A41]/5 select-none">
-                {s.step}
-              </div>
-              <div>
-                <div className="inline-block px-2.5 py-1 rounded-full bg-[#B9887B]/15 text-[#B9887B] text-[10px] font-bold uppercase tracking-wider mb-3">
-                  {s.time}
+          {SLA_STEPS.map((s, idx) => {
+            const cardTheme = getCardStepTheme(idx, SLA_STEPS.length, { surface: 'cream' });
+            return (
+              <div
+                key={s.step}
+                className={`${cardTheme.card} ${cardTheme.cardHover} rounded-2xl p-6 border shadow-sm relative overflow-hidden flex flex-col justify-between transition-all`}
+              >
+                <div className={`absolute top-4 right-4 text-4xl font-serif font-bold select-none ${cardTheme.isDark ? 'text-white/10' : 'text-[#0F1A41]/8'}`}>
+                  {s.step}
                 </div>
-                <h3 className="font-serif text-lg font-semibold text-[#0F1A41] mb-2">
-                  {s.title}
-                </h3>
-                <p className="text-xs text-[#0F1A41]/70 leading-relaxed">
-                  {s.desc}
-                </p>
+                <div>
+                  <div className={`inline-block px-2.5 py-1 rounded-full border text-[10px] font-bold uppercase tracking-wider mb-3 ${cardTheme.tagChip}`}>
+                    {s.time}
+                  </div>
+                  <h3 className={`font-serif text-lg sm:text-xl font-semibold ${cardTheme.title} mb-2`}>
+                    {s.title}
+                  </h3>
+                  <p className={`text-sm ${cardTheme.body} leading-relaxed`}>
+                    {s.desc}
+                  </p>
+                </div>
+                <div className={`mt-4 pt-3 border-t ${cardTheme.divider} flex items-center text-[11px] font-bold ${cardTheme.accent}`}>
+                  <span>Bước {idx + 1} / 4</span>
+                </div>
               </div>
-              <div className="mt-4 pt-3 border-t border-[#0F1A41]/5 flex items-center text-[11px] font-bold text-[#B9887B]">
-                <span>Bước {idx + 1} / 4</span>
-              </div>
-            </div>
-          ))}
+            );
+          })}
         </div>
       </section>
 
@@ -189,10 +193,10 @@ export default function ComplaintsPage({ onOpenModal }) {
               <span className="text-[10px] font-bold uppercase tracking-[0.25em] text-[#B9887B] block mb-2">
                 ĐƯỜNG DÂY NÓNG ĐẶC BIỆT
               </span>
-              <h3 className="font-serif text-2xl font-semibold mb-3">
+              <h3 className="font-serif text-xl sm:text-2xl font-semibold mb-3">
                 Kênh phản ánh khẩn cấp
               </h3>
-              <p className="text-xs text-white/75 leading-relaxed mb-6">
+              <p className="text-sm text-white/75 leading-relaxed mb-6">
                 Trong các trường hợp khẩn cấp về an ninh, sự cố kỹ thuật tràn nước/chập điện hoặc vấn đề cần ý kiến chỉ đạo trực tiếp từ Ban Giám Đốc, Quý vị có thể gọi ngay:
               </p>
 
@@ -229,7 +233,7 @@ export default function ComplaintsPage({ onOpenModal }) {
                 <ShieldCheck size={18} className="text-[#B9887B]" />
                 <span>3 Cam Kết Cốt Lõi Khi Xử Lý</span>
               </h4>
-              <ul className="space-y-3 text-xs text-[#0F1A41]/80">
+              <ul className="space-y-3 text-sm text-[#0F1A41]/80">
                 <li className="flex items-start gap-2">
                   <Check size={14} className="text-[#B9887B] shrink-0 mt-0.5" />
                   <span><strong>Không đổ lỗi vòng vo:</strong> Tiếp nhận trực diện vấn đề và nhận trách nhiệm xử lý dứt điểm.</span>
@@ -299,7 +303,7 @@ export default function ComplaintsPage({ onOpenModal }) {
                   <div className="text-center">
                     <button
                       onClick={handleReset}
-                      className="px-6 py-2.5 bg-[#0F1A41] text-white text-xs font-semibold uppercase tracking-wider rounded-full hover:bg-[#080E24] transition-all cursor-pointer"
+                      className="px-6 py-2.5 bg-[#0F1A41] text-white text-xs font-semibold uppercase tracking-wider rounded-full hover:bg-[#0A1128] transition-all cursor-pointer"
                     >
                       Gửi thêm phản ánh khác
                     </button>

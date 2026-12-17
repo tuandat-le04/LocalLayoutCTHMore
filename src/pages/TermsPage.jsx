@@ -51,7 +51,7 @@ export default function TermsPage({ onOpenModal }) {
   return (
     <div className="terms-page font-sans bg-[#F4EFEA] min-h-screen">
       {/* ── 1. Hero Section ── */}
-      <section className="relative w-full overflow-hidden bg-gradient-to-b from-[#080E24] via-[#0F1A41] to-[#080E24] text-white pt-28 pb-14 md:pt-36 md:pb-20 border-b border-[#B9887B]/25">
+      <section className="relative w-full overflow-hidden bg-gradient-to-b from-[#0A1128] via-[#0F1A41] to-[#0A1128] text-white pt-28 pb-14 md:pt-36 md:pb-20 border-b border-[#B9887B]/25">
         {/* Subtle Ambient Glow */}
         <div className="pointer-events-none absolute inset-0 opacity-10">
           <div className="absolute -top-32 -right-32 w-96 h-96 bg-[#B9887B] rounded-full blur-3xl"></div>
@@ -66,11 +66,11 @@ export default function TermsPage({ onOpenModal }) {
                 <span className="w-1.5 h-1.5 rotate-45 bg-[#B9887B]"></span>
                 VĂN BẢN QUY PHẠM & TIÊU CHUẨN DỊCH VỤ — CITYHOUSE MORE
               </p>
-              <h1 className="font-serif text-3xl sm:text-4xl md:text-5xl text-white leading-[1.2] font-normal mb-5">
+              <h1 className="font-serif text-3xl sm:text-4xl md:text-5xl lg:text-[52px] text-white leading-[1.15] font-normal tracking-tight mb-5">
                 Điều khoản & Điều kiện<br />
                 <span className="text-[#B9887B] font-serif italic">sử dụng dịch vụ</span>
               </h1>
-              <p className="text-sm sm:text-base md:text-lg text-[#F4EFEA]/80 max-w-2xl leading-relaxed font-normal mb-6">
+              <p className="text-sm sm:text-base md:text-[17px] text-[#F4EFEA]/80 max-w-2xl leading-[1.7] font-normal mb-6">
                 Quy định nền tảng xác lập quyền, nghĩa vụ và nguyên tắc hợp tác giữa CityHouse More, Chủ sở hữu bất động sản ủy thác và Quý khách hàng lưu trú trong toàn bộ hệ thống.
               </p>
 
@@ -210,23 +210,23 @@ export default function TermsPage({ onOpenModal }) {
 
             {/* Section 1 */}
             <div id="sec-1" className="mb-12 scroll-mt-32">
-              <h2 className="font-serif text-2xl font-bold text-[#0F1A41] mb-4 pb-2 border-b border-[#0F1A41]/10">
+              <h2 className="font-serif text-xl sm:text-2xl font-semibold text-[#0F1A41] mb-4 pb-2 border-b border-[#0F1A41]/10">
                 1. Giới thiệu & Phạm vi áp dụng
               </h2>
-              <p className="text-xs sm:text-sm mb-3">
+              <p className="text-sm mb-3">
                 Chào mừng Quý đối tác và Quý khách hàng đến với <strong>Công ty TNHH CityHouse More</strong> (sau đây gọi tắt là "CityHouse More" hoặc "Chúng tôi"). CityHouse More là đơn vị chuyên sâu về giải pháp tư vấn đầu tư, cải tạo tái định vị và quản lý vận hành bất động sản dòng tiền (căn hộ dịch vụ, khách sạn, tổ hợp thương mại - lưu trú).
               </p>
-              <p className="text-xs sm:text-sm mb-3">
+              <p className="text-sm mb-3">
                 Bằng việc truy cập trang tin điện tử <em>cityhousemore.com</em>, sử dụng các cổng thông tin dịch vụ, đăng ký tư vấn phát triển dự án hoặc ký kết các hợp đồng hợp tác ủy thác quản lý tài sản, Quý đối tác/Quý khách hàng xác nhận đã đọc, hiểu rõ và đồng ý bị ràng buộc bởi các Điều khoản và Điều kiện này.
               </p>
             </div>
 
             {/* Section 2 */}
             <div id="sec-2" className="mb-12 scroll-mt-32">
-              <h2 className="font-serif text-2xl font-bold text-[#0F1A41] mb-4 pb-2 border-b border-[#0F1A41]/10">
+              <h2 className="font-serif text-xl sm:text-2xl font-semibold text-[#0F1A41] mb-4 pb-2 border-b border-[#0F1A41]/10">
                 2. Định nghĩa các thuật ngữ
               </h2>
-              <ul className="space-y-3 text-xs sm:text-sm pl-2">
+              <ul className="space-y-3 text-sm pl-2">
                 <li>
                   <strong className="text-[#0F1A41]">• "Chủ sở hữu" / "Chủ đầu tư":</strong> Là cá nhân, tổ chức hoặc gia tộc có quyền sở hữu hợp pháp hoặc quyền khai thác hợp pháp đối với bất động sản ủy thác cho CityHouse More.
                 </li>
@@ -244,10 +244,10 @@ export default function TermsPage({ onOpenModal }) {
 
             {/* Section 3 */}
             <div id="sec-3" className="mb-12 scroll-mt-32">
-              <h2 className="font-serif text-2xl font-bold text-[#0F1A41] mb-4 pb-2 border-b border-[#0F1A41]/10">
+              <h2 className="font-serif text-xl sm:text-2xl font-semibold text-[#0F1A41] mb-4 pb-2 border-b border-[#0F1A41]/10">
                 3. Tiêu chuẩn hợp tác & Quản lý vận hành
               </h2>
-              <p className="text-xs sm:text-sm mb-3">
+              <p className="text-sm mb-3">
                 CityHouse More triển khai các hoạt động vận hành dựa trên hệ thống quy chuẩn SOP (Standard Operating Procedures) tiêu chuẩn 5 sao:
               </p>
               <div className="grid grid-cols-1 md:grid-cols-2 gap-4 my-4">
@@ -264,7 +264,7 @@ export default function TermsPage({ onOpenModal }) {
 
             {/* Section 4 */}
             <div id="sec-4" className="mb-12 scroll-mt-32">
-              <h2 className="font-serif text-2xl font-bold text-[#0F1A41] mb-4 pb-2 border-b border-[#0F1A41]/10">
+              <h2 className="font-serif text-xl sm:text-2xl font-semibold text-[#0F1A41] mb-4 pb-2 border-b border-[#0F1A41]/10">
                 4. Quyền và Nghĩa vụ của Chủ sở hữu
               </h2>
               <div className="space-y-3 text-xs sm:text-sm">
@@ -279,7 +279,7 @@ export default function TermsPage({ onOpenModal }) {
 
             {/* Section 5 */}
             <div id="sec-5" className="mb-12 scroll-mt-32">
-              <h2 className="font-serif text-2xl font-bold text-[#0F1A41] mb-4 pb-2 border-b border-[#0F1A41]/10">
+              <h2 className="font-serif text-xl sm:text-2xl font-semibold text-[#0F1A41] mb-4 pb-2 border-b border-[#0F1A41]/10">
                 5. Quyền và Trách nhiệm của CityHouse More
               </h2>
               <div className="space-y-3 text-xs sm:text-sm">
@@ -294,13 +294,13 @@ export default function TermsPage({ onOpenModal }) {
 
             {/* Section 6 */}
             <div id="sec-6" className="mb-12 scroll-mt-32">
-              <h2 className="font-serif text-2xl font-bold text-[#0F1A41] mb-4 pb-2 border-b border-[#0F1A41]/10">
+              <h2 className="font-serif text-xl sm:text-2xl font-semibold text-[#0F1A41] mb-4 pb-2 border-b border-[#0F1A41]/10">
                 6. Cơ chế tài chính & Báo cáo dòng tiền
               </h2>
-              <p className="text-xs sm:text-sm mb-3">
+              <p className="text-sm mb-3">
                 Tính minh bạch tài chính là cốt lõi trong triết lý quản lý gia sản của CityHouse More:
               </p>
-              <ul className="list-disc pl-5 space-y-2 text-xs sm:text-sm mb-3">
+              <ul className="list-disc pl-5 space-y-2 text-sm mb-3">
                 <li>Dữ liệu doanh thu buồng phòng, phụ thu dịch vụ được ghi nhận tự động trên hệ thống số hóa.</li>
                 <li>Chi phí hoạt động (OPEX) bao gồm điện nước, vật tư tiêu hao, nhân công vận hành được liệt kê kèm hóa đơn chứng từ hợp lệ.</li>
                 <li>Bảng tổng kết lợi nhuận ròng được chuyển đến Chủ đầu tư kiểm tra vào ngày 5 và quyết toán thanh toán từ ngày 10 đến 15 hàng tháng.</li>
@@ -309,10 +309,10 @@ export default function TermsPage({ onOpenModal }) {
 
             {/* Section 7 */}
             <div id="sec-7" className="mb-12 scroll-mt-32">
-              <h2 className="font-serif text-2xl font-bold text-[#0F1A41] mb-4 pb-2 border-b border-[#0F1A41]/10">
+              <h2 className="font-serif text-xl sm:text-2xl font-semibold text-[#0F1A41] mb-4 pb-2 border-b border-[#0F1A41]/10">
                 7. Bảo mật thông tin & Quyền sở hữu trí tuệ
               </h2>
-              <p className="text-xs sm:text-sm mb-3">
+              <p className="text-sm mb-3">
                 Toàn bộ hồ sơ kỹ thuật công trình, danh tính chủ gia tộc, số liệu tài chính doanh thu và hợp đồng đều thuộc diện tài liệu mật tuyệt đối theo tiêu chuẩn Non-Disclosure Agreement (NDA).
               </p>
               <p className="text-xs sm:text-sm">
@@ -322,20 +322,20 @@ export default function TermsPage({ onOpenModal }) {
 
             {/* Section 8 */}
             <div id="sec-8" className="mb-12 scroll-mt-32">
-              <h2 className="font-serif text-2xl font-bold text-[#0F1A41] mb-4 pb-2 border-b border-[#0F1A41]/10">
+              <h2 className="font-serif text-xl sm:text-2xl font-semibold text-[#0F1A41] mb-4 pb-2 border-b border-[#0F1A41]/10">
                 8. Giới hạn trách nhiệm & Bất khả kháng
               </h2>
-              <p className="text-xs sm:text-sm mb-3">
+              <p className="text-sm mb-3">
                 Các bên không phải chịu trách nhiệm bồi thường cho bất kỳ sự chậm trễ hoặc không thực hiện nghĩa vụ nào do các sự kiện bất khả kháng nằm ngoài tầm kiểm soát hợp lý (bao gồm thiên tai, dịch bệnh quy mô quốc gia có lệnh cách ly của chính phủ, chiến tranh, bạo loạn hoặc thay đổi đột xuất của luật pháp).
               </p>
             </div>
 
             {/* Section 9 */}
             <div id="sec-9" className="mb-12 scroll-mt-32">
-              <h2 className="font-serif text-2xl font-bold text-[#0F1A41] mb-4 pb-2 border-b border-[#0F1A41]/10">
+              <h2 className="font-serif text-xl sm:text-2xl font-semibold text-[#0F1A41] mb-4 pb-2 border-b border-[#0F1A41]/10">
                 9. Giải quyết khiếu nại & Tranh chấp
               </h2>
-              <p className="text-xs sm:text-sm mb-3">
+              <p className="text-sm mb-3">
                 Mọi khiếu nại, phản ánh trong quá trình hợp tác được tiếp nhận qua kênh chính thức tại trang <a href="/khieu-nai" onClick={(e) => { e.preventDefault(); navigate('/khieu-nai'); }} className="text-[#B9887B] font-bold hover:underline">Gửi khiếu nại</a> hoặc email <em>info@cityhousemore.com</em>.
               </p>
               <p className="text-xs sm:text-sm">
@@ -345,10 +345,10 @@ export default function TermsPage({ onOpenModal }) {
 
             {/* Section 10 */}
             <div id="sec-10" className="mb-6 scroll-mt-32">
-              <h2 className="font-serif text-2xl font-bold text-[#0F1A41] mb-4 pb-2 border-b border-[#0F1A41]/10">
+              <h2 className="font-serif text-xl sm:text-2xl font-semibold text-[#0F1A41] mb-4 pb-2 border-b border-[#0F1A41]/10">
                 10. Hiệu lực thi hành & Điều khoản sửa đổi
               </h2>
-              <p className="text-xs sm:text-sm mb-3">
+              <p className="text-sm mb-3">
                 CityHouse More có quyền điều chỉnh, bổ sung các điều khoản này theo yêu cầu quản lý thực tế hoặc khi quy định pháp luật thay đổi. Nội dung sửa đổi sẽ được thông báo công khai trên website trước ít nhất 15 ngày làm việc.
               </p>
               <div className="pt-4 border-t border-[#0F1A41]/10 text-xs text-[#0F1A41]/60">

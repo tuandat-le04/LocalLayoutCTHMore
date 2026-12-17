@@ -132,10 +132,10 @@ export default function QuickModal({ isOpen, onClose }) {
             /* Success State */
             <div role="status" aria-live="polite" className="py-6 px-2 text-center space-y-3">
               <LuxurySuccessMedallion />
-              <h4 className="font-serif text-lg font-bold text-[#101C42]">
+              <h4 className="font-serif text-lg font-bold text-[#0F1A41]">
                 {t('form.successTitle', 'GỬI YÊU CẦU THÀNH CÔNG!')}
               </h4>
-              <p className="text-xs text-[#101C42]/75 leading-relaxed max-w-xs mx-auto">
+              <p className="text-xs text-[#0F1A41]/75 leading-relaxed max-w-xs mx-auto">
                 {isEN ? (
                   <>Thank you, <strong>{formData.fullName}</strong>. CityHouse specialists will contact you directly via <strong>{formData.phone}</strong> within 24 business hours.</>
                 ) : (
@@ -146,7 +146,7 @@ export default function QuickModal({ isOpen, onClose }) {
                 <button
                   type="button"
                   onClick={handleResetAndClose}
-                  className="px-6 py-2.5 bg-[#101C42] text-white rounded-full text-xs font-bold uppercase tracking-wider hover:bg-[#1A2C6B] transition-colors cursor-pointer shadow"
+                  className="px-6 py-2.5 bg-[#0F1A41] text-white rounded-full text-xs font-bold uppercase tracking-wider hover:bg-[#1C2D6B] transition-colors cursor-pointer shadow"
                 >
                   {isEN ? 'DONE & CLOSE' : 'HOÀN TẤT VÀ ĐÓNG'}
                 </button>
@@ -166,8 +166,8 @@ export default function QuickModal({ isOpen, onClose }) {
 
               {/* Field 1: Họ và tên */}
               <div className="flex flex-col gap-1.5">
-                <label htmlFor="quickModalFullName" className="text-[11px] font-bold text-[#101C42] uppercase tracking-[0.14em]">
-                  {isEN ? 'Your Full Name' : 'Họ và tên của bạn'} <span className="text-[#966453]">*</span>
+                <label htmlFor="quickModalFullName" className="text-[11px] font-bold text-[#0F1A41] uppercase tracking-[0.14em]">
+                  {isEN ? 'Your Full Name' : 'Họ và tên của bạn'} <span className="text-[#8A5A3D]">*</span>
                 </label>
                 <input
                   id="quickModalFullName"
@@ -178,10 +178,10 @@ export default function QuickModal({ isOpen, onClose }) {
                   aria-invalid={Boolean(errors.fullName)}
                   aria-describedby={errors.fullName ? 'quickModalFullName-error' : undefined}
                   placeholder={isEN ? "e.g. Johnathan Miller" : "Ví dụ: Nguyễn Văn An"}
-                  className={`w-full px-3.5 py-2.5 bg-[#FCFBF9] border rounded-xl text-xs text-[#101C42] placeholder:text-[#101C42]/45 focus:outline-none focus:bg-white focus:ring-1 transition-all ${
+                  className={`w-full px-3.5 py-2.5 bg-[#FFFEFB] border rounded-xl text-xs text-[#0F1A41] placeholder:text-[#0F1A41]/45 focus:outline-none focus:bg-white focus:ring-1 transition-all ${
                     errors.fullName
                       ? 'border-red-500 focus:border-red-600 focus:ring-red-600'
-                      : 'border-[#101C42]/15 focus:border-[#101C42] focus:ring-[#101C42]'
+                      : 'border-[#0F1A41]/15 focus:border-[#0F1A41] focus:ring-[#0F1A41]'
                   }`}
                   value={formData.fullName}
                   onChange={(e) => {
@@ -198,8 +198,8 @@ export default function QuickModal({ isOpen, onClose }) {
 
               {/* Field 2: Số điện thoại */}
               <div className="flex flex-col gap-1.5">
-                <label htmlFor="quickModalPhone" className="text-[11px] font-bold text-[#101C42] uppercase tracking-[0.14em]">
-                  {isEN ? 'Contact Phone Number' : 'Số điện thoại liên hệ'} <span className="text-[#966453]">*</span>
+                <label htmlFor="quickModalPhone" className="text-[11px] font-bold text-[#0F1A41] uppercase tracking-[0.14em]">
+                  {isEN ? 'Contact Phone Number' : 'Số điện thoại liên hệ'} <span className="text-[#8A5A3D]">*</span>
                 </label>
                 <input
                   id="quickModalPhone"
@@ -210,10 +210,10 @@ export default function QuickModal({ isOpen, onClose }) {
                   aria-invalid={Boolean(errors.phone)}
                   aria-describedby={errors.phone ? 'quickModalPhone-error' : undefined}
                   placeholder={isEN ? "e.g. +84 912 345 678" : "Ví dụ: 0912 345 678"}
-                  className={`w-full px-3.5 py-2.5 bg-[#FCFBF9] border rounded-xl text-xs text-[#101C42] placeholder:text-[#101C42]/45 focus:outline-none focus:bg-white focus:ring-1 transition-all ${
+                  className={`w-full px-3.5 py-2.5 bg-[#FFFEFB] border rounded-xl text-xs text-[#0F1A41] placeholder:text-[#0F1A41]/45 focus:outline-none focus:bg-white focus:ring-1 transition-all ${
                     errors.phone
                       ? 'border-red-500 focus:border-red-600 focus:ring-red-600'
-                      : 'border-[#101C42]/15 focus:border-[#101C42] focus:ring-[#101C42]'
+                      : 'border-[#0F1A41]/15 focus:border-[#0F1A41] focus:ring-[#0F1A41]'
                   }`}
                   value={formData.phone}
                   onChange={(e) => {
@@ -230,13 +230,13 @@ export default function QuickModal({ isOpen, onClose }) {
 
               {/* Field 3: Loại tài sản */}
               <div className="flex flex-col gap-1.5">
-                <label htmlFor="quickModalPropertyType" className="text-[11px] font-bold text-[#101C42] uppercase tracking-[0.14em]">
+                <label htmlFor="quickModalPropertyType" className="text-[11px] font-bold text-[#0F1A41] uppercase tracking-[0.14em]">
                   {isEN ? 'Property Type' : 'Loại tài sản của bạn'}
                 </label>
                 <select
                   id="quickModalPropertyType"
                   name="propertyType"
-                  className="w-full px-3.5 py-2.5 bg-[#FCFBF9] border border-[#101C42]/15 rounded-xl text-xs text-[#101C42] focus:outline-none focus:bg-white focus:border-[#101C42] focus:ring-1 focus:ring-[#101C42] cursor-pointer transition-all"
+                  className="w-full px-3.5 py-2.5 bg-[#FFFEFB] border border-[#0F1A41]/15 rounded-xl text-xs text-[#0F1A41] focus:outline-none focus:bg-white focus:border-[#0F1A41] focus:ring-1 focus:ring-[#0F1A41] cursor-pointer transition-all"
                   value={formData.propertyType}
                   onChange={(e) => setFormData({ ...formData, propertyType: e.target.value })}
                 >
@@ -250,7 +250,7 @@ export default function QuickModal({ isOpen, onClose }) {
 
               {/* Field 4: Nhu cầu quan tâm chính */}
               <div className="flex flex-col gap-1.5">
-                <label className="text-[11px] font-bold text-[#101C42] uppercase tracking-[0.14em]">
+                <label className="text-[11px] font-bold text-[#0F1A41] uppercase tracking-[0.14em]">
                   {isEN ? 'Primary Advisory Need' : 'Nhu cầu quan tâm chính'}
                 </label>
                 <div className="grid grid-cols-2 gap-1.5">
@@ -268,15 +268,15 @@ export default function QuickModal({ isOpen, onClose }) {
                         onClick={() => setFormData({ ...formData, interest: item.id })}
                         className={`flex items-center gap-1.5 p-2.5 rounded-xl border text-[11px] cursor-pointer transition-all ${
                           isSelected
-                            ? 'bg-[#101C42] border-[#101C42] text-white font-semibold shadow-xs'
-                            : 'bg-[#F4EFEA]/60 border-[#101C42]/12 text-[#101C42]/75 hover:bg-white'
+                            ? 'bg-[#0F1A41] border-[#0F1A41] text-white font-semibold shadow-xs'
+                            : 'bg-[#F4EFEA]/60 border-[#0F1A41]/12 text-[#0F1A41]/75 hover:bg-white'
                         }`}
                       >
                         <span
                           className={`w-2.5 h-2.5 rounded-full flex items-center justify-center shrink-0 border ${
                             isSelected
                               ? 'border-[#C79A3B] bg-[#C79A3B]'
-                              : 'border-[#101C42]/30 bg-transparent'
+                              : 'border-[#0F1A41]/30 bg-transparent'
                           }`}
                         />
                         <span className="truncate">{item.label}</span>
@@ -291,14 +291,14 @@ export default function QuickModal({ isOpen, onClose }) {
                 <button
                   type="button"
                   onClick={() => setShowOptional(!showOptional)}
-                  className="text-[11px] text-[#101C42]/70 hover:text-[#B9887B] flex items-center gap-1 font-sans cursor-pointer py-1 transition-colors"
+                  className="text-[11px] text-[#0F1A41]/70 hover:text-[#B9887B] flex items-center gap-1 font-sans cursor-pointer py-1 transition-colors"
                 >
                   <span>{showOptional ? (isEN ? '− Collapse extra details' : '− Thu gọn thông tin thêm') : (isEN ? '+ Add Email or notes (Optional)' : '+ Thêm Email hoặc ghi chú (Tùy chọn)')}</span>
                   <LuxuryIcon name="chevronDown" size={12} strokeWidth={1.4} className={`transform transition-transform ${showOptional ? 'rotate-180' : ''}`} />
                 </button>
 
                 {showOptional && (
-                  <div className="mt-2 flex flex-col gap-2 p-3 bg-[#F4EFEA]/50 border border-[#101C42]/10 rounded-xl animate-fadeIn">
+                  <div className="mt-2 flex flex-col gap-2 p-3 bg-[#F4EFEA]/50 border border-[#0F1A41]/10 rounded-xl animate-fadeIn">
                     <label htmlFor="quickModalEmail" className="sr-only">
                       {isEN ? 'Email for PDF report (Optional)' : 'Email nhận báo cáo (Tùy chọn)'}
                     </label>
@@ -310,7 +310,7 @@ export default function QuickModal({ isOpen, onClose }) {
                       aria-invalid={Boolean(errors.email)}
                       aria-describedby={errors.email ? 'quickModalEmail-error' : undefined}
                       placeholder={isEN ? "Email for PDF report (Optional)" : "Email nhận báo cáo (Tùy chọn)"}
-                      className="w-full px-3 py-2 bg-white border border-[#101C42]/15 rounded-xl text-xs text-[#101C42] placeholder:text-[#101C42]/45 focus:outline-none focus:border-[#101C42] focus:ring-1 focus:ring-[#101C42] transition-all"
+                      className="w-full px-3 py-2 bg-white border border-[#0F1A41]/15 rounded-xl text-xs text-[#0F1A41] placeholder:text-[#0F1A41]/45 focus:outline-none focus:border-[#0F1A41] focus:ring-1 focus:ring-[#0F1A41] transition-all"
                       value={formData.email}
                       onChange={(e) => {
                         setFormData({ ...formData, email: e.target.value });
@@ -330,7 +330,7 @@ export default function QuickModal({ isOpen, onClose }) {
                       name="note"
                       rows={2}
                       placeholder={isEN ? "Property notes, location, current units..." : "Ghi chú thêm về quy mô, vị trí tòa nhà..."}
-                      className="w-full px-3 py-2 bg-white border border-[#101C42]/15 rounded-xl text-xs text-[#101C42] placeholder:text-[#101C42]/45 focus:outline-none focus:border-[#101C42] focus:ring-1 focus:ring-[#101C42] resize-none transition-all"
+                      className="w-full px-3 py-2 bg-white border border-[#0F1A41]/15 rounded-xl text-xs text-[#0F1A41] placeholder:text-[#0F1A41]/45 focus:outline-none focus:border-[#0F1A41] focus:ring-1 focus:ring-[#0F1A41] resize-none transition-all"
                       value={formData.note}
                       onChange={(e) => setFormData({ ...formData, note: e.target.value })}
                     />
@@ -342,15 +342,15 @@ export default function QuickModal({ isOpen, onClose }) {
               <button
                 type="submit"
                 disabled={submitting}
-                className="w-full py-3.5 px-4 text-center text-xs font-bold uppercase tracking-[0.14em] rounded-full transition-all duration-300 cursor-pointer shadow-md hover:shadow-lg text-white mt-1 bg-[#101C42] hover:bg-[#1A2C6B] disabled:opacity-60 disabled:cursor-not-allowed flex items-center justify-center gap-2 group"
+                className="w-full py-3.5 px-4 text-center text-xs font-bold uppercase tracking-[0.14em] rounded-full transition-all duration-300 cursor-pointer shadow-md hover:shadow-lg text-white mt-1 bg-[#0F1A41] hover:bg-[#1C2D6B] disabled:opacity-60 disabled:cursor-not-allowed flex items-center justify-center gap-2 group"
               >
                 <span>{submitting ? (isEN ? 'SENDING...' : 'ĐANG GỬI...') : (isEN ? 'CONFIRM REQUEST (FREE)' : 'XÁC NHẬN GỬI YÊU CẦU (MIỄN PHÍ)')}</span>
                 <span className="text-[#C79A3B] group-hover:translate-x-0.5 transition-transform">→</span>
               </button>
 
               {/* Micro Footer Notice */}
-              <div className="pt-1 flex items-center justify-between text-[10.5px] text-[#101C42]/60 font-sans">
-                <span>{isEN ? '24/7 Hotline:' : 'Hotline 24/7:'} <a href="tel:0878253545" className="text-[#101C42] font-bold hover:underline">0878 253 545</a></span>
+              <div className="pt-1 flex items-center justify-between text-[10.5px] text-[#0F1A41]/60 font-sans">
+                <span>{isEN ? '24/7 Hotline:' : 'Hotline 24/7:'} <a href="tel:0878253545" className="text-[#0F1A41] font-bold hover:underline">0878 253 545</a></span>
                 <span className="flex items-center gap-1.5"><LuxuryIcon name="shieldCheck" size={13} strokeWidth={1.5} className="text-[#B9887B]" /> {isEN ? '100% Confidential' : 'Bảo mật 100%'}</span>
               </div>
             </form>

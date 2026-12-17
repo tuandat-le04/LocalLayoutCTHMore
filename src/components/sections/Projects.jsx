@@ -31,7 +31,7 @@ export default function Projects({ onContactClick }) {
   const activeCaseStudy = selectedCaseStudy ? getLocalizedProject(selectedCaseStudy.slug || selectedCaseStudy.id, isEN) : null;
 
   return (
-    <section id="projects" className="projects section-pad bg-[#F8F9FA] text-[#0F1A41] font-sans border-t border-[#0F1A41]/5">
+    <section id="projects" className="projects section-pad bg-[#F4EFEA] text-[#0F1A41] font-sans border-t border-[#0F1A41]/5">
       <div className="section-heading row-heading mb-10">
         <div>
           <p className="text-[11px] font-bold tracking-[0.25em] text-[#B9887B] uppercase mb-3 flex items-center gap-2">
@@ -112,7 +112,7 @@ export default function Projects({ onContactClick }) {
                   <span className="truncate">{project.fullAddress}</span>
                 </p>
 
-                <div className="flex items-center justify-between text-xs font-sans bg-[#F8F9FA] rounded-xl px-3.5 py-2.5 mb-4 border border-[#0F1A41]/5">
+                <div className="flex items-center justify-between text-xs font-sans bg-[#F4EFEA] rounded-xl px-3.5 py-2.5 mb-4 border border-[#0F1A41]/5">
                   <span className="text-[#0F1A41]/75">
                     {isEN ? 'Scale:' : 'Quy mô:'} <strong className="text-[#0F1A41] font-semibold">{project.rooms}</strong>
                   </span>
@@ -131,7 +131,7 @@ export default function Projects({ onContactClick }) {
               <div className="pt-2">
                 <button
                   onClick={() => setSelectedCaseStudy(project)}
-                  className="w-full py-3 px-5 text-center text-xs font-bold uppercase tracking-[0.14em] rounded-full transition-all duration-300 flex items-center justify-between cursor-pointer bg-[#F8F9FA] hover:bg-[#0F1A41] text-[#0F1A41] hover:text-white border border-[#0F1A41]/12 hover:border-[#0F1A41] shadow-2xs hover:shadow-md group/btn font-sans"
+                  className="w-full py-3 px-5 text-center text-xs font-bold uppercase tracking-[0.14em] rounded-full transition-all duration-300 flex items-center justify-between cursor-pointer bg-[#F4EFEA] hover:bg-[#0F1A41] text-[#0F1A41] hover:text-white border border-[#0F1A41]/12 hover:border-[#0F1A41] shadow-2xs hover:shadow-md group/btn font-sans"
                 >
                   <span>{isEN ? 'VIEW CASE STUDY' : 'XEM CASE STUDY'}</span>
                   <span className="w-6 h-6 rounded-full bg-[#0F1A41]/6 group-hover/btn:bg-white/20 flex items-center justify-center transition-colors">
@@ -148,7 +148,7 @@ export default function Projects({ onContactClick }) {
       <div className="text-center mt-12 pt-2">
         <button
           onClick={() => navigate('/danh-muc-tai-san')}
-          className="inline-flex items-center gap-3 px-8 py-3.5 text-xs font-bold uppercase tracking-[0.16em] rounded-full cursor-pointer transition-all duration-300 bg-[#0F1A41] hover:bg-[#162456] text-white border border-[#0F1A41] shadow-md hover:shadow-xl hover:-translate-y-0.5 font-sans"
+          className="inline-flex items-center gap-3 px-8 py-3.5 text-xs font-bold uppercase tracking-[0.16em] rounded-full cursor-pointer transition-all duration-300 bg-[#0F1A41] hover:bg-[#1C2D6B] text-white border border-[#0F1A41] shadow-md hover:shadow-xl hover:-translate-y-0.5 font-sans"
         >
           <span>{isEN ? 'VIEW ALL 40+ PROPERTIES & ADVANCED FILTERS' : 'XEM TOÀN BỘ 35+ BẤT ĐỘNG SẢN VÀ BỘ LỌC CHI TIẾT'}</span>
           <ArrowUpRight size={15} className="text-[#B9887B]" />
@@ -330,7 +330,7 @@ export default function Projects({ onContactClick }) {
 
               {/* Owner Testimonial */}
               {activeCaseStudy.caseStudy?.ownerFeedback && (
-                <div className="p-5 sm:p-6 bg-gradient-to-br from-[#0F1A41] to-[#162456] text-white rounded-xl shadow-md flex items-start gap-4 border border-white/10">
+                <div className="p-5 sm:p-6 bg-gradient-to-br from-[#0F1A41] to-[#1C2D6B] text-white rounded-xl shadow-md flex items-start gap-4 border border-white/10">
                   <LuxuryIcon name="quote" size={24} className="text-[#B9887B] shrink-0 opacity-90 mt-0.5" />
                   <div>
                     <p className="font-serif text-sm sm:text-[15px] text-white/95 italic leading-relaxed mb-2.5">

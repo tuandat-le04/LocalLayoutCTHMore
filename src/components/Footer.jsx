@@ -1,6 +1,7 @@
 import React, { useState } from 'react';
 import { ArrowUp, Download, Calendar } from 'lucide-react';
 import LuxuryIcon, { LuxuryCheckBadge } from './common/LuxuryIcon.jsx';
+import BrandLogo from './common/BrandLogo.jsx';
 import { useNavigation } from '../context/NavigationContext.jsx';
 import { useLanguage } from '../context/LanguageContext.jsx';
 import { downloadCompanyProfile } from '../utils/profileDownload.js';
@@ -31,18 +32,18 @@ export default function Footer({ onOpenModal }) {
   };
 
   return (
-    <footer className="footer bg-[#080E24] text-[#F4EFEA] border-t border-[#B9887B]/20 pt-0 font-sans">
+    <footer className="footer bg-[#0A1128] text-[#F4EFEA] border-t border-[#B9887B]/20 pt-0 pb-0 font-sans">
       {/* ── 1. End-of-Page CTA Banner ── */}
-      <div className="bg-gradient-to-r from-[#0F1A41] via-[#162456] to-[#0F1A41] border-b border-[#B9887B]/30 py-12 px-6 font-sans">
+      <div className="bg-gradient-to-r from-[#0F1A41] via-[#1C2D6B] to-[#0F1A41] border-b border-[#B9887B]/30 py-12 px-6 font-sans">
         <div className="max-w-5xl mx-auto flex flex-col md:flex-row items-center justify-between gap-6 text-center md:text-left">
           <div>
-            <span className="text-[11px] font-sans font-bold uppercase tracking-[0.25em] text-[#B9887B] block mb-2">
+            <span className="text-[11px] font-sans font-bold uppercase tracking-[0.22em] text-[#B9887B] block mb-2">
               {t('footer.ctaPre', 'KẾT NỐI VỚI CHUYÊN GIA QUẢN LÝ GIA SẢN')}
             </span>
-            <h3 className="font-serif text-2xl md:text-3xl font-bold text-white tracking-tight">
+            <h3 className="font-serif text-2xl sm:text-3xl font-normal text-white tracking-tight leading-snug">
               {t('footer.ctaTitle', 'Bạn đang tìm cách nâng cao hiệu quả khai thác tài sản?')}
             </h3>
-            <p className="text-xs md:text-sm text-white/75 mt-1.5 max-w-xl font-normal">
+            <p className="text-sm text-white/75 mt-2 max-w-xl font-normal leading-relaxed">
               {t('footer.ctaDesc', 'Trao đổi với CityHouse ngay hôm nay để nhận báo cáo phân tích tiềm năng và lộ trình tối ưu dòng tiền hoàn toàn miễn phí.')}
             </p>
           </div>
@@ -52,13 +53,7 @@ export default function Footer({ onOpenModal }) {
             <a
               href="/contact"
               onClick={(e) => handleLink('/contact', e)}
-              className="w-full sm:w-auto sm:min-w-[230px] max-w-full flex items-center justify-center gap-2 px-6 py-3.5 min-h-[46px] text-xs font-bold uppercase tracking-[0.14em] rounded-full transition-all duration-300 shadow-xl cursor-pointer hover:shadow-2xl whitespace-nowrap"
-              style={{
-                backgroundColor: '#966453',
-                color: '#FFFFFF',
-                border: '1px solid #966453',
-                boxShadow: '0 4px 20px rgba(150, 100, 83, 0.45)',
-              }}
+              className="w-full sm:w-auto sm:min-w-[230px] max-w-full flex items-center justify-center gap-2 px-6 py-3.5 min-h-[46px] text-xs font-bold uppercase tracking-[0.14em] rounded-full transition-all duration-300 bg-[#B9887B] hover:bg-[#A37367] text-white border border-[#B9887B] hover:border-[#A37367] shadow-lg hover:shadow-xl cursor-pointer whitespace-nowrap"
             >
               <Calendar size={15} className="text-white shrink-0" />
               <span>{t('footer.bookConsult', 'ĐẶT LỊCH TƯ VẤN NGAY')}</span>
@@ -90,7 +85,7 @@ export default function Footer({ onOpenModal }) {
         </div>
       </div>
 
-      {/* ── 2. Footer Main Information (Chuẩn theo cityhousemore.com) ── */}
+      {/* ── 2. Footer Main Information ── */}
       <div className="max-w-7xl mx-auto px-5 sm:px-6 py-12 sm:py-14 font-sans">
         <div className="grid grid-cols-2 md:grid-cols-4 lg:grid-cols-12 gap-8 lg:gap-10">
           
@@ -98,48 +93,47 @@ export default function Footer({ onOpenModal }) {
           <div className="col-span-2 md:col-span-4 lg:col-span-4">
             <a
               href="/"
-              className="wordmark flex flex-col mb-4 select-none group"
+              className="inline-flex mb-4"
               onClick={(e) => handleLink('/', e)}
+              aria-label="CityHouse Apartment - Hotel - Office"
             >
-              <span className="font-serif tracking-wider font-semibold text-2xl text-white">
-                <span className="font-light">CITY</span>HOUSE<small className="text-[#B9887B] text-xs tracking-[0.25em] font-sans font-bold block ml-1">MORE</small>
-              </span>
+              <BrandLogo size="footer" />
             </a>
             
             <h4 className="font-sans font-bold text-sm uppercase tracking-wider text-white mb-2">
               {isEN ? COMPANY_INFO.legalName.en : COMPANY_INFO.legalName.vi}
             </h4>
             
-            <p className="text-xs text-white/70 leading-relaxed mb-5 max-w-sm font-normal">
+            <p className="text-[13px] text-white/75 leading-relaxed mb-5 max-w-sm font-normal">
               {t('footer.brandDesc', 'Giải pháp toàn diện giúp bất động sản tạo dòng tiền hôm nay và bồi đắp giá trị bền vững qua nhiều thế hệ.')}
             </p>
 
-            <div className="flex flex-col gap-2.5 text-xs text-white/80 border-t border-white/10 pt-4 font-sans">
+            <div className="flex flex-col gap-2.5 text-[13px] text-white/80 border-t border-white/10 pt-4 font-sans">
               <div className="flex items-start gap-2">
                 <LuxuryIcon name="mapPin" size={14} className="text-[#B9887B] shrink-0 mt-0.5" strokeWidth={1.35} />
                 <span className="leading-snug">{isEN ? COMPANY_INFO.address.en : COMPANY_INFO.address.viShort}</span>
               </div>
               <div className="flex items-center gap-2">
                 <span className="text-[#B9887B] font-bold text-[11px] uppercase tracking-wider">{isEN ? 'TAX ID:' : 'MÃ SỐ THUẾ:'}</span>
-                <span className="font-mono text-white/90">{COMPANY_INFO.taxId}</span>
+                <span className="font-sans font-medium text-white/90">{COMPANY_INFO.taxId}</span>
               </div>
-              <div className="flex items-center gap-2 mt-1">
+              <div className="flex items-center gap-2 mt-0.5">
                 <LuxuryIcon name="phone" size={14} className="text-[#B9887B] shrink-0" strokeWidth={1.35} />
-                <span>{isEN ? 'Direct Hotline:' : 'Tư vấn trực tiếp:'} <a href={COMPANY_INFO.hotlineHref} className="font-bold text-white hover:text-[#B9887B]">{COMPANY_INFO.hotline}</a></span>
+                <span>{isEN ? 'Direct Hotline:' : 'Tư vấn trực tiếp:'} <a href={COMPANY_INFO.hotlineHref} className="font-bold text-white hover:text-[#B9887B] transition-colors">{COMPANY_INFO.hotline}</a></span>
               </div>
               <div className="flex items-center gap-2">
                 <LuxuryIcon name="mail" size={14} className="text-[#B9887B] shrink-0" strokeWidth={1.35} />
-                <span>Email: <a href={`mailto:${COMPANY_INFO.email}`} className="hover:text-[#B9887B]">{COMPANY_INFO.email}</a></span>
+                <span>Email: <a href={`mailto:${COMPANY_INFO.email}`} className="hover:text-[#B9887B] transition-colors">{COMPANY_INFO.email}</a></span>
               </div>
             </div>
           </div>
 
           {/* Column 2: Giải pháp (lg:col-span-2) */}
-          <div className="lg:col-span-2">
-            <h4 className="font-sans text-xs font-bold uppercase tracking-[0.18em] text-[#B9887B] mb-4">
+          <div className="footer-col lg:col-span-2">
+            <h4 className="font-sans text-[11px] font-bold uppercase tracking-[0.18em] text-[#B9887B] mb-4">
               {isEN ? 'SOLUTIONS' : 'GIẢI PHÁP'}
             </h4>
-            <ul className="flex flex-col gap-2.5 text-xs text-white/75 font-sans">
+            <ul className="flex flex-col gap-2.5 text-[13px] text-white/75 font-sans">
               <li>
                 <a href="/giai-phap/dau-tu-phat-trien-du-an" onClick={(e) => handleLink('/giai-phap/dau-tu-phat-trien-du-an', e)} className="hover:text-white transition-colors">
                   {isEN ? 'Investment Advisory' : 'Tư vấn Đầu tư'}
@@ -164,11 +158,11 @@ export default function Footer({ onOpenModal }) {
           </div>
 
           {/* Column 3: CityHouse (lg:col-span-2) */}
-          <div className="lg:col-span-2">
-            <h4 className="font-sans text-xs font-bold uppercase tracking-[0.18em] text-[#B9887B] mb-4">
+          <div className="footer-col lg:col-span-2">
+            <h4 className="font-sans text-[11px] font-bold uppercase tracking-[0.18em] text-[#B9887B] mb-4">
               CITYHOUSE
             </h4>
-            <ul className="flex flex-col gap-2.5 text-xs text-white/75 font-sans">
+            <ul className="flex flex-col gap-2.5 text-[13px] text-white/75 font-sans">
               <li>
                 <a href="/ve-he-thong" onClick={(e) => handleLink('/ve-he-thong', e)} className="hover:text-white transition-colors">
                   {isEN ? 'About CityHouse' : 'Về CityHouse'}
@@ -188,11 +182,11 @@ export default function Footer({ onOpenModal }) {
           </div>
 
           {/* Column 4: Góc nhìn (lg:col-span-2) */}
-          <div className="lg:col-span-2">
-            <h4 className="font-sans text-xs font-bold uppercase tracking-[0.18em] text-[#B9887B] mb-4">
+          <div className="footer-col lg:col-span-2">
+            <h4 className="font-sans text-[11px] font-bold uppercase tracking-[0.18em] text-[#B9887B] mb-4">
               {isEN ? 'INSIGHTS' : 'GÓC NHÌN'}
             </h4>
-            <ul className="flex flex-col gap-2.5 text-xs text-white/75 font-sans">
+            <ul className="flex flex-col gap-2.5 text-[13px] text-white/75 font-sans">
               <li>
                 <a href="/goc-nhin" onClick={(e) => handleLink('/goc-nhin', e)} className="hover:text-white transition-colors">
                   {isEN ? 'Knowledge & Research' : 'Kiến thức và Cập nhật'}
@@ -212,13 +206,13 @@ export default function Footer({ onOpenModal }) {
           </div>
 
           {/* Column 5: Hỗ trợ (lg:col-span-2) */}
-          <div className="lg:col-span-2">
-            <h4 className="font-sans text-xs font-bold uppercase tracking-[0.18em] text-[#B9887B] mb-4">
-              <a href="/ho-tro" onClick={(e) => handleLink('/ho-tro', e)} className="hover:text-white transition-colors">
+          <div className="footer-col lg:col-span-2">
+            <h4 className="font-sans text-[11px] font-bold uppercase tracking-[0.18em] text-[#B9887B] mb-4">
+              <a href="/ho-tro" onClick={(e) => handleLink('/ho-tro', e)} className="text-[#B9887B] hover:text-white transition-colors">
                 {isEN ? 'SUPPORT' : 'HỖ TRỢ'}
               </a>
             </h4>
-            <ul className="flex flex-col gap-2.5 text-xs text-white/75 font-sans">
+            <ul className="flex flex-col gap-2.5 text-[13px] text-white/75 font-sans">
               <li>
                 <a href="/ho-tro" onClick={(e) => handleLink('/ho-tro', e)} className="hover:text-white transition-colors">
                   {isEN ? 'Help Center (FAQ)' : 'Trung tâm trợ giúp (FAQ)'}
@@ -245,8 +239,8 @@ export default function Footer({ onOpenModal }) {
         </div>
       </div>
 
-      {/* ── 3. Footer Bottom Bar (Chuẩn theo cityhousemore.com) ── */}
-      <div className="border-t border-white/10 py-6 px-6 max-w-7xl mx-auto flex flex-col sm:flex-row items-center justify-between gap-4 text-xs text-white/50 font-sans">
+      {/* ── 3. Footer Bottom Bar ── */}
+      <div className="border-t border-white/10 py-6 px-6 max-w-7xl mx-auto flex flex-col sm:flex-row items-center justify-between gap-4 text-xs text-white/60 font-sans">
         <div>
           © 2009–2026 CityHouse More, Inc. {isEN ? 'All rights reserved.' : 'Bảo lưu mọi quyền.'}
         </div>

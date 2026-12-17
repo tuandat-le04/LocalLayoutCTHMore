@@ -54,7 +54,7 @@ export default function Awards() {
             >
               {/* Property Photo with Overlaid Score */}
               <div
-                className="relative h-44 overflow-hidden bg-gray-900 cursor-pointer"
+                className="relative aspect-[16/10] overflow-hidden bg-gray-900 cursor-pointer"
                 onClick={() => item.projectSlug && navigate(`/dang-hoat-dong/${item.projectSlug}`)}
                 title={item.projectSlug ? (isEN ? `Explore property ${item.property}` : `Xem chi tiết dự án ${item.property}`) : item.property}
               >

@@ -14,6 +14,7 @@ import { useLanguage } from '../context/LanguageContext.jsx';
 import ContactForm from '../components/ContactForm.jsx';
 import HeroBackground from '../components/HeroBackground.jsx';
 import { SYSTEM_METRICS } from '../data/siteConfig.js';
+import { getCardStepTheme } from '../utils/cardProgression.js';
 
 const SIGNS = {
   vi: [
@@ -339,7 +340,7 @@ export default function ConsultingRenovationPage({ onOpenModal }) {
   return (
     <div className="consulting-renovation-page font-sans bg-[#F4EFEA]">
       {/* ── Breadcrumb ── */}
-      <div className="bg-[#0B1536] border-b border-white/10 py-3 px-6 text-xs text-white/60 font-sans">
+      <div className="bg-[#0F1A41] border-b border-white/10 py-3 px-6 text-xs text-white/60 font-sans">
         <div className="max-w-7xl mx-auto flex items-center gap-2">
           <button onClick={() => navigate('/')} className="hover:text-white flex items-center gap-1 cursor-pointer">
             <Home size={12} />
@@ -365,14 +366,14 @@ export default function ConsultingRenovationPage({ onOpenModal }) {
             {isEN ? 'RENOVATION & PROPERTY REPOSITIONING' : 'CẢI TẠO & TÁI ĐỊNH VỊ BẤT ĐỘNG SẢN'}
           </div>
 
-          <h1 className="font-serif text-3xl sm:text-4xl md:text-5xl lg:text-6xl text-white font-normal leading-[1.18] max-w-4xl mb-4">
+          <h1 className="font-serif text-3xl sm:text-4xl md:text-5xl lg:text-[52px] text-white font-normal leading-[1.15] tracking-tight max-w-4xl mb-4">
             {isEN ? 'Awaken value.' : 'Đánh thức giá trị.'}<br />
             <span className="text-[#B9887B] font-serif italic">
               {isEN ? 'Open a new growth cycle.' : 'Mở ra một chu kỳ tăng trưởng mới.'}
             </span>
           </h1>
 
-          <p className="lead text-base md:text-lg text-[#F4EFEA]/80 max-w-3xl leading-relaxed mt-4 font-normal font-sans">
+          <p className="lead text-sm sm:text-base md:text-[17px] text-[#F4EFEA]/80 max-w-3xl leading-[1.7] mt-4 font-normal font-sans">
             {isEN
               ? 'CityHouse helps owners re-evaluate their assets across market, product, brand, and operations; thereby determining the right level of intervention to upgrade experience, restore competitiveness, and improve exploitation performance.'
               : 'CityHouse giúp chủ sở hữu nhìn lại tài sản từ thị trường, sản phẩm, thương hiệu và vận hành; từ đó xác định đúng mức độ can thiệp để nâng cấp trải nghiệm, khôi phục sức cạnh tranh và cải thiện hiệu suất khai thác.'}
@@ -402,22 +403,25 @@ export default function ConsultingRenovationPage({ onOpenModal }) {
 
           {/* 3 Signs Grid */}
           <div className="grid grid-cols-1 md:grid-cols-3 gap-4 mt-10 pt-8 border-t border-white/10">
-            {signs.map((s, idx) => (
-              <div
-                key={idx}
-                className="p-5 rounded-2xl bg-white/5 border border-white/10 backdrop-blur-sm"
-              >
-                <div className="text-[10px] font-bold uppercase tracking-[0.18em] text-[#B9887B] mb-2">
-                  {s.badge}
+            {signs.map((s, idx) => {
+              const cardTheme = getCardStepTheme(idx, signs.length, { surface: 'dark' });
+              return (
+                <div
+                  key={idx}
+                  className={`p-5 rounded-2xl border backdrop-blur-sm transition-all ${cardTheme.card} ${cardTheme.cardHover}`}
+                >
+                  <div className="text-[10px] font-bold uppercase tracking-[0.18em] text-[#B9887B] mb-2">
+                    {s.badge}
+                  </div>
+                  <h2 className="font-serif text-lg sm:text-xl font-bold text-white mb-2">
+                    {s.title}
+                  </h2>
+                  <p className="text-xs text-white/75 leading-relaxed">
+                    {s.desc}
+                  </p>
                 </div>
-                <h2 className="font-serif text-lg sm:text-xl font-bold text-white mb-2">
-                  {s.title}
-                </h2>
-                <p className="text-xs text-white/75 leading-relaxed">
-                  {s.desc}
-                </p>
-              </div>
-            ))}
+              );
+            })}
           </div>
         </div>
       </section>
@@ -451,26 +455,29 @@ export default function ConsultingRenovationPage({ onOpenModal }) {
                 </p>
 
                 <div className="grid grid-cols-1 sm:grid-cols-2 gap-3.5">
-                  {mindsetPillars.map((mp, idx) => (
-                    <div
-                      key={idx}
-                      className="group p-4 rounded-xl bg-[#FAF9F6] border border-[#0F1A41]/8 hover:border-[#B9887B]/40 hover:bg-white hover:shadow-md transition-all duration-300"
-                    >
-                      <div className="flex items-start gap-3">
-                        <div className="w-9 h-9 rounded-lg bg-[#B9887B]/10 text-[#B9887B] flex items-center justify-center shrink-0 group-hover:bg-[#B9887B] group-hover:text-white transition-colors duration-300">
-                          <LuxuryIcon name={mp.icon} size={17} strokeWidth={1.3} />
-                        </div>
-                        <div>
-                          <strong className="text-xs sm:text-[13px] font-bold text-[#0F1A41] block mb-0.5">
-                            {mp.title}
-                          </strong>
-                          <p className="text-xs text-[#0F1A41]/70 leading-relaxed">
-                            {mp.desc}
-                          </p>
+                  {mindsetPillars.map((mp, idx) => {
+                    const cardTheme = getCardStepTheme(idx, mindsetPillars.length, { surface: 'white' });
+                    return (
+                      <div
+                        key={idx}
+                        className={`group p-4 rounded-xl border transition-all duration-300 ${cardTheme.card} ${cardTheme.cardHover}`}
+                      >
+                        <div className="flex items-start gap-3">
+                          <div className={`w-9 h-9 rounded-lg border flex items-center justify-center shrink-0 transition-colors duration-300 ${cardTheme.iconBox}`}>
+                            <LuxuryIcon name={mp.icon} size={17} strokeWidth={1.3} />
+                          </div>
+                          <div>
+                            <strong className={`text-xs sm:text-[13px] font-bold ${cardTheme.title} block mb-0.5`}>
+                              {mp.title}
+                            </strong>
+                            <p className={`text-xs ${cardTheme.body} leading-relaxed`}>
+                              {mp.desc}
+                            </p>
+                          </div>
                         </div>
                       </div>
-                    </div>
-                  ))}
+                    );
+                  })}
                 </div>
               </div>
             </div>
@@ -547,11 +554,11 @@ export default function ConsultingRenovationPage({ onOpenModal }) {
               <span className="w-2 h-2 rounded-full bg-[#B9887B]"></span>
               {isEN ? 'ASSET DIAGNOSIS' : 'CHẨN ĐOÁN TÀI SẢN'}
             </p>
-            <h2 className="font-serif text-3xl sm:text-4xl text-[#0F1A41] leading-snug mb-3">
+            <h2 className="font-serif text-2xl sm:text-3xl md:text-4xl font-normal text-[#0F1A41] leading-[1.2] tracking-tight mb-3">
               {isEN ? 'Find the right problem' : 'Tìm đúng vấn đề'}<br />
               <em>{isEN ? 'before investing budget.' : 'trước khi đầu tư ngân sách.'}</em>
             </h2>
-            <p className="text-xs sm:text-sm text-[#0F1A41]/75 leading-relaxed">
+            <p className="text-sm sm:text-base text-[#0F1A41]/75 leading-relaxed">
               {isEN
                 ? 'Evaluate combined business data, actual experience, and product suitability to distinguish symptoms from core causes.'
                 : 'Đánh giá kết hợp dữ liệu kinh doanh, trải nghiệm thực tế và mức độ phù hợp của sản phẩm để phân biệt triệu chứng với nguyên nhân cốt lõi.'}
@@ -559,29 +566,32 @@ export default function ConsultingRenovationPage({ onOpenModal }) {
           </div>
 
           <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
-            {diagnosisItems.map((item) => (
-              <div
-                key={item.num}
-                className="p-6 sm:p-7 rounded-2xl bg-white border border-[#0F1A41]/10 hover:border-[#B9887B] hover:shadow-lg transition-all duration-300 flex items-start justify-between gap-4"
-              >
-                <div className="flex items-start gap-4">
-                  <span className="font-serif text-2xl font-bold text-[#B9887B] shrink-0">
-                    {item.num}
-                  </span>
-                  <div>
-                    <h3 className="font-serif text-xl font-bold text-[#0F1A41] mb-1.5">
-                      {item.title}
-                    </h3>
-                    <p className="text-xs sm:text-sm text-[#0F1A41]/75 leading-relaxed">
-                      {item.desc}
-                    </p>
+            {diagnosisItems.map((item, idx) => {
+              const cardTheme = getCardStepTheme(idx, diagnosisItems.length, { surface: 'cream' });
+              return (
+                <div
+                  key={item.num}
+                  className={`p-6 sm:p-7 rounded-2xl border transition-all duration-300 flex items-start justify-between gap-4 ${cardTheme.card} ${cardTheme.cardHover}`}
+                >
+                  <div className="flex items-start gap-4">
+                    <span className={`font-serif text-2xl font-bold ${cardTheme.accent} shrink-0`}>
+                      {item.num}
+                    </span>
+                    <div>
+                      <h3 className={`font-serif text-lg sm:text-xl font-semibold ${cardTheme.title} mb-1.5`}>
+                        {item.title}
+                      </h3>
+                      <p className={`text-sm ${cardTheme.body} leading-relaxed`}>
+                        {item.desc}
+                      </p>
+                    </div>
                   </div>
+                  <span className={`text-[10px] font-bold uppercase tracking-wider px-3 py-1 rounded-full border shrink-0 ${cardTheme.pill}`}>
+                    {item.tag}
+                  </span>
                 </div>
-                <span className="text-[10px] font-bold uppercase tracking-wider px-3 py-1 rounded-full bg-[#F4EFEA] text-[#0F1A41]/75 border border-[#0F1A41]/10 shrink-0">
-                  {item.tag}
-                </span>
-              </div>
-            ))}
+              );
+            })}
           </div>
         </div>
       </section>
@@ -595,7 +605,7 @@ export default function ConsultingRenovationPage({ onOpenModal }) {
                 <span className="w-2 h-2 rounded-full bg-[#B9887B]"></span>
                 {isEN ? 'THREE INTERVENTION LEVELS' : 'BA CẤP ĐỘ CAN THIỆP'}
               </p>
-              <h2 className="font-serif text-3xl sm:text-4xl text-[#0F1A41] leading-snug">
+              <h2 className="font-serif text-2xl sm:text-3xl md:text-4xl font-normal text-[#0F1A41] leading-[1.2] tracking-tight">
                 {isEN ? 'Solutions tailored to how much' : 'Giải pháp theo đúng mức độ'}<br />
                 <em>{isEN ? 'the asset needs to change.' : 'tài sản cần thay đổi.'}</em>
               </h2>
@@ -609,7 +619,7 @@ export default function ConsultingRenovationPage({ onOpenModal }) {
                   className={`px-4 py-2.5 rounded-full text-xs font-bold uppercase tracking-wider transition-all cursor-pointer border ${
                     activeLevel === idx
                       ? 'bg-[#0F1A41] text-white border-[#0F1A41] shadow-md'
-                      : 'bg-[#FAF9F6] text-[#0F1A41]/75 border-[#0F1A41]/15 hover:border-[#B9887B] hover:text-[#0F1A41]'
+                      : 'bg-[#FFFEFB] text-[#0F1A41]/75 border-[#0F1A41]/15 hover:border-[#B9887B] hover:text-[#0F1A41]'
                   }`}
                 >
                   {lv.tabLabel}
@@ -618,12 +628,12 @@ export default function ConsultingRenovationPage({ onOpenModal }) {
             </div>
           </div>
 
-          <div className="grid grid-cols-1 lg:grid-cols-12 rounded-2xl overflow-hidden bg-[#FAF9F6] border border-[#0F1A41]/10 shadow-xl">
-            <div className="lg:col-span-6 relative min-h-[280px] lg:min-h-[420px] bg-[#0F1A41]">
+          <div className="grid grid-cols-1 lg:grid-cols-12 rounded-2xl overflow-hidden bg-[#FFFEFB] border border-[#0F1A41]/10 shadow-xl">
+            <div className="lg:col-span-6 relative aspect-[16/10] lg:aspect-auto lg:h-full lg:min-h-[460px] bg-[#0F1A41] overflow-hidden">
               <img
                 src={currentLevel.img}
                 alt={currentLevel.alt}
-                className="w-full h-full object-cover"
+                className="absolute inset-0 w-full h-full object-cover object-center"
               />
               <div className="absolute inset-0 bg-gradient-to-t from-[#0F1A41]/60 via-transparent to-transparent"></div>
               <div className="absolute bottom-5 left-5 bg-[#0F1A41]/85 backdrop-blur-md text-white px-4 py-1.5 rounded-full border border-white/15 text-xs font-bold tracking-widest">
@@ -668,7 +678,7 @@ export default function ConsultingRenovationPage({ onOpenModal }) {
       </section>
 
       {/* ── 5. Investment Priority Matrix ── */}
-      <section className="py-20 md:py-24 bg-[#0B1330] text-white border-t border-white/10">
+      <section className="py-20 md:py-24 bg-[#0A1128] text-white border-t border-white/10">
         <div className="max-w-7xl mx-auto px-6">
           <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 items-start">
             <div className="lg:col-span-5">
@@ -676,11 +686,11 @@ export default function ConsultingRenovationPage({ onOpenModal }) {
                 <span className="w-2 h-2 rounded-full bg-[#B9887B]"></span>
                 {isEN ? 'INVESTMENT PRIORITY MATRIX' : 'MA TRẬN ƯU TIÊN ĐẦU TƯ'}
               </p>
-              <h2 className="font-serif text-3xl sm:text-4xl text-white leading-snug mb-4">
+              <h2 className="font-serif text-2xl sm:text-3xl md:text-4xl font-normal text-white leading-[1.2] tracking-tight mb-4">
                 {isEN ? 'Budget aligned with' : 'Ngân sách đi cùng'}<br />
                 <em>{isEN ? 'expected impact.' : 'tác động kỳ vọng.'}</em>
               </h2>
-              <p className="text-xs sm:text-sm text-white/75 leading-relaxed mb-6">
+              <p className="text-sm sm:text-base text-white/75 leading-relaxed mb-6">
                 {isEN
                   ? "Renovation categories are ranked by impact on revenue, experience, operational risk, and feasibility. Investors have a basis to choose 'must-do', 'should-do', and 'can-do-later' items."
                   : 'Danh mục cải tạo được xếp hạng theo tác động đến doanh thu, trải nghiệm, rủi ro vận hành và khả năng triển khai. Chủ đầu tư có cơ sở lựa chọn hạng mục “phải làm”, “nên làm” và “có thể làm sau”.'}
@@ -739,11 +749,11 @@ export default function ConsultingRenovationPage({ onOpenModal }) {
               <span className="w-2 h-2 rounded-full bg-[#B9887B]"></span>
               {isEN ? 'TRANSFORMATION ROADMAP' : 'LỘ TRÌNH CHUYỂN ĐỔI'}
             </p>
-            <h2 className="font-serif text-3xl sm:text-4xl text-[#0F1A41] leading-snug mb-3">
+            <h2 className="font-serif text-2xl sm:text-3xl md:text-4xl font-normal text-[#0F1A41] leading-[1.2] tracking-tight mb-3">
               {isEN ? 'A clear plan from' : 'Một kế hoạch rõ ràng'}<br />
               <em>{isEN ? 'diagnosis to relaunch.' : 'từ chẩn đoán đến tái ra mắt.'}</em>
             </h2>
-            <p className="text-xs sm:text-sm text-[#0F1A41]/75 leading-relaxed">
+            <p className="text-sm sm:text-base text-[#0F1A41]/75 leading-relaxed">
               {isEN
                 ? 'Each phase has decision criteria, handover documents, and coordination points, helping to limit late changes and control business disruption.'
                 : 'Từng giai đoạn đều có tiêu chí ra quyết định, hồ sơ bàn giao và đầu mối phối hợp, giúp hạn chế thay đổi muộn và kiểm soát gián đoạn kinh doanh.'}
@@ -751,24 +761,27 @@ export default function ConsultingRenovationPage({ onOpenModal }) {
           </div>
 
           <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-5">
-            {roadmapSteps.map((st) => (
-              <div
-                key={st.num}
-                className="p-6 rounded-2xl bg-white border border-[#0F1A41]/10 hover:border-[#B9887B] hover:shadow-lg transition-all duration-300 flex flex-col justify-between"
-              >
-                <div>
-                  <span className="inline-block font-serif text-2xl font-bold text-[#B9887B] mb-3">
-                    {st.num}
-                  </span>
-                  <h3 className="font-serif text-lg font-bold text-[#0F1A41] mb-2 leading-snug">
-                    {st.title}
-                  </h3>
-                  <p className="text-xs text-[#0F1A41]/75 leading-relaxed">
-                    {st.desc}
-                  </p>
+            {roadmapSteps.map((st, idx) => {
+              const cardTheme = getCardStepTheme(idx, roadmapSteps.length, { surface: 'cream' });
+              return (
+                <div
+                  key={st.num}
+                  className={`p-6 rounded-2xl border transition-all duration-300 flex flex-col justify-between ${cardTheme.card} ${cardTheme.cardHover}`}
+                >
+                  <div>
+                    <span className={`inline-block font-serif text-2xl font-bold ${cardTheme.accent} mb-3`}>
+                      {st.num}
+                    </span>
+                    <h3 className={`font-serif text-lg sm:text-xl font-semibold ${cardTheme.title} mb-2 leading-snug`}>
+                      {st.title}
+                    </h3>
+                    <p className={`text-sm ${cardTheme.body} leading-relaxed`}>
+                      {st.desc}
+                    </p>
+                  </div>
                 </div>
-              </div>
-            ))}
+              );
+            })}
           </div>
         </div>
       </section>
@@ -781,11 +794,11 @@ export default function ConsultingRenovationPage({ onOpenModal }) {
               <span className="w-2 h-2 rounded-full bg-[#B9887B]"></span>
               {isEN ? 'FEATURED CASE STUDY' : 'CASE STUDY ĐIỂN HÌNH'}
             </p>
-            <h2 className="font-serif text-3xl sm:text-4xl text-[#0F1A41] leading-snug">
+            <h2 className="font-serif text-2xl sm:text-3xl md:text-4xl font-normal text-[#0F1A41] leading-[1.2] tracking-tight">
               {isEN ? 'Reviving VIBE Abora District 3' : 'Hồi sinh VIBE Abora Quận 3'}<br />
               <em>{isEN ? '+60% room rate in 50 days' : 'tăng 60% giá phòng sau 50 ngày'}</em>
             </h2>
-            <p className="text-xs sm:text-sm text-[#0F1A41]/75 mt-3 leading-relaxed">
+            <p className="text-sm sm:text-base text-[#0F1A41]/75 mt-3 leading-relaxed">
               {isEN
                 ? 'A legacy 6-story building previously operating as low-cost rentals with over 40% vacancy. CityHouse advised on comprehensive restructuring into a contemporary Wabi-sabi boutique residence.'
                 : 'Tòa nhà cũ 6 tầng trước đây hoạt động theo mô hình phòng trọ giá rẻ, tỷ lệ trống buồng phòng trên 40%. CityHouse đã tư vấn tái cấu trúc toàn diện thành chuỗi boutique phong cách Wabi-sabi đương đại.'}
@@ -845,11 +858,11 @@ export default function ConsultingRenovationPage({ onOpenModal }) {
                 <span className="w-2 h-2 rounded-full bg-[#B9887B]"></span>
                 {isEN ? 'START WITH A DIAGNOSIS' : 'BẮT ĐẦU BẰNG MỘT CUỘC CHẨN ĐOÁN'}
               </p>
-              <h2 className="font-serif text-3xl sm:text-4xl text-[#0F1A41] leading-tight mb-4">
+              <h2 className="font-serif text-2xl sm:text-3xl md:text-4xl font-normal text-[#0F1A41] leading-[1.2] tracking-tight mb-4">
                 {isEN ? 'Does your asset need' : 'Tài sản của bạn đang cần'}<br />
                 <em>{isEN ? 'optimization, renovation, or repositioning?' : 'tối ưu, cải tạo hay tái định vị?'}</em>
               </h2>
-              <p className="text-xs sm:text-sm text-[#0F1A41]/75 leading-relaxed mb-6 font-normal">
+              <p className="text-sm text-[#0F1A41]/75 leading-relaxed mb-6 font-normal">
                 {isEN
                   ? 'Share current status, operating data, and goals. CityHouse will contact you to determine the appropriate evaluation scope.'
                   : 'Chia sẻ hiện trạng, dữ liệu vận hành và mục tiêu. CityHouse sẽ liên hệ để xác định phạm vi đánh giá phù hợp.'}

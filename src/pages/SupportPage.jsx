@@ -130,19 +130,19 @@ export default function SupportPage({ onOpenModal }) {
   return (
     <div className="support-page font-sans bg-[#F4EFEA] min-h-screen">
       {/* ── 1. Hero Section ── */}
-      <section className="inner-hero section-pad font-sans relative overflow-hidden bg-gradient-to-b from-[#080E24] via-[#0F1A41] to-[#080E24] text-white">
+      <section className="inner-hero section-pad font-sans relative overflow-hidden bg-gradient-to-b from-[#0A1128] via-[#0F1A41] to-[#0A1128] text-white">
         <div className="max-w-6xl mx-auto px-6 relative z-10 pt-28 pb-16">
           <p className="text-[11px] font-bold tracking-[0.25em] text-[#B9887B] uppercase mb-4 flex items-center gap-2">
             <span className="w-1.5 h-1.5 rotate-45 bg-[#B9887B]"></span>
             {isEN ? 'HELP CENTER & FIDUCIARY SUPPORT — CITYHOUSE MORE' : 'TRUNG TÂM TRỢ GIÚP & HỖ TRỢ — CITYHOUSE MORE'}
           </p>
-          <h1 className="font-serif text-3xl sm:text-4xl md:text-5xl text-white leading-[1.2] font-normal mb-5">
+          <h1 className="font-serif text-3xl sm:text-4xl md:text-5xl lg:text-[52px] text-white leading-[1.15] font-normal tracking-tight mb-5">
             {isEN ? 'We Are Always Dedicated' : 'Chúng tôi luôn sẵn sàng'}<br />
             <span className="text-[#B9887B] font-serif italic">
               {isEN ? 'to Accompanying Your Stewardship' : 'đồng hành và hỗ trợ bạn'}
             </span>
           </h1>
-          <p className="lead text-sm sm:text-base md:text-lg text-[#F4EFEA]/80 max-w-2xl leading-relaxed font-normal mb-8">
+          <p className="lead text-sm sm:text-base md:text-[17px] text-[#F4EFEA]/80 max-w-2xl leading-[1.7] font-normal mb-8">
             {isEN
               ? 'Find prompt answers regarding property operations, hospitality standards, master lease partnerships, or connect directly with CityHouse More dedicated concierge.'
               : 'Tìm kiếm nhanh câu trả lời cho các thắc mắc về vận hành tài sản, quy chuẩn lưu trú, chính sách hợp tác hoặc liên hệ trực tiếp với bộ phận chăm sóc chuyên biệt của CityHouse More.'}
@@ -186,10 +186,10 @@ export default function SupportPage({ onOpenModal }) {
               <div className="w-12 h-12 rounded-xl bg-[#0F1A41]/5 text-[#B9887B] flex items-center justify-center mb-5 group-hover:bg-[#B9887B] group-hover:text-white transition-colors">
                 <FileText size={22} />
               </div>
-              <h3 className="font-serif text-xl font-semibold text-[#0F1A41] mb-2 group-hover:text-[#B9887B] transition-colors">
+              <h3 className="font-serif text-lg sm:text-xl font-semibold text-[#0F1A41] mb-2 group-hover:text-[#B9887B] transition-colors">
                 {isEN ? 'Terms & Conditions' : 'Điều khoản & Điều kiện'}
               </h3>
-              <p className="text-xs text-[#0F1A41]/70 leading-relaxed">
+              <p className="text-sm text-[#0F1A41]/75 leading-relaxed">
                 {isEN
                   ? 'Operational benchmarks, rights and fiduciary obligations of property owners and corporate residents.'
                   : 'Quy định về phạm vi áp dụng, tiêu chuẩn vận hành, nghĩa vụ hợp tác của Chủ tài sản và Khách hàng.'}
@@ -210,10 +210,10 @@ export default function SupportPage({ onOpenModal }) {
               <div className="w-12 h-12 rounded-xl bg-[#0F1A41]/5 text-[#B9887B] flex items-center justify-center mb-5 group-hover:bg-[#B9887B] group-hover:text-white transition-colors">
                 <ShieldCheck size={22} />
               </div>
-              <h3 className="font-serif text-xl font-semibold text-[#0F1A41] mb-2 group-hover:text-[#B9887B] transition-colors">
+              <h3 className="font-serif text-lg sm:text-xl font-semibold text-[#0F1A41] mb-2 group-hover:text-[#B9887B] transition-colors">
                 {isEN ? 'Privacy Policy' : 'Chính sách bảo mật'}
               </h3>
-              <p className="text-xs text-[#0F1A41]/70 leading-relaxed">
+              <p className="text-sm text-[#0F1A41]/75 leading-relaxed">
                 {isEN
                   ? 'Fiduciary commitment to 100% confidentiality of property financials, revenue figures and personal data.'
                   : 'Cam kết bảo vệ 100% thông tin gia sản, dữ liệu doanh thu kinh doanh và quyền riêng tư theo tiêu chuẩn quốc tế.'}
@@ -234,10 +234,10 @@ export default function SupportPage({ onOpenModal }) {
               <div className="w-12 h-12 rounded-xl bg-[#0F1A41]/5 text-[#B9887B] flex items-center justify-center mb-5 group-hover:bg-[#B9887B] group-hover:text-white transition-colors">
                 <AlertCircle size={22} />
               </div>
-              <h3 className="font-serif text-xl font-semibold text-[#0F1A41] mb-2 group-hover:text-[#B9887B] transition-colors">
+              <h3 className="font-serif text-lg sm:text-xl font-semibold text-[#0F1A41] mb-2 group-hover:text-[#B9887B] transition-colors">
                 {isEN ? 'Submit Inquiry & Grievance' : 'Gửi khiếu nại & Phản hồi'}
               </h3>
-              <p className="text-xs text-[#0F1A41]/70 leading-relaxed">
+              <p className="text-sm text-[#0F1A41]/75 leading-relaxed">
                 {isEN
                   ? 'Structured 4-step SLA incident resolution framework, with formal response guaranteed within 24 working hours.'
                   : 'Quy trình tiếp nhận và giải quyết khiếu nại 4 bước rõ ràng, phản hồi chính thức trong 24 giờ làm việc.'}
@@ -258,10 +258,10 @@ export default function SupportPage({ onOpenModal }) {
             <span className="text-[11px] font-sans font-bold uppercase tracking-[0.25em] text-[#B9887B] block mb-2">
               KÊNH TIẾP NHẬN 24/7
             </span>
-            <h2 className="font-serif text-2xl md:text-3xl font-semibold">
+            <h2 className="font-serif text-2xl sm:text-3xl md:text-4xl font-normal leading-[1.2] tracking-tight">
               Kết nối trực tiếp với đội ngũ phụ trách
             </h2>
-            <p className="text-xs md:text-sm text-white/70 mt-2">
+            <p className="text-sm sm:text-base text-white/75 mt-2">
               Chúng tôi luôn sẵn sàng lắng nghe mọi ý kiến đóng góp và giải quyết vướng mắc nhanh chóng nhất.
             </p>
           </div>
@@ -312,10 +312,10 @@ export default function SupportPage({ onOpenModal }) {
           <span className="text-[11px] font-sans font-bold uppercase tracking-[0.25em] text-[#B9887B] block mb-2">
             CÂU HỎI THƯỜNG GẶP (FAQ)
           </span>
-          <h2 className="font-serif text-3xl font-semibold text-[#0F1A41]">
+          <h2 className="font-serif text-2xl sm:text-3xl md:text-4xl font-normal text-[#0F1A41] leading-[1.2] tracking-tight">
             Giải đáp những thắc mắc phổ biến
           </h2>
-          <p className="text-xs sm:text-sm text-[#0F1A41]/70 mt-2">
+          <p className="text-sm sm:text-base text-[#0F1A41]/75 mt-2">
             Chọn danh mục bên dưới để lọc nhanh các câu hỏi liên quan đến nhu cầu của bạn.
           </p>
         </div>
@@ -362,7 +362,7 @@ export default function SupportPage({ onOpenModal }) {
                   </button>
 
                   {isOpen && (
-                    <div className="px-6 pb-6 pt-1 text-xs sm:text-sm text-[#0F1A41]/80 leading-relaxed border-t border-[#0F1A41]/5">
+                    <div className="px-6 pb-6 pt-1 text-sm text-[#0F1A41]/80 leading-relaxed border-t border-[#0F1A41]/5">
                       <p>{faq.answer}</p>
                     </div>
                   )}
@@ -391,10 +391,10 @@ export default function SupportPage({ onOpenModal }) {
             <span className="text-[11px] font-sans font-bold uppercase tracking-[0.25em] text-[#B9887B] block mb-2">
               GỬI YÊU CẦU TRỢ GIÚP
             </span>
-            <h3 className="font-serif text-2xl sm:text-3xl font-semibold text-[#0F1A41]">
+            <h3 className="font-serif text-xl sm:text-2xl font-semibold text-[#0F1A41]">
               Bạn vẫn chưa tìm thấy câu trả lời?
             </h3>
-            <p className="text-xs sm:text-sm text-[#0F1A41]/70 mt-2 leading-relaxed">
+            <p className="text-sm text-[#0F1A41]/75 mt-2 leading-relaxed">
               Hãy để lại lời nhắn, đội ngũ chuyên viên hỗ trợ của CityHouse More sẽ liên hệ phản hồi trực tiếp cho bạn trong thời gian sớm nhất.
             </p>
           </div>

@@ -59,32 +59,32 @@ export default function Insights() {
                     loading="lazy"
                     className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-700"
                   />
-                  <div className="absolute top-3.5 left-3.5 bg-[#101C42]/90 backdrop-blur-md text-[#F4EFEA] border border-white/20 px-3 py-1 text-[10px] font-sans font-bold tracking-wider uppercase rounded-full shadow-sm">
+                  <div className="absolute top-3.5 left-3.5 bg-[#0F1A41]/90 backdrop-blur-md text-[#F4EFEA] border border-white/20 px-3 py-1 text-[10px] font-sans font-bold tracking-wider uppercase rounded-full shadow-sm">
                     {article.categoryLabel}
                   </div>
                 </div>
 
                 <div className="p-6 sm:p-7">
-                  <div className="flex items-center gap-3 text-[11px] font-sans text-[#101C42]/60 mb-3">
+                  <div className="flex items-center gap-3 text-[11px] font-sans text-[#0F1A41]/60 mb-3">
                     <span className="font-medium">CityHouse Insights</span>
-                    <span className="text-[#101C42]/20">/</span>
+                    <span className="text-[#0F1A41]/20">/</span>
                     <span className="flex items-center gap-1.5 font-medium">
                       <Clock size={12} className="text-[#B9887B]" /> {article.readTime}
                     </span>
                   </div>
 
-                  <h3 className="font-serif text-lg sm:text-xl font-bold text-[#101C42] mb-2.5 group-hover:text-[#B9887B] transition-colors leading-snug">
+                  <h3 className="font-serif text-lg sm:text-xl font-bold text-[#0F1A41] mb-2.5 group-hover:text-[#B9887B] transition-colors leading-snug">
                     {article.title}
                   </h3>
 
-                  <p className="text-xs sm:text-[13px] text-[#101C42]/70 leading-relaxed line-clamp-2">
+                  <p className="text-xs sm:text-[13px] text-[#0F1A41]/70 leading-relaxed line-clamp-2">
                     {article.excerpt}
                   </p>
                 </div>
               </div>
 
-              <div className="p-6 sm:p-7 pt-0 border-t border-[#101C42]/5 mt-4">
-                <span className="inline-flex items-center gap-1.5 text-xs font-sans font-bold uppercase tracking-wider text-[#B9887B] group-hover:text-[#101C42] transition-colors pt-4">
+              <div className="p-6 sm:p-7 pt-0 border-t border-[#0F1A41]/5 mt-4">
+                <span className="inline-flex items-center gap-1.5 text-xs font-sans font-bold uppercase tracking-wider text-[#B9887B] group-hover:text-[#0F1A41] transition-colors pt-4">
                   <span>Đọc bài phân tích</span>
                   <ArrowUpRight size={13} className="transform group-hover:translate-x-0.5 group-hover:-translate-y-0.5 transition-transform" />
                 </span>

@@ -453,8 +453,8 @@ export function LuxuryCheckBadge({ size = 'sm', variant = 'copper', className = 
   const variantMap = {
     copper: 'bg-[#B9887B]/15 text-[#B9887B] border border-[#B9887B]/30',
     gold: 'bg-[#C79A3B]/15 text-[#C79A3B] border border-[#C79A3B]/35',
-    navy: 'bg-[#101C42] text-white border border-[#101C42]',
-    light: 'bg-white/80 text-[#101C42] border border-[#101C42]/15 shadow-2xs'
+    navy: 'bg-[#0F1A41] text-white border border-[#0F1A41]',
+    light: 'bg-white/80 text-[#0F1A41] border border-[#0F1A41]/15 shadow-2xs'
   };
 
   return (
@@ -472,9 +472,9 @@ export function LuxuryCheckBadge({ size = 'sm', variant = 'copper', className = 
  */
 export function LuxuryPrivilegeBadge({ size = 13, className = '', variant = 'copper', ...props }) {
   const variantMap = {
-    copper: 'bg-gradient-to-br from-[#FFFFFF] via-[#FAF5EF] to-[#EFE4DA] text-[#966453] border border-[#B9887B]/45 shadow-[0_2px_6px_rgba(185,136,123,0.18)]',
-    gold: 'bg-gradient-to-br from-[#FFFFFF] via-[#FFFDF5] to-[#F7ECD2] text-[#B5852B] border border-[#C79A3B]/50 shadow-[0_2px_6px_rgba(199,154,59,0.2)]',
-    navy: 'bg-gradient-to-br from-[#101C42] via-[#162559] to-[#0A122C] text-[#E8D7C8] border border-[#C79A3B]/40 shadow-sm'
+    copper: 'bg-gradient-to-br from-[#FFFFFF] via-[#F4EFEA] to-[#E9E1D2] text-[#8A5A3D] border border-[#B9887B]/45 shadow-[0_2px_6px_rgba(185,136,123,0.18)]',
+    gold: 'bg-gradient-to-br from-[#FFFFFF] via-[#FFFEFB] to-[#F7ECD2] text-[#C79A3B] border border-[#C79A3B]/50 shadow-[0_2px_6px_rgba(199,154,59,0.2)]',
+    navy: 'bg-gradient-to-br from-[#0F1A41] via-[#1C2D6B] to-[#0A1128] text-[#E9E1D2] border border-[#C79A3B]/40 shadow-sm'
   };
 
   return (
@@ -508,8 +508,8 @@ export function LuxuryIconBadge({
   const variantMap = {
     copper: 'bg-[#B9887B]/12 text-[#B9887B] border border-[#B9887B]/25',
     gold: 'bg-[#C79A3B]/12 text-[#C79A3B] border border-[#C79A3B]/30',
-    navy: 'bg-[#101C42] text-[#C79A3B] border border-[#C79A3B]/30 shadow-md',
-    light: 'bg-[#F4EFEA] text-[#101C42] border border-[#101C42]/10',
+    navy: 'bg-[#0F1A41] text-[#C79A3B] border border-[#C79A3B]/30 shadow-md',
+    light: 'bg-[#F4EFEA] text-[#0F1A41] border border-[#0F1A41]/10',
     white: 'bg-white/10 text-white border border-white/20 backdrop-blur-xs'
   };
 
@@ -529,7 +529,7 @@ export function LuxuryIconBadge({
 export function LuxurySuccessMedallion({ className = '' }) {
   return (
     <div className={`relative flex items-center justify-center mx-auto mb-4 ${className}`}>
-      <div className="w-16 h-16 rounded-full bg-gradient-to-br from-[#101C42] via-[#162559] to-[#0A122C] text-[#C79A3B] flex items-center justify-center border-2 border-[#C79A3B]/40 shadow-xl relative">
+      <div className="w-16 h-16 rounded-full bg-gradient-to-br from-[#0F1A41] via-[#1C2D6B] to-[#0A1128] text-[#C79A3B] flex items-center justify-center border-2 border-[#C79A3B]/40 shadow-xl relative">
         <div className="absolute inset-1 rounded-full border border-[#C79A3B]/25 pointer-events-none" />
         <LuxuryIcon name="check" size={26} strokeWidth={2} className="text-[#C79A3B]" />
       </div>

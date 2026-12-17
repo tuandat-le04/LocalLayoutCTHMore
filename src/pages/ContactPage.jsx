@@ -18,7 +18,7 @@ export default function ContactPage() {
           <span className="w-1.5 h-1.5 rotate-45 bg-[#B9887B]"></span>
           {isEN ? 'CONNECT WITH US — CITYHOUSE MORE' : 'KẾT NỐI VỚI CHÚNG TÔI — CITYHOUSE MORE'}
         </p>
-        <h1 className="font-serif text-3xl sm:text-4xl md:text-5xl text-white leading-[1.18] font-normal mb-5">
+        <h1 className="font-serif text-3xl sm:text-4xl md:text-5xl lg:text-[52px] text-white leading-[1.15] font-normal tracking-tight mb-5">
           {isEN ? (
             <>
               <span className="block">Begin the Journey of</span>{' '}
@@ -48,7 +48,7 @@ export default function ContactPage() {
               <span className="font-sans text-xs uppercase tracking-widest text-[#B9887B] font-semibold block mb-2">
                 {isEN ? 'HEADQUARTERS' : 'TRỤ SỞ CHÍNH'}
               </span>
-              <h2 className="font-serif text-3xl font-semibold mb-6">
+              <h2 className="font-serif text-2xl sm:text-3xl md:text-4xl font-normal leading-[1.2] tracking-tight mb-6">
                 {isEN ? COMPANY_INFO.legalName.en : COMPANY_INFO.legalName.vi}
               </h2>
 
@@ -105,12 +105,12 @@ export default function ContactPage() {
 
             {/* Privacy Promise */}
             <div className="bg-white p-6 border border-[#0F1A41]/10 flex items-start gap-4 rounded-2xl mb-6">
-              <ShieldCheck size={28} className="text-[#966453] shrink-0" />
+              <ShieldCheck size={28} className="text-[#8A5A3D] shrink-0" />
               <div>
                 <h4 className="font-serif text-base font-semibold mb-2">
                   {isEN ? 'Strict Confidentiality Guarantee' : 'Cam kết bảo mật tuyệt đối'}
                 </h4>
-                <p className="text-xs sm:text-sm text-[#0F1A41]/75 leading-relaxed">
+                <p className="text-sm text-[#0F1A41]/75 leading-relaxed">
                   {isEN
                     ? 'All architectural drawings, technical dossiers, revenue records, and property owner identities are safeguarded under strict private wealth management NDA standards.'
                     : 'Tất cả tài liệu quy hoạch, hồ sơ kỹ thuật, thông tin doanh thu và danh tính của Chủ sở hữu bất động sản đều được bảo vệ nghiêm ngặt theo tiêu chuẩn quản lý gia sản độc quyền.'}
@@ -123,7 +123,7 @@ export default function ContactPage() {
               <h4 className="font-serif text-base font-semibold text-[#0F1A41]">
                 {isEN ? 'What to Expect from Your Initial Consultation' : 'Thông tin trước buổi trao đổi ban đầu'}
               </h4>
-              <ul className="space-y-2.5 text-xs text-[#0F1A41]/80 leading-relaxed">
+              <ul className="space-y-2.5 text-sm text-[#0F1A41]/80 leading-relaxed">
                 <li>
                   <strong className="text-[#0F1A41]">{isEN ? 'Consultation Scope:' : 'Nội dung tư vấn:'}</strong>{' '}
                   {isEN
@@ -154,10 +154,10 @@ export default function ContactPage() {
 
           {/* Form */}
           <div className="bg-white p-8 md:p-12 border border-[#0F1A41]/10 rounded-2xl shadow-sm">
-            <h3 className="font-serif text-2xl sm:text-3xl font-semibold mb-3 leading-snug">
+            <h3 className="font-serif text-xl sm:text-2xl font-semibold mb-3 leading-snug">
               {isEN ? 'SCHEDULE AN ADVISORY MEETING' : 'ĐĂNG KÝ LỊCH HẸN TƯ VẤN'}
             </h3>
-            <p className="text-xs sm:text-sm text-[#0F1A41]/70 leading-relaxed mb-8">
+            <p className="text-sm text-[#0F1A41]/75 leading-relaxed mb-8">
               {isEN
                 ? 'A senior specialist will reach out within 24 business hours to arrange an in-person meeting at our office or conduct a complimentary site survey.'
                 : 'Chuyên gia của CityHouse sẽ liên hệ lại trong vòng 24 giờ làm việc để sắp xếp buổi gặp trực tiếp tại trụ sở hoặc khảo sát tại địa điểm tòa nhà của bạn.'}
