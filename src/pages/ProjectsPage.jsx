@@ -66,6 +66,9 @@ export default function ProjectsPage({ onOpenModal }) {
     setSelectedDistrict('all');
     setSelectedBrand('all');
     setCurrentPage(1);
+    if (currentSearch) {
+      navigate('/danh-muc-tai-san');
+    }
   };
 
   const matchesDistrict = (itemDistrict, targetId) => {
