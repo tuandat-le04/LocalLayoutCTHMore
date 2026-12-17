@@ -23,6 +23,7 @@ import {
 import { useNavigation } from '../context/NavigationContext.jsx';
 import { useLanguage } from '../context/LanguageContext.jsx';
 import ContactForm from '../components/ContactForm.jsx';
+import { SYSTEM_METRICS } from '../data/siteConfig.js';
 
 const CONSULTING_PILLARS = [
   {
@@ -72,9 +73,9 @@ const CONSULTING_PILLARS = [
     subtitle: "Hồi sinh tài sản xuống cấp, nhân đôi giá trị khai thác thương mại",
     image: "https://cityhousemore.com/uploads/gallery/gallery-1782202629642-67015.webp",
     badge: "GIAI ĐOẠN NÂNG CẤP",
-    metricValue: "+45%",
-    metricLabel: "Tăng Trưởng Giá Thuê",
-    metricHighlight: "Thời gian cải tạo thần tốc: 45 – 60 ngày hoàn thiện",
+    metricValue: "45%",
+    metricLabel: "Tăng Trưởng Doanh Thu",
+    metricHighlight: "Hiệu quả ghi nhận sau 6 tháng triển khai vận hành",
     targetAsset: "Tòa nhà cũ, khách sạn kinh doanh sa sút, tỷ lệ trống cao, xuống cấp trang thiết bị",
     desc: "Hồi sinh tòa nhà xuống cấp qua thiết kế nội thất đương đại và tái định vị thương hiệu, tận dụng tối đa kết cấu có sẵn để tiếp cận tệp khách quốc tế và chuyên gia sẵn sàng chi trả cao.",
     deliverable: "Thiết kế Concept 3D Boutique · Dự toán Thi công Bóc tách (BOQ) · Kế hoạch Ra mắt & Chiến dịch Đẩy bán 85% Tháng Đầu",
@@ -110,9 +111,9 @@ const CONSULTING_PILLARS = [
     subtitle: "Vận hành chuẩn mực quốc tế, tối đa hóa công suất và bảo toàn tài sản",
     image: "https://cityhousemore.com/uploads/gallery/gallery-1782195854527-583048.webp",
     badge: "GIAI ĐOẠN KHAI THÁC",
-    metricValue: "95%+",
-    metricLabel: "Tỷ Lệ Kín Phòng Quanh Năm",
-    metricHighlight: "Tiết kiệm 40% chi phí qua Smart IoT và PMS Cloud",
+    metricValue: "92%",
+    metricLabel: "Tỷ Lệ Lấp Đầy",
+    metricHighlight: "Tối ưu hóa doanh thu thực tế toàn hệ thống",
     targetAsset: "Tòa nhà mới bàn giao, chủ nhà bận rộn cần đơn vị chuyên nghiệp quản lý toàn diện",
     desc: "Thiết lập bộ máy quản trị 24/7 ứng dụng công nghệ PMS số hóa và định giá buồng phòng động, đảm bảo dòng tiền đỉnh cao qua mọi mùa vụ và giải phóng hoàn toàn thời gian cho Chủ đầu tư.",
     deliverable: "Bộ Quy chuẩn SOP Vận hành 5 Sao · Tài khoản Cấu hình PMS Cloud · Mạng lưới Hợp đồng Doanh nghiệp FDI · Báo cáo Đối soát Định kỳ",
@@ -227,8 +228,8 @@ export default function ConsultationPage({ onOpenModal }) {
         }
         description={
           isEN
-            ? 'CityHouse More senior advisors deliver bespoke solutions grounded in real operational data across 40+ properties throughout Ho Chi Minh City. We assist you in rationalizing CAPEX, revitalizing underperforming assets, and automating peaceful cash flow yields.'
-            : 'Đội ngũ chuyên gia CityHouseMore cung cấp dịch vụ tư vấn đo ni đóng giày dựa trên dữ liệu vận hành thực tế tại 40+ tòa nhà khắp TP.HCM. Chúng tôi đồng hành giúp Quý vị tối ưu hóa suất đầu tư, giải cứu tài sản sa sút và thiết lập bộ máy khai thác dòng tiền an nhàn.'
+            ? `CityHouse More senior advisors deliver bespoke solutions grounded in real operational data across ${SYSTEM_METRICS.properties} properties throughout Ho Chi Minh City—helping property owners generate cash flow today and compound multi-generational asset value.`
+            : `Đội ngũ chuyên gia CityHouseMore cung cấp dịch vụ tư vấn dựa trên dữ liệu vận hành thực tế tại ${SYSTEM_METRICS.properties} tòa nhà khắp TP.HCM—giúp Chủ đầu tư tối ưu suất đầu tư, nâng cấp tài sản và thiết lập hệ thống khai thác dòng tiền bền vững.`
         }
       >
         {/* Quick Pillar Direct Links */}
@@ -276,7 +277,7 @@ export default function ConsultationPage({ onOpenModal }) {
               </div>
               <div>
                 <div className="font-serif text-3xl lg:text-4xl font-normal text-white tracking-tight leading-none mb-2">
-                  40<sup className="font-sans text-base text-[#B9887B] ml-0.5">+</sup>
+                  35<sup className="font-sans text-base text-[#B9887B] ml-0.5">+</sup>
                   <span className="font-serif text-lg text-white/90 ml-1.5 font-light">Tòa nhà</span>
                 </div>
                 <div className="text-[10px] font-bold uppercase tracking-[0.2em] text-[#B9887B] mb-1">
@@ -531,7 +532,7 @@ export default function ConsultationPage({ onOpenModal }) {
             </p>
             <h2 className="font-serif text-3xl sm:text-4xl text-white leading-snug">
               Minh bạch, chuẩn xác<br />
-              <em>và cam kết hoàn tiền nếu không hài lòng</em>
+              <em>và đồng hành xuyên suốt vòng đời tài sản</em>
             </h2>
             <p className="text-xs sm:text-sm text-white/70 mt-3 leading-relaxed">
               Mỗi dự án tư vấn đều tuân thủ nguyên tắc khách quan, dựa trên dữ liệu thật và khảo sát hiện trường chuẩn mực.

@@ -24,6 +24,7 @@ import {
 import { useNavigation } from '../context/NavigationContext.jsx';
 import { useLanguage } from '../context/LanguageContext.jsx';
 import ContactForm from '../components/ContactForm.jsx';
+import { COMPANY_INFO, SYSTEM_METRICS } from '../data/siteConfig.js';
 
 // ── 1. Thách thức & Giải pháp tương ứng (Khó khăn của Chủ tòa nhà) ──
 const CHALLENGES_AND_SOLUTIONS = [
@@ -32,12 +33,12 @@ const CHALLENGES_AND_SOLUTIONS = [
     challengeTitle: "Đầu tư Tòa nhà mới không hiệu quả",
     challengePoints: [
       "Thiết kế không đúng phân khúc khách hàng",
-      "Phát sinh tăng vốn đầu tư xây dựng (CAPEX)"
+      "Phát sinh tăng vốn đầu tư xây dựng"
     ],
     solutionTitle: "Tư vấn mô hình tối ưu giá trị kép",
     solutionPoints: [
-      "Dòng tiền lợi nhuận khai thác ổn định",
-      "Gia tăng giá trị vốn của chính bất động sản"
+      "Dòng tiền lợi nhuận khai thác",
+      "Giá trị gia tăng của chính bất động sản"
     ],
     link: "/giai-phap/dau-tu-phat-trien-du-an"
   },
@@ -46,12 +47,12 @@ const CHALLENGES_AND_SOLUTIONS = [
     challengeTitle: "Tòa nhà cũ lợi nhuận thấp",
     challengePoints: [
       "Nội thất không đẹp / cũ đã xuống cấp",
-      "Vận hành theo tiêu chuẩn thấp, trống buồng phòng"
+      "Vận hành theo tiêu chuẩn thấp"
     ],
     solutionTitle: "Đầu tư cải tạo mới để tăng hiệu quả",
     solutionPoints: [
-      "Sửa chữa và nâng cấp nội thất theo xu hướng mới",
-      "Chuẩn hóa tiêu chuẩn vận hành SOP 5 sao"
+      "Sửa chữa Nội thất theo xu hướng mới",
+      "Nâng cấp tiêu chuẩn vận hành"
     ],
     link: "/giai-phap/cai-tao-tai-dinh-vi"
   }
@@ -62,27 +63,27 @@ const CHALLENGES_AND_SOLUTIONS_EN = [
     num: "01",
     challengeTitle: "Ineffective New Building Investments",
     challengePoints: [
-      "Architectural design misaligned with target guest segments",
-      "Uncontrolled capital expenditure escalation (CAPEX)"
+      "Design misaligned with target guest segments",
+      "Construction capital expenditure escalation"
     ],
     solutionTitle: "Dual-Value Optimization Advisory",
     solutionPoints: [
-      "Stable operational cash flow yields",
-      "Substantial capital appreciation of the physical asset"
+      "Operating cash flow returns",
+      "Capital appreciation of the property itself"
     ],
     link: "/giai-phap/dau-tu-phat-trien-du-an"
   },
   {
     num: "02",
-    challengeTitle: "Aging Buildings Yielding Diminished Returns",
+    challengeTitle: "Low Yields on Aging Buildings",
     challengePoints: [
-      "Outdated interior aesthetics and degraded facilities",
-      "Substandard hospitality operations and lingering vacancy"
+      "Outdated or degraded interior aesthetics",
+      "Substandard operational execution"
     ],
-    solutionTitle: "Renovation & Repositioning for High Yield",
+    solutionTitle: "Renovation Investment for Higher Returns",
     solutionPoints: [
-      "Contemporary bespoke interior upgrades",
-      "Standardized 5-star hospitality operational SOPs"
+      "Interior refurbishment aligned with current demand",
+      "Upgraded hospitality operating standards"
     ],
     link: "/giai-phap/cai-tao-tai-dinh-vi"
   }
@@ -92,46 +93,46 @@ const CHALLENGES_AND_SOLUTIONS_EN = [
 const PERFORMANCE_METRICS = [
   {
     value: "92%",
-    label: "TỶ LỆ LẤP ĐẦY",
-    desc: "Tối ưu hóa doanh thu thực tế quanh năm"
+    label: "Tỷ lệ lấp đầy",
+    desc: "Tối ưu hóa doanh thu thực tế"
   },
   {
     value: "127k+",
-    label: "LƯỢT KHÁCH NĂM 2025",
-    desc: "Hệ sinh thái khách lưu trú đa dạng & trung thành"
+    label: "Lượt khách năm 2025",
+    desc: "Hệ sinh thái đa dạng"
   },
   {
     value: "15+ Năm",
-    label: "KINH NGHIỆM THỊ TRƯỜNG",
-    desc: "Kinh nghiệm quản lý thực chiến từ 2009"
+    label: "Kinh nghiệm thị trường",
+    desc: "Kinh nghiệm thực chiến từ 2009"
   },
   {
-    value: "+45%",
-    label: "TĂNG TRƯỞNG DOANH THU",
-    desc: "Tăng trưởng dòng tiền sau 6 tháng tiếp quản"
+    value: "45%",
+    label: "Tăng trưởng doanh thu",
+    desc: "Sau 6 tháng vận hành"
   }
 ];
 
 const PERFORMANCE_METRICS_EN = [
   {
     value: "92%",
-    label: "AVERAGE OCCUPANCY",
-    desc: "Optimized actual year-round revenue yield"
+    label: "Occupancy Rate",
+    desc: "Optimized actual revenue performance"
   },
   {
     value: "127k+",
-    label: "GUESTS WELCOMED IN 2025",
-    desc: "Diverse global expat & corporate guest ecosystem"
+    label: "Guests in 2025",
+    desc: "Diverse hospitality ecosystem"
   },
   {
-    value: "15+ Yrs",
-    label: "MARKET TRACK RECORD",
-    desc: "Hands-on hospitality asset stewardship since 2009"
+    value: "15+ Years",
+    label: "Market Experience",
+    desc: "Proven hands-on track record since 2009"
   },
   {
-    value: "+45%",
-    label: "REVENUE GROWTH",
-    desc: "Cash flow surge within 6 months post-onboarding"
+    value: "45%",
+    label: "Revenue Growth",
+    desc: "Within 6 months of operations"
   }
 ];
 
@@ -220,46 +221,43 @@ const THREE_CORE_SOLUTIONS_EN = [
   }
 ];
 
-// ── 4. Sự Chuyển Hóa Giá Trị (Transformation Case Studies - cityhousemore.com) ──
+// ── 4. Sự Chuyển Hóa Giá Trị (Transformation Case Studies - cityhousemore.com/tu-van) ──
 const TRANSFORMATION_PROJECTS = [
   {
     id: "01",
     tabLabel: "[01] KIM NGUYÊN",
     name: "Cityhouse - Kim Nguyên",
-    location: "Phú Nhuận, TP.HCM",
+    location: "Phú Nhuận, TP. HCM",
     quote: "Dự án xây mới hướng đến nhóm khách hàng business cấp trung",
     area: "2.500 m²",
     rooms: "54 phòng",
-    highlightBadge: "CÔNG SUẤT ĐẠT 95% SAU 3 THÁNG KHAI THÁC",
     beforeImg: "https://cityhousemore.com/images/kimnguyen-truoc.jpg",
     afterImg: "https://cityhousemore.com/images/kimnguyen-sau.webp",
-    slug: "kim-nguyen"
+    slug: "cityhouse-tera-kim-nguyen"
   },
   {
     id: "02",
     tabLabel: "[02] CITYOASIS",
     name: "CityHouse - CityOasis",
-    location: "Quận 1, TP.HCM",
-    quote: "Cải tạo toàn diện tòa nhà cũ thành không gian sống xanh với hồ bơi và ốc đảo nhiệt đới giữa lòng Sài Gòn",
-    area: "3.200 m²",
+    location: "Quận 1, TP. HCM",
+    quote: "Cải tạo toàn diện tòa nhà cũ thành không gian sống xanh",
+    area: "1.200 m²",
     rooms: "32 phòng",
-    highlightBadge: "TỶ LỆ LẤP ĐẦY 98% NGAY SAU KHI CẢI TẠO",
-    beforeImg: "https://cityhousemore.com/uploads/gallery/gallery-1782189975616-358643.webp",
-    afterImg: "https://cityhousemore.com/uploads/gallery/gallery-1782189975616-358643.webp",
-    slug: "city-oasis"
+    beforeImg: "https://cityhousemore.com/images/oasis-truoc.jpg",
+    afterImg: "https://cityhousemore.com/images/oasis-sau.webp",
+    slug: "cityhouse-vibe-city-oasis"
   },
   {
     id: "03",
     tabLabel: "[03] ATELIER",
     name: "CityHouse - Atelier",
-    location: "Quận 2, TP.HCM",
-    quote: "Dự án nâng cấp toàn diện nội thất boutique cao cấp và tái định vị phục vụ chuyên gia quốc tế Thảo Điền",
-    area: "1.800 m²",
+    location: "Quận 2, TP. HCM",
+    quote: "Dự án nâng cấp tiêu chuẩn dịch vụ và nội thất",
+    area: "3.000 m²",
     rooms: "45 phòng",
-    highlightBadge: "TĂNG TRƯỞNG GIÁ THUÊ +45% SAU TÁI ĐỊNH VỊ",
-    beforeImg: "https://cityhousemore.com/uploads/gallery/gallery-1782195171956-882833.webp",
-    afterImg: "https://cityhousemore.com/uploads/gallery/gallery-1782195171956-882833.webp",
-    slug: "atelier"
+    beforeImg: "https://cityhousemore.com/images/atelier-truoc.jpg",
+    afterImg: "https://cityhousemore.com/images/atelier-sau.jpg",
+    slug: "cityhouse-mark-atelier-thao-dien"
   }
 ];
 
@@ -267,41 +265,38 @@ const TRANSFORMATION_PROJECTS_EN = [
   {
     id: "01",
     tabLabel: "[01] KIM NGUYEN",
-    name: "CityHouse - Kim Nguyen",
+    name: "Cityhouse - Kim Nguyen",
     location: "Phu Nhuan, HCMC",
-    quote: "New-build serviced residence tailored for multinational mid-to-senior business travelers.",
+    quote: "New-build serviced residence tailored for mid-tier business travelers",
     area: "2,500 m²",
-    rooms: "54 Units",
-    highlightBadge: "OCCUPANCY REACHED 95% WITHIN 3 MONTHS",
+    rooms: "54 rooms",
     beforeImg: "https://cityhousemore.com/images/kimnguyen-truoc.jpg",
     afterImg: "https://cityhousemore.com/images/kimnguyen-sau.webp",
-    slug: "kim-nguyen"
+    slug: "cityhouse-tera-kim-nguyen"
   },
   {
     id: "02",
     tabLabel: "[02] CITYOASIS",
     name: "CityHouse - CityOasis",
     location: "District 1, HCMC",
-    quote: "Comprehensive adaptive reuse into an urban tropical oasis featuring a pool courtyard in downtown Saigon.",
-    area: "3,200 m²",
-    rooms: "32 Units",
-    highlightBadge: "98% OCCUPANCY SUSTAINED POST-REPOSITIONING",
-    beforeImg: "https://cityhousemore.com/uploads/gallery/gallery-1782189975616-358643.webp",
-    afterImg: "https://cityhousemore.com/uploads/gallery/gallery-1782189975616-358643.webp",
-    slug: "city-oasis"
+    quote: "Comprehensive renovation of an older building into a green urban living space",
+    area: "1,200 m²",
+    rooms: "32 rooms",
+    beforeImg: "https://cityhousemore.com/images/oasis-truoc.jpg",
+    afterImg: "https://cityhousemore.com/images/oasis-sau.webp",
+    slug: "cityhouse-vibe-city-oasis"
   },
   {
     id: "03",
     tabLabel: "[03] ATELIER",
     name: "CityHouse - Atelier",
     location: "District 2, HCMC",
-    quote: "Boutique hospitality retrofit and repositioning targeting Thao Dien expat community and foreign diplomats.",
-    area: "1,800 m²",
-    rooms: "45 Units",
-    highlightBadge: "+45% RENTAL RATE INCREASE AFTER REBRANDING",
-    beforeImg: "https://cityhousemore.com/uploads/gallery/gallery-1782195171956-882833.webp",
-    afterImg: "https://cityhousemore.com/uploads/gallery/gallery-1782195171956-882833.webp",
-    slug: "atelier"
+    quote: "Service and interior standard upgrade project",
+    area: "3,000 m²",
+    rooms: "45 rooms",
+    beforeImg: "https://cityhousemore.com/images/atelier-truoc.jpg",
+    afterImg: "https://cityhousemore.com/images/atelier-sau.jpg",
+    slug: "cityhouse-mark-atelier-thao-dien"
   }
 ];
 
@@ -310,30 +305,35 @@ const BRAND_ECOSYSTEM = [
   {
     code: "01",
     brand: "MARK",
+    badge: "High-End Standards",
     tagline: "Urban Timeless",
     desc: "Định vị giá trị văn hóa và chuẩn mực lưu trú cao cấp."
   },
   {
     code: "02",
     brand: "SOUL",
+    badge: "Wellness Living",
     tagline: "Urban Rhythm",
     desc: "Cân bằng thân tâm với không gian xanh và nhịp sống chậm."
   },
   {
     code: "03",
     brand: "VIBE",
+    badge: "Visual Experience",
     tagline: "Urban Visual",
     desc: "Ngôn ngữ kiến trúc mạnh mẽ, đề cao cảm xúc thị giác."
   },
   {
     code: "04",
     brand: "TERA",
+    badge: "Unique Personality",
     tagline: "Urban Modern",
     desc: "Tôn trọng cá tính riêng biệt với cách tiếp cận phá cách."
   },
   {
     code: "05",
     brand: "NEST",
+    badge: "Optimization",
     tagline: "Urban Cozy",
     desc: "Tối ưu hóa không gian lưu trú, duy trì hiệu quả vận hành."
   }
@@ -343,32 +343,37 @@ const BRAND_ECOSYSTEM_EN = [
   {
     code: "01",
     brand: "MARK",
+    badge: "High-End Standards",
     tagline: "Urban Timeless",
-    desc: "Cultural legacy and premier high-end residential hospitality standards."
+    desc: "Positioning cultural legacy and elevated hospitality standards."
   },
   {
     code: "02",
     brand: "SOUL",
+    badge: "Wellness Living",
     tagline: "Urban Rhythm",
-    desc: "Holistic well-being with verdant green spaces and mindful urban pacing."
+    desc: "Mind-body balance with lush green spaces and unhurried living."
   },
   {
     code: "03",
     brand: "VIBE",
+    badge: "Visual Experience",
     tagline: "Urban Visual",
-    desc: "Bold architectural vernacular prioritizing evocative visual expression."
+    desc: "Bold architectural language centered on evocative visual emotion."
   },
   {
     code: "04",
     brand: "TERA",
+    badge: "Unique Personality",
     tagline: "Urban Modern",
-    desc: "Celebrating distinct personality through unconventional contemporary design."
+    desc: "Celebrating distinct character through a fresh, contemporary approach."
   },
   {
     code: "05",
     brand: "NEST",
+    badge: "Optimization",
     tagline: "Urban Cozy",
-    desc: "Optimized residential efficiency coupled with sustainable operational yield."
+    desc: "Optimizing living space efficiency while sustaining operating yield."
   }
 ];
 
@@ -378,9 +383,9 @@ const CREATION_PROCESS = [
     step: "01",
     title: "Khảo sát, xác định mô hình phù hợp",
     points: [
-      "Đánh giá vị trí, qui mô công trình",
-      "Phân tích tiềm năng khai thác & khách mục tiêu",
-      "Đề xuất phân khúc sản phẩm tối ưu tài chính"
+      "Đánh giá vị trí, qui mô",
+      "Phân tích tiềm năng khai thác",
+      "Đề xuất phân khúc sản phẩm tối ưu"
     ]
   },
   {
@@ -388,8 +393,8 @@ const CREATION_PROCESS = [
     title: "Triển khai vận hành",
     points: [
       "Giám sát quá trình nghiệm thu, bàn giao",
-      "Thiết lập bộ máy nhân sự và quy trình chuẩn SOP",
-      "Quảng cáo, tiếp thị và phân phối đa kênh"
+      "Thiết lập bộ máy nhân sự và quy trình",
+      "Quảng cáo, tiếp thị"
     ]
   },
   {
@@ -397,8 +402,8 @@ const CREATION_PROCESS = [
     title: "Tối ưu dòng tiền",
     points: [
       "Liên tục tinh chỉnh qui trình & dịch vụ",
-      "Tiết giảm chi phí thực tế qua công nghệ số",
-      "Cập nhật các xu hướng lưu trú mới nhất"
+      "Tiết giảm chi phí thực tế",
+      "Cập nhật các xu hướng mới"
     ]
   }
 ];
@@ -406,29 +411,29 @@ const CREATION_PROCESS = [
 const CREATION_PROCESS_EN = [
   {
     step: "01",
-    title: "Survey & Model Structuring",
+    title: "Survey & Model Identification",
     points: [
-      "Site evaluation and architectural scale assessment",
-      "Feasibility analysis & target guest persona mapping",
-      "Financial projection & optimal segment proposal"
+      "Assess location and building scale",
+      "Analyze commercial exploitation potential",
+      "Propose optimal product positioning"
     ]
   },
   {
     step: "02",
-    title: "Turnkey Operations Deployment",
+    title: "Operations Deployment",
     points: [
-      "Project handover inspection & quality control",
-      "Talent onboarding & 5-star SOP standardization",
-      "Omnichannel international marketing & booking integration"
+      "Supervise handover and acceptance quality",
+      "Establish staffing structure and operating SOPs",
+      "Marketing, advertising, and channel distribution"
     ]
   },
   {
     step: "03",
-    title: "Cash Flow & Yield Optimization",
+    title: "Cash Flow Optimization",
     points: [
-      "Continuous service refinements & guest feedback loops",
-      "OPEX rationalization via cloud PMS software",
-      "Adaptive pricing strategies aligned with market trends"
+      "Continuously refine processes and guest service",
+      "Reduce actual operating expenses",
+      "Adapt to emerging hospitality market trends"
     ]
   }
 ];
@@ -525,8 +530,8 @@ export default function SolutionsPage({ onOpenModal }) {
         }
         description={
           isEN
-            ? 'End-to-end cash flow asset management for Serviced Residences – Boutique Hotels – Commercial Offices – Resorts. Partnering with property owners from development, repositioning to sustainable operations.'
-            : 'Nền tảng quản lý bất động sản dòng tiền Căn hộ – Khách sạn – Văn phòng – Resort. Đồng hành cùng Chủ đầu tư từ định hướng phát triển, cải tạo nâng cấp đến khai thác vận hành bền vững.'
+            ? 'Cash-flow real estate management platform for Serviced Apartments – Hotels – Offices – Resorts.'
+            : 'Nền tảng quản lý bất động sản dòng tiền Căn hộ - Khách sạn - Văn phòng - Resort.'
         }
         actions={
           <>
@@ -554,21 +559,23 @@ export default function SolutionsPage({ onOpenModal }) {
         <div className="max-w-7xl mx-auto px-6 md:px-8">
           <div className="grid grid-cols-1 md:grid-cols-3 gap-6 md:gap-8">
             <div className="flex items-baseline gap-3">
-              <span className="font-serif text-4xl sm:text-5xl font-bold text-[#B9887B]">40+</span>
+              <span className="font-serif text-4xl sm:text-5xl font-bold text-[#B9887B]">{SYSTEM_METRICS.properties}</span>
               <div>
                 <div className="font-sans text-xs uppercase tracking-wider font-bold text-white">
                   {isEN ? 'PROPERTIES' : 'TÒA NHÀ'}
                 </div>
                 <div className="font-sans text-xs text-white/60">
-                  {isEN ? 'Under active stewardship' : 'Danh mục vận hành'}
+                  {isEN ? 'Over 1,000 living units' : 'Hơn 1.000 Đơn vị lưu trú'}
                 </div>
               </div>
             </div>
             <div className="flex items-baseline gap-3">
-              <span className="font-serif text-4xl sm:text-5xl font-bold text-[#B9887B]">1,000+</span>
+              <span className="font-serif text-4xl sm:text-5xl font-bold text-[#B9887B]">
+                {isEN ? SYSTEM_METRICS.units.en : SYSTEM_METRICS.units.vi}
+              </span>
               <div>
                 <div className="font-sans text-xs uppercase tracking-wider font-bold text-white">
-                  {isEN ? 'KEYS & ROOMS' : 'PHÒNG'}
+                  {isEN ? 'ROOMS & UNITS' : 'PHÒNG'}
                 </div>
                 <div className="font-sans text-xs text-white/60">
                   {isEN ? 'Units portfolio-wide' : 'Đơn vị lưu trú toàn hệ thống'}
@@ -576,14 +583,16 @@ export default function SolutionsPage({ onOpenModal }) {
               </div>
             </div>
             <div className="flex items-baseline gap-3">
-              <span className="font-serif text-4xl sm:text-5xl font-bold text-[#B9887B]">5,000+</span>
-              <span className="text-xl font-bold text-[#B9887B]">{isEN ? 'Billion VND' : 'Tỷ'}</span>
+              <span className="font-serif text-4xl sm:text-5xl font-bold text-[#B9887B]">
+                {isEN ? SYSTEM_METRICS.aum.enPlus : '3.800+'}
+              </span>
+              <span className="text-xl font-bold text-[#B9887B]">{isEN ? 'Billion VND' : 'tỷ'}</span>
               <div>
                 <div className="font-sans text-xs uppercase tracking-wider font-bold text-white">
-                  {isEN ? 'AUM (ASSETS UNDER MANAGEMENT)' : 'TÀI SẢN ĐANG QUẢN LÝ'}
+                  {isEN ? 'ASSETS UNDER MANAGEMENT' : 'TÀI SẢN ĐANG QUẢN LÝ'}
                 </div>
                 <div className="font-sans text-xs text-white/60">
-                  {isEN ? 'Preserving and multiplying value' : 'Bảo tồn và gia tăng giá trị'}
+                  {isEN ? 'Portfolio value under CityHouse stewardship' : 'Giá trị danh mục CityHouse đang quản lý'}
                 </div>
               </div>
             </div>
@@ -626,7 +635,7 @@ export default function SolutionsPage({ onOpenModal }) {
                   {/* Challenge Block */}
                   <div className="mb-6">
                     <span className="text-[10px] font-bold uppercase tracking-wider text-[#8A5A3D] bg-[#B9887B]/10 border border-[#B9887B]/20 px-3 py-1 mb-2 inline-block rounded-full">
-                      {isEN ? 'COMMON ISSUE' : 'VẤN ĐỀ THƯỜNG GẶP'}
+                      {isEN ? 'REALITY & CHALLENGES' : 'THỰC TRẠNG & THÁCH THỨC'}
                     </span>
                     <h3 className="font-serif text-lg font-bold text-[#0F1A41] mb-3">
                       {item.challengeTitle}
@@ -815,7 +824,7 @@ export default function SolutionsPage({ onOpenModal }) {
           <div className="flex flex-col md:flex-row md:items-end justify-between gap-6 mb-8 md:mb-10">
             <div>
               <p className="font-sans text-[11px] font-bold uppercase tracking-[0.2em] text-[#B9887B] mb-2">
-                {isEN ? 'FEATURED CASE STUDIES' : 'DỰ ÁN TIÊU BIỂU'}
+                {isEN ? 'FEATURED CASE STUDIES (3)' : 'DỰ ÁN TIÊU BIỂU (3)'}
               </p>
               <h2 className="font-serif text-3xl sm:text-4xl md:text-5xl font-normal text-[#0F1A41] uppercase tracking-wide">
                 {isEN ? 'VALUE TRANSFORMATION.' : 'SỰ CHUYỂN HÓA GIÁ TRỊ.'}
@@ -885,8 +894,11 @@ export default function SolutionsPage({ onOpenModal }) {
 
               {/* Bottom Solid Dark Navy Ribbon */}
               <div className="relative z-20 bg-[#0F1A41]/95 text-white px-5 py-3 flex items-center justify-between text-xs font-sans tracking-wide border-t border-white/10">
-                <span className="font-bold uppercase tracking-wider text-white">
-                  {currentCase.highlightBadge}
+                <span className="font-bold uppercase tracking-wider text-[#B9887B]">
+                  {activeProjectTab === 'before'
+                    ? (isEN ? 'BEFORE RENOVATION' : 'HIỆN TRẠNG')
+                    : (isEN ? 'AFTER RENOVATION' : 'SAU CẢI TẠO')}
+                  <span className="text-white ml-2">· {currentCase.name}</span>
                 </span>
                 <span className="text-white/70 hidden sm:inline text-xs">
                   {currentCase.location}
@@ -958,24 +970,35 @@ export default function SolutionsPage({ onOpenModal }) {
           
           <div className="text-center max-w-2xl mx-auto mb-14">
             <p className="font-sans text-[11px] font-bold uppercase tracking-[0.2em] text-[#B9887B] mb-2">
-              {isEN ? 'BRAND STRATEGY' : 'CHIẾN LƯỢC ĐỊNH VỊ'}
+              {isEN ? '5 PRODUCT LINES' : '5 DÒNG SẢN PHẨM'}
             </p>
             <h2 className="font-serif text-3xl sm:text-4xl font-normal text-white uppercase tracking-wide">
-              {isEN ? 'BRAND ECOSYSTEM' : 'HỆ SINH THÁI THƯƠNG HIỆU'}
+              {isEN ? 'CITYHOUSE BRAND ECOSYSTEM' : 'HỆ SINH THÁI THƯƠNG HIỆU CITYHOUSE'}
             </h2>
+            <p className="font-sans text-xs md:text-sm text-white/70 mt-3 font-light leading-relaxed">
+              {isEN
+                ? 'Each product line is distinctly positioned to serve its target guest segment.'
+                : 'Mỗi dòng sản phẩm được định vị rõ ràng để phục vụ từng phân khúc khách hàng mục tiêu.'}
+            </p>
             <div className="w-12 h-[1px] bg-[#B9887B] mx-auto mt-4"></div>
           </div>
 
           <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 gap-6">
             {brandList.map((brand) => (
-              <div 
+              <div
                 key={brand.code}
-                className="bg-white/5 border border-white/10 p-6 flex flex-col justify-between hover:border-[#B9887B] transition-colors group rounded-2xl"
+                onClick={() => navigate('/thuong-hieu')}
+                className="bg-white/5 border border-white/10 p-6 flex flex-col justify-between hover:border-[#B9887B] transition-colors group rounded-2xl cursor-pointer"
               >
                 <div>
-                  <span className="font-serif text-xl font-light text-[#B9887B]/60 group-hover:text-[#B9887B] transition-colors block mb-4">
-                    {brand.code}
-                  </span>
+                  <div className="flex items-center justify-between mb-4">
+                    <span className="font-serif text-xl font-light text-[#B9887B]/60 group-hover:text-[#B9887B] transition-colors">
+                      {brand.code}
+                    </span>
+                    <span className="text-[9px] font-sans font-bold uppercase tracking-wider text-white/60 border border-white/15 px-2 py-0.5 rounded-full">
+                      {brand.badge}
+                    </span>
+                  </div>
                   <h3 className="font-serif text-2xl font-bold text-white mb-1">
                     {brand.brand}
                   </h3>
@@ -985,6 +1008,10 @@ export default function SolutionsPage({ onOpenModal }) {
                   <p className="font-sans text-xs text-white/70 leading-relaxed font-light">
                     {brand.desc}
                   </p>
+                </div>
+                <div className="mt-5 pt-3 border-t border-white/10 flex items-center justify-between text-[10px] font-bold uppercase tracking-wider text-white/60 group-hover:text-[#B9887B] transition-colors">
+                  <span>{isEN ? 'Explore Brand' : 'Khám phá'}</span>
+                  <ArrowRight size={12} />
                 </div>
               </div>
             ))}
@@ -1109,18 +1136,18 @@ export default function SolutionsPage({ onOpenModal }) {
             <div className="lg:col-span-5">
               <p className="font-sans text-[11px] font-bold uppercase tracking-[0.2em] text-[#B9887B] flex items-center gap-1.5 mb-3">
                 <span className="w-2 h-2 rounded-full bg-[#B9887B]"></span>
-                {isEN ? 'STRATEGIC PARTNERSHIP' : 'ĐỒNG HÀNH CHIẾN LƯỢC'}
+                {isEN ? 'BECOME A PARTNER' : 'TRỞ THÀNH ĐỐI TÁC'}
               </p>
-              <h2 className="font-serif text-3xl sm:text-4xl text-[#0F1A41] leading-tight mb-4">
-                {isEN ? 'Schedule Consultation' : 'Đăng ký Tư vấn'}<br />
+              <h2 className="font-serif text-3xl sm:text-4xl text-[#0F1A41] leading-tight mb-4 uppercase">
+                {isEN ? 'BUILDING' : 'XÂY DỰNG GIÁ TRỊ'}<br />
                 <span className="text-[#B9887B] italic">
-                  {isEN ? 'Asset Solutions' : 'Giải pháp Tài sản'}
+                  {isEN ? 'SUSTAINABLE VALUE' : 'BỀN VỮNG'}
                 </span>
               </h2>
               <p className="font-sans text-xs sm:text-sm text-[#0F1A41]/75 leading-relaxed mb-6 font-light">
                 {isEN
-                  ? 'CityHouse More senior advisors will contact you directly within 24 working hours to evaluate current asset performance and structure optimal yield strategies.'
-                  : 'Chuyên gia của CityHouse More sẽ trực tiếp liên hệ trong vòng 24 giờ làm việc để phân tích hiện trạng và đề xuất giải pháp tối ưu dòng tiền phù hợp nhất với tài sản của bạn.'}
+                  ? 'Leave your details and CityHouse will reach out with tailored solutions to optimize operating yield and long-term property value.'
+                  : 'Để lại thông tin, CityHouse sẽ liên hệ để đề xuất giải pháp giúp tối ưu hiệu quả khai thác và giá trị dài hạn của bất động sản.'}
               </p>
 
               <div className="flex flex-col gap-3.5 mb-8 text-xs text-[#0F1A41]/85 font-sans">
@@ -1151,29 +1178,38 @@ export default function SolutionsPage({ onOpenModal }) {
               </div>
 
               {/* Direct Support Card */}
-              <div className="p-5 rounded-2xl bg-white border border-[#0F1A41]/10 shadow-sm">
-                <div className="text-[11px] font-bold uppercase text-[#B9887B] tracking-wider mb-1">
-                  {isEN ? 'NEED DIRECT ADVISOR CONSULTATION?' : 'CẦN TRAO ĐỔI TRỰC TIẾP VỚI CHUYÊN GIA?'}
+              <div className="p-5 rounded-2xl bg-white border border-[#0F1A41]/10 shadow-sm space-y-2.5">
+                <div className="text-[11px] font-bold uppercase text-[#B9887B] tracking-wider">
+                  {isEN ? 'HEAD OFFICE' : 'VĂN PHÒNG CHÍNH'}
                 </div>
-                <p className="text-xs text-[#0F1A41]/70 mb-3 leading-relaxed">
-                  {isEN
-                    ? 'Connect instantly via CityHouse More 24/7 dedicated strategic advisory hotline.'
-                    : 'Gọi ngay Hotline tư vấn chiến lược 24/7 của CityHouse More.'}
+                <p className="text-xs text-[#0F1A41]/80 leading-relaxed flex items-start gap-2">
+                  <MapPin size={14} className="text-[#B9887B] shrink-0 mt-0.5" />
+                  <span>{isEN ? COMPANY_INFO.address.en : COMPANY_INFO.address.viShort}</span>
                 </p>
-                <a
-                  href="tel:0878253545"
-                  className="text-xs font-bold uppercase tracking-wider text-[#0F1A41] hover:text-[#B9887B] transition-colors inline-flex items-center gap-2"
-                >
-                  <Phone size={14} className="text-[#B9887B]" />
-                  <span>{isEN ? 'Hotline: (+84) 878 253 545' : 'Hotline: 0878 253 545'}</span>
-                </a>
+                <div className="flex flex-col gap-1.5 pt-1">
+                  <a
+                    href={COMPANY_INFO.hotlineHref}
+                    className="text-xs font-bold tracking-wider text-[#0F1A41] hover:text-[#B9887B] transition-colors inline-flex items-center gap-2"
+                  >
+                    <Phone size={14} className="text-[#B9887B]" />
+                    <span>Hotline: {COMPANY_INFO.hotline}</span>
+                  </a>
+                  <a
+                    href={`mailto:${COMPANY_INFO.email}`}
+                    className="text-xs font-medium text-[#0F1A41]/80 hover:text-[#B9887B] transition-colors inline-flex items-center gap-2"
+                  >
+                    <Mail size={14} className="text-[#B9887B]" />
+                    <span>Email: {COMPANY_INFO.email}</span>
+                  </a>
+                </div>
               </div>
             </div>
 
             {/* Right Column: Contact Form */}
             <div className="lg:col-span-7 bg-white p-6 sm:p-8 rounded-2xl shadow-xl border border-[#0F1A41]/10">
               <ContactForm
-                submitLabel={isEN ? 'SUBMIT CONSULTATION REQUEST' : 'GỬI YÊU CẦU TƯ VẤN GIẢI PHÁP'}
+                title={isEN ? 'REGISTER FOR ADVISORY' : 'ĐĂNG KÝ TƯ VẤN'}
+                submitLabel={isEN ? 'SUBMIT ADVISORY REQUEST' : 'GỬI YÊU CẦU TƯ VẤN'}
               />
             </div>
           </div>

@@ -24,22 +24,22 @@ export const COMPANY_INFO = {
 };
 
 export const SYSTEM_METRICS = {
-  properties: '40+',
+  properties: '35+',
   units: {
     vi: '1.000+',
     en: '1,000+',
   },
   guests2025: {
-    vi: '200.000+',
-    en: '200,000+',
+    vi: '127.000+',
+    en: '127,000+',
   },
   aum: {
-    vi: '5.000 Tỷ',
-    viPlus: '5.000+ Tỷ',
-    en: '5,000B VND',
-    enPlus: '5,000+',
+    vi: '3.800 Tỷ',
+    viPlus: '3.800+ tỷ',
+    en: '3,800B VND',
+    enPlus: '3,800+',
   },
-  occupancy: '95%+',
+  occupancy: '92%',
   yearsExperience: '15+',
   foundedYear: '2009',
   brandCount: '05',
