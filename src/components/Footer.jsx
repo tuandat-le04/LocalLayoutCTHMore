@@ -141,12 +141,12 @@ export default function Footer({ onOpenModal }) {
               </li>
               <li>
                 <a href="/giai-phap/cai-tao-tai-dinh-vi" onClick={(e) => handleLink('/giai-phap/cai-tao-tai-dinh-vi', e)} className="hover:text-white transition-colors">
-                  {isEN ? 'Renovation Advisory' : 'Tư vấn Cải tạo'}
+                  {isEN ? 'Upgrade Advisory' : 'Tư vấn Nâng cấp'}
                 </a>
               </li>
               <li>
                 <a href="/giai-phap/khai-thac-van-hanh" onClick={(e) => handleLink('/giai-phap/khai-thac-van-hanh', e)} className="hover:text-white transition-colors">
-                  {isEN ? 'Operations Advisory' : 'Tư vấn Mô hình'}
+                  {isEN ? 'Operations Advisory' : 'Tư vấn Vận hành'}
                 </a>
               </li>
               <li>

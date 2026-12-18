@@ -545,48 +545,38 @@ export default function ConsultationPage({ onOpenModal }) {
 
           <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
             {CONSULTING_PROCESS.map((step, idx) => {
-              const isDarkStep = idx % 2 === 0; // Đậm - Nhạt - Đậm - Nhạt
+              const isDarkStep = idx % 2 === 0; // Đậm - Nhạt - Đậm - Nhạt cùng một tone Navy
               return (
                 <div
                   key={step.step}
-                  className={`p-6 rounded-2xl border transition-all flex flex-col justify-between group hover:border-[#B9887B] hover:shadow-xl ${
+                  className={`p-6 rounded-2xl border transition-all flex flex-col justify-between group hover:border-[#B9887B] hover:shadow-xl text-white ${
                     isDarkStep
-                      ? 'bg-[#1C2D6B] border-[#B9887B]/35 text-white'
-                      : 'bg-[#F4EFEA] border-[#E9E1D2] text-[#0F1A41]'
+                      ? 'bg-gradient-to-br from-[#162350] via-[#131F47] to-[#101B3F] border-white/15'
+                      : 'bg-gradient-to-br from-[#2B4392] via-[#253B82] to-[#1F3270] border-white/25'
                   }`}
                 >
                   <div>
                     <div className="flex items-center justify-between mb-4">
-                      <span
-                        className={`font-serif text-3xl font-bold ${
-                          isDarkStep ? 'text-[#B9887B]' : 'text-[#8A5A3D]'
-                        }`}
-                      >
+                      <span className="font-serif text-3xl font-bold text-[#B9887B]">
                         {step.step}
                       </span>
                       <span
                         className={`text-[10px] font-sans px-2.5 py-1 rounded-full font-semibold border ${
                           isDarkStep
                             ? 'bg-white/10 text-white/85 border-white/15'
-                            : 'bg-[#0F1A41]/8 text-[#0F1A41]/80 border-[#0F1A41]/15'
+                            : 'bg-white/15 text-white border-white/25'
                         }`}
                       >
                         {step.duration}
                       </span>
                     </div>
-                    <h3
-                      className={`font-serif text-lg sm:text-xl font-semibold mb-2 leading-snug transition-colors ${
-                        isDarkStep
-                          ? 'text-white group-hover:text-[#B9887B]'
-                          : 'text-[#0F1A41] group-hover:text-[#8A5A3D]'
-                      }`}
-                    >
+                    <h3 className="font-serif text-lg sm:text-xl font-semibold mb-2 leading-snug transition-colors text-white group-hover:text-[#EAB2A2]">
                       {step.title}
                     </h3>
                   </div>
                   <p
                     className={`text-sm leading-relaxed mt-3 ${
-                      isDarkStep ? 'text-white/80' : 'text-[#0F1A41]/75'
+                      isDarkStep ? 'text-white/80' : 'text-white/90'
                     }`}
                   >
                     {step.desc}

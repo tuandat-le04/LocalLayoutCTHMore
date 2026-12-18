@@ -5,8 +5,8 @@ export const translations = {
       portfolio: 'DANH MỤC TÀI SẢN',
       consulting: 'TƯ VẤN',
       investment: 'TƯ VẤN ĐẦU TƯ',
-      renovation: 'TƯ VẤN CẢI TẠO',
-      model: 'TƯ VẤN MÔ HÌNH',
+      renovation: 'TƯ VẤN NÂNG CẤP',
+      model: 'TƯ VẤN VẬN HÀNH',
       about: 'VỀ HỆ THỐNG',
       insights: 'GÓC NHÌN',
       careers: 'TUYỂN DỤNG',
@@ -16,7 +16,7 @@ export const translations = {
       mobileDesc: {
         solutions: 'Đầu tư · Cải tạo · Vận hành',
         portfolio: 'Danh mục tài sản thực chiến',
-        consulting: 'Đầu tư · Cải tạo · Mô hình',
+        consulting: 'Đầu tư · Nâng cấp · Vận hành',
         about: 'Quản lý gia sản vững bền',
         insights: 'Phân tích thị trường và Case study',
         careers: 'Cơ hội nghề nghiệp và Lộ trình'

@@ -34,7 +34,7 @@ const HERO_VARIANTS = {
     focus: 'center 45%',
   },
   careers: {
-    image: 'https://cityhousemore.com/uploads/gallery/gallery-1786613499991-195423.png',
+    image: '/images/hero/careers.jpg',
     focus: 'center 50%',
   },
   contact: {

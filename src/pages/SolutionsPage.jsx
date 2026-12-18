@@ -137,7 +137,7 @@ const THREE_CORE_SOLUTIONS = [
     code: "GIẢI PHÁP 01",
     title: "TƯ VẤN ĐẦU TƯ VÀ PHÁT TRIỂN DỰ ÁN",
     subtitle: "Xây dựng đúng mô hình ngay từ điểm khởi đầu",
-    image: "https://cityhousemore.com/uploads/gallery/gallery-1786613499840-680885.png",
+    image: "/images/solutions/investment-advisory.jpg",
     desc: "Đồng hành từ quyết định đầu tư: đánh giá vị trí, khảo sát cung - cầu thị trường, xác lập định vị sản phẩm và lập bài toán tài chính hoàn vốn tối ưu nhất trước khi xây dựng.",
     items: [
       "Đánh giá tiềm năng đầu tư và thị trường",
@@ -179,7 +179,7 @@ const THREE_CORE_SOLUTIONS_EN = [
     code: "SOLUTION 01",
     title: "INVESTMENT & PROJECT DEVELOPMENT ADVISORY",
     subtitle: "Establishing precision from the inception point",
-    image: "https://cityhousemore.com/uploads/gallery/gallery-1786613499840-680885.png",
+    image: "/images/solutions/investment-advisory.jpg",
     desc: "Strategic advisory from investment conception: location assessment, supply-demand research, product positioning, and 10-year financial modeling before groundbreaking.",
     items: [
       "Market feasibility & investment potential appraisal",

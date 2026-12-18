@@ -22,12 +22,12 @@ export default function Header({ menuOpen, setMenuOpen, onOpenModal }) {
     },
     { 
       href: '/giai-phap/cai-tao-tai-dinh-vi', 
-      label: isEN ? 'RENOVATION ADVISORY' : 'TƯ VẤN CẢI TẠO', 
+      label: isEN ? 'UPGRADE ADVISORY' : 'TƯ VẤN NÂNG CẤP', 
       id: 'tu-van-cai-tao' 
     },
     { 
       href: '/giai-phap/khai-thac-van-hanh', 
-      label: isEN ? 'OPERATIONS ADVISORY' : 'TƯ VẤN MÔ HÌNH', 
+      label: isEN ? 'OPERATIONS ADVISORY' : 'TƯ VẤN VẬN HÀNH', 
       id: 'tu-van-mo-hinh' 
     },
   ];
@@ -61,7 +61,7 @@ export default function Header({ menuOpen, setMenuOpen, onOpenModal }) {
       href: '/tu-van', 
       label: isEN ? 'ADVISORY' : 'TƯ VẤN', 
       hasDropdown: true,
-      desc: isEN ? 'Investment · Renovation · Model' : 'Đầu tư · Cải tạo · Mô hình',
+      desc: isEN ? 'Investment · Upgrade · Operations' : 'Đầu tư · Nâng cấp · Vận hành',
       subLinks: consultationSubLinks 
     },
     { 
