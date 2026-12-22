@@ -17,7 +17,7 @@ import {
   CheckCircle2,
   Phone,
   Flag,
-  Briefcase,
+  Users,
   Clock,
   ArrowUpRight,
   Award
@@ -612,6 +612,10 @@ export default function HomePage({ onOpenModal }) {
   // State for Core Advantages FAQ-style expansion
   const [openAdvantageIdx, setOpenAdvantageIdx] = useState(null);
 
+  // State for Mobile Interactive Stepper & Solution Tabs
+  const [activeProcessStep, setActiveProcessStep] = useState(0);
+  const [activeSolutionIdx, setActiveSolutionIdx] = useState(0);
+
   // State for 15-Year Horizontal Timeline (first milestone open by default; click active node to collapse)
   const [activeMilestoneIdx, setActiveMilestoneIdx] = useState(0);
   const activeMilestone = activeMilestoneIdx !== null ? timelineMilestones[activeMilestoneIdx] : null;
@@ -649,17 +653,57 @@ export default function HomePage({ onOpenModal }) {
     }
   };
 
-  const renderStatWithPlus = (rawValue) => {
-    const str = String(rawValue || '');
-    const hasPlus = str.endsWith('+');
-    const base = hasPlus ? str.slice(0, -1) : str;
-    return (
-      <>
-        {base}
-        {hasPlus && <sup className="font-sans text-lg md:text-xl">+</sup>}
-      </>
-    );
+  const renderHeroStatValue = (rawValue) => {
+    const str = String(rawValue || '').trim();
+    if (str.endsWith('+')) {
+      const base = str.slice(0, -1);
+      return (
+        <>
+          <span>{base}</span>
+          <sup className="font-sans text-[15px] sm:text-[17px] font-medium text-[#8A5A3D] ml-0.5 align-super">+</sup>
+        </>
+      );
+    }
+    const unitMatch = str.match(/^([0-9.,]+)\s*(.+)$/);
+    if (unitMatch) {
+      return (
+        <>
+          <span>{unitMatch[1]}</span>
+          <span className="font-serif text-[17px] sm:text-[19px] font-normal italic text-[#8A5A3D] ml-1.5">
+            {unitMatch[2]}
+          </span>
+        </>
+      );
+    }
+    return str;
   };
+
+  const heroSystemStats = [
+    {
+      id: 'properties',
+      href: '/dang-hoat-dong',
+      icon: Building,
+      value: t('home.heroStat1Val', '40+'),
+      label: t('home.heroStat1Label', 'BẤT ĐỘNG SẢN'),
+      sub: t('home.heroStat1Sub', 'Hơn 1.000 Đơn vị lưu trú'),
+    },
+    {
+      id: 'guests',
+      href: '/ve-he-thong',
+      icon: Users,
+      value: t('home.heroStat2Val', '200.000+'),
+      label: t('home.heroStat2Label', 'LƯỢT KHÁCH NĂM 2025'),
+      sub: t('home.heroStat2Sub', 'Khách lưu trú toàn hệ thống'),
+    },
+    {
+      id: 'aum',
+      href: '/giai-phap',
+      icon: TrendingUp,
+      value: t('home.heroStat3Val', '5.000 Tỷ'),
+      label: t('home.heroStat3Label', 'TỔNG GIÁ TRỊ TÀI SẢN QUẢN LÝ'),
+      sub: t('home.heroStat3Sub', 'Giá trị danh mục CityHouse đang quản lý'),
+    },
+  ];
 
   const nextProject = () => {
     setCurrentProjectIndex((prev) => (prev + 1) % typicalProjects.length);
@@ -747,9 +791,9 @@ export default function HomePage({ onOpenModal }) {
 
       {/* ══════════════════════════════════════════════════════════
           SECTION 0: HERO (TƯƠNG THÍCH CHUẨN XÁC VỚI CITYHOUSEMORE.COM)
-          Split Screen: Left Linen Cream Text | Right Video | Bottom Stats Strip
+          Split Screen: Left Linen Cream Text + Integrated System Panel | Right Video
       ══════════════════════════════════════════════════════════ */}
-      <section className="relative w-full min-h-[540px] lg:h-[calc(100dvh-68px)] lg:max-h-[700px] flex flex-col justify-center overflow-hidden bg-[#0F1A41]">
+      <section className="relative w-full min-h-0 sm:min-h-[540px] lg:min-h-[min(calc(100dvh-68px),720px)] flex flex-col justify-center overflow-hidden bg-[#0F1A41]">
 
         {/* Desktop Split Layout (xl screens) */}
         <div className="absolute inset-0 z-0 hidden xl:flex">
@@ -799,8 +843,8 @@ export default function HomePage({ onOpenModal }) {
         </div>
 
         {/* Hero Central Content */}
-        <div className="relative z-20 w-full max-w-[1300px] mx-auto px-4 sm:px-6 md:px-8 py-8 sm:py-10 lg:py-12">
-          <div className="max-w-[580px] text-[#0F1A41]">
+        <div className="relative z-20 w-full max-w-[1300px] mx-auto px-4 sm:px-6 md:px-8 py-6 sm:py-10 lg:py-10">
+          <div className="max-w-[620px] text-[#0F1A41]">
             {/* Tagline */}
             <p className="font-sans text-[11px] font-bold tracking-[0.25em] text-[#8A5A3D] uppercase mb-2.5 sm:mb-3">
               {t('home.heroTag', 'CITYHOUSE')}
@@ -823,7 +867,7 @@ export default function HomePage({ onOpenModal }) {
             <p className="font-sans text-xs sm:text-sm font-medium text-[#8A5A3D] mb-5 md:mb-6 leading-relaxed">
               {isEN
                 ? 'For owners of apartment buildings, boutique hotels, serviced residences, resorts, and hospitality assets seeking repositioning.'
-                : 'Dành cho chủ tòa nhà, khách sạn, căn hộ dịch vụ, resort và tài sản lưu trú cần tái định vị.'}
+                : 'Dành cho chủ tòa nhà, khách sạn, căn hộ dịch vụ, resort, tài sản lưu trú cần tái định vị.'}
             </p>
 
             {/* Action Links: Clear Primary & Secondary Hierarchy */}
@@ -859,13 +903,6 @@ export default function HomePage({ onOpenModal }) {
               </a>
             </div>
 
-            {/* Supporting Micro-copy */}
-            <p className="mt-2.5 font-sans text-[11.5px] font-medium text-[#0F1A41]/70">
-              {isEN
-                ? 'Complimentary preliminary assessment · Response within 24 business hours'
-                : 'Tư vấn sơ bộ miễn phí · Phản hồi trong 24 giờ làm việc'}
-            </p>
-
             {/* Sub-badge */}
             <div className="mt-4 md:mt-5 flex items-center gap-3 sm:gap-3.5">
               <div className="w-8 h-8 sm:w-9 sm:h-9 rounded-full border border-[#0F1A41]/30 flex items-center justify-center shrink-0">
@@ -876,55 +913,48 @@ export default function HomePage({ onOpenModal }) {
               </span>
             </div>
 
-            {/* Integrated Key Metrics Row (40+ | 200.000+ | 5.000 Tỷ) */}
-            <div className="mt-6 pt-5 border-t border-[#0F1A41]/15 grid grid-cols-1 sm:grid-cols-3 gap-4 sm:gap-5">
-              {/* Stat 1 */}
-              <div className="flex items-start gap-2.5">
-                <Building className="w-5 h-5 text-[#8A5A3D] shrink-0 mt-0.5" strokeWidth={1.6} />
-                <div>
-                  <div className="font-serif text-xl sm:text-2xl font-normal text-[#0F1A41] tracking-wide leading-none mb-1">
-                    {renderStatWithPlus(t('home.heroStat1Val', '40+'))}
-                  </div>
-                  <div className="font-sans text-[9.5px] font-bold uppercase tracking-[0.12em] text-[#8A5A3D] mb-0.5">
-                    {t('home.heroStat1Label', 'BẤT ĐỘNG SẢN')}
-                  </div>
-                  <div className="font-sans text-[11px] text-[#0F1A41]/65 leading-snug">
-                    {t('home.heroStat1Sub', 'Hơn 1.000 Đơn vị lưu trú')}
-                  </div>
-                </div>
-              </div>
+            {/* Harmonious System Metrics Cards (40+ | 200.000+ | 5.000 Tỷ) */}
+            <div className="mt-5 sm:mt-6 grid grid-cols-3 gap-2 sm:gap-3">
+              {heroSystemStats.map((stat) => {
+                const Icon = stat.icon;
+                return (
+                  <a
+                    key={stat.id}
+                    href={stat.href}
+                    onClick={(e) => handleSpaLink(stat.href, e)}
+                    className="group relative overflow-hidden rounded-xl bg-gradient-to-br from-[#FFFEFB] via-[#FAF6F0] to-[#F4EFEA] border border-[#0F1A41]/10 hover:border-[#B9887B]/70 p-2.5 sm:p-4 shadow-[0_10px_26px_-14px_rgba(15,26,65,0.16)] hover:shadow-[0_16px_32px_-14px_rgba(15,26,65,0.22)] hover:-translate-y-0.5 transition-all duration-300 flex flex-col items-start cursor-pointer"
+                  >
+                    {/* Subtle terracotta top hairline */}
+                    <span
+                      className="pointer-events-none absolute top-0 inset-x-0 h-[2px] bg-gradient-to-r from-[#B9887B]/75 via-[#B9887B]/25 to-transparent"
+                      aria-hidden="true"
+                    />
 
-              {/* Stat 2 */}
-              <div className="flex items-start gap-2.5 sm:border-l sm:border-[#0F1A41]/10 sm:pl-4">
-                <Briefcase className="w-5 h-5 text-[#8A5A3D] shrink-0 mt-0.5" strokeWidth={1.6} />
-                <div>
-                  <div className="font-serif text-xl sm:text-2xl font-normal text-[#0F1A41] tracking-wide leading-none mb-1">
-                    {renderStatWithPlus(t('home.heroStat2Val', '200.000+'))}
-                  </div>
-                  <div className="font-sans text-[9.5px] font-bold uppercase tracking-[0.12em] text-[#8A5A3D] mb-0.5">
-                    {t('home.heroStat2Label', 'LƯỢT KHÁCH NĂM 2025')}
-                  </div>
-                  <div className="font-sans text-[11px] text-[#0F1A41]/65 leading-snug">
-                    {t('home.heroStat2Sub', 'Khách lưu trú toàn hệ thống')}
-                  </div>
-                </div>
-              </div>
+                    {/* Icon & subtle arrow */}
+                    <div className="flex items-center justify-between w-full mb-1.5 sm:mb-2.5 shrink-0">
+                      <div className="w-6 h-6 sm:w-7 sm:h-7 rounded-full border border-[#B9887B]/40 bg-[#B9887B]/10 group-hover:border-[#8A5A3D] group-hover:bg-[#B9887B]/20 flex items-center justify-center text-[#8A5A3D] transition-colors">
+                        <Icon className="w-3 h-3 sm:w-3.5 sm:h-3.5" strokeWidth={1.5} />
+                      </div>
+                      <ArrowUpRight
+                        size={13}
+                        className="hidden sm:block text-[#0F1A41]/25 group-hover:text-[#8A5A3D] group-hover:translate-x-0.5 group-hover:-translate-y-0.5 transition-all shrink-0"
+                      />
+                    </div>
 
-              {/* Stat 3 */}
-              <div className="flex items-start gap-2.5 sm:border-l sm:border-[#0F1A41]/10 sm:pl-4">
-                <TrendingUp className="w-5 h-5 text-[#8A5A3D] shrink-0 mt-0.5" strokeWidth={1.6} />
-                <div>
-                  <div className="font-serif text-xl sm:text-2xl font-normal text-[#0F1A41] tracking-wide leading-none mb-1">
-                    {t('home.heroStat3Val', '5.000 Tỷ')}
-                  </div>
-                  <div className="font-sans text-[9.5px] font-bold uppercase tracking-[0.12em] text-[#8A5A3D] mb-0.5">
-                    {t('home.heroStat3Label', 'TỔNG GIÁ TRỊ TÀI SẢN QUẢN LÝ')}
-                  </div>
-                  <div className="font-sans text-[11px] text-[#0F1A41]/65 leading-snug">
-                    {t('home.heroStat3Sub', 'Giá trị danh mục đang quản lý')}
-                  </div>
-                </div>
-              </div>
+                    <div className="min-w-0 flex-1 w-full">
+                      <div className="font-serif text-[17px] sm:text-[24px] lg:text-[27px] font-normal text-[#0F1A41] group-hover:text-[#8A5A3D] tracking-tight leading-none mb-1 sm:mb-1.5 transition-colors duration-300">
+                        {renderHeroStatValue(stat.value)}
+                      </div>
+                      <div className="font-sans text-[8.5px] sm:text-[9.5px] font-bold uppercase tracking-[0.08em] sm:tracking-[0.12em] text-[#8A5A3D] leading-tight sm:leading-snug mb-0 sm:mb-0.5">
+                        {stat.label}
+                      </div>
+                      <p className="hidden sm:block font-sans text-[11px] text-[#0F1A41]/70 leading-snug mb-0">
+                        {stat.sub}
+                      </p>
+                    </div>
+                  </a>
+                );
+              })}
             </div>
           </div>
         </div>
@@ -934,18 +964,24 @@ export default function HomePage({ onOpenModal }) {
       {/* ══════════════════════════════════════════════════════════
           SECTION 1: BẠN ĐANG Ở GIAI ĐOẠN NÀO? (ĐỊNH HƯỚNG NHANH)
       ══════════════════════════════════════════════════════════ */}
-      <section id="stage-selector" className="w-full bg-[#0F1A41] text-white py-14 md:py-20 border-t border-[#B9887B]/25 font-sans">
+      <section id="stage-selector" className="w-full bg-[#0F1A41] text-white py-10 md:py-20 border-t border-[#B9887B]/25 font-sans">
         <div className="max-w-[1300px] mx-auto px-6 md:px-8">
-          <div className="max-w-2xl mb-10">
-            <p className="font-sans text-[11px] font-bold uppercase tracking-[0.2em] text-[#B9887B] mb-2">
-              {isEN ? 'WHAT SUPPORT DO YOU NEED?' : 'BẠN ĐANG CẦN HỖ TRỢ ĐIỀU GÌ?'}
-            </p>
-            <h2 className="font-serif text-2xl sm:text-3xl md:text-4xl font-normal text-white leading-[1.2] tracking-tight">
-              {isEN ? 'Which stage is your property at?' : 'Bạn đang ở giai đoạn nào?'}
-            </h2>
+          <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-2 mb-6 md:mb-10">
+            <div className="max-w-2xl">
+              <p className="font-sans text-[11px] font-bold uppercase tracking-[0.2em] text-[#B9887B] mb-2">
+                {isEN ? 'WHAT SUPPORT DO YOU NEED?' : 'BẠN ĐANG CẦN HỖ TRỢ ĐIỀU GÌ?'}
+              </p>
+              <h2 className="font-serif text-2xl sm:text-3xl md:text-4xl font-normal text-white leading-[1.2] tracking-tight">
+                {isEN ? 'Which stage is your property at?' : 'Bạn đang ở giai đoạn nào?'}
+              </h2>
+            </div>
+            <span className="md:hidden font-sans text-[10px] font-semibold uppercase tracking-[0.18em] text-white/45 flex items-center gap-1.5">
+              <span>{isEN ? 'Swipe to explore' : 'Vuốt để xem'}</span>
+              <ArrowRight size={11} />
+            </span>
           </div>
 
-          <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
+          <div className="flex md:grid md:grid-cols-3 gap-3.5 md:gap-6 overflow-x-auto md:overflow-visible snap-x snap-mandatory no-scrollbar -mx-6 px-6 md:mx-0 md:px-0 pb-1 md:pb-0">
             {[
               {
                 num: '01',
@@ -976,16 +1012,16 @@ export default function HomePage({ onOpenModal }) {
               return (
                 <div
                   key={stage.num}
-                  className={`${cardTheme.card} ${cardTheme.cardHover} border rounded-2xl p-6 sm:p-7 flex flex-col justify-between transition-all group`}
+                  className={`w-[80vw] sm:w-[58vw] md:w-auto shrink-0 snap-start ${cardTheme.card} ${cardTheme.cardHover} border rounded-2xl p-5 sm:p-7 flex flex-col justify-between transition-all group`}
                 >
                   <div>
-                    <span className={`font-sans text-[11px] font-bold tracking-[0.2em] ${cardTheme.accent} block mb-3`}>
+                    <span className={`font-sans text-[11px] font-bold tracking-[0.2em] ${cardTheme.accent} block mb-2.5 sm:mb-3`}>
                       {stage.num}
                     </span>
-                    <h3 className={`font-serif text-lg sm:text-xl font-semibold ${cardTheme.title} mb-3 leading-snug`}>
+                    <h3 className={`font-serif text-lg sm:text-xl font-semibold ${cardTheme.title} mb-2 sm:mb-3 leading-snug`}>
                       {stage.title}
                     </h3>
-                    <p className={`font-sans text-sm ${cardTheme.body} leading-relaxed mb-6`}>
+                    <p className={`font-sans text-[13px] sm:text-sm ${cardTheme.body} leading-relaxed mb-5 sm:mb-6`}>
                       {stage.desc}
                     </p>
                   </div>
@@ -1007,7 +1043,7 @@ export default function HomePage({ onOpenModal }) {
       {/* ══════════════════════════════════════════════════════════
           SECTION 1.5: HỆ SINH THÁI 5 DÒNG THƯƠNG HIỆU ĐẶC TRƯNG CITYHOUSE
       ══════════════════════════════════════════════════════════ */}
-      <section id="brands-collection" className="relative w-full bg-[#F4EFEA] text-[#0F1A41] py-14 md:py-20 border-t border-[#E9E1D2] overflow-hidden font-sans">
+      <section id="brands-collection" className="relative w-full bg-[#F4EFEA] text-[#0F1A41] py-10 md:py-20 border-t border-[#E9E1D2] overflow-hidden font-sans">
         {/* Subtle Architectural Glow */}
         <div
           className="pointer-events-none absolute -top-32 right-0 w-[480px] h-[480px] rounded-full opacity-20 blur-3xl"
@@ -1017,7 +1053,7 @@ export default function HomePage({ onOpenModal }) {
 
         <div className="relative z-10 max-w-[1300px] mx-auto px-6 md:px-8">
           {/* Header Row */}
-          <div className="flex flex-col lg:flex-row lg:items-end justify-between gap-5 pb-7 mb-9 border-b border-[#0F1A41]/10">
+          <div className="flex flex-col lg:flex-row lg:items-end justify-between gap-4 pb-5 mb-6 md:pb-7 md:mb-9 border-b border-[#0F1A41]/10">
             <div className="max-w-xl">
               <p className="font-sans text-[11px] font-bold uppercase tracking-[0.22em] text-[#8A5A3D] mb-2 flex items-center gap-2">
                 <span className="w-1.5 h-1.5 rotate-45 bg-[#8A5A3D] inline-block" aria-hidden="true"></span>
@@ -1038,31 +1074,37 @@ export default function HomePage({ onOpenModal }) {
                   </>
                 )}
               </h2>
-              <p className="font-sans text-sm sm:text-base text-[#0F1A41]/75 mt-2.5 leading-relaxed font-normal">
+              <p className="font-sans text-sm sm:text-base text-[#0F1A41]/75 mt-2 leading-relaxed font-normal">
                 {isEN
                   ? 'From private ultra-luxury villas to smart urban studios — explore 5 hospitality standards by CityHouse.'
-                  : 'Từ biệt thự hạng sang đến studio đô thị tinh gọn — khám phá 5 chuẩn mực lưu trú của CityHouse.'}
+                  : 'Từ biệt thự hạng sang đến studio đô thị tinh gọn - khám phá 5 chuẩn mực lưu trú của CityHouse.'}
               </p>
             </div>
 
-            <a
-              href="/thuong-hieu"
-              onClick={(e) => handleSpaLink('/thuong-hieu', e)}
-              className="font-sans inline-flex items-center justify-center gap-2 px-5 py-2.5 rounded-full border border-[#0F1A41]/25 hover:border-[#8A5A3D] text-[#0F1A41] hover:text-[#8A5A3D] bg-white hover:bg-[#FFFEFB] text-[11px] font-bold uppercase tracking-[0.15em] transition-all duration-300 self-start lg:self-auto shrink-0 cursor-pointer shadow-2xs"
-            >
-              <span>{isEN ? 'Explore 5 brands' : 'Khám phá 5 thương hiệu'}</span>
-              <ArrowUpRight size={14} />
-            </a>
+            <div className="flex items-center justify-between sm:justify-start gap-4">
+              <a
+                href="/thuong-hieu"
+                onClick={(e) => handleSpaLink('/thuong-hieu', e)}
+                className="font-sans inline-flex items-center justify-center gap-2 px-5 py-2.5 rounded-full border border-[#0F1A41]/25 hover:border-[#8A5A3D] text-[#0F1A41] hover:text-[#8A5A3D] bg-white hover:bg-[#FFFEFB] text-[11px] font-bold uppercase tracking-[0.15em] transition-all duration-300 shrink-0 cursor-pointer shadow-2xs"
+              >
+                <span>{isEN ? 'Explore 5 brands' : 'Khám phá 5 thương hiệu'}</span>
+                <ArrowUpRight size={14} />
+              </a>
+              <span className="sm:hidden font-sans text-[10px] font-semibold uppercase tracking-[0.16em] text-[#0F1A41]/45 flex items-center gap-1">
+                <span>{isEN ? 'Swipe' : 'Vuốt'}</span>
+                <ArrowRight size={11} />
+              </span>
+            </div>
           </div>
 
-          {/* 5 Concise Brand Teaser Cards */}
-          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 gap-4">
+          {/* 5 Concise Brand Teaser Cards (Horizontal Snap on Mobile, Grid on Desktop) */}
+          <div className="flex sm:grid sm:grid-cols-2 lg:grid-cols-5 gap-3.5 sm:gap-4 overflow-x-auto sm:overflow-visible snap-x snap-mandatory no-scrollbar -mx-6 px-6 sm:mx-0 sm:px-0 pb-2 sm:pb-0">
             {signatureBrands.map((brand) => (
               <a
                 key={brand.code}
                 href="/thuong-hieu"
                 onClick={(e) => handleBrandLink(brand.code, e)}
-                className="group bg-white hover:bg-[#FFFEFB] border border-[#0F1A41]/10 hover:border-[#B9887B] rounded-2xl overflow-hidden flex flex-col justify-between transition-all duration-300 hover:-translate-y-1 hover:shadow-xl cursor-pointer shadow-sm"
+                className="w-[68vw] sm:w-auto shrink-0 snap-start group bg-white hover:bg-[#FFFEFB] border border-[#0F1A41]/10 hover:border-[#B9887B] rounded-2xl overflow-hidden flex flex-col justify-between transition-all duration-300 hover:-translate-y-1 hover:shadow-xl cursor-pointer shadow-sm"
                 style={{ borderTop: `3px solid ${brand.accent}` }}
               >
                 <div>
@@ -1108,82 +1150,147 @@ export default function HomePage({ onOpenModal }) {
       {/* ══════════════════════════════════════════════════════════
           SECTION 2: QUY TRÌNH 5 BƯỚC ĐỒNG HÀNH CÙNG CHỦ ĐẦU TƯ
       ══════════════════════════════════════════════════════════ */}
-      <section className="w-full bg-white py-14 md:py-20 border-t border-[#0F1A41]/10 font-sans">
+      <section className="w-full bg-white py-10 md:py-20 border-t border-[#0F1A41]/10 font-sans">
         <div className="max-w-[1300px] mx-auto px-6 md:px-8">
           {/* 5-Step Process */}
-          <div>
-            <div className="flex flex-col md:flex-row md:items-end justify-between gap-4 mb-10">
-              <div className="max-w-2xl">
-                <p className="font-sans text-[11px] font-bold uppercase tracking-[0.2em] text-[#8A5A3D] mb-2">
-                  {isEN ? 'HOW WE WORK' : 'QUY TRÌNH LÀM VIỆC'}
-                </p>
-                <h2 className="font-serif text-2xl sm:text-3xl md:text-4xl font-normal text-[#0F1A41] tracking-tight">
-                  {isEN ? 'Partnering Process with Property Owners' : 'Quy trình đồng hành cùng chủ đầu tư'}
-                </h2>
-              </div>
-              <p className="font-sans text-sm sm:text-base text-[#0F1A41]/75 max-w-sm leading-relaxed">
-                {isEN
-                  ? 'Clear milestones from initial inquiry to live operations—with no obligation after preliminary assessment.'
-                  : 'Lộ trình minh bạch từ lúc tiếp nhận thông tin đến khi vận hành - không ràng buộc sau tư vấn sơ bộ.'}
-              </p>
-            </div>
+          {(() => {
+            const processSteps = [
+              {
+                step: '01',
+                title: isEN ? 'Receive Property Brief' : 'Tiếp nhận thông tin tài sản',
+                desc: isEN
+                  ? 'Discuss location, scale, current condition, and investment objectives.'
+                  : 'Trao đổi về vị trí, quy mô, hiện trạng và mục tiêu đầu tư.',
+              },
+              {
+                step: '02',
+                title: isEN ? 'Survey & Preliminary Review' : 'Khảo sát và đánh giá sơ bộ',
+                desc: isEN
+                  ? 'Analyze market potential, operational gaps, and yield upside.'
+                  : 'Phân tích tiềm năng, vấn đề hiện tại và cơ hội cải thiện.',
+              },
+              {
+                step: '03',
+                title: isEN ? 'Tailored Solution Proposal' : 'Đề xuất giải pháp',
+                desc: isEN
+                  ? 'Recommend the optimal model, renovation scope, or operations plan.'
+                  : 'Đưa ra mô hình, định hướng cải tạo hoặc phương án vận hành phù hợp.',
+              },
+              {
+                step: '04',
+                title: isEN ? 'Implementation Roadmap' : 'Lập kế hoạch triển khai',
+                desc: isEN
+                  ? 'Define scope of work, budget, timeline, and key delivery milestones.'
+                  : 'Xác định phạm vi công việc, thời gian và các mốc thực hiện.',
+              },
+              {
+                step: '05',
+                title: isEN ? 'Operate & Optimize Yield' : 'Đồng hành vận hành và tối ưu',
+                desc: isEN
+                  ? 'Monitor KPIs, uphold service quality, and compound recurring cash flow.'
+                  : 'Theo dõi hiệu quả, kiểm soát chất lượng và cải thiện dòng tiền.',
+              },
+            ];
+            const activeStep = processSteps[activeProcessStep] || processSteps[0];
+            const activeTheme = getCardStepTheme(activeProcessStep, processSteps.length, { surface: 'white' });
 
-            <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 gap-4">
-              {[
-                {
-                  step: '01',
-                  title: isEN ? 'Receive Property Brief' : 'Tiếp nhận thông tin tài sản',
-                  desc: isEN
-                    ? 'Discuss location, scale, current condition, and investment objectives.'
-                    : 'Trao đổi về vị trí, quy mô, hiện trạng và mục tiêu đầu tư.',
-                },
-                {
-                  step: '02',
-                  title: isEN ? 'Survey & Preliminary Review' : 'Khảo sát và đánh giá sơ bộ',
-                  desc: isEN
-                    ? 'Analyze market potential, operational gaps, and yield upside.'
-                    : 'Phân tích tiềm năng, vấn đề hiện tại và cơ hội cải thiện.',
-                },
-                {
-                  step: '03',
-                  title: isEN ? 'Tailored Solution Proposal' : 'Đề xuất giải pháp',
-                  desc: isEN
-                    ? 'Recommend the optimal model, renovation scope, or operations plan.'
-                    : 'Đưa ra mô hình, định hướng cải tạo hoặc phương án vận hành phù hợp.',
-                },
-                {
-                  step: '04',
-                  title: isEN ? 'Implementation Roadmap' : 'Lập kế hoạch triển khai',
-                  desc: isEN
-                    ? 'Define scope of work, budget, timeline, and key delivery milestones.'
-                    : 'Xác định phạm vi công việc, thời gian và các mốc thực hiện.',
-                },
-                {
-                  step: '05',
-                  title: isEN ? 'Operate & Optimize Yield' : 'Đồng hành vận hành và tối ưu',
-                  desc: isEN
-                    ? 'Monitor KPIs, uphold service quality, and compound recurring cash flow.'
-                    : 'Theo dõi hiệu quả, kiểm soát chất lượng và cải thiện dòng tiền.',
-                },
-              ].map((p, idx, arr) => {
-                const cardTheme = getCardStepTheme(idx, arr.length, { surface: 'white' });
-                return (
-                  <div key={p.step} className={`border ${cardTheme.card} ${cardTheme.cardHover} rounded-2xl p-5 flex flex-col gap-2 transition-all`}>
-                    <span className={`font-serif text-2xl font-bold ${cardTheme.accent}`}>{p.step}</span>
-                    <h3 className={`font-serif text-base sm:text-lg font-semibold ${cardTheme.title} leading-snug`}>{p.title}</h3>
-                    <p className={`font-sans text-[13px] sm:text-sm ${cardTheme.body} leading-relaxed`}>{p.desc}</p>
+            return (
+              <div>
+                <div className="flex flex-col md:flex-row md:items-end justify-between gap-3 md:gap-4 mb-6 md:mb-10">
+                  <div className="max-w-2xl">
+                    <p className="font-sans text-[11px] font-bold uppercase tracking-[0.2em] text-[#8A5A3D] mb-2">
+                      {isEN ? 'HOW WE WORK' : 'QUY TRÌNH LÀM VIỆC'}
+                    </p>
+                    <h2 className="font-serif text-2xl sm:text-3xl md:text-4xl font-normal text-[#0F1A41] tracking-tight">
+                      {isEN ? 'Partnering Process with Property Owners' : 'Quy trình đồng hành cùng chủ đầu tư'}
+                    </h2>
                   </div>
-                );
-              })}
-            </div>
-          </div>
+                  <p className="font-sans text-xs sm:text-base text-[#0F1A41]/75 max-w-sm leading-relaxed">
+                    {isEN
+                      ? 'Clear milestones from initial inquiry to live operations—with no obligation after preliminary assessment.'
+                      : 'Lộ trình minh bạch từ lúc tiếp nhận thông tin đến khi vận hành - không ràng buộc sau tư vấn sơ bộ.'}
+                  </p>
+                </div>
+
+                {/* Mobile Interactive Stepper (< sm) */}
+                <div className="sm:hidden">
+                  <div className="grid grid-cols-5 border-b border-[#0F1A41]/12 mb-4">
+                    {processSteps.map((p, idx) => {
+                      const isCurrent = idx === activeProcessStep;
+                      return (
+                        <button
+                          key={p.step}
+                          type="button"
+                          onClick={() => setActiveProcessStep(idx)}
+                          aria-pressed={isCurrent}
+                          className={`relative py-2.5 text-center transition-colors cursor-pointer ${isCurrent ? 'text-[#0F1A41]' : 'text-[#0F1A41]/35'}`}
+                        >
+                          <span className="font-serif text-lg font-semibold block leading-none">{p.step}</span>
+                          <span
+                            className={`absolute left-2 right-2 -bottom-[1px] h-[2px] transition-opacity ${isCurrent ? 'bg-[#8A5A3D] opacity-100' : 'opacity-0'}`}
+                            aria-hidden="true"
+                          />
+                        </button>
+                      );
+                    })}
+                  </div>
+
+                  <div className={`border ${activeTheme.card} rounded-2xl p-5 flex flex-col gap-3 transition-all`}>
+                    <div className="flex items-center justify-between">
+                      <span className={`font-sans text-[10px] font-bold uppercase tracking-[0.2em] ${activeTheme.accent}`}>
+                        {isEN ? `STEP ${activeStep.step} / 05` : `BƯỚC ${activeStep.step} / 05`}
+                      </span>
+                      <div className="flex items-center gap-2">
+                        <button
+                          type="button"
+                          onClick={() => setActiveProcessStep((prev) => (prev - 1 + processSteps.length) % processSteps.length)}
+                          aria-label={isEN ? 'Previous step' : 'Bước trước'}
+                          className="w-7 h-7 rounded-full border border-[#0F1A41]/15 flex items-center justify-center text-[#0F1A41]/70 active:scale-95"
+                        >
+                          <ChevronLeft size={14} />
+                        </button>
+                        <button
+                          type="button"
+                          onClick={() => setActiveProcessStep((prev) => (prev + 1) % processSteps.length)}
+                          aria-label={isEN ? 'Next step' : 'Bước tiếp theo'}
+                          className="w-7 h-7 rounded-full border border-[#0F1A41]/15 flex items-center justify-center text-[#0F1A41]/70 active:scale-95"
+                        >
+                          <ChevronRight size={14} />
+                        </button>
+                      </div>
+                    </div>
+                    <h3 className={`font-serif text-lg font-semibold ${activeTheme.title} leading-snug`}>
+                      {activeStep.title}
+                    </h3>
+                    <p className={`font-sans text-sm ${activeTheme.body} leading-relaxed`}>
+                      {activeStep.desc}
+                    </p>
+                  </div>
+                </div>
+
+                {/* Tablet & Desktop 5-Column Grid (>= sm) */}
+                <div className="hidden sm:grid sm:grid-cols-2 lg:grid-cols-5 gap-4">
+                  {processSteps.map((p, idx, arr) => {
+                    const cardTheme = getCardStepTheme(idx, arr.length, { surface: 'white' });
+                    return (
+                      <div key={p.step} className={`border ${cardTheme.card} ${cardTheme.cardHover} rounded-2xl p-5 flex flex-col gap-2 transition-all`}>
+                        <span className={`font-serif text-2xl font-bold ${cardTheme.accent}`}>{p.step}</span>
+                        <h3 className={`font-serif text-base sm:text-lg font-semibold ${cardTheme.title} leading-snug`}>{p.title}</h3>
+                        <p className={`font-sans text-[13px] sm:text-sm ${cardTheme.body} leading-relaxed`}>{p.desc}</p>
+                      </div>
+                    );
+                  })}
+                </div>
+              </div>
+            );
+          })()}
         </div>
       </section>
 
       {/* ══════════════════════════════════════════════════════════
           SECTION 3: DẤU ẤN CITYHOUSE - 15 NĂM PHÁT TRIỂN VÀ ĐỒNG HÀNH
       ══════════════════════════════════════════════════════════ */}
-      <section id="milestone" className="relative overflow-hidden bg-[#F4EFEA] py-14 md:py-20 font-sans border-t border-[#E9E1D2]">
+      <section id="milestone" className="relative overflow-hidden bg-[#F4EFEA] py-10 md:py-20 font-sans border-t border-[#E9E1D2]">
 
         {/* Background Decorative Vector Geometry */}
         <div className="pointer-events-none absolute inset-0 opacity-25">
@@ -1202,7 +1309,7 @@ export default function HomePage({ onOpenModal }) {
         <div className="relative z-10 mx-auto max-w-[1300px] px-6 md:px-8">
 
           {/* Section Heading */}
-          <div className="mx-auto max-w-2xl text-center mb-10 md:mb-12">
+          <div className="mx-auto max-w-2xl text-center mb-6 md:mb-12">
             <p className="font-sans mb-2 text-[11px] font-bold uppercase tracking-[0.22em] text-[#B9887B]">
               {t('home.timelineBadge', 'DẤU ẤN CITYHOUSE')}
             </p>
@@ -1227,31 +1334,28 @@ export default function HomePage({ onOpenModal }) {
                     className="group relative pb-3.5 sm:pb-5 pt-1 px-0.5 sm:px-3 text-center transition-colors cursor-pointer focus:outline-none"
                   >
                     <span
-                      className={`block font-serif text-lg sm:text-3xl md:text-[34px] font-light leading-none tracking-tight transition-colors duration-300 ${
-                        isActive
-                          ? 'text-[#0F1A41]'
-                          : 'text-[#0F1A41]/35 group-hover:text-[#0F1A41]/75'
-                      }`}
+                      className={`block font-serif text-lg sm:text-3xl md:text-[34px] font-light leading-none tracking-tight transition-colors duration-300 ${isActive
+                        ? 'text-[#0F1A41]'
+                        : 'text-[#0F1A41]/35 group-hover:text-[#0F1A41]/75'
+                        }`}
                     >
                       {item.year}
                     </span>
                     <span
-                      className={`hidden md:block font-sans mt-2 text-[10px] font-bold uppercase tracking-[0.16em] line-clamp-1 transition-colors duration-300 ${
-                        isActive
-                          ? 'text-[#8A5A3D]'
-                          : 'text-[#0F1A41]/40 group-hover:text-[#0F1A41]/70'
-                      }`}
+                      className={`hidden md:block font-sans mt-2 text-[10px] font-bold uppercase tracking-[0.16em] line-clamp-1 transition-colors duration-300 ${isActive
+                        ? 'text-[#8A5A3D]'
+                        : 'text-[#0F1A41]/40 group-hover:text-[#0F1A41]/70'
+                        }`}
                     >
                       {item.tag}
                     </span>
 
                     {/* Active Underline Indicator */}
                     <span
-                      className={`absolute left-2 right-2 sm:left-4 sm:right-4 -bottom-[1px] h-[2px] transition-all duration-300 ${
-                        isActive
-                          ? 'bg-[#8A5A3D] opacity-100'
-                          : 'bg-[#8A5A3D]/40 opacity-0 group-hover:opacity-60'
-                      }`}
+                      className={`absolute left-2 right-2 sm:left-4 sm:right-4 -bottom-[1px] h-[2px] transition-all duration-300 ${isActive
+                        ? 'bg-[#8A5A3D] opacity-100'
+                        : 'bg-[#8A5A3D]/40 opacity-0 group-hover:opacity-60'
+                        }`}
                       aria-hidden="true"
                     />
                   </button>
@@ -1261,10 +1365,10 @@ export default function HomePage({ onOpenModal }) {
 
             {/* Editorial Split Detail Panel */}
             {activeMilestone && (
-              <div className="mt-7 rounded-2xl bg-white border border-[#0F1A41]/10 shadow-sm overflow-hidden">
+              <div className="mt-5 md:mt-7 rounded-2xl bg-white border border-[#0F1A41]/10 shadow-sm overflow-hidden">
                 <div className="grid grid-cols-1 md:grid-cols-12 items-stretch">
                   {/* Text & Controls */}
-                  <div className="md:col-span-7 p-6 sm:p-9 lg:p-10 flex flex-col justify-between gap-6">
+                  <div className="md:col-span-7 p-4 sm:p-9 lg:p-10 flex flex-col justify-between gap-4 sm:gap-6">
                     <div>
                       <div className="flex items-center justify-between gap-4 mb-3">
                         <span className="font-sans text-[10px] font-bold uppercase tracking-[0.22em] text-[#B9887B]">
@@ -1321,7 +1425,7 @@ export default function HomePage({ onOpenModal }) {
                   </div>
 
                   {/* Architectural Photo (Fixed synchronized frame across all milestones) */}
-                  <div className="md:col-span-5 relative aspect-[16/10] md:aspect-auto md:min-h-[300px] w-full overflow-hidden bg-[#E9E1D2]">
+                  <div className="md:col-span-5 relative aspect-[16/9] md:aspect-auto md:min-h-[300px] w-full overflow-hidden bg-[#E9E1D2]">
                     <img
                       key={activeMilestone.year}
                       src={activeMilestone.image}
@@ -1336,7 +1440,7 @@ export default function HomePage({ onOpenModal }) {
           </div>
 
           {/* Timeline Bottom CTA */}
-          <div className="mt-12 text-center">
+          <div className="mt-7 md:mt-12 text-center">
             <a
               href="/dang-hoat-dong"
               onClick={(e) => handleSpaLink('/dang-hoat-dong', e)}
@@ -1356,11 +1460,11 @@ export default function HomePage({ onOpenModal }) {
       {/* ══════════════════════════════════════════════════════════
           SECTION 2: GIẢI PHÁP TÀI SẢN CITYHOUSE & DỰ ÁN TIÊU BIỂU
       ══════════════════════════════════════════════════════════ */}
-      <section id="giai-phap" className="w-full bg-[#F4EFEA] py-16 md:py-24 border-t border-[#0F1A41]/10 font-sans">
+      <section id="giai-phap" className="w-full bg-[#F4EFEA] py-10 md:py-24 border-t border-[#0F1A41]/10 font-sans">
         <div className="max-w-[1300px] mx-auto px-6 md:px-8">
 
           {/* Section Header */}
-          <div className="flex flex-col md:flex-row md:items-end justify-between mb-12 pb-6 border-b border-[#0F1A41]/10 gap-6">
+          <div className="flex flex-col md:flex-row md:items-end justify-between mb-7 md:mb-12 pb-5 md:pb-6 border-b border-[#0F1A41]/10 gap-4 md:gap-6">
             <div>
               <p className="font-sans text-[11px] font-bold uppercase tracking-[0.22em] text-[#8A5A3D] mb-2">
                 {t('home.solutionsBadge', 'GIẢI PHÁP TOÀN DIỆN')}
@@ -1382,8 +1486,76 @@ export default function HomePage({ onOpenModal }) {
             </a>
           </div>
 
-          {/* 3 Core Asset Solutions */}
-          <div className="grid grid-cols-1 md:grid-cols-3 gap-6 md:gap-8 mb-20">
+          {/* 3 Core Asset Solutions: Mobile Interactive Tabs (< md) */}
+          {(() => {
+            const activeSol = assetSolutions[activeSolutionIdx] || assetSolutions[0];
+            const activeSolTheme = getCardStepTheme(activeSolutionIdx, assetSolutions.length, { surface: 'cream' });
+            const mobileTabLabels = isEN
+              ? ['01 · Invest', '02 · Renovate', '03 · Operate']
+              : ['01 · Đầu tư', '02 · Cải tạo', '03 · Vận hành'];
+
+            return (
+              <div className="md:hidden mb-10">
+                <div className="grid grid-cols-3 gap-1.5 p-1 rounded-full bg-white/80 border border-[#0F1A41]/10 mb-4">
+                  {assetSolutions.map((sol, idx) => {
+                    const isCurrent = idx === activeSolutionIdx;
+                    return (
+                      <button
+                        key={sol.id}
+                        type="button"
+                        onClick={() => setActiveSolutionIdx(idx)}
+                        aria-pressed={isCurrent}
+                        className={`py-2 px-2 rounded-full text-[10px] font-bold uppercase tracking-[0.08em] transition-all cursor-pointer truncate ${isCurrent
+                          ? 'bg-[#0F1A41] text-white shadow-sm'
+                          : 'text-[#0F1A41]/60 hover:text-[#0F1A41]'
+                          }`}
+                      >
+                        {mobileTabLabels[idx] || sol.id}
+                      </button>
+                    );
+                  })}
+                </div>
+
+                <div
+                  className={`${activeSolTheme.card} border rounded-2xl p-5 flex flex-col justify-between transition-all duration-300`}
+                >
+                  <div>
+                    <div className={`flex items-center justify-between mb-4 pb-3 border-b ${activeSolTheme.divider}`}>
+                      <span className={`font-sans text-[10px] font-bold tracking-[0.2em] ${activeSolTheme.accent} uppercase`}>
+                        {activeSol.code}
+                      </span>
+                      <span className={`font-serif text-2xl ${activeSolTheme.numGhost} font-light`}>
+                        {activeSol.id}
+                      </span>
+                    </div>
+                    <h3 className={`font-serif text-lg font-semibold ${activeSolTheme.title} mb-4 leading-snug`}>
+                      {activeSol.title}
+                    </h3>
+                    <ul className="space-y-2.5 mb-5">
+                      {activeSol.items.map((item, itemIdx) => (
+                        <li key={itemIdx} className={`font-sans flex items-start gap-2.5 text-[13px] ${activeSolTheme.body} leading-relaxed font-normal`}>
+                          <span className={`w-1.5 h-1.5 rounded-full ${activeSolTheme.dot} mt-2 shrink-0`}></span>
+                          <span>{item}</span>
+                        </li>
+                      ))}
+                    </ul>
+                  </div>
+
+                  <a
+                    href={activeSol.path}
+                    onClick={(e) => handleSpaLink(activeSol.path, e)}
+                    className={`font-sans inline-flex items-center gap-2 text-[11px] font-bold uppercase tracking-[0.14em] ${activeSolTheme.cta} transition-colors cursor-pointer`}
+                  >
+                    {t('home.exploreSolution', 'KHÁM PHÁ GIẢI PHÁP')}
+                    <ArrowRight size={13} />
+                  </a>
+                </div>
+              </div>
+            );
+          })()}
+
+          {/* 3 Core Asset Solutions: Desktop Grid (>= md) */}
+          <div className="hidden md:grid md:grid-cols-3 gap-6 md:gap-8 mb-20">
             {assetSolutions.map((sol, idx) => {
               const cardTheme = getCardStepTheme(idx, assetSolutions.length, { surface: 'cream' });
               return (
@@ -1428,7 +1600,7 @@ export default function HomePage({ onOpenModal }) {
 
           {/* ── Sub-component: DỰ ÁN TIÊU BIỂU ── */}
           <div
-            className="pt-12 border-t border-[#0F1A41]/10 focus:outline-none focus-visible:ring-2 focus-visible:ring-[#0F1A41]/40 rounded-lg"
+            className="pt-8 md:pt-12 border-t border-[#0F1A41]/10 focus:outline-none focus-visible:ring-2 focus-visible:ring-[#0F1A41]/40 rounded-lg"
             role="region"
             aria-roledescription="carousel"
             aria-label={t('home.typicalProjectsTitle', 'DỰ ÁN TIÊU BIỂU')}
@@ -1482,18 +1654,20 @@ export default function HomePage({ onOpenModal }) {
               </div>
             </div>
 
-            {/* Carousel Display (3 visible on desktop) */}
+            {/* Carousel Display (1 visible on mobile, 2 on tablet, 3 on desktop) */}
             <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6">
               {[0, 1, 2].map((offset) => {
                 const item = typicalProjects[(currentProjectIndex + offset) % typicalProjects.length];
                 const isLead = offset === 0;
+                const visibilityClass =
+                  offset === 1 ? 'hidden sm:block' : offset === 2 ? 'hidden lg:block' : 'block';
                 return (
                   <a
                     key={item.id}
                     href={`/dang-hoat-dong/${item.slug}`}
                     onClick={(e) => handleSpaLink(`/dang-hoat-dong/${item.slug}`, e)}
                     aria-current={isLead ? 'true' : undefined}
-                    className={`group block h-full rounded-2xl overflow-hidden border border-[#0F1A41]/10 bg-white cursor-pointer transition-all hover:shadow-md ${isLead ? 'ring-1 ring-[#B9887B]/40 shadow-sm' : ''
+                    className={`${visibilityClass} group h-full rounded-2xl overflow-hidden border border-[#0F1A41]/10 bg-white cursor-pointer transition-all hover:shadow-md ${isLead ? 'ring-1 ring-[#B9887B]/40 shadow-sm' : ''
                       }`}
                   >
                     <div className="relative aspect-[16/10] overflow-hidden mb-0 bg-[#0F1A41]/5">
@@ -1531,8 +1705,8 @@ export default function HomePage({ onOpenModal }) {
             </div>
 
             {/* Active Pagination Dots & View All CTA */}
-            <div className="mt-6 flex flex-col sm:flex-row items-center justify-between gap-4">
-              <div className="hidden sm:flex items-center justify-center gap-2" role="tablist" aria-label={isEN ? 'Project slides' : 'Chọn dự án'}>
+            <div className="mt-5 sm:mt-6 flex flex-col sm:flex-row items-center justify-between gap-4">
+              <div className="flex items-center justify-center gap-1.5 sm:gap-2" role="tablist" aria-label={isEN ? 'Project slides' : 'Chọn dự án'}>
                 {typicalProjects.map((proj, idx) => {
                   const active = idx === currentProjectIndex;
                   return (
@@ -1568,27 +1742,33 @@ export default function HomePage({ onOpenModal }) {
       {/* ══════════════════════════════════════════════════════════
           SECTION 3: DẤU ẤN ĐƯỢC GHI NHẬN (AGODA AWARDS & REVIEWS)
       ══════════════════════════════════════════════════════════ */}
-      <section className="overflow-hidden bg-[#F4EFEA] py-14 sm:py-16 lg:py-24 border-t border-[#0F1A41]/10 font-sans">
+      <section className="overflow-hidden bg-[#F4EFEA] py-10 sm:py-16 lg:py-24 border-t border-[#0F1A41]/10 font-sans">
         <div className="max-w-[1300px] mx-auto px-6 md:px-8">
 
-          <div className="max-w-2xl mb-12">
-            <p className="font-sans text-[11px] font-bold tracking-[0.22em] text-[#8A5A3D] uppercase mb-2">
-              {t('home.awardsBadge', 'CityHouse Awards')}
-            </p>
-            <h2 className="font-serif text-2xl sm:text-3xl md:text-4xl font-normal text-[#0F1A41] mb-3 leading-[1.2] tracking-tight">
-              {t('home.awardsTitle', 'Dấu ấn được ghi nhận')}
-            </h2>
-            <p className="font-sans text-sm sm:text-base text-[#0F1A41]/70 font-normal leading-relaxed">
-              {t('home.awardsDesc', 'Sự ghi nhận từ Agoda và khách lưu trú tại các cơ sở trong hệ thống CityHouse.')}
-            </p>
+          <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-3 mb-6 md:mb-12">
+            <div className="max-w-2xl">
+              <p className="font-sans text-[11px] font-bold tracking-[0.22em] text-[#8A5A3D] uppercase mb-2">
+                {t('home.awardsBadge', 'CityHouse Awards')}
+              </p>
+              <h2 className="font-serif text-2xl sm:text-3xl md:text-4xl font-normal text-[#0F1A41] mb-2 md:mb-3 leading-[1.2] tracking-tight">
+                {t('home.awardsTitle', 'Dấu ấn được ghi nhận')}
+              </h2>
+              <p className="font-sans text-sm sm:text-base text-[#0F1A41]/70 font-normal leading-relaxed">
+                {t('home.awardsDesc', 'Sự ghi nhận từ Agoda và khách lưu trú tại các cơ sở trong hệ thống CityHouse.')}
+              </p>
+            </div>
+            <span className="sm:hidden font-sans text-[10px] font-semibold uppercase tracking-[0.16em] text-[#0F1A41]/45 flex items-center gap-1">
+              <span>{isEN ? 'Swipe' : 'Vuốt'}</span>
+              <ArrowRight size={11} />
+            </span>
           </div>
 
-          {/* Awards Cards Grid */}
-          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6">
+          {/* Awards Cards (Horizontal Snap on Mobile, Grid on Desktop) */}
+          <div className="flex sm:grid sm:grid-cols-2 lg:grid-cols-3 gap-3.5 sm:gap-6 overflow-x-auto sm:overflow-visible snap-x snap-mandatory no-scrollbar -mx-6 px-6 sm:mx-0 sm:px-0 pb-1 sm:pb-0">
             {awardsData.map((award, idx) => (
               <div
                 key={idx}
-                className="bg-white border border-[#E9E1D2] rounded-2xl p-6 hover:shadow-md transition-shadow relative overflow-hidden"
+                className="w-[76vw] sm:w-auto shrink-0 snap-start bg-white border border-[#E9E1D2] rounded-2xl p-5 sm:p-6 hover:shadow-md transition-shadow relative overflow-hidden"
               >
                 <div className="flex items-center justify-between mb-4">
                   <span className="font-sans text-[9px] font-bold tracking-[0.16em] uppercase px-2.5 py-1 rounded-full bg-[#0F1A41] text-white">
@@ -1630,22 +1810,22 @@ export default function HomePage({ onOpenModal }) {
       {/* ══════════════════════════════════════════════════════════
           SECTION 4: GÓC NHÌN VÀ PHÂN TÍCH (INSIGHTS)
       ══════════════════════════════════════════════════════════ */}
-      <section id="news" className="w-full bg-[#F4EFEA] py-14 md:py-20 border-t border-[#e5dfd5]/60 font-sans">
+      <section id="news" className="w-full bg-[#F4EFEA] py-10 md:py-20 border-t border-[#e5dfd5]/60 font-sans">
         <div className="max-w-[1300px] mx-auto px-6 md:px-8">
 
-          <div className="mb-10 flex flex-col lg:flex-row lg:items-end lg:justify-between gap-6">
+          <div className="mb-6 md:mb-10 flex flex-col lg:flex-row lg:items-end lg:justify-between gap-4 md:gap-6">
             <div className="max-w-2xl">
               <p className="font-sans text-[11px] font-bold tracking-[0.22em] text-[#8A5A3D] uppercase mb-2">
                 {t('home.insightsBadge', 'CityHouse Insights')}
               </p>
-              <h2 className="font-serif text-2xl sm:text-3xl md:text-4xl font-normal text-[#0F1A41] mb-3 leading-[1.2] tracking-tight">
+              <h2 className="font-serif text-2xl sm:text-3xl md:text-4xl font-normal text-[#0F1A41] mb-2 md:mb-3 leading-[1.2] tracking-tight">
                 {t('home.insightsTitle', 'GÓC NHÌN VÀ PHÂN TÍCH')}
               </h2>
               <p className="font-sans text-sm sm:text-base text-[#0F1A41]/70 font-normal leading-relaxed">
                 {t('home.insightsDesc', 'Cập nhật những chuyển động mới nhất của thị trường bất động sản lưu trú, đồng thời chia sẻ kiến thức, kinh nghiệm và các nghiên cứu thực tiễn.')}
               </p>
             </div>
-            <div>
+            <div className="flex items-center justify-between lg:justify-end gap-4">
               <a
                 href="/goc-nhin"
                 onClick={(e) => handleSpaLink('/goc-nhin', e)}
@@ -1654,17 +1834,21 @@ export default function HomePage({ onOpenModal }) {
                 {t('home.viewAll', 'XEM TẤT CẢ')}
                 <ArrowRight size={13} className="transition-transform group-hover:translate-x-1" />
               </a>
+              <span className="md:hidden font-sans text-[10px] font-semibold uppercase tracking-[0.16em] text-[#0F1A41]/45 flex items-center gap-1">
+                <span>{isEN ? 'Swipe' : 'Vuốt'}</span>
+                <ArrowRight size={11} />
+              </span>
             </div>
           </div>
 
-          {/* Insights Cards Grid */}
-          <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
+          {/* Insights Cards (Horizontal Snap on Mobile, Grid on Desktop) */}
+          <div className="flex md:grid md:grid-cols-3 gap-4 md:gap-6 overflow-x-auto md:overflow-visible snap-x snap-mandatory no-scrollbar -mx-6 px-6 md:mx-0 md:px-0 pb-1 md:pb-0">
             {insightsData.map((article) => (
               <a
                 key={article.id}
                 href="/goc-nhin"
                 onClick={(e) => handleSpaLink('/goc-nhin', e)}
-                className="bg-white border border-[#E9E1D2] rounded-2xl overflow-hidden hover:shadow-md transition-all cursor-pointer group flex flex-col justify-between"
+                className="w-[80vw] sm:w-[58vw] md:w-auto shrink-0 snap-start bg-white border border-[#E9E1D2] rounded-2xl overflow-hidden hover:shadow-md transition-all cursor-pointer group flex flex-col justify-between"
               >
                 <div className="relative aspect-[16/10] overflow-hidden bg-gray-100">
                   <img
@@ -1677,17 +1861,17 @@ export default function HomePage({ onOpenModal }) {
                   </span>
                 </div>
 
-                <div className="p-6 flex flex-col flex-1 justify-between">
+                <div className="p-4 sm:p-6 flex flex-col flex-1 justify-between">
                   <div>
-                    <div className="font-sans flex items-center gap-3 text-[11px] text-[#0F1A41]/50 mb-3">
+                    <div className="font-sans flex items-center gap-3 text-[11px] text-[#0F1A41]/50 mb-2 sm:mb-3">
                       <span>{article.date}</span>
                       <span>•</span>
                       <span>{article.readTime}</span>
                     </div>
-                    <h3 className="font-serif text-lg sm:text-xl font-semibold text-[#0F1A41] group-hover:text-[#8A5A3D] transition-colors mb-3 leading-snug">
+                    <h3 className="font-serif text-base sm:text-xl font-semibold text-[#0F1A41] group-hover:text-[#8A5A3D] transition-colors mb-2 sm:mb-3 leading-snug line-clamp-2">
                       {article.title}
                     </h3>
-                    <p className="font-sans text-sm text-[#0F1A41]/75 leading-relaxed font-normal mb-6 line-clamp-2">
+                    <p className="font-sans text-[13px] sm:text-sm text-[#0F1A41]/75 leading-relaxed font-normal mb-4 sm:mb-6 line-clamp-2">
                       {article.desc}
                     </p>
                   </div>
@@ -1707,9 +1891,9 @@ export default function HomePage({ onOpenModal }) {
       {/* ══════════════════════════════════════════════════════════
           SECTION 4.5: LỢI THẾ KHÁC BIỆT (FAQ-STYLE EXPANDABLE CARDS)
       ══════════════════════════════════════════════════════════ */}
-      <section id="core-advantages" className="w-full bg-white py-14 md:py-20 border-t border-[#0F1A41]/10 font-sans">
+      <section id="core-advantages" className="w-full bg-white py-10 md:py-20 border-t border-[#0F1A41]/10 font-sans">
         <div className="max-w-[1300px] mx-auto px-6 md:px-8">
-          <div className="flex flex-col md:flex-row md:items-end justify-between gap-4 mb-10">
+          <div className="flex flex-col md:flex-row md:items-end justify-between gap-4 mb-6 md:mb-10">
             <div className="max-w-2xl">
               <p className="font-sans text-[11px] font-bold uppercase tracking-[0.2em] text-[#8A5A3D] mb-2">
                 {isEN ? 'CORE ADVANTAGES · FAQ' : 'LỢI THẾ KHÁC BIỆT · GIẢI ĐÁP'}
@@ -1720,7 +1904,7 @@ export default function HomePage({ onOpenModal }) {
             </div>
           </div>
 
-          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 gap-5 items-start">
+          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 gap-2.5 sm:gap-5 items-start">
             {[
               {
                 title: isEN ? 'Hands-on Operational Track Record' : 'Kinh nghiệm vận hành thực tế',
@@ -1791,7 +1975,7 @@ export default function HomePage({ onOpenModal }) {
                   type="button"
                   aria-expanded={isOpen}
                   onClick={() => setOpenAdvantageIdx(isOpen ? null : idx)}
-                  className={`text-left w-full ${cardTheme.card} border rounded-2xl p-5 flex flex-col gap-2 transition-all cursor-pointer ${isOpen
+                  className={`text-left w-full ${cardTheme.card} border rounded-2xl p-3.5 sm:p-5 flex flex-col gap-1.5 sm:gap-2 transition-all cursor-pointer ${isOpen
                     ? 'border-[#B9887B] shadow-sm ring-1 ring-[#B9887B]/30'
                     : 'hover:border-[#B9887B]/60'
                     }`}
@@ -1806,12 +1990,12 @@ export default function HomePage({ onOpenModal }) {
                         }`}
                     />
                   </div>
-                  <h3 className={`font-serif text-base font-bold ${cardTheme.title} leading-snug`}>
+                  <h3 className={`font-serif text-[15px] sm:text-base font-bold ${cardTheme.title} leading-snug`}>
                     {item.title}
                   </h3>
 
                   {isOpen && (
-                    <div className={`pt-3 mt-1 border-t ${cardTheme.divider} space-y-2`}>
+                    <div className={`pt-2.5 sm:pt-3 mt-1 border-t ${cardTheme.divider} space-y-2`}>
                       <p className={`font-sans text-xs ${cardTheme.body} leading-relaxed`}>
                         {item.desc}
                       </p>
@@ -1826,7 +2010,7 @@ export default function HomePage({ onOpenModal }) {
                     </div>
                   )}
 
-                  <span className={`font-sans text-[10px] font-bold uppercase tracking-wider ${cardTheme.accent} pt-1`}>
+                  <span className={`hidden sm:inline font-sans text-[10px] font-bold uppercase tracking-wider ${cardTheme.accent} pt-1`}>
                     {isOpen
                       ? (isEN ? 'Show less' : 'Thu gọn')
                       : (isEN ? 'Learn more' : 'Xem thêm')}
@@ -1854,29 +2038,29 @@ export default function HomePage({ onOpenModal }) {
           <div className="grid grid-cols-1 lg:grid-cols-12">
 
             {/* Left Column: Brand Keynote */}
-            <div className="lg:col-span-5 p-6 md:p-8 lg:py-16 lg:pl-6 lg:pr-8 xl:pr-12 flex flex-col justify-center h-full bg-[#0F1A41] lg:bg-transparent relative z-10">
+            <div className="lg:col-span-5 py-8 px-6 md:p-8 lg:py-16 lg:pl-6 lg:pr-8 xl:pr-12 flex flex-col justify-center h-full bg-[#0F1A41] lg:bg-transparent relative z-10">
               <div>
-                <span className="font-sans mb-3 block text-[11px] font-bold uppercase tracking-[0.25em] text-[#B9887B]">
+                <span className="font-sans mb-2 sm:mb-3 block text-[11px] font-bold uppercase tracking-[0.25em] text-[#B9887B]">
                   {t('home.partnerBadge', 'TRỞ THÀNH ĐỐI TÁC')}
                 </span>
-                <h2 className="font-serif mb-4 text-3xl sm:text-4xl lg:text-[42px] font-normal uppercase leading-[1.18] tracking-tight text-white max-w-full">
-                  {t('home.partnerTitle1', 'XÂY DỰNG')} <br />
-                  {t('home.partnerTitle2', 'GIÁ TRỊ')} <br />
+                <h2 className="font-serif mb-3 sm:mb-4 text-2xl sm:text-4xl lg:text-[42px] font-normal uppercase leading-[1.18] tracking-tight text-white max-w-full">
+                  {t('home.partnerTitle1', 'XÂY DỰNG')} <br className="hidden sm:inline" />
+                  {t('home.partnerTitle2', 'GIÁ TRỊ')}{' '}
                   <span className="text-[#B9887B] font-serif italic">{t('home.partnerTitle3', 'BỀN VỮNG')}</span>
                 </h2>
-                <div className="w-12 h-[1px] bg-[#B9887B]/40 mb-6"></div>
-                <p className="font-sans text-sm leading-relaxed text-white/75 font-normal mb-8 max-w-sm">
+                <div className="w-12 h-[1px] bg-[#B9887B]/40 mb-4 sm:mb-6"></div>
+                <p className="font-sans text-[13px] sm:text-sm leading-relaxed text-white/75 font-normal mb-5 sm:mb-8 max-w-sm">
                   {t('home.partnerDesc', 'Để lại thông tin, CityHouse sẽ liên hệ để đề xuất giải pháp giúp tối ưu hiệu quả khai thác và giá trị dài hạn của bất động sản.')}
                 </p>
-                <div className="flex items-center gap-2.5 text-[#B9887B] mb-8">
-                  <LuxuryIcon name="shieldCheck" size={20} className="shrink-0" strokeWidth={1.4} />
+                <div className="flex items-center gap-2.5 text-[#B9887B] mb-5 sm:mb-8">
+                  <LuxuryIcon name="shieldCheck" size={18} className="shrink-0" strokeWidth={1.4} />
                   <span className="font-sans text-xs font-light text-white/80">
                     {t('home.partnerSecure', 'Thông tin của quý khách được bảo mật tuyệt đối')}
                   </span>
                 </div>
 
                 {/* Direct Contact Links */}
-                <div className="border-t border-white/10 pt-6 space-y-3 font-sans">
+                <div className="border-t border-white/10 pt-4 sm:pt-6 space-y-2.5 sm:space-y-3 font-sans">
                   <p className="text-[10px] font-bold uppercase tracking-[0.2em] text-[#B9887B]">
                     {t('home.partnerConnect', 'KẾT NỐI CÙNG CITYHOUSE')}
                   </p>
@@ -1895,7 +2079,7 @@ export default function HomePage({ onOpenModal }) {
             </div>
 
             {/* Right Column: Consultation Form Panel */}
-            <div className="lg:col-span-7 bg-[#F4EFEA] p-6 md:p-8 lg:pl-16 xl:pl-24 lg:py-16 relative z-10 flex flex-col justify-center text-[#0F1A41]">
+            <div className="lg:col-span-7 bg-[#F4EFEA] py-8 px-6 md:p-8 lg:pl-16 xl:pl-24 lg:py-16 relative z-10 flex flex-col justify-center text-[#0F1A41]">
               <div className="w-full max-w-[560px] mx-auto lg:mx-0">
                 <h3 className="font-serif text-xl md:text-2xl font-normal uppercase tracking-wide text-[#0F1A41] mb-1.5">
                   {t('home.registerTitle', 'ĐĂNG KÝ TƯ VẤN')}
