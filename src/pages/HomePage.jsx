@@ -58,11 +58,11 @@ const TIMELINE_MILESTONES = [
     alt: "Tái định vị thương hiệu 2021"
   },
   {
-    year: "2024",
+    year: "2024 - Hiện tại",
     tag: "CHUẨN HÓA NỀN TẢNG",
     desc: "CityHouse tiếp tục hoàn thiện hệ sinh thái quản lý và vận hành, chuẩn hóa các mô hình bất động sản lưu trú linh hoạt, hướng đến hiệu quả khai thác và giá trị dòng tiền bền vững cho chủ đầu tư.",
     image: "https://cityhousemore.com/uploads/gallery/gallery-1787394691228-716125.JPG",
-    alt: "Chuẩn hóa nền tảng 2024"
+    alt: "Chuẩn hóa nền tảng 2024 - Hiện tại"
   }
 ];
 
@@ -269,11 +269,11 @@ const TIMELINE_MILESTONES_EN = [
     alt: "Brand Repositioning 2021"
   },
   {
-    year: "2024",
+    year: "2024 – Present",
     tag: "PLATFORM STANDARDIZATION",
     desc: "CityHouse refined its governance platform, standardizing flexible asset models to guarantee sustained cash-flow performance and intergenerational wealth preservation.",
     image: "https://cityhousemore.com/uploads/gallery/gallery-1787394691228-716125.JPG",
-    alt: "Platform Standardization 2024"
+    alt: "Platform Standardization 2024 to Present"
   }
 ];
 
@@ -1273,7 +1273,7 @@ export default function HomePage({ onOpenModal }) {
                     className="group relative pb-3.5 sm:pb-5 pt-1 px-0.5 sm:px-3 text-center transition-colors cursor-pointer focus:outline-none"
                   >
                     <span
-                      className={`block font-serif text-lg sm:text-3xl md:text-[34px] font-light leading-none tracking-tight transition-colors duration-300 ${isActive
+                      className={`block font-serif text-[13px] sm:text-xl md:text-[26px] font-light leading-none tracking-tight whitespace-nowrap transition-colors duration-300 ${isActive
                         ? 'text-[#0F1A41]'
                         : 'text-[#0F1A41]/35 group-hover:text-[#0F1A41]/75'
                         }`}

@@ -12,7 +12,7 @@ import {
 import { useNavigation } from '../context/NavigationContext.jsx';
 import { useLanguage } from '../context/LanguageContext.jsx';
 import ContactForm from '../components/ContactForm.jsx';
-import HeroBackground from '../components/HeroBackground.jsx';
+import PageHero from '../components/PageHero.jsx';
 import { SYSTEM_METRICS } from '../data/siteConfig.js';
 import { getCardStepTheme } from '../utils/cardProgression.js';
 
@@ -357,36 +357,27 @@ export default function ConsultingRenovationPage({ onOpenModal }) {
         </div>
       </div>
 
-      {/* ── 1. Hero Banner + 3 Signs ── */}
-      <section className="inner-hero section-pad relative overflow-hidden bg-[#0F1A41] text-white font-sans">
-        <HeroBackground variant="renovation" />
-        <div className="max-w-7xl mx-auto relative z-10">
-          <div className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-white/10 text-[#B9887B] text-xs font-bold uppercase tracking-wider mb-5 border border-white/15">
-            <span className="w-1.5 h-1.5 rounded-full bg-[#B9887B]"></span>
-            {isEN ? 'RENOVATION & PROPERTY REPOSITIONING' : 'CẢI TẠO & TÁI ĐỊNH VỊ BẤT ĐỘNG SẢN'}
-          </div>
-
-          <h1 className="font-serif text-3xl sm:text-4xl md:text-5xl lg:text-[52px] text-white font-normal leading-[1.15] tracking-tight max-w-4xl mb-4">
-            {isEN ? 'Awaken value.' : 'Đánh thức giá trị.'}<br />
-            <span className="text-[#B9887B] font-serif italic">
-              {isEN ? 'Open a new growth cycle.' : 'Mở ra một chu kỳ tăng trưởng mới.'}
-            </span>
-          </h1>
-
-          <p className="lead text-sm sm:text-base md:text-[17px] text-[#F4EFEA]/80 max-w-3xl leading-[1.7] mt-4 font-normal font-sans">
-            {isEN
-              ? 'CityHouse helps owners re-evaluate their assets across market, product, brand, and operations; thereby determining the right level of intervention to upgrade experience, restore competitiveness, and improve exploitation performance.'
-              : 'CityHouse giúp chủ sở hữu nhìn lại tài sản từ thị trường, sản phẩm, thương hiệu và vận hành; từ đó xác định đúng mức độ can thiệp để nâng cấp trải nghiệm, khôi phục sức cạnh tranh và cải thiện hiệu suất khai thác.'}
-          </p>
-
-          <div className="flex flex-wrap gap-4 mt-8 font-sans">
+      {/* ── 1. Hero Banner ── */}
+      <PageHero
+        variant="renovation"
+        eyebrow={isEN ? 'RENOVATION & PROPERTY REPOSITIONING' : 'CẢI TẠO & TÁI ĐỊNH VỊ BẤT ĐỘNG SẢN'}
+        title={
+          <>
+            {isEN ? 'Awaken value.' : 'Đánh thức giá trị.'}
+            <br />
+            <em>{isEN ? 'Open a new growth cycle.' : 'Mở ra một chu kỳ tăng trưởng mới.'}</em>
+          </>
+        }
+        description={
+          isEN
+            ? 'CityHouse helps owners re-evaluate their assets across market, product, brand, and operations; thereby determining the right level of intervention to upgrade experience, restore competitiveness, and improve exploitation performance.'
+            : 'CityHouse giúp chủ sở hữu nhìn lại tài sản từ thị trường, sản phẩm, thương hiệu và vận hành; từ đó xác định đúng mức độ can thiệp để nâng cấp trải nghiệm, khôi phục sức cạnh tranh và cải thiện hiệu suất khai thác.'
+        }
+        actions={
+          <>
             <button
               onClick={handleCta}
-              className="inline-flex items-center gap-2 px-7 py-3.5 text-xs font-bold uppercase tracking-[0.15em] rounded-full cursor-pointer transition-all duration-300 shadow-xl hover:shadow-2xl text-white font-sans"
-              style={{
-                backgroundColor: '#B9887B',
-                boxShadow: '0 6px 24px rgba(185, 136, 123, 0.45)',
-              }}
+              className="font-sans inline-flex items-center gap-2 px-7 py-3.5 text-xs font-bold uppercase tracking-[0.15em] rounded-full cursor-pointer transition-all duration-300 shadow-lg hover:shadow-xl text-white bg-[#B9887B] hover:bg-[#A37367]"
             >
               <Calendar size={15} />
               <span>{isEN ? 'BOOK ASSET EVALUATION' : 'ĐĂNG KÝ ĐÁNH GIÁ TÀI SẢN'}</span>
@@ -394,21 +385,25 @@ export default function ConsultingRenovationPage({ onOpenModal }) {
             </button>
             <button
               onClick={() => scrollToSection('ba-cap-do')}
-              className="inline-flex items-center gap-2 px-6 py-3.5 text-xs font-bold uppercase tracking-[0.15em] border border-white/30 text-white hover:border-[#B9887B] hover:text-[#B9887B] transition-all rounded-full font-sans cursor-pointer"
+              className="font-sans inline-flex items-center gap-2 px-7 py-3.5 text-xs font-bold uppercase tracking-[0.15em] border border-white/40 text-white hover:border-[#B9887B] hover:text-[#B9887B] transition-all rounded-full cursor-pointer"
             >
               <span>{isEN ? 'EXPLORE SOLUTIONS' : 'KHÁM PHÁ GIẢI PHÁP'}</span>
               <ChevronRight size={16} />
             </button>
-          </div>
+          </>
+        }
+      />
 
-          {/* 3 Signs Grid */}
-          <div className="grid grid-cols-1 md:grid-cols-3 gap-4 mt-10 pt-8 border-t border-white/10">
+      {/* ── 1b. 3 Signs (Standalone Section) ── */}
+      <section className="py-12 md:py-16 bg-[#0B1433] text-white border-b border-white/10 font-sans">
+        <div className="max-w-7xl mx-auto px-6 md:px-8">
+          <div className="grid grid-cols-1 md:grid-cols-3 gap-4">
             {signs.map((s, idx) => {
               const cardTheme = getCardStepTheme(idx, signs.length, { surface: 'dark' });
               return (
                 <div
                   key={idx}
-                  className={`p-5 rounded-2xl border backdrop-blur-sm transition-all ${cardTheme.card} ${cardTheme.cardHover}`}
+                  className={`p-5 rounded-2xl border transition-all ${cardTheme.card} ${cardTheme.cardHover}`}
                 >
                   <div className="text-[10px] font-bold uppercase tracking-[0.18em] text-[#B9887B] mb-2">
                     {s.badge}

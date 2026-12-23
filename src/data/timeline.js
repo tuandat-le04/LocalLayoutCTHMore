@@ -32,7 +32,7 @@ export const timelineData = [
     highlight: "Lưu trú ngắn hạn và dài hạn"
   },
   {
-    year: "2024",
+    year: "2024 - Hiện tại",
     tag: "Chuẩn hóa nền tảng",
     title: "Hệ sinh thái quản lý gia sản bền vững",
     image: "https://cityhousemore.com/uploads/gallery/gallery-1787394691228-716125.JPG",
@@ -75,7 +75,7 @@ export const timelineDataEN = [
     highlight: "Hybrid Short & Long Stay"
   },
   {
-    year: "2024",
+    year: "2024 – Present",
     tag: "Institutional Scaling",
     title: "Generational Wealth & Real Estate Stewardship",
     image: "https://cityhousemore.com/uploads/gallery/gallery-1787394691228-716125.JPG",

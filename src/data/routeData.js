@@ -15,7 +15,7 @@ export const routeData = {
     'VỀ CITYHOUSE',
     '15 năm kiến tạo\ngiá trị bền vững',
     'CityHouse đồng hành cùng chủ đầu tư trong toàn bộ vòng đời bất động sản, từ ý tưởng đến hiệu suất thực tế.',
-    ['Khởi đầu 2009', 'Mở rộng 2017', 'Chuẩn hóa nền tảng 2024'],
+    ['Khởi đầu 2009', 'Mở rộng 2017', 'Chuẩn hóa nền tảng 2024 - Hiện tại'],
   ],
   '/goc-nhin': [
     'CITYHOUSE INSIGHTS',

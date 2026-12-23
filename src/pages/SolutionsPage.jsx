@@ -590,7 +590,7 @@ export default function SolutionsPage({ onOpenModal }) {
                   {isEN ? SYSTEM_METRICS.aum.en : SYSTEM_METRICS.aum.vi}
                 </div>
                 <div className="font-sans text-[11px] uppercase tracking-[0.14em] font-bold text-[#B9887B] mb-0.5">
-                  {isEN ? 'TOTAL ASSETS UNDER MANAGEMENT' : 'TỔNG GIÁ TRỊ TÀI SẢN QUẢN LÝ'}
+                  {isEN ? 'ASSETS UNDER MANAGEMENT' : 'TỔNG TÀI SẢN QUẢN LÝ'}
                 </div>
                 <div className="font-sans text-xs text-white/65">
                   {isEN ? 'Current portfolio valuation under management' : 'Giá trị danh mục đang quản lý'}

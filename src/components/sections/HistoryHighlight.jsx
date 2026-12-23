@@ -25,7 +25,7 @@ const CONDENSED_MILESTONES = [
     desc: "Tái cấu trúc kết hợp khách dài hạn và du lịch ngắn hạn, tối ưu dòng tiền vượt qua biến động thị trường."
   },
   {
-    year: "2024 – 2026",
+    year: "2024 - Hiện tại",
     tag: "GIA SẢN",
     title: "Hệ sinh thái 3.800 tỷ",
     image: "https://cityhousemore.com/uploads/gallery/gallery-1787394691228-716125.JPG",
