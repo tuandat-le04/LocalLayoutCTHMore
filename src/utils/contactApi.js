@@ -1,6 +1,65 @@
 const PHONE_REGEX = /^[0-9+\s\-().]{9,18}$/;
 const EMAIL_REGEX = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
 
+export const INITIAL_CONTACT_FORM = {
+  fullName: '',
+  phone: '',
+  propertyType: 'apartment',
+  interest: 'evaluate',
+  email: '',
+  note: '',
+};
+
+export function getPropertyTypeOptions(isEN = false) {
+  return isEN
+    ? [
+        { value: 'apartment', label: 'Serviced Apartment' },
+        { value: 'hotel', label: 'Boutique Hotel / Hospitality' },
+        { value: 'office', label: 'Mini Office Building' },
+        { value: 'land', label: 'Land / Townhouse for Renovation' },
+        { value: 'other', label: 'Other Property Type' },
+      ]
+    : [
+        { value: 'apartment', label: 'Căn hộ dịch vụ (Serviced Apartment)' },
+        { value: 'hotel', label: 'Khách sạn Boutique / Nhà nghỉ (Hotel)' },
+        { value: 'office', label: 'Tòa nhà văn phòng Mini (Office)' },
+        { value: 'land', label: 'Đất nền / Nhà phố cần cải tạo (Land / Renovation)' },
+        { value: 'other', label: 'Loại hình tài sản khác (Other Property)' },
+      ];
+}
+
+export function getInterestOptions(isEN = false, { compact = false } = {}) {
+  if (compact) {
+    return isEN
+      ? [
+          { id: 'evaluate', label: 'Asset Evaluation' },
+          { id: 'renovate', label: 'Repositioning' },
+          { id: 'operate', label: 'Hospitality Mgmt' },
+          { id: 'lease', label: 'Master Lease' },
+        ]
+      : [
+          { id: 'evaluate', label: 'Đánh giá tài sản' },
+          { id: 'renovate', label: 'Tái định vị' },
+          { id: 'operate', label: 'Ủy thác vận hành' },
+          { id: 'lease', label: 'Thuê khoán trọn gói' },
+        ];
+  }
+
+  return isEN
+    ? [
+        { id: 'evaluate', label: 'Asset evaluation & investment feasibility' },
+        { id: 'renovate', label: 'Renovation & repositioning of existing building' },
+        { id: 'operate', label: 'Hospitality management & tenant operations' },
+        { id: 'lease', label: 'Long-term whole-building master lease' },
+      ]
+    : [
+        { id: 'evaluate', label: 'Đánh giá tiềm năng và tính toán bài toán đầu tư' },
+        { id: 'renovate', label: 'Cải tạo và nâng cấp định vị tòa nhà cũ' },
+        { id: 'operate', label: 'Ủy thác quản lý vận hành và khai thác khách thuê' },
+        { id: 'lease', label: 'Hợp tác cho thuê nguyên tòa dài hạn' },
+      ];
+}
+
 export function validateContactFields(data, isEN = false, { requireEmail = false, requireMessage = false } = {}) {
   const errors = {};
 

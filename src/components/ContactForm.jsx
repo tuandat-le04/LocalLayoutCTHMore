@@ -2,31 +2,33 @@ import React, { useState } from 'react';
 import LuxuryIcon, { LuxuryCheckBadge, LuxuryPrivilegeBadge, LuxurySuccessMedallion } from './common/LuxuryIcon.jsx';
 import FormPrivilegeBanner from './common/FormPrivilegeBanner.jsx';
 import { useLanguage } from '../context/LanguageContext.jsx';
-import { validateContactFields, submitContactLead } from '../utils/contactApi.js';
+import {
+  INITIAL_CONTACT_FORM,
+  getPropertyTypeOptions,
+  getInterestOptions,
+  validateContactFields,
+  submitContactLead,
+} from '../utils/contactApi.js';
 
 export default function ContactForm({
   title,
   subtitle,
-  submitLabel
+  submitLabel,
+  bannerVariant = 'detailed',
 }) {
-  const { t, isEN } = useLanguage();
-  const effectiveTitle = title || t('form.title', 'ĐĂNG KÝ NHẬN ĐÁNH GIÁ TÀI SẢN');
-  const effectiveSubtitle = subtitle || t('form.subtitle', 'Điền thông tin cơ bản để Chuyên gia CityHouse More gửi báo cáo phân tích tiềm năng và đề xuất giải pháp.');
-  const effectiveSubmitLabel = submitLabel || t('form.submit', 'NHẬN ĐÁNH GIÁ SƠ BỘ TÀI SẢN');
+  const { isEN } = useLanguage();
+  const effectiveSubmitLabel =
+    submitLabel ||
+    (isEN ? 'GET PRELIMINARY ASSET EVALUATION' : 'NHẬN ĐÁNH GIÁ SƠ BỘ TÀI SẢN');
+  const propertyTypeOptions = getPropertyTypeOptions(isEN);
+  const interestOptions = getInterestOptions(isEN);
 
   const [sent, setSent] = useState(false);
   const [submitting, setSubmitting] = useState(false);
   const [showOptional, setShowOptional] = useState(false);
   const [errors, setErrors] = useState({});
   const [submitError, setSubmitError] = useState('');
-  const [formData, setFormData] = useState({
-    fullName: '',
-    phone: '',
-    propertyType: 'apartment',
-    interest: 'evaluate', // evaluate | renovate | operate | lease
-    email: '',
-    note: ''
-  });
+  const [formData, setFormData] = useState({ ...INITIAL_CONTACT_FORM });
 
   const handleSubmit = async (e) => {
     e.preventDefault();
@@ -67,7 +69,7 @@ export default function ContactForm({
       <div role="status" aria-live="polite" className="p-8 text-center bg-white rounded-2xl border border-[#0F1A41]/10 shadow-lg font-sans">
         <LuxurySuccessMedallion />
         <h3 className="font-serif text-2xl font-bold text-[#0F1A41] mb-3 leading-snug">
-          {t('form.successTitle', 'ĐÃ TIẾP NHẬN YÊU CẦU THÀNH CÔNG')}
+          {isEN ? 'REQUEST RECEIVED SUCCESSFULLY' : 'ĐÃ TIẾP NHẬN YÊU CẦU THÀNH CÔNG'}
         </h3>
         <p className="text-sm text-[#0F1A41]/75 max-w-md mx-auto leading-relaxed mb-6 font-normal">
           {isEN ? (
@@ -81,26 +83,24 @@ export default function ContactForm({
           <div className="absolute inset-x-0 top-0 h-[1.5px] bg-gradient-to-r from-transparent via-[#B9887B]/70 to-transparent pointer-events-none" />
           <div className="font-sans text-[10.5px] font-bold text-[#8A5A3D] uppercase tracking-[0.18em] mb-1 flex items-center justify-center gap-1.5">
             <LuxuryIcon name="shieldCheck" size={13} className="text-[#8A5A3D]" />
-            <span>{t('form.privilegeBadge', 'CAM KẾT DỊCH VỤ GIA SẢN')}</span>
+            <span>{isEN ? 'PRIVATE WEALTH COMMITMENT' : 'CAM KẾT DỊCH VỤ GIA SẢN'}</span>
           </div>
-          {t('form.privilege', 'Bảo mật thông tin hồ sơ tài sản 100% theo tiêu chuẩn quản lý gia sản tư nhân.')}
+          {isEN
+            ? '100% asset dossier confidentiality under private wealth management standards.'
+            : 'Bảo mật thông tin hồ sơ tài sản 100% theo tiêu chuẩn quản lý gia sản tư nhân.'}
         </div>
 
         <button
           className="px-6 py-3 text-xs font-bold uppercase tracking-[0.14em] text-white bg-[#0F1A41] hover:bg-[#1C2D6B] rounded-full cursor-pointer transition-all shadow hover:shadow-md"
           onClick={() => {
             setSent(false);
-            setFormData({
-              fullName: '',
-              phone: '',
-              propertyType: 'apartment',
-              interest: 'evaluate',
-              email: '',
-              note: ''
-            });
+            setShowOptional(false);
+            setErrors({});
+            setSubmitError('');
+            setFormData({ ...INITIAL_CONTACT_FORM });
           }}
         >
-          {t('form.sendAnother', 'GỬI THÊM YÊU CẦU CHO TÀI SẢN KHÁC')}
+          {isEN ? 'SUBMIT ANOTHER PROPERTY REQUEST' : 'GỬI THÊM YÊU CẦU CHO TÀI SẢN KHÁC'}
         </button>
       </div>
     );
@@ -114,8 +114,24 @@ export default function ContactForm({
       className="b2b-form flex flex-col gap-5 font-sans text-[#0F1A41]"
       onSubmit={handleSubmit}
     >
+      {/* Optional Form Header when passed by parent */}
+      {(title || subtitle) && (
+        <div className="mb-1">
+          {title && (
+            <h3 className="font-serif text-xl sm:text-2xl font-bold text-[#0F1A41] leading-snug">
+              {title}
+            </h3>
+          )}
+          {subtitle && (
+            <p className="text-xs sm:text-sm text-[#0F1A41]/75 leading-relaxed mt-1.5">
+              {subtitle}
+            </p>
+          )}
+        </div>
+      )}
+
       {/* Modern Luxury Privilege Card: What the property owner receives */}
-      <FormPrivilegeBanner variant="detailed" />
+      <FormPrivilegeBanner variant={bannerVariant} />
 
       {submitError && (
         <div role="alert" className="p-3.5 rounded-xl bg-red-50 border border-red-200 text-xs text-red-800 font-medium">
@@ -206,11 +222,9 @@ export default function ContactForm({
             value={formData.propertyType}
             onChange={(e) => setFormData({ ...formData, propertyType: e.target.value })}
           >
-            <option value="apartment">{t('form.propertyTypes.apartment', 'Căn hộ dịch vụ (Serviced Apartment)')}</option>
-            <option value="hotel">{t('form.propertyTypes.hotel', 'Khách sạn Boutique / Nhà nghỉ (Hotel)')}</option>
-            <option value="office">{t('form.propertyTypes.office', 'Tòa nhà văn phòng Mini (Office)')}</option>
-            <option value="land">{t('form.propertyTypes.land', 'Đất nền / Nhà phố cần cải tạo (Land / Renovation)')}</option>
-            <option value="other">{t('form.propertyTypes.other', 'Loại hình tài sản khác (Other Property)')}</option>
+            {propertyTypeOptions.map((opt) => (
+              <option key={opt.value} value={opt.value}>{opt.label}</option>
+            ))}
           </select>
           <LuxuryIcon name="chevronDown" size={14} strokeWidth={1.4} className="absolute right-3.5 top-1/2 -translate-y-1/2 text-[#0F1A41]/50 pointer-events-none" />
         </div>
@@ -222,12 +236,7 @@ export default function ContactForm({
           {isEN ? 'Primary Advisory Need' : 'Nhu cầu quan tâm chính'}
         </label>
         <div className="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
-          {[
-            { id: 'evaluate', label: t('form.interests.evaluate', 'Đánh giá tiềm năng và tính toán bài toán đầu tư') },
-            { id: 'renovate', label: t('form.interests.renovate', 'Cải tạo và nâng cấp định vị tòa nhà cũ') },
-            { id: 'operate', label: t('form.interests.operate', 'Ủy thác quản lý vận hành và khai thác khách thuê') },
-            { id: 'lease', label: t('form.interests.lease', 'Hợp tác cho thuê nguyên tòa dài hạn') },
-          ].map((item) => {
+          {interestOptions.map((item) => {
             const isSelected = formData.interest === item.id;
             return (
               <button

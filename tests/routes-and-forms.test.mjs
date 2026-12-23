@@ -65,9 +65,8 @@ test('Bilingual SEO metadata updates title and description between VI and EN', (
   assert.ok(viHome.title.includes('Quản lý gia sản'));
 });
 
-test('Consultation forms use POST method and include name, autocomplete, and label associations', () => {
+test('Consultation forms use POST method, shared options, and accessible attributes', () => {
   const formFiles = [
-    'src/pages/HomePage.jsx',
     'src/components/ContactForm.jsx',
     'src/components/QuickModal.jsx',
   ];
@@ -81,5 +80,11 @@ test('Consultation forms use POST method and include name, autocomplete, and lab
     assert.ok(/autoComplete=["']name["']/.test(src), `${file} must have autoComplete="name"`);
     assert.ok(/autoComplete=["']tel["']/.test(src), `${file} must have autoComplete="tel"`);
     assert.ok(/htmlFor=/.test(src), `${file} must associate labels with inputs via htmlFor`);
+    assert.ok(/getPropertyTypeOptions/.test(src), `${file} must use shared getPropertyTypeOptions`);
+    assert.ok(/getInterestOptions/.test(src), `${file} must use shared getInterestOptions`);
   }
+
+  const homeSrc = readProjectFile('src/pages/HomePage.jsx');
+  assert.ok(/<ContactForm\b/.test(homeSrc), 'HomePage.jsx must render shared <ContactForm />');
+  assert.equal(/<form\b/.test(homeSrc), false, 'HomePage.jsx must not duplicate an inline <form>');
 });

@@ -76,27 +76,27 @@ export default function FormPrivilegeBanner({
         <div className="absolute -top-12 -right-12 w-32 h-32 rounded-full bg-[#B9887B]/10 blur-2xl pointer-events-none" />
 
         {/* Header Bar */}
-        <div className="relative flex items-center justify-between gap-3 pb-3 mb-3.5 border-b border-[#B9887B]/20">
-          <div className="flex items-center gap-3">
-            {/* Jewel Medallion Shield */}
-            <div className="relative shrink-0 flex items-center justify-center w-8.5 h-8.5 rounded-xl bg-gradient-to-br from-[#FFFFFF] via-[#F4EFEA] to-[#E9E1D2] border border-[#B9887B]/45 shadow-[0_2px_8px_rgba(185,136,123,0.22)]">
-              <LuxuryIcon name="shieldCheck" size={17} strokeWidth={1.6} className="text-[#8A5A3D]" />
-              <span className="absolute -top-0.5 -right-0.5 w-2 h-2 rounded-full bg-[#B9887B] border border-white ring-1 ring-[#B9887B]/30" />
-            </div>
-            <div>
-              <span className="block text-[9.5px] font-sans font-bold uppercase tracking-[0.2em] text-[#8A5A3D]">
-                {defaultEyebrow}
-              </span>
-              <h4 className="font-serif text-[13.5px] sm:text-[15px] font-bold text-[#0F1A41] tracking-tight leading-none mt-0.5">
-                {title || (isEN ? 'EXCLUSIVE PRIVILEGES FOR PROPERTY OWNERS' : 'QUYỀN LỢI ĐẶC QUYỀN CỦA CHỦ TÀI SẢN')}
-              </h4>
-            </div>
+        <div className="relative flex items-start gap-3 pb-3 mb-3.5 border-b border-[#B9887B]/20">
+          {/* Jewel Medallion Shield */}
+          <div className="relative shrink-0 flex items-center justify-center w-8.5 h-8.5 rounded-xl bg-gradient-to-br from-[#FFFFFF] via-[#F4EFEA] to-[#E9E1D2] border border-[#B9887B]/45 shadow-[0_2px_8px_rgba(185,136,123,0.22)] mt-0.5">
+            <LuxuryIcon name="shieldCheck" size={17} strokeWidth={1.6} className="text-[#8A5A3D]" />
+            <span className="absolute -top-0.5 -right-0.5 w-2 h-2 rounded-full bg-[#B9887B] border border-white ring-1 ring-[#B9887B]/30" />
           </div>
 
-          <span className="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full text-[9.5px] font-bold uppercase tracking-wider bg-[#0F1A41] text-[#E9E1D2] border border-[#C79A3B]/30 shadow-xs shrink-0">
-            <span className="w-1.5 h-1.5 rounded-full bg-[#C79A3B] animate-pulse" />
-            {defaultBadgeText}
-          </span>
+          <div className="min-w-0 flex-1">
+            <div className="flex flex-wrap items-center justify-between gap-x-2 gap-y-1 mb-1">
+              <span className="text-[9.5px] font-sans font-bold uppercase tracking-[0.16em] leading-snug text-[#8A5A3D]">
+                {defaultEyebrow}
+              </span>
+              <span className="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full text-[9.5px] font-bold uppercase tracking-wider bg-[#0F1A41] text-[#E9E1D2] border border-[#C79A3B]/30 shadow-xs shrink-0">
+                <span className="w-1.5 h-1.5 rounded-full bg-[#C79A3B] animate-pulse" />
+                {defaultBadgeText}
+              </span>
+            </div>
+            <h4 className="font-serif text-[13.5px] sm:text-[15px] font-bold text-[#0F1A41] tracking-tight leading-[1.35]">
+              {title || (isEN ? 'EXCLUSIVE PRIVILEGES FOR PROPERTY OWNERS' : 'QUYỀN LỢI ĐẶC QUYỀN CỦA CHỦ TÀI SẢN')}
+            </h4>
+          </div>
         </div>
 
         {/* Benefit Items List */}

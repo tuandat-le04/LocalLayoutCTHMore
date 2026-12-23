@@ -2,18 +2,19 @@ import React, { useState, useEffect } from 'react';
 import LuxuryIcon, { LuxuryPrivilegeBadge, LuxurySuccessMedallion } from './common/LuxuryIcon.jsx';
 import FormPrivilegeBanner from './common/FormPrivilegeBanner.jsx';
 import { useLanguage } from '../context/LanguageContext.jsx';
-import { validateContactFields, submitContactLead } from '../utils/contactApi.js';
+import {
+  INITIAL_CONTACT_FORM,
+  getPropertyTypeOptions,
+  getInterestOptions,
+  validateContactFields,
+  submitContactLead,
+} from '../utils/contactApi.js';
 
 export default function QuickModal({ isOpen, onClose }) {
-  const { t, isEN } = useLanguage();
-  const [formData, setFormData] = useState({
-    fullName: '',
-    phone: '',
-    propertyType: 'apartment',
-    interest: 'evaluate',
-    email: '',
-    note: ''
-  });
+  const { isEN } = useLanguage();
+  const propertyTypeOptions = getPropertyTypeOptions(isEN);
+  const interestOptions = getInterestOptions(isEN, { compact: true });
+  const [formData, setFormData] = useState({ ...INITIAL_CONTACT_FORM });
   const [showOptional, setShowOptional] = useState(false);
   const [sent, setSent] = useState(false);
   const [submitting, setSubmitting] = useState(false);
@@ -69,14 +70,10 @@ export default function QuickModal({ isOpen, onClose }) {
 
   const handleResetAndClose = () => {
     setSent(false);
-    setFormData({
-      fullName: '',
-      phone: '',
-      propertyType: 'apartment',
-      interest: 'evaluate',
-      email: '',
-      note: ''
-    });
+    setShowOptional(false);
+    setErrors({});
+    setSubmitError('');
+    setFormData({ ...INITIAL_CONTACT_FORM });
     onClose();
   };
 
@@ -133,7 +130,7 @@ export default function QuickModal({ isOpen, onClose }) {
             <div role="status" aria-live="polite" className="py-6 px-2 text-center space-y-3">
               <LuxurySuccessMedallion />
               <h4 className="font-serif text-lg font-bold text-[#0F1A41]">
-                {t('form.successTitle', 'GỬI YÊU CẦU THÀNH CÔNG!')}
+                {isEN ? 'REQUEST SUBMITTED SUCCESSFULLY!' : 'GỬI YÊU CẦU THÀNH CÔNG!'}
               </h4>
               <p className="text-xs text-[#0F1A41]/75 leading-relaxed max-w-xs mx-auto">
                 {isEN ? (
@@ -240,11 +237,9 @@ export default function QuickModal({ isOpen, onClose }) {
                   value={formData.propertyType}
                   onChange={(e) => setFormData({ ...formData, propertyType: e.target.value })}
                 >
-                  <option value="apartment">{t('form.propertyTypes.apartment', 'Căn hộ dịch vụ (Serviced Apartment)')}</option>
-                  <option value="hotel">{t('form.propertyTypes.hotel', 'Khách sạn Boutique / Nhà nghỉ (Hotel)')}</option>
-                  <option value="office">{t('form.propertyTypes.office', 'Tòa nhà văn phòng Mini (Office)')}</option>
-                  <option value="land">{t('form.propertyTypes.land', 'Đất nền / Nhà phố cần cải tạo (Land / Renovation)')}</option>
-                  <option value="other">{t('form.propertyTypes.other', 'Loại hình tài sản khác (Other Property)')}</option>
+                  {propertyTypeOptions.map((opt) => (
+                    <option key={opt.value} value={opt.value}>{opt.label}</option>
+                  ))}
                 </select>
               </div>
 
@@ -254,12 +249,7 @@ export default function QuickModal({ isOpen, onClose }) {
                   {isEN ? 'Primary Advisory Need' : 'Nhu cầu quan tâm chính'}
                 </label>
                 <div className="grid grid-cols-2 gap-1.5">
-                  {[
-                    { id: 'evaluate', label: isEN ? 'Asset Evaluation' : 'Đánh giá tài sản' },
-                    { id: 'renovate', label: isEN ? 'Repositioning' : 'Tái định vị' },
-                    { id: 'operate', label: isEN ? 'Hospitality Mgmt' : 'Ủy thác vận hành' },
-                    { id: 'lease', label: isEN ? 'Master Lease' : 'Thuê khoán trọn gói' },
-                  ].map((item) => {
+                  {interestOptions.map((item) => {
                     const isSelected = formData.interest === item.id;
                     return (
                       <button
