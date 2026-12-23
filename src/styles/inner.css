@@ -16,14 +16,13 @@
 }
 
 .inner-hero {
-  min-height: clamp(560px, 72vh, 760px);
+  min-height: var(--hero-height, min(calc(100dvh - 68px), 720px));
   position: relative;
   isolation: isolate;
   overflow: hidden;
   display: flex;
   align-items: center;
-  padding-top: 120px;
-  padding-bottom: 72px;
+  padding: clamp(40px, 5vh, 64px) clamp(24px, 7vw, 120px);
   background: var(--navy);
   border-bottom: 1px solid rgba(185, 136, 123, 0.4);
 }
@@ -33,10 +32,10 @@
   position: relative;
   isolation: isolate;
   overflow: hidden;
-  min-height: clamp(560px, 72vh, 760px);
+  min-height: var(--hero-height, min(calc(100dvh - 68px), 720px));
   display: flex;
   align-items: center;
-  padding: clamp(56px, 7vh, 88px) 0;
+  padding: clamp(40px, 5vh, 64px) 0;
   background: var(--navy);
   color: var(--text-on-dark);
   border-bottom: 1px solid rgba(185, 136, 123, 0.4);
@@ -46,15 +45,25 @@
   position: absolute;
   inset: 0;
   z-index: 0;
+  overflow: hidden;
+  display: flex;
+  justify-content: flex-end;
+  align-items: center;
+  background: var(--navy);
   pointer-events: none;
   user-select: none;
 }
 
 .page-hero__media img {
-  width: 100%;
+  width: auto;
   height: 100%;
-  object-fit: cover;
-  object-position: var(--hero-focus, 70% center);
+  max-width: none;
+  object-fit: contain;
+  object-position: right center;
+  transform: scale(var(--hero-bg-scale, 1));
+  transform-origin: var(--hero-origin, right center);
+  -webkit-mask-image: linear-gradient(90deg, transparent 0%, rgba(0, 0, 0, 0.85) 18%, #000 32%);
+  mask-image: linear-gradient(90deg, transparent 0%, rgba(0, 0, 0, 0.85) 18%, #000 32%);
 }
 
 /* Overlay: dense behind copy on the left, opens smoothly toward photography on the right */
@@ -154,9 +163,25 @@
 
 @media (max-width: 768px) {
   .page-hero {
-    min-height: 520px;
+    min-height: var(--hero-min-height-mobile, 520px);
     align-items: flex-end;
     padding: 56px 0 44px;
+  }
+
+  .page-hero__media img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    object-position: var(--hero-focus, 70% center);
+    transform-origin: center center;
+    -webkit-mask-image: none;
+    mask-image: none;
+  }
+
+  .inner-hero {
+    min-height: var(--hero-min-height-mobile, 520px);
+    align-items: flex-end;
+    padding: 56px 24px 44px;
   }
 
   .page-hero__overlay {
@@ -321,9 +346,8 @@
 
 @media (max-width: 992px) {
   .inner-hero {
-    min-height: 460px;
-    padding-top: 120px;
-    padding-bottom: 60px;
+    min-height: var(--hero-height, min(calc(100dvh - 68px), 720px));
+    padding: clamp(40px, 5vh, 64px) 24px;
   }
 
   .inner-orbit {

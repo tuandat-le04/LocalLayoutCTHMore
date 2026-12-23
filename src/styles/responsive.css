@@ -51,9 +51,8 @@
   }
 
   .inner-hero {
-    min-height: auto;
-    padding-top: 110px;
-    padding-bottom: 50px;
+    min-height: var(--hero-min-height-mobile, 520px);
+    padding: 56px 24px 44px;
   }
 
   .hero-art {
@@ -159,9 +158,8 @@
   }
 
   .inner-hero {
-    min-height: auto;
-    padding-top: 90px;
-    padding-bottom: 42px;
+    min-height: var(--hero-min-height-mobile, 520px);
+    padding: 56px 24px 44px;
   }
 
   .hero-stats-strip {

@@ -46,7 +46,7 @@ export const statsData = {
       id: "asset_value",
       value: "5.000+",
       unit: "TỶ VND",
-      label: "TỔNG GIÁ TRỊ TÀI SẢN QUẢN LÝ",
+      label: "TỔNG TÀI SẢN QUẢN LÝ",
       desc: "Quy mô danh mục tài sản được các gia tộc và chủ đầu tư bất động sản cá nhân tin tưởng ủy thác quản lý dài hạn.",
       highlight: "Bảo chứng uy tín"
     }

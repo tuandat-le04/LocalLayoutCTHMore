@@ -71,7 +71,7 @@ const ASSET_SOLUTIONS = [
   {
     id: "01",
     code: "GIẢI PHÁP 01",
-    title: "TƯ VẤN ĐẦU TƯ VÀ PHÁT TRIỂN DỰ ÁN",
+    title: "TƯ VẤN ĐẦU TƯ & PHÁT TRIỂN",
     items: [
       "Đánh giá tiềm năng đầu tư và thị trường",
       "Xác lập mô hình và định vị sản phẩm",
@@ -82,7 +82,7 @@ const ASSET_SOLUTIONS = [
   {
     id: "02",
     code: "GIẢI PHÁP 02",
-    title: "TƯ VẤN CẢI TẠO VÀ TÁI ĐỊNH VỊ",
+    title: "TƯ VẤN CẢI TẠO TÁI ĐỊNH VỊ",
     items: [
       "Đánh giá hiện trạng và tiềm năng tài sản",
       "Định hướng cải tạo và nâng cấp sản phẩm",
@@ -93,7 +93,7 @@ const ASSET_SOLUTIONS = [
   {
     id: "03",
     code: "GIẢI PHÁP 03",
-    title: "TƯ VẤN MÔ HÌNH VÀ QUẢN LÝ VẬN HÀNH",
+    title: "TƯ VẤN MÔ HÌNH & VẬN HÀNH",
     items: [
       "Thiết lập bộ máy vận hành",
       "Thiết lập kế hoạch MKT - Kinh doanh",
@@ -281,7 +281,7 @@ const ASSET_SOLUTIONS_EN = [
   {
     id: "01",
     code: "SOLUTION 01",
-    title: "INVESTMENT & PROJECT DEVELOPMENT ADVISORY",
+    title: "INVESTMENT & DEVELOPMENT",
     items: [
       "Market feasibility & investment upside appraisal",
       "Product positioning & target concept formulation",
@@ -292,7 +292,7 @@ const ASSET_SOLUTIONS_EN = [
   {
     id: "02",
     code: "SOLUTION 02",
-    title: "RENOVATION & ASSET REPOSITIONING ADVISORY",
+    title: "RENOVATION & REPOSITIONING",
     items: [
       "Physical asset audit & latent value assessment",
       "Turnkey architectural upgrade & interior styling",
@@ -303,7 +303,7 @@ const ASSET_SOLUTIONS_EN = [
   {
     id: "03",
     code: "SOLUTION 03",
-    title: "OPERATIONS & HOSPITALITY ASSET MANAGEMENT",
+    title: "MODEL & OPERATIONS ADVISORY",
     items: [
       "Turnkey operational machinery & SOP deployment",
       "Multi-channel distribution & revenue management",
@@ -645,7 +645,7 @@ export default function HomePage({ onOpenModal }) {
       return (
         <>
           <span>{base}</span>
-          <sup className="font-sans text-[15px] sm:text-[17px] font-medium text-[#8A5A3D] ml-0.5 align-super">+</sup>
+          <sup className="font-sans text-[15px] sm:text-[17px] font-medium text-[#7A4B30] ml-0.5 align-super">+</sup>
         </>
       );
     }
@@ -654,7 +654,7 @@ export default function HomePage({ onOpenModal }) {
       return (
         <>
           <span>{unitMatch[1]}</span>
-          <span className="font-serif text-[17px] sm:text-[19px] font-normal italic text-[#8A5A3D] ml-1.5">
+          <span className="font-serif text-[17px] sm:text-[19px] font-normal italic text-[#7A4B30] ml-1.5">
             {unitMatch[2]}
           </span>
         </>
@@ -685,7 +685,7 @@ export default function HomePage({ onOpenModal }) {
       href: '/giai-phap',
       icon: TrendingUp,
       value: t('home.heroStat3Val', '5.000 Tỷ'),
-      label: t('home.heroStat3Label', 'TỔNG GIÁ TRỊ TÀI SẢN QUẢN LÝ'),
+      label: t('home.heroStat3Label', 'TỔNG TÀI SẢN QUẢN LÝ'),
       sub: t('home.heroStat3Sub', 'Giá trị danh mục CityHouse đang quản lý'),
     },
   ];
@@ -762,12 +762,13 @@ export default function HomePage({ onOpenModal }) {
         </div>
 
         {/* Mobile/Tablet Fallback Background with Contrast Scrim */}
-        <div className="absolute inset-0 bg-[#F4EFEA] z-0 xl:hidden">
+        <div className="absolute inset-0 bg-[#F4EFEA] z-0 xl:hidden overflow-hidden">
           <div className="absolute inset-0 opacity-12 pointer-events-none">
             <img
               src="https://cityhousemore.com/uploads/gallery/gallery-1782189975616-358643.webp"
               alt="CityHouse Architectural"
               className="w-full h-full object-cover object-center"
+              style={{ transform: 'scale(var(--hero-bg-scale, 1))' }}
             />
           </div>
           <div
@@ -860,33 +861,33 @@ export default function HomePage({ onOpenModal }) {
                     key={stat.id}
                     href={stat.href}
                     onClick={(e) => handleSpaLink(stat.href, e)}
-                    className="group relative overflow-hidden rounded-xl bg-gradient-to-br from-[#FFFEFB] via-[#FAF6F0] to-[#F4EFEA] border border-[#0F1A41]/10 hover:border-[#B9887B]/70 p-2.5 sm:p-4 shadow-[0_10px_26px_-14px_rgba(15,26,65,0.16)] hover:shadow-[0_16px_32px_-14px_rgba(15,26,65,0.22)] hover:-translate-y-0.5 transition-all duration-300 flex flex-col items-start cursor-pointer"
+                    className="group relative overflow-hidden rounded-xl bg-gradient-to-br from-[#EFE6DC] via-[#E8DDD1] to-[#E0D2C3] border border-[#B9887B]/35 hover:border-[#8A5A3D]/80 p-2.5 sm:p-4 shadow-[0_12px_28px_-12px_rgba(15,26,65,0.22)] hover:shadow-[0_18px_34px_-12px_rgba(15,26,65,0.28)] hover:-translate-y-0.5 transition-all duration-300 flex flex-col items-start cursor-pointer"
                   >
                     {/* Subtle terracotta top hairline */}
                     <span
-                      className="pointer-events-none absolute top-0 inset-x-0 h-[2px] bg-gradient-to-r from-[#B9887B]/75 via-[#B9887B]/25 to-transparent"
+                      className="pointer-events-none absolute top-0 inset-x-0 h-[2px] bg-gradient-to-r from-[#8A5A3D]/85 via-[#B9887B]/45 to-transparent"
                       aria-hidden="true"
                     />
 
                     {/* Icon & subtle arrow */}
                     <div className="flex items-center justify-between w-full mb-1.5 sm:mb-2.5 shrink-0">
-                      <div className="w-6 h-6 sm:w-7 sm:h-7 rounded-full border border-[#B9887B]/40 bg-[#B9887B]/10 group-hover:border-[#8A5A3D] group-hover:bg-[#B9887B]/20 flex items-center justify-center text-[#8A5A3D] transition-colors">
+                      <div className="w-6 h-6 sm:w-7 sm:h-7 rounded-full border border-[#8A5A3D]/45 bg-[#8A5A3D]/12 group-hover:border-[#8A5A3D] group-hover:bg-[#8A5A3D]/20 flex items-center justify-center text-[#7A4B30] transition-colors">
                         <Icon className="w-3 h-3 sm:w-3.5 sm:h-3.5" strokeWidth={1.5} />
                       </div>
                       <ArrowUpRight
                         size={13}
-                        className="hidden sm:block text-[#0F1A41]/25 group-hover:text-[#8A5A3D] group-hover:translate-x-0.5 group-hover:-translate-y-0.5 transition-all shrink-0"
+                        className="hidden sm:block text-[#0F1A41]/40 group-hover:text-[#7A4B30] group-hover:translate-x-0.5 group-hover:-translate-y-0.5 transition-all shrink-0"
                       />
                     </div>
 
                     <div className="min-w-0 flex-1 w-full">
-                      <div className="font-serif text-[17px] sm:text-[24px] lg:text-[27px] font-normal text-[#0F1A41] group-hover:text-[#8A5A3D] tracking-tight leading-none mb-1 sm:mb-1.5 transition-colors duration-300">
+                      <div className="font-serif text-[17px] sm:text-[24px] lg:text-[27px] font-normal text-[#0F1A41] group-hover:text-[#7A4B30] tracking-tight leading-none mb-1 sm:mb-1.5 transition-colors duration-300">
                         {renderHeroStatValue(stat.value)}
                       </div>
-                      <div className="font-sans text-[8.5px] sm:text-[9.5px] font-bold uppercase tracking-[0.08em] sm:tracking-[0.12em] text-[#8A5A3D] leading-tight sm:leading-snug mb-0 sm:mb-0.5">
+                      <div className="font-sans text-[8.5px] sm:text-[9.5px] font-bold uppercase tracking-[0.08em] sm:tracking-[0.12em] text-[#7A4B30] leading-tight sm:leading-snug mb-0 sm:mb-0.5">
                         {stat.label}
                       </div>
-                      <p className="hidden sm:block font-sans text-[11px] text-[#0F1A41]/70 leading-snug mb-0">
+                      <p className="hidden sm:block font-sans text-[11px] text-[#0F1A41]/80 leading-snug mb-0">
                         {stat.sub}
                       </p>
                     </div>
@@ -1095,35 +1096,35 @@ export default function HomePage({ onOpenModal }) {
             const processSteps = [
               {
                 step: '01',
-                title: isEN ? 'Receive Property Brief' : 'Tiếp nhận thông tin tài sản',
+                title: isEN ? 'Receive Asset Brief' : 'Tiếp nhận thông tin',
                 desc: isEN
                   ? 'Discuss location, scale, current condition, and investment objectives.'
                   : 'Trao đổi về vị trí, quy mô, hiện trạng và mục tiêu đầu tư.',
               },
               {
                 step: '02',
-                title: isEN ? 'Survey & Preliminary Review' : 'Khảo sát và đánh giá sơ bộ',
+                title: isEN ? 'Survey & Assessment' : 'Khảo sát & đánh giá',
                 desc: isEN
                   ? 'Analyze market potential, operational gaps, and yield upside.'
                   : 'Phân tích tiềm năng, vấn đề hiện tại và cơ hội cải thiện.',
               },
               {
                 step: '03',
-                title: isEN ? 'Tailored Solution Proposal' : 'Đề xuất giải pháp',
+                title: isEN ? 'Solution Proposal' : 'Đề xuất giải pháp',
                 desc: isEN
                   ? 'Recommend the optimal model, renovation scope, or operations plan.'
                   : 'Đưa ra mô hình, định hướng cải tạo hoặc phương án vận hành phù hợp.',
               },
               {
                 step: '04',
-                title: isEN ? 'Implementation Roadmap' : 'Lập kế hoạch triển khai',
+                title: isEN ? 'Execution Roadmap' : 'Lập kế hoạch triển khai',
                 desc: isEN
                   ? 'Define scope of work, budget, timeline, and key delivery milestones.'
                   : 'Xác định phạm vi công việc, thời gian và các mốc thực hiện.',
               },
               {
                 step: '05',
-                title: isEN ? 'Operate & Optimize Yield' : 'Đồng hành vận hành và tối ưu',
+                title: isEN ? 'Operate & Optimize' : 'Vận hành và tối ưu',
                 desc: isEN
                   ? 'Monitor KPIs, uphold service quality, and compound recurring cash flow.'
                   : 'Theo dõi hiệu quả, kiểm soát chất lượng và cải thiện dòng tiền.',
@@ -1845,7 +1846,7 @@ export default function HomePage({ onOpenModal }) {
           <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 gap-2.5 sm:gap-5 items-start">
             {[
               {
-                title: isEN ? 'Hands-on Operational Track Record' : 'Kinh nghiệm vận hành thực tế',
+                title: isEN ? 'Proven Track Record' : 'Kinh nghiệm thực tiễn',
                 desc: isEN
                   ? '15+ years operating serviced apartments & boutique hotels.'
                   : 'Hơn 15 năm vận hành căn hộ dịch vụ & khách sạn.',
@@ -1857,7 +1858,7 @@ export default function HomePage({ onOpenModal }) {
                   : 'Từ năm 2009 đến nay, CityHouse đã đi qua nhiều chu kỳ thị trường, giúp chuẩn hóa định biên nhân sự, kiểm soát chi phí và giữ tỷ lệ lấp đầy ổn định ngay từ giai đoạn đầu.',
               },
               {
-                title: isEN ? 'Deep HCMC Market Mastery' : 'Hiểu thị trường lưu trú TP.HCM',
+                title: isEN ? 'HCMC Market Mastery' : 'Am hiểu thị trường HCM',
                 desc: isEN
                   ? 'Deep insight into tenant mix, rates, and district occupancy.'
                   : 'Nắm rõ tệp khách, biên giá và công suất từng quận.',
@@ -1869,7 +1870,7 @@ export default function HomePage({ onOpenModal }) {
                   : 'Mỗi quận có đặc thù khác nhau về khách chuyên gia, công tác hay lưu trú ngắn ngày. Chúng tôi thiết kế cơ cấu phòng, thương hiệu và mức giá sát với nhu cầu thực tế từng tuyến đường.',
               },
               {
-                title: isEN ? 'End-to-End Execution' : 'Đồng hành từ chiến lược đến vận hành',
+                title: isEN ? 'End-to-End Execution' : 'Chiến lược đến vận hành',
                 desc: isEN
                   ? 'One partner from positioning and fit-out to daily operations.'
                   : 'Một đầu mối từ định vị, cải tạo đến khai thác.',
@@ -1881,7 +1882,7 @@ export default function HomePage({ onOpenModal }) {
                   : 'Không. CityHouse kết nối liền mạch từ tư vấn mô hình, tối ưu suất đầu tư cải tạo đến vận hành hàng ngày, tránh tình trạng thiết kế đẹp nhưng khó khai thác hoặc tốn phí bảo trì.',
               },
               {
-                title: isEN ? 'Transparent Governance Systems' : 'Có hệ thống quản lý và kiểm soát',
+                title: isEN ? 'Transparent Governance' : 'Quản trị & kiểm soát',
                 desc: isEN
                   ? 'Standardized SOPs, transparent P&L, and upkeep.'
                   : 'Quy trình chuẩn hóa, báo cáo & bảo trì minh bạch.',
@@ -1893,7 +1894,7 @@ export default function HomePage({ onOpenModal }) {
                   : 'Chủ tài sản được cập nhật báo cáo tài chính định kỳ, chỉ số công suất – giá phòng và nhật ký bảo trì kỹ thuật, đảm bảo minh bạch dòng tiền lẫn độ bền công trình.',
               },
               {
-                title: isEN ? 'Data-Backed Advisory' : 'Tư vấn dựa trên dữ liệu thực tế',
+                title: isEN ? 'Data-Backed Advisory' : 'Tư vấn theo dữ liệu',
                 desc: isEN
                   ? 'Grounded in live data from 40+ active properties.'
                   : 'Kiểm chứng từ dữ liệu hơn 40 tòa nhà đang chạy.',

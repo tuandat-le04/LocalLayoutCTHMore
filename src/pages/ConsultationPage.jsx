@@ -146,25 +146,25 @@ const CONSULTING_PILLARS = [
 const CONSULTING_PROCESS = [
   {
     step: "01",
-    title: "Tiếp nhận & Phân tích Sơ bộ",
+    title: "Tiếp nhận & Phân tích",
     duration: "Trong 12 giờ",
     desc: "Chuyên gia tiếp nhận thông tin về vị trí, hiện trạng, quy mô và mục tiêu kỳ vọng của Quý khách qua form hoặc hotline tư vấn."
   },
   {
     step: "02",
-    title: "Khảo sát Thực địa Tận nơi",
+    title: "Khảo sát Thực địa",
     duration: "Ngày 1 – 2",
     desc: "Đội ngũ chuyên gia kiến trúc và vận hành trực tiếp đến khảo sát công trình, đo đạc kết cấu, kiểm tra kỹ thuật MEP và đối thủ xung quanh."
   },
   {
     step: "03",
-    title: "Xây dựng Báo cáo & Bài toán Tài chính",
+    title: "Báo cáo & Tài chính",
     duration: "Ngày 3 – 5",
     desc: "Lập báo cáo thẩm định chuyên sâu, bản vẽ layout đề xuất, bảng dự phóng dòng tiền chi tiết và kịch bản phân bổ vốn tối ưu."
   },
   {
     step: "04",
-    title: "Thuyết trình Phương án & Ký kết NDA",
+    title: "Đề xuất & Ký kết NDA",
     duration: "Ngày 6 – 7",
     desc: "Họp trực tiếp cùng Chủ sở hữu để phân tích từng chỉ số, cam kết bảo mật 100% dữ liệu tài sản và thống nhất lộ trình triển khai."
   }

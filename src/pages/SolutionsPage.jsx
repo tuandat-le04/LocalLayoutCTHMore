@@ -135,7 +135,7 @@ const PERFORMANCE_METRICS_EN = [
 const THREE_CORE_SOLUTIONS = [
   {
     code: "GIẢI PHÁP 01",
-    title: "TƯ VẤN ĐẦU TƯ VÀ PHÁT TRIỂN DỰ ÁN",
+    title: "TƯ VẤN ĐẦU TƯ & PHÁT TRIỂN",
     subtitle: "Xây dựng đúng mô hình ngay từ điểm khởi đầu",
     image: "/images/solutions/investment-advisory.jpg",
     desc: "Đồng hành từ quyết định đầu tư: đánh giá vị trí, khảo sát cung - cầu thị trường, xác lập định vị sản phẩm và lập bài toán tài chính hoàn vốn tối ưu nhất trước khi xây dựng.",
@@ -148,7 +148,7 @@ const THREE_CORE_SOLUTIONS = [
   },
   {
     code: "GIẢI PHÁP 02",
-    title: "TƯ VẤN CẢI TẠO VÀ TÁI ĐỊNH VỊ",
+    title: "TƯ VẤN CẢI TẠO TÁI ĐỊNH VỊ",
     subtitle: "Đánh thức giá trị, mở ra chu kỳ tăng trưởng mới",
     image: "https://cityhousemore.com/uploads/gallery/gallery-1782189975616-358643.webp",
     desc: "Hồi sinh các tòa nhà cũ hoặc khai thác sa sút thông qua thiết kế nội thất boutique đương đại, tái định vị thương hiệu và tiếp cận tệp khách lưu trú chi trả cao.",
@@ -177,7 +177,7 @@ const THREE_CORE_SOLUTIONS = [
 const THREE_CORE_SOLUTIONS_EN = [
   {
     code: "SOLUTION 01",
-    title: "INVESTMENT & PROJECT DEVELOPMENT ADVISORY",
+    title: "INVESTMENT & DEVELOPMENT",
     subtitle: "Establishing precision from the inception point",
     image: "/images/solutions/investment-advisory.jpg",
     desc: "Strategic advisory from investment conception: location assessment, supply-demand research, product positioning, and 10-year financial modeling before groundbreaking.",
@@ -190,7 +190,7 @@ const THREE_CORE_SOLUTIONS_EN = [
   },
   {
     code: "SOLUTION 02",
-    title: "RENOVATION & REPOSITIONING ADVISORY",
+    title: "RENOVATION & REPOSITIONING",
     subtitle: "Awakening latent value, unlocking new growth cycles",
     image: "https://cityhousemore.com/uploads/gallery/gallery-1782189975616-358643.webp",
     desc: "Revitalizing underperforming properties via contemporary boutique architectural redesign, brand repositioning, and capturing premium corporate tenants.",
@@ -203,7 +203,7 @@ const THREE_CORE_SOLUTIONS_EN = [
   },
   {
     code: "SOLUTION 03",
-    title: "SEGMENTATION & OPERATIONS ADVISORY",
+    title: "SEGMENTATION & OPERATIONS",
     subtitle: "Operational cash flow generation & multi-generational value creation",
     image: "https://cityhousemore.com/uploads/gallery/gallery-1782188869260-747061.webp",
     desc: "24/7 cloud PMS operations, multi-channel international distribution, and full financial transparency for property owners and family offices.",
@@ -376,7 +376,7 @@ const BRAND_ECOSYSTEM_EN = [
 const CREATION_PROCESS = [
   {
     step: "01",
-    title: "Khảo sát, xác định mô hình phù hợp",
+    title: "Khảo sát & chọn mô hình",
     points: [
       "Đánh giá vị trí, qui mô",
       "Phân tích tiềm năng khai thác",
@@ -406,7 +406,7 @@ const CREATION_PROCESS = [
 const CREATION_PROCESS_EN = [
   {
     step: "01",
-    title: "Survey & Model Identification",
+    title: "Survey & Model Selection",
     points: [
       "Assess location and building scale",
       "Analyze commercial exploitation potential",

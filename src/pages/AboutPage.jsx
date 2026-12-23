@@ -91,7 +91,7 @@ const LIFECYCLE_PILLARS = [
   },
   {
     num: '03',
-    title: { vi: 'Tư vấn Mô hình & Quản lý Vận hành', en: 'Business Model & Operations Management Advisory' },
+    title: { vi: 'Tư vấn Mô hình & Vận hành', en: 'Model & Operations Advisory' },
     path: '/giai-phap/khai-thac-van-hanh',
     items: {
       vi: [
@@ -537,7 +537,7 @@ export default function AboutPage({ onOpenModal }) {
                   },
                   {
                     num: '03',
-                    vi: 'Khai thác & Quản lý vận hành',
+                    vi: 'Khai thác & Vận hành',
                     en: 'Operations & Management',
                     path: '/giai-phap/khai-thac-van-hanh',
                   },
@@ -671,7 +671,7 @@ export default function AboutPage({ onOpenModal }) {
                 {isEN ? SYSTEM_METRICS.aum.enPlus : '3.800+'}
               </div>
               <p className="text-xs font-semibold uppercase tracking-wider text-white/85">
-                {isEN ? 'Billion VND in Assets Under Management' : 'Tỷ VNĐ giá trị tài sản đang quản lý'}
+                {isEN ? 'Billion VND Portfolio AUM' : 'Tỷ VNĐ tài sản quản lý'}
               </p>
             </div>
 

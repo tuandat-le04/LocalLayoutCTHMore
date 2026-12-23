@@ -296,7 +296,7 @@ const TAKEOVER_STEPS = {
     },
     {
       num: '03',
-      title: 'Lập kế hoạch kinh doanh',
+      title: 'Kế hoạch kinh doanh',
       desc: 'Xây dựng ngân sách, giá, kênh bán, định biên và mục tiêu hiệu suất.',
     },
     {
@@ -328,7 +328,7 @@ const TAKEOVER_STEPS = {
     },
     {
       num: '02',
-      title: 'Operational Due Diligence',
+      title: 'Ops Due Diligence',
       desc: 'Review product, data, team, systems, contracts, and operational risks.',
     },
     {
@@ -375,7 +375,7 @@ const COOPERATION_MODELS = {
     },
     {
       badge: '02 / QUẢN LÝ TOÀN DIỆN',
-      title: 'CityHouse trực tiếp vận hành',
+      title: 'Vận hành trực tiếp',
       desc: 'Đội ngũ CityHouse quản lý hoạt động kinh doanh và vận hành theo mục tiêu thống nhất.',
       featured: true,
       items: [
@@ -387,7 +387,7 @@ const COOPERATION_MODELS = {
     },
     {
       badge: '03 / TỐI ƯU CHUYÊN BIỆT',
-      title: 'Đồng quản lý theo chức năng',
+      title: 'Đồng quản lý chức năng',
       desc: 'CityHouse đảm nhiệm một số chức năng cần chuyên môn hoặc hệ thống chuyên biệt.',
       featured: false,
       items: [

@@ -2,8 +2,8 @@ import React from 'react';
 
 const HERO_VARIANTS = {
   solutions: {
-    image: 'https://cityhousemore.com/uploads/gallery/gallery-1782188869260-747061.webp',
-    focus: 'center 45%',
+    image: '/images/hero/solutions-atelier.jpg',
+    focus: 'right 40%',
   },
   portfolio: {
     image: '/images/hero/portfolio.jpg',
@@ -50,11 +50,13 @@ const HERO_VARIANTS = {
 /**
  * HeroBackground — Unified Midnight Navy (#0F1A41) full-bleed hero backdrop
  * with directional gradient scrim, bottom navy blend, and subtle grain texture.
+ * Background scale is synchronized globally via `--hero-bg-scale` in `src/styles/base.css`.
  */
-export default function HeroBackground({ variant = 'solutions', image, focus, showGrain = true }) {
+export default function HeroBackground({ variant = 'solutions', image, focus, scale, showGrain = true }) {
   const config = HERO_VARIANTS[variant] || HERO_VARIANTS.solutions;
   const src = image || config.image;
   const objectPosition = focus || config.focus;
+  const resolvedScale = scale ?? (config.scale ? `calc(var(--hero-bg-scale, 1) * ${config.scale})` : undefined);
 
   return (
     <>
@@ -65,7 +67,11 @@ export default function HeroBackground({ variant = 'solutions', image, focus, sh
           loading="eager"
           fetchPriority="high"
           decoding="async"
-          style={{ objectPosition }}
+          style={{
+            objectPosition,
+            ...(config.scale || scale !== undefined ? { '--hero-origin': objectPosition } : {}),
+            ...(resolvedScale !== undefined ? { '--hero-bg-scale': resolvedScale } : {}),
+          }}
         />
       </div>
       <div className="page-hero__overlay" aria-hidden="true" />

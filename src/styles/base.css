@@ -66,6 +66,12 @@
   --cream: var(--paper);
   --text-on-dark: #FFFFFF;
   --text-on-dark-muted: rgba(255, 255, 255, 0.82);
+
+  /* Unified Hero Background Scale & Sizing (Single Source of Truth) */
+  --hero-bg-scale: 1;
+  --hero-height: min(calc(100dvh - 68px), 720px);
+  --hero-min-height: var(--hero-height);
+  --hero-min-height-mobile: 520px;
   
   --accent: #B9887B;          /* Warm Terracotta / Luxury Copper */
   --accent-hover: #A37367;    /* Deep Terracotta Hover */

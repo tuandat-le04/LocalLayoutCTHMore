@@ -21,17 +21,17 @@ const STARTING_POINTS = {
   vi: [
     {
       badge: 'ĐIỂM KHỞI ĐẦU 01',
-      title: 'Chưa lựa chọn bất động sản',
+      title: 'Chưa chọn bất động sản',
       desc: 'Đánh giá vị trí, nguồn cầu, mô hình khả thi và những giới hạn cần xem xét trước khi ra quyết định đầu tư.',
     },
     {
       badge: 'ĐIỂM KHỞI ĐẦU 02',
-      title: 'Đã có đất hoặc đang phát triển',
+      title: 'Đã có quỹ đất phát triển',
       desc: 'Xác định mô hình, phân khúc, cơ cấu sản phẩm, công năng và định hướng thiết kế trước khi hoàn thiện dự án.',
     },
     {
       badge: 'ĐIỂM KHỞI ĐẦU 03',
-      title: 'Đã hoàn thành nhưng chưa khai thác',
+      title: 'Đã xong, chưa khai thác',
       desc: 'Rà soát sản phẩm hiện hữu, định vị thương hiệu, xây dựng giá và chuẩn bị hệ thống đưa tài sản vào vận hành.',
     },
   ],
@@ -43,7 +43,7 @@ const STARTING_POINTS = {
     },
     {
       badge: 'STARTING POINT 02',
-      title: 'Land Owned or Under Development',
+      title: 'Land Owned or In Progress',
       desc: 'Define the model, segment, product mix, functionality, and design direction before completing the project.',
     },
     {
@@ -320,7 +320,7 @@ const PROCESS_STEPS = {
     },
     {
       num: '05',
-      title: 'Định vị & thương mại hóa',
+      title: 'Định vị & thương mại',
       desc: 'Xây dựng thương hiệu, cấu trúc giá, phân phối và kế hoạch ra thị trường.',
     },
     {
@@ -357,12 +357,12 @@ const PROCESS_STEPS = {
     },
     {
       num: '05',
-      title: 'Positioning & Commercialization',
+      title: 'Market Positioning',
       desc: 'Build brand, pricing structure, distribution, and go-to-market plan.',
     },
     {
       num: '06',
-      title: 'Pre-opening Preparation',
+      title: 'Pre-opening Setup',
       desc: 'Setup business, operations, HR, technology, and content.',
     },
     {
