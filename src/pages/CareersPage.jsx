@@ -698,7 +698,7 @@ export default function CareersPage({ onOpenModal }) {
           </div>
 
           {/* Job Openings Accordion / Card List */}
-          <div className="flex flex-col gap-6">
+          <div className="flex flex-col gap-3.5 sm:gap-5">
             {filteredJobs.map((job) => {
               const isExpanded = expandedJobId === job.id;
 
@@ -710,52 +710,70 @@ export default function CareersPage({ onOpenModal }) {
                   {/* Job Card Header */}
                   <div
                     onClick={() => setExpandedJobId(isExpanded ? null : job.id)}
-                    className="p-6 md:p-8 cursor-pointer flex flex-col lg:flex-row lg:items-center justify-between gap-6 hover:bg-gray-50/50 transition-colors"
+                    className="p-4 sm:p-6 md:p-7 cursor-pointer flex flex-col lg:flex-row lg:items-center justify-between gap-3.5 sm:gap-5 hover:bg-gray-50/50 transition-colors"
                   >
-                    <div>
-                      <div className="flex flex-wrap items-center gap-2 mb-2 text-xs">
-                        <span className="font-sans font-bold text-[#B9887B] tracking-wider">
+                    <div className="min-w-0 flex-1">
+                      <div className="flex flex-wrap items-center gap-1.5 sm:gap-2 mb-1.5 sm:mb-2 text-xs">
+                        <span className="hidden sm:inline font-sans font-bold text-[#B9887B] tracking-wider">
                           {job.code} ·
                         </span>
-                        <span className="px-2.5 py-0.5 rounded-full bg-[#0F1A41]/5 text-[#0F1A41] font-sans font-medium text-[11px]">
+                        <span className="px-2.5 py-0.5 rounded-full bg-[#0F1A41]/5 text-[#0F1A41] font-sans font-medium text-[10.5px] sm:text-[11px]">
                           {job.categoryLabel}
                         </span>
-                        <span className="px-2.5 py-0.5 rounded-full bg-[#B9887B]/15 text-[#B9887B] font-sans font-semibold text-[11px]">
+                        <span className="px-2.5 py-0.5 rounded-full bg-[#B9887B]/15 text-[#B9887B] font-sans font-semibold text-[10.5px] sm:text-[11px]">
                           {job.experienceLabel}
                         </span>
-                        <span className="text-gray-400">·</span>
-                        <span className="text-gray-500 font-sans text-[11px]">SL: {job.quantity}</span>
+                        <span className="hidden sm:inline text-gray-400">·</span>
+                        <span className="hidden sm:inline text-gray-500 font-sans text-[11px]">SL: {job.quantity}</span>
                       </div>
 
-                      <h3 className="font-serif text-xl sm:text-2xl font-semibold text-[#0F1A41] mb-2">
+                      <h3 className="font-serif text-lg sm:text-xl md:text-2xl font-semibold text-[#0F1A41] mb-1.5 md:mb-2 leading-snug">
                         {job.title}
                       </h3>
 
-                      <p className="text-sm text-[#0F1A41]/75 leading-relaxed max-w-3xl">
+                      {/* Summary hidden on mobile when collapsed; shown on md+ or inside expanded view */}
+                      <p className="hidden md:block text-sm text-[#0F1A41]/75 leading-relaxed max-w-3xl">
                         {job.summary}
                       </p>
 
-                      <div className="flex flex-wrap items-center gap-x-6 gap-y-2 mt-4 text-xs font-sans text-gray-500">
+                      {/* Key Info Only on Mobile (Location + Salary); Full Meta on sm+ */}
+                      <div className="flex flex-wrap items-center gap-x-4 sm:gap-x-6 gap-y-1.5 mt-2 sm:mt-3.5 text-xs font-sans text-gray-500">
                         <span className="flex items-center gap-1.5">
-                          <MapPin size={13} className="text-[#B9887B]" /> {job.location}
+                          <MapPin size={13} className="text-[#B9887B] shrink-0" />
+                          <span>{job.location}</span>
                         </span>
-                        <span className="flex items-center gap-1.5">
-                          <Clock size={13} className="text-[#B9887B]" /> {job.type}
+                        <span className="hidden sm:flex items-center gap-1.5">
+                          <Clock size={13} className="text-[#B9887B] shrink-0" />
+                          <span>{job.type}</span>
                         </span>
                         <span className="flex items-center gap-1.5 text-[#0F1A41] font-semibold">
-                          <DollarSign size={13} className="text-[#B9887B]" /> {job.salary}
+                          <DollarSign size={13} className="text-[#B9887B] shrink-0" />
+                          <span>{job.salary}</span>
                         </span>
                       </div>
                     </div>
 
-                    <div className="flex items-center gap-3 shrink-0 self-start lg:self-center">
+                    <div className="flex items-center justify-between sm:justify-start gap-2.5 sm:gap-3 shrink-0 pt-2.5 sm:pt-0 border-t sm:border-t-0 border-[#0F1A41]/8 lg:self-center">
+                      <button
+                        type="button"
+                        onClick={(e) => {
+                          e.stopPropagation();
+                          setExpandedJobId(isExpanded ? null : job.id);
+                        }}
+                        aria-expanded={isExpanded}
+                        className="inline-flex md:hidden items-center gap-1.5 text-xs font-semibold text-[#0F1A41]/75 hover:text-[#B9887B] transition-colors cursor-pointer py-1.5"
+                      >
+                        <span>{isExpanded ? (isEN ? 'Hide details' : 'Thu gọn') : (isEN ? 'View details' : 'Xem chi tiết')}</span>
+                        {isExpanded ? <ChevronUp size={15} /> : <ChevronDown size={15} />}
+                      </button>
+
                       <button
                         onClick={(e) => {
                           e.stopPropagation();
                           setSelectedJobForModal(job);
                           setCandidateForm((prev) => ({ ...prev, position: job.title }));
                         }}
-                        className="solid-btn px-5 py-2.5 text-xs font-bold uppercase tracking-wider rounded-full transition-all cursor-pointer shadow-sm hover:shadow"
+                        className="solid-btn px-4 sm:px-5 py-2 sm:py-2.5 text-[11px] sm:text-xs font-bold uppercase tracking-wider rounded-full transition-all cursor-pointer shadow-sm hover:shadow"
                         style={{
                           backgroundColor: '#B9887B',
                           color: '#FFFFFF',
@@ -767,7 +785,9 @@ export default function CareersPage({ onOpenModal }) {
                       </button>
 
                       <button
-                        className="p-2.5 rounded-full border border-gray-200 text-gray-500 hover:border-[#B9887B] hover:text-[#B9887B] transition-colors"
+                        type="button"
+                        aria-expanded={isExpanded}
+                        className="hidden md:inline-flex p-2.5 rounded-full border border-gray-200 text-gray-500 hover:border-[#B9887B] hover:text-[#B9887B] transition-colors cursor-pointer"
                         aria-label={isEN ? 'View Details' : 'Xem chi tiết'}
                       >
                         {isExpanded ? <ChevronUp size={16} /> : <ChevronDown size={16} />}
@@ -777,68 +797,84 @@ export default function CareersPage({ onOpenModal }) {
 
                   {/* Expanded Detailed Sections: Duties, Requirements, Benefits */}
                   {isExpanded && (
-                    <div className="px-6 md:px-8 pb-8 pt-2 border-t border-gray-100 bg-[#F4EFEA]/30 grid grid-cols-1 md:grid-cols-3 gap-6 animate-fadeIn">
-                      {/* Duties */}
-                      <div className="p-5 rounded bg-white border border-gray-100">
-                        <h4 className="text-xs font-sans font-bold uppercase tracking-wider text-[#0F1A41] mb-3 flex items-center gap-2">
-                          <span className="w-1.5 h-1.5 rounded-full bg-[#B9887B]"></span>
-                          <span>{isEN ? 'Key Responsibilities' : 'Nhiệm vụ chính'}</span>
-                        </h4>
-                        <ul className="flex flex-col gap-2.5 text-xs text-[#0F1A41]/75 leading-relaxed">
-                          {job.duties.map((d, i) => (
-                            <li key={i} className="flex items-start gap-2">
-                              <span className="text-[#B9887B] shrink-0 font-bold">•</span>
-                              <span>{d}</span>
-                            </li>
-                          ))}
-                        </ul>
+                    <div className="px-4 sm:px-6 md:px-8 pb-5 sm:pb-8 pt-4 border-t border-gray-100 bg-[#F4EFEA]/30 flex flex-col gap-4 animate-fadeIn">
+                      {/* Mobile-only summary & secondary meta when expanded */}
+                      <div className="md:hidden bg-white p-4 rounded border border-gray-100 space-y-2">
+                        <p className="text-xs text-[#0F1A41]/80 leading-relaxed">
+                          {job.summary}
+                        </p>
+                        <div className="flex flex-wrap items-center gap-x-4 gap-y-1 text-[11px] text-gray-500 pt-1 border-t border-gray-100">
+                          <span>{job.code}</span>
+                          <span className="flex items-center gap-1">
+                            <Clock size={12} className="text-[#B9887B]" /> {job.type}
+                          </span>
+                          <span>SL: {job.quantity}</span>
+                        </div>
                       </div>
 
-                      {/* Requirements */}
-                      <div className="p-5 rounded bg-white border border-gray-100">
-                        <h4 className="text-xs font-sans font-bold uppercase tracking-wider text-[#0F1A41] mb-3 flex items-center gap-2">
-                          <span className="w-1.5 h-1.5 rounded-full bg-[#B9887B]"></span>
-                          <span>{isEN ? 'Candidate Qualifications' : 'Yêu cầu ứng viên'}</span>
-                        </h4>
-                        <ul className="flex flex-col gap-2.5 text-xs text-[#0F1A41]/75 leading-relaxed">
-                          {job.requirements.map((r, i) => (
-                            <li key={i} className="flex items-start gap-2">
-                              <span className="text-[#B9887B] shrink-0 font-bold">•</span>
-                              <span>{r}</span>
-                            </li>
-                          ))}
-                        </ul>
-                      </div>
-
-                      {/* Benefits */}
-                      <div className="p-5 rounded bg-white border border-gray-100 flex flex-col justify-between">
-                        <div>
+                      <div className="grid grid-cols-1 md:grid-cols-3 gap-4 md:gap-6">
+                        {/* Duties */}
+                        <div className="p-4 md:p-5 rounded bg-white border border-gray-100">
                           <h4 className="text-xs font-sans font-bold uppercase tracking-wider text-[#0F1A41] mb-3 flex items-center gap-2">
                             <span className="w-1.5 h-1.5 rounded-full bg-[#B9887B]"></span>
-                            <span>{isEN ? 'Benefits & Remuneration' : 'Quyền lợi và Đãi ngộ'}</span>
+                            <span>{isEN ? 'Key Responsibilities' : 'Nhiệm vụ chính'}</span>
                           </h4>
-                          <ul className="flex flex-col gap-2.5 text-xs text-[#0F1A41]/75 leading-relaxed mb-6">
-                            {job.benefits.map((b, i) => (
+                          <ul className="flex flex-col gap-2.5 text-xs text-[#0F1A41]/75 leading-relaxed">
+                            {job.duties.map((d, i) => (
                               <li key={i} className="flex items-start gap-2">
-                                <LuxuryCheckBadge size="xs" className="mt-0.5" />
-                                <span>{b}</span>
+                                <span className="text-[#B9887B] shrink-0 font-bold">•</span>
+                                <span>{d}</span>
                               </li>
                             ))}
                           </ul>
                         </div>
 
-                        <button
-                          onClick={() => {
-                            setSelectedJobForModal(job);
-                            setCandidateForm((prev) => ({ ...prev, position: job.title }));
-                          }}
-                          className="w-full py-2.5 text-center text-xs font-bold uppercase tracking-wider rounded transition-all cursor-pointer shadow-sm text-white"
-                          style={{
-                            backgroundColor: '#0F1A41',
-                          }}
-                        >
-                          NỘP HỒ SƠ VỊ TRÍ NÀY
-                        </button>
+                        {/* Requirements */}
+                        <div className="p-4 md:p-5 rounded bg-white border border-gray-100">
+                          <h4 className="text-xs font-sans font-bold uppercase tracking-wider text-[#0F1A41] mb-3 flex items-center gap-2">
+                            <span className="w-1.5 h-1.5 rounded-full bg-[#B9887B]"></span>
+                            <span>{isEN ? 'Candidate Qualifications' : 'Yêu cầu ứng viên'}</span>
+                          </h4>
+                          <ul className="flex flex-col gap-2.5 text-xs text-[#0F1A41]/75 leading-relaxed">
+                            {job.requirements.map((r, i) => (
+                              <li key={i} className="flex items-start gap-2">
+                                <span className="text-[#B9887B] shrink-0 font-bold">•</span>
+                                <span>{r}</span>
+                              </li>
+                            ))}
+                          </ul>
+                        </div>
+
+                        {/* Benefits */}
+                        <div className="p-4 md:p-5 rounded bg-white border border-gray-100 flex flex-col justify-between">
+                          <div>
+                            <h4 className="text-xs font-sans font-bold uppercase tracking-wider text-[#0F1A41] mb-3 flex items-center gap-2">
+                              <span className="w-1.5 h-1.5 rounded-full bg-[#B9887B]"></span>
+                              <span>{isEN ? 'Benefits & Remuneration' : 'Quyền lợi và Đãi ngộ'}</span>
+                            </h4>
+                            <ul className="flex flex-col gap-2.5 text-xs text-[#0F1A41]/75 leading-relaxed mb-5 md:mb-6">
+                              {job.benefits.map((b, i) => (
+                                <li key={i} className="flex items-start gap-2">
+                                  <LuxuryCheckBadge size="xs" className="mt-0.5" />
+                                  <span>{b}</span>
+                                </li>
+                              ))}
+                            </ul>
+                          </div>
+
+                          <button
+                            onClick={() => {
+                              setSelectedJobForModal(job);
+                              setCandidateForm((prev) => ({ ...prev, position: job.title }));
+                            }}
+                            className="w-full py-2.5 text-center text-xs font-bold uppercase tracking-wider rounded transition-all cursor-pointer shadow-sm text-white"
+                            style={{
+                              backgroundColor: '#0F1A41',
+                            }}
+                          >
+                            NỘP HỒ SƠ VỊ TRÍ NÀY
+                          </button>
+                        </div>
                       </div>
                     </div>
                   )}
