@@ -790,13 +790,13 @@ export default function ConsultingModelPage({ onOpenModal }) {
             </p>
           </div>
 
-          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6">
+          <div className="flex sm:grid sm:grid-cols-2 lg:grid-cols-3 gap-4 sm:gap-6 overflow-x-auto sm:overflow-visible snap-x snap-mandatory no-scrollbar -mx-6 px-6 sm:mx-0 sm:px-0 pb-3 sm:pb-0">
             {ecosystemModules.map((mod, idx) => {
               const cardTheme = getCardStepTheme(idx, ecosystemModules.length, { surface: 'white' });
               return (
                 <div
                   key={idx}
-                  className={`p-6 rounded-2xl border transition-all duration-300 ${cardTheme.card} ${cardTheme.cardHover}`}
+                  className={`w-[78vw] sm:w-auto shrink-0 snap-start p-6 rounded-2xl border transition-all duration-300 ${cardTheme.card} ${cardTheme.cardHover}`}
                 >
                   <div className={`text-[10px] font-bold uppercase tracking-[0.18em] ${cardTheme.accent} mb-2`}>
                     {mod.code}
@@ -916,13 +916,13 @@ export default function ConsultingModelPage({ onOpenModal }) {
             </p>
           </div>
 
-          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-5">
+          <div className="flex sm:grid sm:grid-cols-2 lg:grid-cols-4 gap-4 sm:gap-5 overflow-x-auto sm:overflow-visible snap-x snap-mandatory no-scrollbar -mx-6 px-6 sm:mx-0 sm:px-0 pb-3 sm:pb-0">
             {takeoverSteps.map((st, idx) => {
               const cardTheme = getCardStepTheme(idx, takeoverSteps.length, { surface: 'cream' });
               return (
                 <div
                   key={st.num}
-                  className={`p-6 rounded-2xl border transition-all duration-300 flex flex-col justify-between ${cardTheme.card} ${cardTheme.cardHover}`}
+                  className={`w-[74vw] sm:w-auto shrink-0 snap-start p-6 rounded-2xl border transition-all duration-300 flex flex-col justify-between ${cardTheme.card} ${cardTheme.cardHover}`}
                 >
                   <div>
                     <span className={`inline-block font-serif text-2xl font-bold ${cardTheme.accent} mb-3`}>
@@ -961,13 +961,13 @@ export default function ConsultingModelPage({ onOpenModal }) {
             </p>
           </div>
 
-          <div className="grid grid-cols-1 lg:grid-cols-3 gap-8">
+          <div className="flex lg:grid lg:grid-cols-3 gap-5 lg:gap-8 overflow-x-auto lg:overflow-visible snap-x snap-mandatory no-scrollbar -mx-6 px-6 lg:mx-0 lg:px-0 pb-3 lg:pb-0">
             {cooperationModels.map((m, idx) => {
               const cardTheme = getCardStepTheme(idx, cooperationModels.length, { surface: 'dark' });
               return (
                 <div
                   key={idx}
-                  className={`p-8 rounded-2xl border transition-all flex flex-col justify-between ${cardTheme.card} ${
+                  className={`w-[82vw] sm:w-[58vw] lg:w-auto shrink-0 snap-start p-6 sm:p-8 rounded-2xl border transition-all flex flex-col justify-between ${cardTheme.card} ${
                     m.featured ? 'border-[#B9887B] shadow-2xl' : cardTheme.cardHover
                   }`}
                 >

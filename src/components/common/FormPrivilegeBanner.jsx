@@ -68,7 +68,7 @@ export default function FormPrivilegeBanner({
     const displayItems = items || defaultItems;
 
     return (
-      <div className={`relative overflow-hidden rounded-2xl bg-gradient-to-br from-[#FFFEFB] via-[#F4EFEA] to-[#E9E1D2]/60 p-4 sm:p-5 border border-[#B9887B]/35 shadow-[0_4px_20px_rgba(15,26,65,0.04)] text-[#0F1A41] ${className}`}>
+      <div className={`relative overflow-hidden rounded-2xl bg-gradient-to-br from-[#FFFEFB] via-[#F4EFEA] to-[#E9E1D2]/60 p-3.5 sm:p-4 border border-[#B9887B]/35 shadow-[0_4px_20px_rgba(15,26,65,0.04)] text-[#0F1A41] ${className}`}>
         {/* Shimmer top metallic hairline accent */}
         <div className="absolute inset-x-0 top-0 h-[1.5px] bg-gradient-to-r from-transparent via-[#B9887B]/80 to-transparent pointer-events-none" />
         
@@ -76,7 +76,7 @@ export default function FormPrivilegeBanner({
         <div className="absolute -top-12 -right-12 w-32 h-32 rounded-full bg-[#B9887B]/10 blur-2xl pointer-events-none" />
 
         {/* Header Bar */}
-        <div className="relative flex items-start gap-3 pb-3 mb-3.5 border-b border-[#B9887B]/20">
+        <div className="relative flex items-start gap-2.5 sm:gap-3 pb-2.5 mb-2.5 border-b border-[#B9887B]/20">
           {/* Jewel Medallion Shield */}
           <div className="relative shrink-0 flex items-center justify-center w-8.5 h-8.5 rounded-xl bg-gradient-to-br from-[#FFFFFF] via-[#F4EFEA] to-[#E9E1D2] border border-[#B9887B]/45 shadow-[0_2px_8px_rgba(185,136,123,0.22)] mt-0.5">
             <LuxuryIcon name="shieldCheck" size={17} strokeWidth={1.6} className="text-[#8A5A3D]" />
@@ -93,20 +93,20 @@ export default function FormPrivilegeBanner({
                 {defaultBadgeText}
               </span>
             </div>
-            <h4 className="font-serif text-[13.5px] sm:text-[15px] font-bold text-[#0F1A41] tracking-tight leading-[1.35]">
+            <h4 className="font-serif text-[clamp(11.5px,3.1vw,13.5px)] lg:text-[13px] font-bold text-[#0F1A41] tracking-[-0.015em] leading-[1.35] text-balance">
               {title || (isEN ? 'EXCLUSIVE PRIVILEGES FOR PROPERTY OWNERS' : 'QUYỀN LỢI ĐẶC QUYỀN CỦA CHỦ TÀI SẢN')}
             </h4>
           </div>
         </div>
 
         {/* Benefit Items List */}
-        <ul className="relative flex flex-col gap-2.5 text-[11.5px] sm:text-xs text-[#0F1A41]/85">
+        <ul className="relative flex flex-col gap-1.5 sm:gap-2 text-[11px] sm:text-xs text-[#0F1A41]/85">
           {displayItems.map((item, idx) => (
-            <li key={idx} className="flex items-start gap-2.5">
-              <span className="mt-0.5 inline-flex items-center justify-center w-4.5 h-4.5 rounded-full bg-gradient-to-br from-[#FFFFFF] to-[#F4EFEA] text-[#8A5A3D] border border-[#B9887B]/40 shrink-0 shadow-2xs">
-                <LuxuryIcon name="check" size={10} strokeWidth={2.4} />
+            <li key={idx} className="flex items-start gap-2">
+              <span className="mt-0.5 inline-flex items-center justify-center w-4 h-4 rounded-full bg-gradient-to-br from-[#FFFFFF] to-[#F4EFEA] text-[#8A5A3D] border border-[#B9887B]/40 shrink-0 shadow-2xs">
+                <LuxuryIcon name="check" size={9} strokeWidth={2.4} />
               </span>
-              <div className="leading-relaxed">
+              <div className="leading-snug sm:leading-relaxed">
                 <span>{item.title} </span>
                 {item.highlight && (
                   <strong className="text-[#0F1A41] font-bold underline decoration-[#B9887B]/50 underline-offset-2">
@@ -114,7 +114,7 @@ export default function FormPrivilegeBanner({
                   </strong>
                 )}
                 {item.desc && (
-                  <span className="block text-[10.5px] text-[#0F1A41]/65 font-normal mt-0.5">
+                  <span className="hidden sm:block text-[10.5px] text-[#0F1A41]/65 font-normal mt-0.5">
                     {item.desc}
                   </span>
                 )}

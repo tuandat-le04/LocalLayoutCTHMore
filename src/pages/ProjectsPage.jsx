@@ -1,6 +1,6 @@
 import React, { useState, useEffect, useRef } from 'react';
 import { projects, getLocalizedProjects } from '../data/projects.js';
-import { ArrowUpRight, Building2, MapPin, Star, SlidersHorizontal, Check, Eye, RotateCcw, ChevronLeft, ChevronRight } from 'lucide-react';
+import { ArrowUpRight, Building2, MapPin, Star, Search, X, Check, Eye, RotateCcw, ChevronLeft, ChevronRight, ChevronDown } from 'lucide-react';
 import { useNavigation } from '../context/NavigationContext.jsx';
 import { useLanguage } from '../context/LanguageContext.jsx';
 import ContactForm from '../components/ContactForm.jsx';
@@ -22,9 +22,22 @@ export default function ProjectsPage({ onOpenModal }) {
 
   const [selectedDistrict, setSelectedDistrict] = useState('all');
   const [selectedBrand, setSelectedBrand] = useState(getInitialBrand);
+  const [searchQuery, setSearchQuery] = useState('');
+  const [openDropdown, setOpenDropdown] = useState(null); // 'district' | 'brand' | null
   const [selectedProject, setSelectedProject] = useState(null);
   const [currentPage, setCurrentPage] = useState(1);
   const portfolioSectionRef = useRef(null);
+  const filterBarRef = useRef(null);
+
+  useEffect(() => {
+    const handleClickOutside = (e) => {
+      if (filterBarRef.current && !filterBarRef.current.contains(e.target)) {
+        setOpenDropdown(null);
+      }
+    };
+    document.addEventListener('mousedown', handleClickOutside);
+    return () => document.removeEventListener('mousedown', handleClickOutside);
+  }, []);
 
   useEffect(() => {
     const param = new URLSearchParams(currentSearch || window.location.search).get('brand');
@@ -56,15 +69,16 @@ export default function ProjectsPage({ onOpenModal }) {
     { id: 'OFFICE', label: 'OFFICE', tag: isEN ? 'Office' : 'Văn phòng', color: '#0F1A41', desc: isEN ? 'Boutique serviced offices managed with CityHouse hospitality standards' : 'Hệ thống văn phòng vận hành chuyên nghiệp, ổn định tại khu vực trung tâm' },
   ];
 
-  const isFiltered = selectedDistrict !== 'all' || selectedBrand !== 'all';
+  const isFiltered = selectedDistrict !== 'all' || selectedBrand !== 'all' || searchQuery.trim() !== '';
 
   useEffect(() => {
     setCurrentPage(1);
-  }, [selectedDistrict, selectedBrand]);
+  }, [selectedDistrict, selectedBrand, searchQuery]);
 
   const handleReset = () => {
     setSelectedDistrict('all');
     setSelectedBrand('all');
+    setSearchQuery('');
     setCurrentPage(1);
     if (currentSearch) {
       navigate('/danh-muc-tai-san');
@@ -96,10 +110,22 @@ export default function ProjectsPage({ onOpenModal }) {
 
   const activeBrandObj = brandFilters.find(b => b.id === selectedBrand);
 
+  const normalizeText = (str) =>
+    (str || '')
+      .toLowerCase()
+      .normalize('NFD')
+      .replace(/[\u0300-\u036f]/g, '')
+      .replace(/đ/g, 'd');
+
   const filteredProjects = projectList.filter(p => {
     const matchDistrict = matchesDistrict(p.district, selectedDistrict);
     const matchBrand = selectedBrand === 'all' || p.brand === selectedBrand;
-    return matchDistrict && matchBrand;
+    const q = normalizeText(searchQuery.trim());
+    if (!q) return matchDistrict && matchBrand;
+    const haystack = normalizeText(
+      `${p.name} ${p.address || ''} ${p.district || ''} ${p.brand || ''} ${p.tag || ''} ${p.summary || ''}`
+    );
+    return matchDistrict && matchBrand && haystack.includes(q);
   });
 
   const totalPages = Math.max(1, Math.ceil(filteredProjects.length / ITEMS_PER_PAGE));
@@ -197,85 +223,206 @@ export default function ProjectsPage({ onOpenModal }) {
             </div>
           </div>
 
-          {/* Filter Rows - Clean Architectural Layout */}
-          <div className="space-y-5">
-            {/* Filter by District */}
-            <div className="flex flex-col lg:flex-row lg:items-center gap-3 lg:gap-6">
-              <div className="font-sans text-[11px] text-[#0F1A41]/80 uppercase font-bold tracking-[0.15em] lg:w-44 shrink-0 flex items-center gap-2">
-                <MapPin size={13} className="text-[#B9887B]" />
-                <span>{isEN ? 'LOCATION / DISTRICT:' : 'TỌA ĐỘ VỊ TRÍ:'}</span>
+          {/* Unified Search + Luxury Custom Filter Bar */}
+          <div ref={filterBarRef} className="space-y-3.5">
+            <div className="grid grid-cols-1 md:grid-cols-12 gap-3">
+              {/* Search Input */}
+              <div className="md:col-span-6 relative">
+                <Search size={15} className="absolute left-4 top-1/2 -translate-y-1/2 text-[#B9887B] pointer-events-none" />
+                <input
+                  type="text"
+                  value={searchQuery}
+                  onChange={(e) => setSearchQuery(e.target.value)}
+                  placeholder={isEN ? 'Search by property name, district, address...' : 'Tìm theo tên dự án, quận, địa chỉ...'}
+                  className="w-full pl-11 pr-9 py-2.5 text-[13.5px] bg-[#F4EFEA]/60 focus:bg-[#FFFEFB] text-[#0F1A41] placeholder:font-serif placeholder:italic placeholder:text-[#0F1A41]/45 border border-[#0F1A41]/15 focus:border-[#B9887B] rounded-full outline-none transition-colors font-serif"
+                />
+                {searchQuery && (
+                  <button
+                    type="button"
+                    onClick={() => setSearchQuery('')}
+                    aria-label={isEN ? 'Clear search' : 'Xóa tìm kiếm'}
+                    className="absolute right-3.5 top-1/2 -translate-y-1/2 text-[#0F1A41]/45 hover:text-[#0F1A41] cursor-pointer"
+                  >
+                    <X size={14} />
+                  </button>
+                )}
               </div>
-              <div className="flex flex-wrap gap-2 flex-grow items-center">
-                {districtFilters.map((d) => {
-                  const isSelected = selectedDistrict === d.id;
-                  const count = getDistrictCount(d.id);
-                  return (
-                    <button
-                      key={d.id}
-                      onClick={() => setSelectedDistrict(d.id)}
-                      className={`font-sans text-xs px-4 py-2 rounded-full transition-all duration-200 cursor-pointer flex items-center gap-1.5 border ${
-                        isSelected
-                          ? 'bg-[#0F1A41] text-white border-[#0F1A41] shadow-xs font-semibold'
-                          : 'bg-white text-[#0F1A41]/75 border-[#0F1A41]/12 hover:border-[#B9887B]/50 hover:bg-[#F4EFEA] hover:text-[#0F1A41]'
-                      }`}
-                    >
-                      <span>{d.label}</span>
-                      <span
-                        className={`text-[10px] px-1.5 py-0.2 rounded-full font-medium ${
-                          isSelected ? 'bg-white/20 text-white' : 'bg-[#0F1A41]/5 text-[#0F1A41]/50'
-                        }`}
-                      >
-                        {count}
-                      </span>
-                    </button>
-                  );
-                })}
+
+              {/* Custom Luxury District Dropdown */}
+              <div className="md:col-span-3 relative">
+                <button
+                  type="button"
+                  onClick={() => setOpenDropdown(openDropdown === 'district' ? null : 'district')}
+                  aria-expanded={openDropdown === 'district'}
+                  className={`w-full px-4 py-2.5 rounded-full border transition-all flex items-center justify-between gap-2 cursor-pointer ${
+                    openDropdown === 'district' || selectedDistrict !== 'all'
+                      ? 'bg-[#FFFEFB] border-[#B9887B] shadow-2xs'
+                      : 'bg-[#F4EFEA]/60 hover:bg-[#FFFEFB] border-[#0F1A41]/15 hover:border-[#B9887B]/60'
+                  }`}
+                >
+                  <span className="flex items-center gap-2 min-w-0">
+                    <MapPin size={14} className="text-[#B9887B] shrink-0" />
+                    <span className="font-serif text-[13.5px] font-medium text-[#0F1A41] truncate">
+                      {districtFilters.find(d => d.id === selectedDistrict)?.label}
+                    </span>
+                  </span>
+                  <span className="flex items-center gap-1.5 shrink-0">
+                    <span className="font-sans text-[10.5px] font-semibold px-2 py-0.5 rounded-full bg-[#0F1A41]/6 text-[#0F1A41]/70">
+                      {getDistrictCount(selectedDistrict)}
+                    </span>
+                    <ChevronDown
+                      size={14}
+                      className={`text-[#0F1A41]/55 transition-transform duration-200 ${openDropdown === 'district' ? 'rotate-180' : ''}`}
+                    />
+                  </span>
+                </button>
+
+                {openDropdown === 'district' && (
+                  <div className="absolute left-0 right-0 mt-2 bg-[#FFFEFB] border border-[#0F1A41]/12 rounded-2xl shadow-xl p-1.5 z-40 max-h-64 overflow-y-auto">
+                    {districtFilters.map((d) => {
+                      const isSelected = selectedDistrict === d.id;
+                      return (
+                        <button
+                          key={d.id}
+                          type="button"
+                          onClick={() => {
+                            setSelectedDistrict(d.id);
+                            setOpenDropdown(null);
+                          }}
+                          className={`w-full px-3.5 py-2 rounded-xl text-left flex items-center justify-between gap-2 transition-colors cursor-pointer ${
+                            isSelected
+                              ? 'bg-[#0F1A41] text-white'
+                              : 'text-[#0F1A41] hover:bg-[#F4EFEA]'
+                          }`}
+                        >
+                          <span className="font-serif text-[13.5px] font-medium">{d.label}</span>
+                          <span className="flex items-center gap-2">
+                            <span className={`font-sans text-[10.5px] px-2 py-0.5 rounded-full ${isSelected ? 'bg-white/20 text-white' : 'bg-[#0F1A41]/6 text-[#0F1A41]/60'}`}>
+                              {getDistrictCount(d.id)}
+                            </span>
+                            {isSelected && <Check size={13} className="text-[#B9887B]" />}
+                          </span>
+                        </button>
+                      );
+                    })}
+                  </div>
+                )}
+              </div>
+
+              {/* Custom Luxury Brand Dropdown */}
+              <div className="md:col-span-3 relative">
+                <button
+                  type="button"
+                  onClick={() => setOpenDropdown(openDropdown === 'brand' ? null : 'brand')}
+                  aria-expanded={openDropdown === 'brand'}
+                  className={`w-full px-4 py-2.5 rounded-full border transition-all flex items-center justify-between gap-2 cursor-pointer ${
+                    openDropdown === 'brand' || selectedBrand !== 'all'
+                      ? 'bg-[#FFFEFB] border-[#B9887B] shadow-2xs'
+                      : 'bg-[#F4EFEA]/60 hover:bg-[#FFFEFB] border-[#0F1A41]/15 hover:border-[#B9887B]/60'
+                  }`}
+                >
+                  <span className="flex items-center gap-2 min-w-0">
+                    {activeBrandObj?.color ? (
+                      <span className="w-2 h-2 rounded-full shrink-0" style={{ backgroundColor: activeBrandObj.color }} />
+                    ) : (
+                      <Building2 size={14} className="text-[#B9887B] shrink-0" />
+                    )}
+                    <span className="font-serif text-[13.5px] font-medium text-[#0F1A41] truncate">
+                      {activeBrandObj?.label}{activeBrandObj?.tag ? ` · ${activeBrandObj.tag}` : ''}
+                    </span>
+                  </span>
+                  <span className="flex items-center gap-1.5 shrink-0">
+                    <span className="font-sans text-[10.5px] font-semibold px-2 py-0.5 rounded-full bg-[#0F1A41]/6 text-[#0F1A41]/70">
+                      {getBrandCount(selectedBrand)}
+                    </span>
+                    <ChevronDown
+                      size={14}
+                      className={`text-[#0F1A41]/55 transition-transform duration-200 ${openDropdown === 'brand' ? 'rotate-180' : ''}`}
+                    />
+                  </span>
+                </button>
+
+                {openDropdown === 'brand' && (
+                  <div className="absolute left-0 right-0 mt-2 bg-[#FFFEFB] border border-[#0F1A41]/12 rounded-2xl shadow-xl p-1.5 z-40 max-h-72 overflow-y-auto">
+                    {brandFilters.map((b) => {
+                      const isSelected = selectedBrand === b.id;
+                      return (
+                        <button
+                          key={b.id}
+                          type="button"
+                          onClick={() => {
+                            setSelectedBrand(b.id);
+                            setOpenDropdown(null);
+                          }}
+                          className={`w-full px-3.5 py-2 rounded-xl text-left flex items-center justify-between gap-2 transition-colors cursor-pointer ${
+                            isSelected
+                              ? 'bg-[#0F1A41] text-white'
+                              : 'text-[#0F1A41] hover:bg-[#F4EFEA]'
+                          }`}
+                        >
+                          <span className="flex items-center gap-2 min-w-0">
+                            {b.color && (
+                              <span
+                                className="w-2 h-2 rounded-full shrink-0"
+                                style={{ backgroundColor: isSelected ? '#FFFFFF' : b.color }}
+                              />
+                            )}
+                            <span className="font-serif text-[13.5px] font-medium truncate">
+                              {b.label}
+                              {b.tag && (
+                                <span className={`text-[11.5px] italic ml-1 ${isSelected ? 'text-white/75' : 'text-[#0F1A41]/55'}`}>
+                                  · {b.tag}
+                                </span>
+                              )}
+                            </span>
+                          </span>
+                          <span className="flex items-center gap-2 shrink-0">
+                            <span className={`font-sans text-[10.5px] px-2 py-0.5 rounded-full ${isSelected ? 'bg-white/20 text-white' : 'bg-[#0F1A41]/6 text-[#0F1A41]/60'}`}>
+                              {getBrandCount(b.id)}
+                            </span>
+                            {isSelected && <Check size={13} className="text-[#B9887B]" />}
+                          </span>
+                        </button>
+                      );
+                    })}
+                  </div>
+                )}
               </div>
             </div>
 
-            {/* Filter by Brand */}
-            <div className="flex flex-col lg:flex-row lg:items-center gap-3 lg:gap-6 pt-5 border-t border-[#0F1A41]/8">
-              <div className="font-sans text-[11px] text-[#0F1A41]/80 uppercase font-bold tracking-[0.15em] lg:w-44 shrink-0 flex items-center gap-2">
-                <Building2 size={13} className="text-[#B9887B]" />
-                <span>{isEN ? 'BRAND LINE:' : 'DÒNG THƯƠNG HIỆU:'}</span>
-              </div>
-              <div className="flex flex-wrap gap-2 flex-grow items-center">
-                {brandFilters.map((b) => {
-                  const isSelected = selectedBrand === b.id;
-                  const count = getBrandCount(b.id);
-                  return (
-                    <button
-                      key={b.id}
-                      onClick={() => setSelectedBrand(b.id)}
-                      className={`font-sans text-xs px-4 py-2 rounded-full transition-all duration-200 cursor-pointer flex items-center gap-1.5 border ${
-                        isSelected
-                          ? 'bg-[#0F1A41] text-white border-[#0F1A41] shadow-xs font-semibold'
-                          : 'bg-white text-[#0F1A41]/75 border-[#0F1A41]/12 hover:border-[#B9887B]/50 hover:bg-[#F4EFEA] hover:text-[#0F1A41]'
+            {/* Single-line Quick Brand Tabs (No multi-row wrapping on mobile) */}
+            <div className="flex items-center gap-1.5 overflow-x-auto no-scrollbar pt-1">
+              {brandFilters.map((b) => {
+                const isSelected = selectedBrand === b.id;
+                const count = getBrandCount(b.id);
+                return (
+                  <button
+                    key={b.id}
+                    type="button"
+                    onClick={() => setSelectedBrand(b.id)}
+                    className={`font-sans text-xs px-3.5 py-1.5 rounded-full transition-all duration-200 cursor-pointer flex items-center gap-1.5 border whitespace-nowrap shrink-0 ${
+                      isSelected
+                        ? 'bg-[#0F1A41] text-white border-[#0F1A41] shadow-xs font-semibold'
+                        : 'bg-white text-[#0F1A41]/75 border-[#0F1A41]/12 hover:border-[#B9887B]/50 hover:bg-[#F4EFEA] hover:text-[#0F1A41]'
+                    }`}
+                  >
+                    {b.color && (
+                      <span
+                        className="w-1.5 h-1.5 rounded-full shrink-0"
+                        style={{ backgroundColor: isSelected ? '#FFFFFF' : b.color }}
+                      ></span>
+                    )}
+                    <span>{b.label}</span>
+                    <span
+                      className={`text-[10px] px-1.5 py-0.2 rounded-full font-medium ${
+                        isSelected ? 'bg-white/20 text-white' : 'bg-[#0F1A41]/5 text-[#0F1A41]/50'
                       }`}
                     >
-                      {b.color && (
-                        <span
-                          className="w-1.5 h-1.5 rounded-full shrink-0"
-                          style={{ backgroundColor: isSelected ? '#FFFFFF' : b.color }}
-                        ></span>
-                      )}
-                      <span>{b.label}</span>
-                      {b.tag && (
-                        <span className={`text-[10.5px] ${isSelected ? 'text-white/80' : 'text-[#0F1A41]/50'}`}>
-                          · {b.tag}
-                        </span>
-                      )}
-                      <span
-                        className={`text-[10px] px-1.5 py-0.2 rounded-full font-medium ${
-                          isSelected ? 'bg-white/20 text-white' : 'bg-[#0F1A41]/5 text-[#0F1A41]/50'
-                        }`}
-                      >
-                        {count}
-                      </span>
-                    </button>
-                  );
-                })}
-              </div>
+                      {count}
+                    </span>
+                  </button>
+                );
+              })}
             </div>
           </div>
 
@@ -317,13 +464,13 @@ export default function ProjectsPage({ onOpenModal }) {
         ) : (
           /* Consistent Projects Grid */
           <>
-            <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
+            <div className="grid grid-cols-2 lg:grid-cols-3 gap-3 sm:gap-5 lg:gap-6">
               {paginatedProjects.map((p) => (
-              <article key={p.id} className="bg-white border border-[#0F1A41]/10 rounded-2xl overflow-hidden flex flex-col hover:shadow-xl transition-all group">
+              <article key={p.id} className="bg-white border border-[#0F1A41]/10 rounded-xl sm:rounded-2xl overflow-hidden flex flex-col hover:shadow-xl transition-all group">
               {/* Card Image with Click to Open Detail Page */}
               <div
                 onClick={() => navigate(`/dang-hoat-dong/${p.slug}`)}
-                className="relative aspect-[16/10] overflow-hidden bg-[#0F1A41] cursor-pointer"
+                className="relative aspect-[4/3] sm:aspect-[16/10] overflow-hidden bg-[#0F1A41] cursor-pointer"
               >
                 <img
                   src={p.image}
@@ -331,19 +478,19 @@ export default function ProjectsPage({ onOpenModal }) {
                   className="w-full h-full object-cover transition-transform duration-700 group-hover:scale-105"
                   loading="lazy"
                 />
-                <div className="absolute top-3 left-3 bg-[#B9887B] text-white text-[9px] font-sans font-bold uppercase tracking-wider px-3 py-1 rounded-full">
+                <div className="absolute top-2 left-2 sm:top-3 sm:left-3 bg-[#B9887B] text-white text-[8px] sm:text-[9px] font-sans font-bold uppercase tracking-wider px-2 sm:px-3 py-0.5 sm:py-1 rounded-full max-w-[75%] truncate">
                   {p.tag}
                 </div>
 
                 {p.agodaScore && p.agodaUrl && (
-                  <div className="absolute bottom-3 right-3 bg-[#0F1A41]/90 backdrop-blur-md text-white text-[11px] font-sans px-3 py-1 flex items-center gap-1 border border-white/20 rounded-full">
-                    <Star size={12} className="fill-[#C79A3B] text-[#C79A3B]" />
+                  <div className="absolute bottom-2 right-2 sm:bottom-3 sm:right-3 bg-[#0F1A41]/90 backdrop-blur-md text-white text-[9.5px] sm:text-[11px] font-sans px-2 sm:px-3 py-0.5 sm:py-1 flex items-center gap-1 border border-white/20 rounded-full">
+                    <Star size={10} className="fill-[#C79A3B] text-[#C79A3B] sm:w-3 sm:h-3" />
                     <span>{p.agodaScore}</span>
                   </div>
                 )}
 
                 {/* Subtle overlay hint on hover */}
-                <div className="absolute inset-0 bg-[#0F1A41]/30 opacity-0 group-hover:opacity-100 transition-opacity flex items-center justify-center">
+                <div className="hidden sm:flex absolute inset-0 bg-[#0F1A41]/30 opacity-0 group-hover:opacity-100 transition-opacity items-center justify-center">
                   <span className="bg-white/95 text-[#0F1A41] text-xs font-sans font-bold px-3.5 py-1.5 rounded-full shadow-lg flex items-center gap-1.5">
                     <Eye size={13} className="text-[#B9887B]" />
                     {isEN ? 'View Details' : 'Xem trang chi tiết'}
@@ -351,74 +498,79 @@ export default function ProjectsPage({ onOpenModal }) {
                 </div>
               </div>
 
-              <div className="p-6 flex flex-col flex-grow">
-                <div className="flex justify-between items-center mb-2">
-                  <span className="font-sans text-xs text-[#B9887B] font-bold">{p.brand} COLLECTION</span>
-                  <span className="font-sans text-[10px] text-green-700 bg-green-50 px-2.5 py-0.5 border border-green-200 rounded-full">
+              <div className="p-3 sm:p-5 flex flex-col flex-grow">
+                <div className="flex justify-between items-center gap-1 mb-1.5 sm:mb-2">
+                  <span className="font-sans text-[9.5px] sm:text-[11px] text-[#B9887B] font-bold truncate">
+                    {p.brand} <span className="hidden sm:inline">COLLECTION</span>
+                  </span>
+                  <span className="font-sans text-[8.5px] sm:text-[10px] text-green-700 bg-green-50 px-1.5 sm:px-2.5 py-0.5 border border-green-200 rounded-full shrink-0">
                     {p.occupancy
-                      ? (isEN ? `Occupancy ${p.occupancy}` : `Kín phòng ${p.occupancy}`)
-                      : (isEN ? 'Operational' : 'Đang vận hành')}
+                      ? (isEN ? p.occupancy : `${p.occupancy}`)
+                      : (isEN ? 'Active' : 'Vận hành')}
                   </span>
                 </div>
 
                 <h3
                   onClick={() => navigate(`/dang-hoat-dong/${p.slug}`)}
-                  className="font-serif text-xl font-semibold mb-3 group-hover:text-[#B9887B] transition-colors cursor-pointer"
+                  className="font-serif text-sm sm:text-lg font-semibold mb-2 sm:mb-2.5 group-hover:text-[#B9887B] transition-colors cursor-pointer line-clamp-2 leading-snug"
                 >
                   {p.name}
                 </h3>
 
-                {/* Standardized Information Table */}
-                <div className="space-y-2 text-xs text-[#0F1A41]/85 font-sans mb-4 bg-[#FFFEFB] p-3.5 rounded-lg border border-[#0F1A41]/8">
-                  <div className="flex items-start gap-2">
-                    <MapPin size={12} className="text-[#0F1A41]/60 shrink-0 mt-0.5" />
-                    <span className="truncate">{p.fullAddress}</span>
+                {/* Compact Information Box */}
+                <div className="space-y-1 sm:space-y-1.5 text-[10.5px] sm:text-xs text-[#0F1A41]/85 font-sans mb-2.5 sm:mb-4 bg-[#FFFEFB] p-2 sm:p-3 rounded-lg border border-[#0F1A41]/8">
+                  <div className="flex items-start gap-1.5 sm:gap-2">
+                    <MapPin size={11} className="text-[#0F1A41]/60 shrink-0 mt-0.5 sm:w-3 sm:h-3" />
+                    <span className="truncate">{p.district || p.fullAddress}</span>
                   </div>
-                  <div className="flex items-center gap-2">
-                    <Building2 size={12} className="text-[#0F1A41]/60 shrink-0" />
-                    <span>{isEN ? 'Scale:' : 'Quy mô:'} <strong>{p.rooms}</strong>{p.scale ? ` (${p.scale})` : ''}</span>
+                  <div className="flex items-center gap-1.5 sm:gap-2">
+                    <Building2 size={11} className="text-[#0F1A41]/60 shrink-0 sm:w-3 sm:h-3" />
+                    <span className="truncate">
+                      <span className="hidden sm:inline">{isEN ? 'Scale: ' : 'Quy mô: '}</span>
+                      <strong>{p.rooms}</strong>
+                    </span>
                   </div>
-                  <div className="text-[11px] text-[#0F1A41]/60 pt-1.5 border-t border-[#0F1A41]/6">
-                    {isEN ? 'Solution:' : 'Gói giải pháp:'} <span className="text-[#0F1A41] font-bold">{p.solutionLabel || p.service || (isEN ? 'Full Asset Management' : 'Quản lý Toàn diện')}</span>
+                  <div className="hidden sm:block text-[11px] text-[#0F1A41]/60 pt-1 border-t border-[#0F1A41]/6 truncate">
+                    {isEN ? 'Solution:' : 'Giải pháp:'} <span className="text-[#0F1A41] font-bold">{p.solutionLabel || p.service || (isEN ? 'Full Asset Management' : 'Quản lý Toàn diện')}</span>
                   </div>
                 </div>
 
-                <p className="text-sm text-[#0F1A41]/75 leading-relaxed mb-5 line-clamp-2">{p.description}</p>
+                <p className="hidden sm:line-clamp-2 text-xs text-[#0F1A41]/75 leading-relaxed mb-4">{p.description}</p>
 
                 {/* Card Actions Footer */}
-                <div className="border-t border-[#0F1A41]/10 pt-4 mt-auto space-y-3">
-                  <div className="flex justify-between items-center text-xs font-sans">
-                    <span className="text-[#0F1A41]/60 font-semibold">{p.accompanied}</span>
+                <div className="border-t border-[#0F1A41]/10 pt-2.5 sm:pt-3.5 mt-auto space-y-2.5">
+                  <div className="hidden sm:flex justify-between items-center text-[11px] font-sans">
+                    <span className="text-[#0F1A41]/60 font-semibold truncate">{p.accompanied}</span>
 
                     {p.agodaUrl ? (
                       <a
                         href={p.agodaUrl}
                         target="_blank"
                         rel="noreferrer"
-                        className="font-bold flex items-center gap-1 text-[#0F1A41] hover:text-[#B9887B] transition-colors"
+                        className="font-bold flex items-center gap-1 text-[#0F1A41] hover:text-[#B9887B] transition-colors shrink-0"
                         title={isEN ? 'View reviews on Agoda' : 'Xem đánh giá trên Agoda'}
                       >
-                        <span>{isEN ? 'AGODA REVIEWS' : 'ĐÁNH GIÁ AGODA'}</span>
-                        <ArrowUpRight size={13} />
+                        <span>{isEN ? 'AGODA' : 'AGODA'}</span>
+                        <ArrowUpRight size={12} />
                       </a>
                     ) : (
                       <button
                         onClick={() => navigate('/contact')}
-                        className="font-bold flex items-center gap-1 text-[#0F1A41] hover:text-[#B9887B]"
+                        className="font-bold flex items-center gap-1 text-[#0F1A41] hover:text-[#B9887B] shrink-0"
                       >
-                        {isEN ? 'PROJECT ADVISORY' : 'TƯ VẤN DỰ ÁN'} <ArrowUpRight size={13} />
+                        {isEN ? 'ADVISORY' : 'TƯ VẤN'} <ArrowUpRight size={12} />
                       </button>
                     )}
                   </div>
 
-                  {/* Prominent View Detail Button */}
+                  {/* Compact View Detail Button */}
                   <button
                     type="button"
                     onClick={() => navigate(`/dang-hoat-dong/${p.slug}`)}
-                    className="w-full py-2.5 px-4 bg-[#0F1A41] hover:bg-[#B9887B] text-white text-xs font-sans font-bold uppercase tracking-wider transition-colors flex items-center justify-center gap-2 rounded-full cursor-pointer group/btn shadow-xs"
+                    className="w-full py-2 sm:py-2.5 px-3 sm:px-4 bg-[#0F1A41] hover:bg-[#B9887B] text-white text-[10px] sm:text-[11px] font-sans font-bold uppercase tracking-wider transition-colors flex items-center justify-center gap-1.5 rounded-full cursor-pointer group/btn shadow-xs"
                   >
-                    <span>{isEN ? 'EXPLORE PROPERTY DETAILS' : 'XEM CHI TIẾT DỰ ÁN'}</span>
-                    <ArrowUpRight size={14} className="group-hover/btn:translate-x-0.5 group-hover/btn:-translate-y-0.5 transition-transform" />
+                    <span>{isEN ? 'DETAILS' : 'XEM CHI TIẾT'}</span>
+                    <ArrowUpRight size={12} className="sm:w-3.5 sm:h-3.5 group-hover/btn:translate-x-0.5 group-hover/btn:-translate-y-0.5 transition-transform" />
                   </button>
                 </div>
               </div>

@@ -111,20 +111,20 @@ const LIFECYCLE_PILLARS = [
 const BRAND_ARCHITECTURE = [
   {
     code: '01',
-    name: 'SOUL',
-    quest: 'Quest for Balance',
+    name: 'MARK',
+    quest: 'Quest for Elite',
     desc: {
-      vi: 'Hướng đến sự cân bằng giữa nghỉ ngơi, sức khỏe và nhịp sống đô thị.',
-      en: 'Designed around a balance of rest, wellbeing and urban living.',
+      vi: 'Sự tinh tuyển, riêng tư và chuẩn mực trải nghiệm dành cho phân khúc cao cấp.',
+      en: 'Refinement, privacy, and experience standards for the premium segment.',
     },
   },
   {
     code: '02',
-    name: 'MARK',
-    quest: 'Quest for Elite',
+    name: 'SOUL',
+    quest: 'Quest for Balance',
     desc: {
-      vi: 'Đề cao sự riêng tư, tinh tế và trải nghiệm cá nhân hóa.',
-      en: 'Focused on privacy, refinement and personalized experiences.',
+      vi: 'Cân bằng thể chất và cảm xúc thông qua không gian cùng trải nghiệm phục hồi.',
+      en: 'Physical and emotional balance through restorative spaces and experiences.',
     },
   },
   {
@@ -132,26 +132,26 @@ const BRAND_ARCHITECTURE = [
     name: 'VIBE',
     quest: 'Quest for Savor',
     desc: {
-      vi: 'Giàu trải nghiệm, có cá tính thiết kế và kết nối với nhịp sống thành phố.',
-      en: 'Experience-led, design-driven and connected to the rhythm of the city.',
+      vi: 'Kiến trúc giàu bản sắc, khuyến khích tận hưởng từng khoảnh khắc lưu trú.',
+      en: 'Identity-rich architecture, encouraging the enjoyment of every stay moment.',
     },
   },
   {
     code: '04',
-    name: 'NEST',
-    quest: 'Quest for Calmness',
+    name: 'TERA',
+    quest: 'Quest for Reliability',
     desc: {
-      vi: 'Hướng đến cảm giác ổn định, riêng tư và gần gũi như một ngôi nhà.',
-      en: 'Created for stability, privacy and a home-like sense of comfort.',
+      vi: 'Sản phẩm lưu trú thiết yếu, ổn định, thuận tiện và đáng tin cậy.',
+      en: 'Essential, stable, convenient, and reliable accommodation products.',
     },
   },
   {
     code: '05',
-    name: 'TERA',
-    quest: 'Quest for Reliability',
+    name: 'NEST',
+    quest: 'Quest for Calmness',
     desc: {
-      vi: 'Thực tế, hiệu quả và đáng tin cậy cho nhu cầu lưu trú linh hoạt.',
-      en: 'Practical, efficient and reliable for flexible stay needs.',
+      vi: 'Không gian ấm cúng, linh hoạt cho nhu cầu lưu trú trung và dài hạn.',
+      en: 'Cozy, flexible spaces for medium and long-term stay needs.',
     },
   },
 ];
@@ -380,8 +380,35 @@ export default function AboutPage({ onOpenModal }) {
         </p>
       </PageHero>
 
+      {/* Sticky Quick-Jump Bar */}
+      <nav aria-label={isEN ? 'Section navigation' : 'Điều hướng nhanh'} className="sticky top-[64px] md:top-[72px] z-30 bg-[#FFFEFB]/95 backdrop-blur-md border-b border-[#0F1A41]/10 shadow-2xs">
+        <div className="max-w-7xl mx-auto px-4 md:px-8 py-2.5 flex items-center gap-2 overflow-x-auto no-scrollbar">
+          {[
+            { id: 'history', label: isEN ? 'Milestones' : 'Lịch sử 15 năm' },
+            { id: 'ecosystem', label: isEN ? 'Ecosystem' : 'Hệ sinh thái' },
+            { id: 'lifecycle', label: isEN ? 'Lifecycle' : 'Vòng đời BĐS' },
+            { id: 'brand-arch', label: isEN ? '5 Brands' : '5 Thương hiệu' },
+            { id: 'models', label: isEN ? 'Models' : 'Mô hình' },
+            { id: 'track-record', label: isEN ? 'Track Record' : 'Dấu ấn' },
+            { id: 'capabilities', label: isEN ? 'Capabilities' : 'Năng lực' },
+          ].map((nav) => (
+            <button
+              key={nav.id}
+              type="button"
+              onClick={() => {
+                const el = document.getElementById(nav.id);
+                if (el) el.scrollIntoView({ behavior: 'smooth', block: 'start' });
+              }}
+              className="px-3.5 py-1.5 rounded-full text-[11px] font-bold uppercase tracking-wider whitespace-nowrap shrink-0 bg-[#F4EFEA] hover:bg-[#0F1A41] text-[#0F1A41] hover:text-white border border-[#0F1A41]/10 transition-colors cursor-pointer"
+            >
+              {nav.label}
+            </button>
+          ))}
+        </div>
+      </nav>
+
       {/* ── 2. Lịch sử phát triển (15 năm phát triển và đồng hành — 5 mốc thời gian) ── */}
-      <section className="py-16 md:py-24 bg-[#F4EFEA] text-[#0F1A41] border-b border-[#0F1A41]/10">
+      <section id="history" className="scroll-mt-28 py-12 md:py-20 bg-[#F4EFEA] text-[#0F1A41] border-b border-[#0F1A41]/10">
         <div className="max-w-7xl mx-auto px-6 md:px-8">
           <div className="text-center max-w-3xl mx-auto mb-12">
             <p className="text-[11px] font-bold tracking-[0.25em] text-[#B9887B] uppercase mb-3">
@@ -628,7 +655,7 @@ export default function AboutPage({ onOpenModal }) {
       </section>
 
       {/* ── 4. CityHouse hôm nay (An ecosystem built from real operating assets) ── */}
-      <section className="py-16 md:py-24 bg-[#0F1A41] text-white border-b border-white/10">
+      <section id="ecosystem" className="scroll-mt-28 py-12 md:py-20 bg-[#0F1A41] text-white border-b border-white/10">
         <div className="max-w-7xl mx-auto px-6 md:px-8">
           <div className="max-w-3xl mb-12">
             <p className="text-[11px] font-bold tracking-[0.22em] text-[#B9887B] uppercase mb-3 flex items-center gap-2">
@@ -647,7 +674,7 @@ export default function AboutPage({ onOpenModal }) {
             </p>
           </div>
 
-          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
+          <div className="grid grid-cols-2 lg:grid-cols-4 gap-3.5 sm:gap-6">
             <div className="p-6 rounded-2xl bg-white/[0.04] border border-white/10 hover:border-[#B9887B]/50 transition-colors">
               <div className="font-serif text-4xl font-bold text-[#B9887B] mb-2">
                 {SYSTEM_METRICS.properties}
@@ -688,7 +715,7 @@ export default function AboutPage({ onOpenModal }) {
       </section>
 
       {/* ── 5. Đồng hành xuyên suốt vòng đời bất động sản ── */}
-      <section className="py-16 md:py-24 bg-[#F4EFEA] text-[#0F1A41] border-b border-[#0F1A41]/10">
+      <section id="lifecycle" className="scroll-mt-28 py-12 md:py-20 bg-[#F4EFEA] text-[#0F1A41] border-b border-[#0F1A41]/10">
         <div className="max-w-7xl mx-auto px-6 md:px-8">
           <div className="max-w-3xl mb-12">
             <p className="text-[11px] font-bold tracking-[0.22em] text-[#B9887B] uppercase mb-3 flex items-center gap-2">
@@ -713,14 +740,14 @@ export default function AboutPage({ onOpenModal }) {
             </p>
           </div>
 
-          <div className="grid grid-cols-1 lg:grid-cols-3 gap-6">
+          <div className="flex lg:grid lg:grid-cols-3 gap-5 lg:gap-6 overflow-x-auto lg:overflow-visible snap-x snap-mandatory no-scrollbar -mx-6 px-6 lg:mx-0 lg:px-0 pb-3 lg:pb-0">
             {LIFECYCLE_PILLARS.map((pillar, idx) => {
               const cardTheme = getCardStepTheme(idx, LIFECYCLE_PILLARS.length, { surface: 'cream' });
               return (
                 <div
                   key={pillar.num}
                   onClick={() => navigate(pillar.path)}
-                  className={`${cardTheme.card} ${cardTheme.cardHover} p-7 rounded-2xl border shadow-sm transition-all duration-300 flex flex-col justify-between cursor-pointer group`}
+                  className={`${cardTheme.card} ${cardTheme.cardHover} w-[82vw] sm:w-[58vw] lg:w-auto shrink-0 snap-start p-6 sm:p-7 rounded-2xl border shadow-sm transition-all duration-300 flex flex-col justify-between cursor-pointer group`}
                 >
                   <div>
                     <span className={`font-serif text-3xl font-light ${cardTheme.accent} block mb-4`}>
@@ -756,7 +783,7 @@ export default function AboutPage({ onOpenModal }) {
       </section>
 
       {/* ── 6. Brand Architecture (5 thương hiệu — 5 chiến lược định vị) ── */}
-      <section className="py-16 md:py-24 bg-[#0A1128] text-white border-b border-white/10">
+      <section id="brand-arch" className="scroll-mt-28 py-12 md:py-20 bg-[#0A1128] text-white border-b border-white/10">
         <div className="max-w-7xl mx-auto px-6 md:px-8">
           <div className="max-w-3xl mb-12">
             <p className="text-[11px] font-bold tracking-[0.22em] text-[#B9887B] uppercase mb-3 flex items-center gap-2">
@@ -773,12 +800,12 @@ export default function AboutPage({ onOpenModal }) {
             </p>
           </div>
 
-          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 gap-5">
+          <div className="flex lg:grid lg:grid-cols-5 gap-4 lg:gap-5 overflow-x-auto lg:overflow-visible snap-x snap-mandatory no-scrollbar -mx-6 px-6 lg:mx-0 lg:px-0 pb-3 lg:pb-0">
             {BRAND_ARCHITECTURE.map((brand) => (
               <div
                 key={brand.name}
                 onClick={() => navigate('/thuong-hieu')}
-                className="p-6 rounded-2xl bg-white/[0.04] border border-white/10 hover:border-[#B9887B] transition-all flex flex-col justify-between cursor-pointer group"
+                className="w-[70vw] sm:w-[44vw] lg:w-auto shrink-0 snap-start p-5 sm:p-6 rounded-2xl bg-white/[0.04] border border-white/10 hover:border-[#B9887B] transition-all flex flex-col justify-between cursor-pointer group"
               >
                 <div>
                   <span className="font-serif text-xl font-light text-[#B9887B]/60 group-hover:text-[#B9887B] transition-colors block mb-3">
@@ -814,7 +841,7 @@ export default function AboutPage({ onOpenModal }) {
       </section>
 
       {/* ── 7. Mô hình khai thác (Serviced Apartment · Aparthotel · Hybrid Hotel) ── */}
-      <section className="py-16 md:py-24 bg-[#F4EFEA] text-[#0F1A41] border-b border-[#0F1A41]/10">
+      <section id="models" className="scroll-mt-28 py-12 md:py-20 bg-[#F4EFEA] text-[#0F1A41] border-b border-[#0F1A41]/10">
         <div className="max-w-7xl mx-auto px-6 md:px-8">
           <div className="max-w-3xl mb-12">
             <p className="text-[11px] font-bold tracking-[0.22em] text-[#B9887B] uppercase mb-3 flex items-center gap-2">
@@ -831,13 +858,13 @@ export default function AboutPage({ onOpenModal }) {
             </p>
           </div>
 
-          <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
+          <div className="flex md:grid md:grid-cols-3 gap-5 md:gap-6 overflow-x-auto md:overflow-visible snap-x snap-mandatory no-scrollbar -mx-6 px-6 md:mx-0 md:px-0 pb-3 md:pb-0">
             {OPERATING_MODELS.map((model, idx) => {
               const cardTheme = getCardStepTheme(idx, OPERATING_MODELS.length, { surface: 'cream' });
               return (
                 <div
                   key={model.title}
-                  className={`${cardTheme.card} ${cardTheme.cardHover} p-7 rounded-2xl border shadow-sm transition-all flex flex-col justify-between`}
+                  className={`${cardTheme.card} ${cardTheme.cardHover} w-[80vw] sm:w-[56vw] md:w-auto shrink-0 snap-start p-6 sm:p-7 rounded-2xl border shadow-sm transition-all flex flex-col justify-between`}
                 >
                   <div>
                     <span className={`inline-block text-[10px] font-bold tracking-[0.2em] uppercase px-3 py-1 rounded-full border mb-4 ${cardTheme.tagChip}`}>
@@ -918,7 +945,7 @@ export default function AboutPage({ onOpenModal }) {
       </section>
 
       {/* ── 9. Dấu ấn CityHouse (Mỗi tài sản là một bài toán khác nhau) ── */}
-      <section id="track-record" className="py-16 md:py-24 bg-[#F4EFEA] text-[#0F1A41] border-b border-[#0F1A41]/10">
+      <section id="track-record" className="scroll-mt-28 py-12 md:py-20 bg-[#F4EFEA] text-[#0F1A41] border-b border-[#0F1A41]/10">
         <div className="max-w-7xl mx-auto px-6 md:px-8">
           <div className="max-w-3xl mb-12">
             <p className="text-[11px] font-bold tracking-[0.22em] text-[#B9887B] uppercase mb-3 flex items-center gap-2">
@@ -935,11 +962,11 @@ export default function AboutPage({ onOpenModal }) {
             </p>
           </div>
 
-          <div className="grid grid-cols-1 lg:grid-cols-3 gap-6">
+          <div className="flex lg:grid lg:grid-cols-3 gap-5 lg:gap-6 overflow-x-auto lg:overflow-visible snap-x snap-mandatory no-scrollbar -mx-6 px-6 lg:mx-0 lg:px-0 pb-3 lg:pb-0">
             {TRACK_RECORD_CASES.map((item) => (
               <div
                 key={item.title}
-                className="bg-white p-7 rounded-2xl border border-[#0F1A41]/10 shadow-sm hover:shadow-xl transition-all flex flex-col justify-between"
+                className="w-[82vw] sm:w-[58vw] lg:w-auto shrink-0 snap-start bg-white p-6 sm:p-7 rounded-2xl border border-[#0F1A41]/10 shadow-sm hover:shadow-xl transition-all flex flex-col justify-between"
               >
                 <div>
                   <span className="text-[10px] font-bold uppercase tracking-[0.2em] text-[#B9887B] block mb-2">
@@ -969,7 +996,7 @@ export default function AboutPage({ onOpenModal }) {
       </section>
 
       {/* ── 10. Đội ngũ đồng hành & 8 Năng lực cốt lõi ── */}
-      <section className="py-16 md:py-24 bg-[#FFFEFB] text-[#0F1A41] border-b border-[#0F1A41]/10">
+      <section id="capabilities" className="scroll-mt-28 py-12 md:py-20 bg-[#FFFEFB] text-[#0F1A41] border-b border-[#0F1A41]/10">
         <div className="max-w-7xl mx-auto px-6 md:px-8">
           <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 items-center mb-14">
             <div className="lg:col-span-6 space-y-4">
@@ -1032,13 +1059,13 @@ export default function AboutPage({ onOpenModal }) {
             <h3 className="font-serif text-2xl font-bold text-[#0F1A41] mb-6">
               {isEN ? 'CityHouse Core Capabilities' : 'Các năng lực cốt lõi của CityHouse'}
             </h3>
-            <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
+            <div className="flex sm:grid sm:grid-cols-2 lg:grid-cols-4 gap-3.5 sm:gap-4 overflow-x-auto sm:overflow-visible snap-x snap-mandatory no-scrollbar -mx-6 px-6 sm:mx-0 sm:px-0 pb-3 sm:pb-0">
               {CORE_CAPABILITIES.map(({ title, Icon, desc }, idx) => {
                 const cardTheme = getCardStepTheme(idx, CORE_CAPABILITIES.length, { surface: 'white' });
                 return (
                   <div
                     key={title}
-                    className={`p-5 rounded-2xl ${cardTheme.card} ${cardTheme.cardHover} border shadow-[0_6px_22px_-8px_rgba(15,26,65,0.08)] transition-all`}
+                    className={`w-[72vw] sm:w-auto shrink-0 snap-start p-5 rounded-2xl ${cardTheme.card} ${cardTheme.cardHover} border shadow-[0_6px_22px_-8px_rgba(15,26,65,0.08)] transition-all`}
                   >
                     <div className={`w-9 h-9 rounded-xl border flex items-center justify-center mb-3 ${cardTheme.iconBox}`}>
                       <Icon size={17} strokeWidth={1.5} />

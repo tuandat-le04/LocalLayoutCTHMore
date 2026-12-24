@@ -138,6 +138,7 @@
     line-height: 1.25;
     margin-top: 0;
     margin-bottom: 0.75rem;
+    text-wrap: balance;
   }
 
   h1 {
@@ -170,6 +171,11 @@
     margin-top: 0;
     margin-bottom: 1rem;
     line-height: 1.7;
+    text-wrap: pretty;
+  }
+
+  li {
+    text-wrap: pretty;
   }
 
   p:last-child {

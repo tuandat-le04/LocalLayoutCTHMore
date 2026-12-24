@@ -17,7 +17,7 @@ const BRAND_PORTFOLIO = [
   {
     code: "MARK",
     name: "CityHouse MARK",
-    tagline: "Tinh tế · Chuẩn mực · Riêng tư tuyệt đối",
+    tagline: "Quest for Elite",
     segment: "Lưu trú Siêu sang và Quản gia Riêng",
     shortDesc: "Đỉnh cao lưu trú đương đại kết hợp quản gia cá nhân hóa cho giới tinh hoa và chuyên gia quốc tế cao cấp.",
     image: "https://cityhousemore.com/uploads/gallery/gallery-1782188869260-747061.webp",
@@ -38,7 +38,7 @@ const BRAND_PORTFOLIO = [
   {
     code: "SOUL",
     name: "CityHouse SOUL",
-    tagline: "Tĩnh tại · Bản sắc · Cân bằng thân tâm trí",
+    tagline: "Quest for Balance",
     segment: "Boutique Hotel và Trải nghiệm Di sản",
     shortDesc: "Điểm chạm cảm xúc giữa lòng đô thị với kiến trúc bền vững, mảng xanh nhiệt đới và văn hóa bản địa độc bản.",
     image: "https://cityhousemore.com/uploads/gallery/gallery-1786613499840-680885.png",
@@ -59,7 +59,7 @@ const BRAND_PORTFOLIO = [
   {
     code: "VIBE",
     name: "CityHouse VIBE",
-    tagline: "Cảm hứng · Nghệ thuật · Đậm bản sắc thị giác",
+    tagline: "Quest for Savor",
     segment: "Đô thị Năng động và Du lịch Sáng tạo",
     shortDesc: "Nhịp đập sôi động mang phong cách nhiệt đới đương đại, tối đa hóa doanh thu qua mô hình kết hợp ngắn - dài hạn.",
     image: "https://cityhousemore.com/uploads/gallery/gallery-1782189976085-753167.webp",
@@ -80,7 +80,7 @@ const BRAND_PORTFOLIO = [
   {
     code: "TERA",
     name: "CityHouse TERA",
-    tagline: "Tiện nghi · Thực tế · Bền vững cùng thời gian",
+    tagline: "Quest for Reliability",
     segment: "Lưu trú Dài hạn và Khách Doanh nghiệp",
     shortDesc: "Công năng gia đình hoàn chỉnh, dòng tiền ổn định với tỷ lệ khách gia hạn hợp đồng năm vượt mốc 78%.",
     image: "https://cityhousemore.com/uploads/gallery/gallery-1782195854527-583048.webp",
@@ -101,7 +101,7 @@ const BRAND_PORTFOLIO = [
   {
     code: "NEST",
     name: "CityHouse NEST",
-    tagline: "Ấm cúng · Linh hoạt · Tối ưu từng mét vuông",
+    tagline: "Quest for Calmness",
     segment: "Căn hộ Studio Thông minh Đô thị",
     shortDesc: "Mô hình căn hộ studio thông minh, thời gian thu hồi vốn nhanh nhất và tối ưu chi phí vận hành nhân sự.",
     image: "https://cityhousemore.com/uploads/gallery/gallery-1782202629485-507494.webp",
@@ -125,7 +125,7 @@ const BRAND_PORTFOLIO_EN = [
   {
     code: "MARK",
     name: "CityHouse MARK",
-    tagline: "Exquisite · Benchmark · Absolute Privacy",
+    tagline: "Quest for Elite",
     segment: "Ultra-Luxury Living & Private Butler",
     shortDesc: "The pinnacle of contemporary living with bespoke butler services for elites, diplomats, and senior international executives.",
     image: "https://cityhousemore.com/uploads/gallery/gallery-1782188869260-747061.webp",
@@ -146,7 +146,7 @@ const BRAND_PORTFOLIO_EN = [
   {
     code: "SOUL",
     name: "CityHouse SOUL",
-    tagline: "Serene · Authentic · Holistic Mind-Body Balance",
+    tagline: "Quest for Balance",
     segment: "Boutique Hotel & Heritage Experience",
     shortDesc: "An emotional touchpoint in the urban heart, blending sustainable architecture, tropical courtyards, and bespoke local heritage.",
     image: "https://cityhousemore.com/uploads/gallery/gallery-1786613499840-680885.png",
@@ -167,7 +167,7 @@ const BRAND_PORTFOLIO_EN = [
   {
     code: "VIBE",
     name: "CityHouse VIBE",
-    tagline: "Inspired · Artistic · Bold Visual Identity",
+    tagline: "Quest for Savor",
     segment: "Urban Lifestyle & Creative Tourism",
     shortDesc: "Contemporary tropical urban pulse maximizing RevPAR through a high-yield hybrid short & long-stay model.",
     image: "https://cityhousemore.com/uploads/gallery/gallery-1782189976085-753167.webp",
@@ -188,7 +188,7 @@ const BRAND_PORTFOLIO_EN = [
   {
     code: "TERA",
     name: "CityHouse TERA",
-    tagline: "Functional · Realistic · Enduring Through Time",
+    tagline: "Quest for Reliability",
     segment: "Long-Stay Serviced Apartments & Corporate Leases",
     shortDesc: "Comprehensive family living functionality, recurring stable cash flows with annual lease renewal rates exceeding 78%.",
     image: "https://cityhousemore.com/uploads/gallery/gallery-1782195854527-583048.webp",
@@ -209,7 +209,7 @@ const BRAND_PORTFOLIO_EN = [
   {
     code: "NEST",
     name: "CityHouse NEST",
-    tagline: "Cozy · Flexible · Optimized Every Square Meter",
+    tagline: "Quest for Calmness",
     segment: "Smart Urban Compact Studios",
     shortDesc: "Smart compact studio model delivering fastest capital payback period and lean automated operational overhead.",
     image: "https://cityhousemore.com/uploads/gallery/gallery-1782202629485-507494.webp",

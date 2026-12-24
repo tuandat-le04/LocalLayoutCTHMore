@@ -769,13 +769,13 @@ export default function ConsultingInvestmentPage({ onOpenModal }) {
               </p>
             </div>
 
-            <div className="lg:col-span-7 grid grid-cols-1 sm:grid-cols-2 gap-5">
+            <div className="lg:col-span-7 flex sm:grid sm:grid-cols-2 gap-4 sm:gap-5 overflow-x-auto sm:overflow-visible snap-x snap-mandatory no-scrollbar -mx-6 px-6 sm:mx-0 sm:px-0 pb-3 sm:pb-0">
               {designPrinciples.map((dp, idx) => {
                 const cardTheme = getCardStepTheme(idx, designPrinciples.length, { surface: 'white' });
                 return (
                   <div
                     key={dp.num}
-                    className={`p-6 rounded-2xl border transition-all duration-300 ${cardTheme.card} ${cardTheme.cardHover}`}
+                    className={`w-[78vw] sm:w-auto shrink-0 snap-start p-6 rounded-2xl border transition-all duration-300 ${cardTheme.card} ${cardTheme.cardHover}`}
                   >
                     <span className={`font-serif text-2xl font-bold ${cardTheme.accent} block mb-2`}>
                       {dp.num}
@@ -871,13 +871,13 @@ export default function ConsultingInvestmentPage({ onOpenModal }) {
             </p>
           </div>
 
-          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-5">
+          <div className="flex sm:grid sm:grid-cols-2 lg:grid-cols-4 gap-4 sm:gap-5 overflow-x-auto sm:overflow-visible snap-x snap-mandatory no-scrollbar -mx-6 px-6 sm:mx-0 sm:px-0 pb-3 sm:pb-0">
             {processSteps.map((st, idx) => {
               const cardTheme = getCardStepTheme(idx, processSteps.length, { surface: 'cream' });
               return (
                 <div
                   key={st.num}
-                  className={`p-6 rounded-2xl border transition-all duration-300 flex flex-col justify-between ${cardTheme.card} ${cardTheme.cardHover}`}
+                  className={`w-[74vw] sm:w-auto shrink-0 snap-start p-6 rounded-2xl border transition-all duration-300 flex flex-col justify-between ${cardTheme.card} ${cardTheme.cardHover}`}
                 >
                   <div>
                     <span className={`inline-block font-serif text-2xl font-bold ${cardTheme.accent} mb-3`}>

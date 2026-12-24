@@ -2,7 +2,7 @@
 .b2b-form {
   display: flex;
   flex-direction: column;
-  gap: 18px;
+  gap: 14px;
   font-family: var(--font-sans);
 }
 
