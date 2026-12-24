@@ -268,78 +268,78 @@ export default function ConsultationPage({ onOpenModal }) {
 
       {/* ── 2. Why Choose CityHouse Advisory (Prestige Credibility Strip) ── */}
       <section className="relative w-full bg-[var(--navy-deep)] text-white border-b border-[#B9887B]/30 font-sans shadow-2xl z-20">
-        <div className="max-w-7xl mx-auto px-6 md:px-8">
+        <div className="max-w-7xl mx-auto px-5 sm:px-6 md:px-8">
           <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 divide-y sm:divide-y-0 sm:divide-x divide-white/10">
             
             {/* Metric 1: Quy mô */}
-            <div className="py-7 md:py-9 sm:px-6 lg:px-8 flex items-start gap-4 group hover:bg-white/[0.02] transition-colors">
-              <div className="w-12 h-12 rounded-full border border-[#B9887B]/40 bg-[#B9887B]/10 flex items-center justify-center text-[#B9887B] shrink-0 group-hover:border-[#B9887B] group-hover:scale-105 transition-all shadow-[0_0_20px_rgba(185,136,123,0.15)] mt-0.5">
-                <Building2 size={22} strokeWidth={1.5} />
+            <div className="py-6 md:py-8 sm:px-5 lg:px-4 xl:px-6 lg:first:pl-0 flex items-start gap-3 xl:gap-3.5 group hover:bg-white/[0.02] transition-colors">
+              <div className="w-10 h-10 xl:w-11 xl:h-11 rounded-full border border-[#B9887B]/40 bg-[#B9887B]/10 flex items-center justify-center text-[#B9887B] shrink-0 group-hover:border-[#B9887B] group-hover:scale-105 transition-all shadow-[0_0_20px_rgba(185,136,123,0.15)] mt-0.5">
+                <Building2 size={20} strokeWidth={1.5} />
               </div>
-              <div>
-                <div className="font-serif text-3xl lg:text-4xl font-normal text-white tracking-tight leading-none mb-2">
-                  35<sup className="font-sans text-base text-[#B9887B] ml-0.5">+</sup>
-                  <span className="font-serif text-lg text-white/90 ml-1.5 font-light">Tòa nhà</span>
+              <div className="min-w-0 flex-1">
+                <div className="font-serif text-2xl xl:text-3xl font-normal text-white tracking-tight leading-none mb-2">
+                  35<sup className="font-sans text-sm xl:text-base text-[#B9887B] ml-0.5">+</sup>
+                  <span className="font-serif text-base xl:text-lg text-white/90 ml-1.5 font-light">Tòa nhà</span>
                 </div>
-                <div className="text-[10px] font-bold uppercase tracking-[0.2em] text-[#B9887B] mb-1">
+                <div className="text-[9.5px] xl:text-[10px] font-bold uppercase tracking-[0.1em] xl:tracking-[0.13em] text-[#B9887B] mb-1.5 leading-snug">
                   QUY MÔ VẬN HÀNH THỰC CHIẾN
                 </div>
-                <p className="text-xs text-white/60 font-light leading-relaxed">
+                <p className="text-xs text-white/65 font-light leading-relaxed">
                   Hiện diện tại các trục lõi trung tâm và cộng đồng chuyên gia quốc tế TP.HCM.
                 </p>
               </div>
             </div>
 
             {/* Metric 2: ROI */}
-            <div className="py-7 md:py-9 sm:px-6 lg:px-8 flex items-start gap-4 group hover:bg-white/[0.02] transition-colors">
-              <div className="w-12 h-12 rounded-full border border-[#B9887B]/40 bg-[#B9887B]/10 flex items-center justify-center text-[#B9887B] shrink-0 group-hover:border-[#B9887B] group-hover:scale-105 transition-all shadow-[0_0_20px_rgba(185,136,123,0.15)] mt-0.5">
-                <TrendingUp size={22} strokeWidth={1.5} />
+            <div className="py-6 md:py-8 sm:px-5 lg:px-4 xl:px-6 flex items-start gap-3 xl:gap-3.5 group hover:bg-white/[0.02] transition-colors">
+              <div className="w-10 h-10 xl:w-11 xl:h-11 rounded-full border border-[#B9887B]/40 bg-[#B9887B]/10 flex items-center justify-center text-[#B9887B] shrink-0 group-hover:border-[#B9887B] group-hover:scale-105 transition-all shadow-[0_0_20px_rgba(185,136,123,0.15)] mt-0.5">
+                <TrendingUp size={20} strokeWidth={1.5} />
               </div>
-              <div>
-                <div className="font-serif text-3xl lg:text-4xl font-normal text-white tracking-tight leading-none mb-2">
-                  12 – 15<span className="font-sans text-xl text-[#B9887B] ml-0.5">%</span>
+              <div className="min-w-0 flex-1">
+                <div className="font-serif text-2xl xl:text-3xl font-normal text-white tracking-tight leading-none mb-2">
+                  12 – 15<span className="font-sans text-lg xl:text-xl text-[#B9887B] ml-0.5">%</span>
                 </div>
-                <div className="text-[10px] font-bold uppercase tracking-[0.2em] text-[#B9887B] mb-1">
+                <div className="text-[9.5px] xl:text-[10px] font-bold uppercase tracking-[0.1em] xl:tracking-[0.13em] text-[#B9887B] mb-1.5 leading-snug">
                   TỶ SUẤT HOÀN VỐN (ROI / NĂM)
                 </div>
-                <p className="text-xs text-white/60 font-light leading-relaxed">
+                <p className="text-xs text-white/65 font-light leading-relaxed">
                   Tối ưu hóa dòng tiền thực thu và rút ngắn chu kỳ thu hồi vốn đầu tư.
                 </p>
               </div>
             </div>
 
             {/* Metric 3: Thời gian khảo sát */}
-            <div className="py-7 md:py-9 sm:px-6 lg:px-8 flex items-start gap-4 group hover:bg-white/[0.02] transition-colors">
-              <div className="w-12 h-12 rounded-full border border-[#B9887B]/40 bg-[#B9887B]/10 flex items-center justify-center text-[#B9887B] shrink-0 group-hover:border-[#B9887B] group-hover:scale-105 transition-all shadow-[0_0_20px_rgba(185,136,123,0.15)] mt-0.5">
-                <Clock size={22} strokeWidth={1.5} />
+            <div className="py-6 md:py-8 sm:px-5 lg:px-4 xl:px-6 flex items-start gap-3 xl:gap-3.5 group hover:bg-white/[0.02] transition-colors">
+              <div className="w-10 h-10 xl:w-11 xl:h-11 rounded-full border border-[#B9887B]/40 bg-[#B9887B]/10 flex items-center justify-center text-[#B9887B] shrink-0 group-hover:border-[#B9887B] group-hover:scale-105 transition-all shadow-[0_0_20px_rgba(185,136,123,0.15)] mt-0.5">
+                <Clock size={20} strokeWidth={1.5} />
               </div>
-              <div>
-                <div className="font-serif text-3xl lg:text-4xl font-normal text-white tracking-tight leading-none mb-2">
-                  48 <span className="font-serif text-xl text-white/90 font-light">Giờ</span>
+              <div className="min-w-0 flex-1">
+                <div className="font-serif text-2xl xl:text-3xl font-normal text-white tracking-tight leading-none mb-2">
+                  48 <span className="font-serif text-lg xl:text-xl text-white/90 font-light">Giờ</span>
                 </div>
-                <div className="text-[10px] font-bold uppercase tracking-[0.2em] text-[#B9887B] mb-1">
+                <div className="text-[9.5px] xl:text-[10px] font-bold uppercase tracking-[0.1em] xl:tracking-[0.13em] text-[#B9887B] mb-1.5 leading-snug">
                   THẨM ĐỊNH THỰC ĐỊA TẬN NƠI
                 </div>
-                <p className="text-xs text-white/60 font-light leading-relaxed">
+                <p className="text-xs text-white/65 font-light leading-relaxed">
                   Khảo sát kết cấu hạ tầng kỹ thuật và cung - cầu trong bán kính 3km.
                 </p>
               </div>
             </div>
 
             {/* Metric 4: Bảo mật */}
-            <div className="py-7 md:py-9 sm:px-6 lg:px-8 flex items-start gap-4 group hover:bg-white/[0.02] transition-colors">
-              <div className="w-12 h-12 rounded-full border border-[#B9887B]/40 bg-[#B9887B]/10 flex items-center justify-center text-[#B9887B] shrink-0 group-hover:border-[#B9887B] group-hover:scale-105 transition-all shadow-[0_0_20px_rgba(185,136,123,0.15)] mt-0.5">
-                <LuxuryIcon name="shieldCheck" size={22} strokeWidth={1.4} />
+            <div className="py-6 md:py-8 sm:px-5 lg:px-4 xl:px-6 lg:last:pr-0 flex items-start gap-3 xl:gap-3.5 group hover:bg-white/[0.02] transition-colors">
+              <div className="w-10 h-10 xl:w-11 xl:h-11 rounded-full border border-[#B9887B]/40 bg-[#B9887B]/10 flex items-center justify-center text-[#B9887B] shrink-0 group-hover:border-[#B9887B] group-hover:scale-105 transition-all shadow-[0_0_20px_rgba(185,136,123,0.15)] mt-0.5">
+                <LuxuryIcon name="shieldCheck" size={20} strokeWidth={1.4} />
               </div>
-              <div>
-                <div className="font-serif text-3xl lg:text-4xl font-normal text-white tracking-tight leading-none mb-2">
-                  100<span className="font-sans text-xl text-[#B9887B] ml-0.5">%</span>
-                  <span className="font-serif text-xl text-white/90 ml-1.5 font-light">NDA</span>
+              <div className="min-w-0 flex-1">
+                <div className="font-serif text-2xl xl:text-3xl font-normal text-white tracking-tight leading-none mb-2">
+                  100<span className="font-sans text-lg xl:text-xl text-[#B9887B] ml-0.5">%</span>
+                  <span className="font-serif text-lg xl:text-xl text-white/90 ml-1.5 font-light">NDA</span>
                 </div>
-                <div className="text-[10px] font-bold uppercase tracking-[0.2em] text-[#B9887B] mb-1">
+                <div className="text-[9.5px] xl:text-[10px] font-bold uppercase tracking-[0.1em] xl:tracking-[0.13em] text-[#B9887B] mb-1.5 leading-snug">
                   CAM KẾT BẢO MẬT GIA SẢN
                 </div>
-                <p className="text-xs text-white/60 font-light leading-relaxed">
+                <p className="text-xs text-white/65 font-light leading-relaxed">
                   Bảo mật tuyệt đối hồ sơ pháp lý, thiết kế và số liệu tài chính tài sản.
                 </p>
               </div>
