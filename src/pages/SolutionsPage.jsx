@@ -509,15 +509,6 @@ export default function SolutionsPage({ onOpenModal }) {
   const currentCase = projectsList[selectedCaseIndex] || projectsList[0];
   const currentChallenge = challengesList[activeChallengeIndex] || challengesList[0];
 
-  const quickNavItems = [
-    { id: 'challenges', label: isEN ? 'Challenges' : 'Thách thức' },
-    { id: 'solutions-pillars', label: isEN ? '3 Pillars' : '3 Trụ cột' },
-    { id: 'case-studies', label: isEN ? 'Case Studies' : 'Chuyển hóa' },
-    { id: 'brand-ecosystem', label: isEN ? '5 Brands' : '5 Dòng sản phẩm' },
-    { id: 'partnership', label: isEN ? 'Partnership' : 'Hợp tác' },
-    { id: 'contact-form', label: isEN ? 'Consult' : 'Tư vấn' },
-  ];
-
   return (
     <div className="solutions-page font-sans bg-[#F4EFEA] text-[#0F1A41]">
       
@@ -611,25 +602,6 @@ export default function SolutionsPage({ onOpenModal }) {
           </div>
         </div>
       </section>
-
-      {/* Sticky Quick-Jump Bar for Fast Section Selection */}
-      <nav aria-label={isEN ? 'Section navigation' : 'Điều hướng nhanh'} className="sticky top-[64px] md:top-[72px] z-30 bg-[#FFFEFB]/95 backdrop-blur-md border-b border-[#0F1A41]/10 shadow-2xs">
-        <div className="max-w-[1300px] mx-auto px-4 md:px-8 py-2.5 flex items-center gap-2 overflow-x-auto no-scrollbar">
-          {quickNavItems.map((nav) => (
-            <button
-              key={nav.id}
-              type="button"
-              onClick={() => {
-                const el = document.getElementById(nav.id);
-                if (el) el.scrollIntoView({ behavior: 'smooth', block: 'start' });
-              }}
-              className="px-3.5 py-1.5 rounded-full text-[11px] font-bold uppercase tracking-wider whitespace-nowrap shrink-0 bg-[#F4EFEA] hover:bg-[#0F1A41] text-[#0F1A41] hover:text-white border border-[#0F1A41]/10 transition-colors cursor-pointer"
-            >
-              {nav.label}
-            </button>
-          ))}
-        </div>
-      </nav>
 
       {/* ══════════════════════════════════════════════════════════
           2. KHÓ KHĂN CỦA CHỦ TÒA NHÀ (Interactive Selector: Thực trạng vs Giải pháp)
@@ -773,7 +745,7 @@ export default function SolutionsPage({ onOpenModal }) {
                 className="bg-white/5 border border-white/10 p-4 xl:p-5 flex flex-col justify-between hover:border-[#B9887B] transition-colors rounded-2xl overflow-hidden"
               >
                 <div>
-                  <div className="font-serif text-4xl sm:text-5xl font-bold text-[#B9887B] mb-3 flex items-baseline whitespace-nowrap">
+                  <div className="font-serif text-3xl sm:text-4xl xl:text-5xl font-bold text-[#B9887B] mb-3 flex flex-wrap items-baseline">
                     <span>{metric.value}</span>
                     {metric.unit && (
                       <span className="text-base sm:text-lg font-normal ml-1.5 text-[#B9887B] tracking-normal">
@@ -781,7 +753,7 @@ export default function SolutionsPage({ onOpenModal }) {
                       </span>
                     )}
                   </div>
-                  <p className="font-sans text-[11.5px] lg:text-[10.5px] xl:text-[11.5px] tracking-tight text-white/85 font-medium leading-relaxed whitespace-nowrap">
+                  <p className="font-sans text-xs tracking-tight text-white/85 font-medium leading-relaxed">
                     {metric.desc}
                   </p>
                 </div>

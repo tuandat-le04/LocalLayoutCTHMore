@@ -52,7 +52,7 @@ export default function FloatingCTA({ onOpenModal, isModalOpen }) {
               title={t('floatingCTA.book', 'ĐẶT LỊCH TƯ VẤN TÀI SẢN')}
             >
               <Calendar size={15} className="text-white shrink-0" />
-              <span className="whitespace-nowrap tracking-[0.12em]">{t('floatingCTA.book', 'ĐẶT LỊCH TƯ VẤN TÀI SẢN')}</span>
+              <span className="truncate tracking-[0.06em] sm:tracking-[0.12em]">{t('floatingCTA.book', 'ĐẶT LỊCH TƯ VẤN TÀI SẢN')}</span>
             </button>
 
             {/* 2. Nút Gọi Hotline 24/7 */}

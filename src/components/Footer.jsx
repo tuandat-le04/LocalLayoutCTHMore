@@ -53,7 +53,7 @@ export default function Footer({ onOpenModal }) {
             <a
               href="/contact"
               onClick={(e) => handleLink('/contact', e)}
-              className="w-full sm:w-auto sm:min-w-[230px] max-w-full flex items-center justify-center gap-2 px-6 py-3.5 min-h-[46px] text-xs font-bold uppercase tracking-[0.14em] rounded-full transition-all duration-300 bg-[#B9887B] hover:bg-[#A37367] text-white border border-[#B9887B] hover:border-[#A37367] shadow-lg hover:shadow-xl cursor-pointer whitespace-nowrap"
+              className="w-full sm:w-auto sm:min-w-[230px] max-w-full flex items-center justify-center gap-2 px-6 py-3.5 min-h-[46px] text-xs font-bold uppercase tracking-[0.14em] rounded-full transition-all duration-300 bg-[#B9887B] hover:bg-[#A37367] text-white border border-[#B9887B] hover:border-[#A37367] shadow-lg hover:shadow-xl cursor-pointer sm:whitespace-nowrap text-center"
             >
               <Calendar size={15} className="text-white shrink-0" />
               <span>{t('footer.bookConsult', 'ĐẶT LỊCH TƯ VẤN NGAY')}</span>
@@ -63,7 +63,7 @@ export default function Footer({ onOpenModal }) {
             <button
               type="button"
               onClick={handleDownloadProfile}
-              className={`w-full sm:w-auto sm:min-w-[230px] max-w-full flex items-center justify-center gap-2 px-6 py-3.5 min-h-[46px] text-xs font-bold uppercase tracking-[0.14em] transition-all duration-300 rounded-full cursor-pointer whitespace-nowrap border ${
+              className={`w-full sm:w-auto sm:min-w-[230px] max-w-full flex items-center justify-center gap-2 px-6 py-3.5 min-h-[46px] text-xs font-bold uppercase tracking-[0.14em] transition-all duration-300 rounded-full cursor-pointer sm:whitespace-nowrap text-center border ${
                 downloadSuccess
                   ? 'border-[#B9887B] text-[#B9887B] bg-[#B9887B]/10'
                   : 'text-white border-white/40 hover:border-[#B9887B] hover:text-[#B9887B]'

@@ -8,7 +8,7 @@ export default function Header({ menuOpen, setMenuOpen, onOpenModal }) {
   const { currentPath, navigate } = useNavigation();
   const { lang, setLang, t, isEN } = useLanguage();
   const [dropdownOpen, setDropdownOpen] = useState(false);
-  const [mobileDropdownOpen, setMobileDropdownOpen] = useState(true);
+  const [mobileDropdownOpen, setMobileDropdownOpen] = useState(false);
   const dropdownTimerRef = useRef(null);
   const menuButtonRef = useRef(null);
   const mobileDrawerRef = useRef(null);
@@ -86,7 +86,6 @@ export default function Header({ menuOpen, setMenuOpen, onOpenModal }) {
     if (menuOpen) {
       wasMenuOpenRef.current = true;
       document.body.style.overflow = 'hidden';
-      document.documentElement.style.overflow = 'hidden';
 
       const drawer = mobileDrawerRef.current;
       const focusTimer = setTimeout(() => {
@@ -128,11 +127,9 @@ export default function Header({ menuOpen, setMenuOpen, onOpenModal }) {
         clearTimeout(focusTimer);
         window.removeEventListener('keydown', handleKeyDown);
         document.body.style.overflow = '';
-        document.documentElement.style.overflow = '';
       };
     } else {
       document.body.style.overflow = '';
-      document.documentElement.style.overflow = '';
       if (wasMenuOpenRef.current) {
         wasMenuOpenRef.current = false;
         menuButtonRef.current?.focus();
@@ -140,7 +137,6 @@ export default function Header({ menuOpen, setMenuOpen, onOpenModal }) {
     }
     return () => {
       document.body.style.overflow = '';
-      document.documentElement.style.overflow = '';
     };
   }, [menuOpen, setMenuOpen]);
 
@@ -357,13 +353,17 @@ export default function Header({ menuOpen, setMenuOpen, onOpenModal }) {
             <button
               ref={menuButtonRef}
               type="button"
-              className="lg:hidden p-1.5 sm:p-2 text-white/90 hover:text-white transition-colors focus:outline-none focus-visible:ring-2 focus-visible:ring-white/80 cursor-pointer rounded-lg hover:bg-white/10"
+              className={`lg:hidden p-1.5 sm:p-2 text-white/90 hover:text-white transition-all focus:outline-none focus-visible:ring-2 focus-visible:ring-white/80 cursor-pointer rounded-lg ${
+                menuOpen
+                  ? 'border border-white/15 bg-white/[0.04]'
+                  : 'hover:bg-white/10'
+              }`}
               onClick={() => setMenuOpen(!menuOpen)}
               aria-expanded={menuOpen}
               aria-controls="mobile-nav-drawer"
               aria-label={menuOpen ? (isEN ? 'Close menu' : 'Đóng menu') : (isEN ? 'Open menu' : 'Mở menu')}
             >
-              {menuOpen ? <X size={22} className="sm:w-6 sm:h-6" /> : <Menu size={22} className="sm:w-6 sm:h-6" />}
+              {menuOpen ? <X size={20} className="sm:w-5 sm:h-5" /> : <Menu size={22} className="sm:w-6 sm:h-6" />}
             </button>
           </div>
         </div>
@@ -377,129 +377,158 @@ export default function Header({ menuOpen, setMenuOpen, onOpenModal }) {
           role="dialog"
           aria-modal="true"
           aria-label={isEN ? 'Mobile navigation menu' : 'Menu điều hướng di động'}
-          className="mobile-nav-drawer text-white animate-fadeIn fixed top-[60px] sm:top-[68px] inset-x-0 bottom-0 z-40 bg-[#0F1A41] px-5 sm:px-6 pt-5 pb-[max(2rem,env(safe-area-inset-bottom))] flex flex-col justify-between overflow-y-auto"
+          className="mobile-nav-drawer text-white animate-drawerIn fixed inset-0 z-[60] bg-[#0F1A41] flex flex-col overflow-y-auto"
         >
-          {/* Drawer Menu Links */}
-          <div className="flex flex-col gap-2 font-sans">
-            <div className="flex items-center justify-between text-[10px] uppercase tracking-widest text-white/40 mb-2 font-bold">
-              <span>{t('nav.directory', 'DANH MỤC TRUY CẬP')}</span>
-              {/* Mobile Language Switcher */}
-              <div className="flex items-center bg-[#0A1128]/90 border border-white/20 rounded-full p-0.5">
-                <button
-                  type="button"
-                  onClick={() => setLang('vi')}
-                  className={`px-2.5 py-0.5 rounded-full text-[10px] font-bold tracking-wider transition-all duration-200 cursor-pointer ${
-                    lang === 'vi'
-                      ? 'bg-white text-[#0F1A41]'
-                      : 'text-white/70 hover:text-white'
-                  }`}
-                >
-                  VI
-                </button>
-                <button
-                  type="button"
-                  onClick={() => setLang('en')}
-                  className={`px-2 py-0.5 rounded-full text-[10px] font-bold tracking-wider transition-all duration-200 cursor-pointer ${
-                    lang === 'en'
-                      ? 'bg-white text-[#0F1A41]'
-                      : 'text-white/70 hover:text-white'
-                  }`}
-                >
-                  EN
-                </button>
-              </div>
-            </div>
+          {/* Drawer Top Bar (keeps logo + close button fixed at top regardless of page scroll) */}
+          <div className="h-[60px] sm:h-[68px] shrink-0 flex items-center justify-between px-3.5 sm:px-6 border-b border-white/10">
+            <a
+              href="/"
+              className="inline-flex items-center shrink-0"
+              onClick={(e) => {
+                e.preventDefault();
+                handleNavClick('/');
+              }}
+              aria-label="CityHouse Apartment - Hotel - Office"
+            >
+              <BrandLogo size="header" />
+            </a>
 
+            <button
+              type="button"
+              onClick={() => setMenuOpen(false)}
+              className="p-1.5 sm:p-2 text-white/90 hover:text-white border border-white/15 bg-white/[0.04] hover:bg-white/10 rounded-lg transition-all cursor-pointer focus:outline-none focus-visible:ring-2 focus-visible:ring-white/80"
+              aria-label={isEN ? 'Close menu' : 'Đóng menu'}
+            >
+              <X size={20} />
+            </button>
+          </div>
+
+          {/* Streamlined Navigation Links */}
+          <nav className="flex flex-col font-sans px-6 sm:px-8 pt-5 pb-[max(2rem,env(safe-area-inset-bottom))]" aria-label={isEN ? 'Mobile navigation' : 'Điều hướng di động'}>
             {mobileNavLinks.map((link) => {
+              const active = isLinkActive(link);
+
               if (link.hasDropdown) {
                 return (
-                  <div key={link.label} className="flex flex-col rounded-lg border border-white/10 bg-white/[0.02] overflow-hidden">
+                  <div key={link.label} className="flex flex-col">
                     <button
                       type="button"
                       onClick={() => setMobileDropdownOpen(!mobileDropdownOpen)}
-                      className="flex items-center justify-between p-3.5 cursor-pointer w-full text-left"
+                      aria-expanded={mobileDropdownOpen}
+                      className={`flex items-center justify-between py-3.5 w-full text-left cursor-pointer transition-colors duration-200 ${
+                        mobileDropdownOpen || active
+                          ? 'text-[#B9887B]'
+                          : 'text-white/90 hover:text-white'
+                      }`}
                     >
-                      <div>
-                        <div className="font-bold text-sm tracking-wider uppercase text-white">{link.label}</div>
-                        <div className="text-xs text-white/50 mt-0.5">{link.desc}</div>
-                      </div>
-                      {mobileDropdownOpen ? (
-                        <ChevronUp size={18} className="text-white/80" />
-                      ) : (
-                        <ChevronDown size={18} className="text-white/60" />
-                      )}
+                      <span className="font-semibold text-[13px] tracking-[0.16em] uppercase">
+                        {link.label}
+                      </span>
+                      <ChevronDown
+                        size={16}
+                        className={`transition-transform duration-200 ${
+                          mobileDropdownOpen ? 'rotate-180 text-[#B9887B]' : 'text-white/60'
+                        }`}
+                      />
                     </button>
 
-                    {mobileDropdownOpen && (
-                      <div className="bg-black/20 border-t border-white/10 p-2 flex flex-col gap-1.5">
-                        {link.subLinks.map((sub) => (
-                          <a
-                            key={sub.href}
-                            href={sub.href}
-                            onClick={(e) => {
-                              e.preventDefault();
-                              handleNavClick(sub.href, sub.id);
-                            }}
-                            className="px-3.5 py-2.5 rounded-md font-sans text-xs tracking-wider uppercase font-semibold text-white/85 hover:bg-white/10 flex items-center justify-between cursor-pointer"
-                          >
-                            <span>{sub.label}</span>
-                            <ChevronRight size={14} className="text-white/50" />
-                          </a>
-                        ))}
+                    {/* Smooth Accordion Sub-links */}
+                    <div
+                      className={`grid transition-[grid-template-rows,opacity] duration-250 ease-out ${
+                        mobileDropdownOpen ? 'grid-rows-[1fr] opacity-100' : 'grid-rows-[0fr] opacity-0'
+                      }`}
+                    >
+                      <div className="overflow-hidden">
+                        <div className="pl-4 ml-1 mb-2 border-l border-[#B9887B]/35 flex flex-col gap-0.5">
+                          {link.subLinks.map((sub) => (
+                            <a
+                              key={sub.href}
+                              href={sub.href}
+                              onClick={(e) => {
+                                e.preventDefault();
+                                handleNavClick(sub.href, sub.id);
+                              }}
+                              className={`py-2.5 px-2 rounded-md font-sans text-xs tracking-[0.14em] uppercase font-medium transition-colors cursor-pointer ${
+                                currentPath === sub.href
+                                  ? 'text-[#B9887B]'
+                                  : 'text-white/75 hover:text-white'
+                              }`}
+                            >
+                              {sub.label}
+                            </a>
+                          ))}
+                        </div>
                       </div>
-                    )}
+                    </div>
                   </div>
                 );
               }
 
-              const active = isLinkActive(link);
               return (
                 <a
                   key={link.href}
                   href={link.href}
-                  className={`flex items-center justify-between p-3.5 rounded-lg border transition-all cursor-pointer ${
+                  className={`py-3.5 font-semibold text-[13px] tracking-[0.16em] uppercase transition-colors duration-200 cursor-pointer ${
                     active
-                      ? 'bg-white/10 border-white/40 text-white font-bold'
-                      : 'bg-white/[0.02] border-white/10 text-white/90 hover:bg-white/[0.06]'
+                      ? 'text-[#B9887B]'
+                      : 'text-white/90 hover:text-white'
                   }`}
                   onClick={(e) => {
                     e.preventDefault();
                     handleNavClick(link.href);
                   }}
                 >
-                  <div>
-                    <div className="font-bold text-sm tracking-wider uppercase">{link.label}</div>
-                    <div className="text-xs text-white/50 mt-0.5 font-normal">{link.desc}</div>
-                  </div>
-                  <ChevronRight size={16} className="text-white/60" />
+                  {link.label}
                 </a>
               );
             })}
-          </div>
 
-          {/* Drawer Footer Actions */}
-          <div className="pt-6 border-t border-white/15 flex flex-col gap-3 mt-8 font-sans">
-            <a
-              href="/contact"
-              onClick={(e) => {
-                if (!e.metaKey && !e.ctrlKey && !e.shiftKey && !e.altKey) {
-                  e.preventDefault();
-                  handleNavClick('/contact');
-                }
-              }}
-              className="w-full py-3.5 px-4 text-center font-bold text-xs uppercase tracking-wider text-white border border-white hover:bg-white/10 flex items-center justify-center gap-2 rounded-full cursor-pointer"
-            >
-              <span>{t('nav.contactCta', 'LIÊN HỆ NGAY')}</span>
-            </a>
+            {/* Divider + Language Switcher + Primary CTA */}
+            <div className="mt-4 pt-5 border-t border-white/10 flex flex-col gap-5">
+              <div className="flex items-center justify-between">
+                <span className="text-[11px] font-semibold uppercase tracking-[0.16em] text-white/55">
+                  {isEN ? 'LANGUAGE' : 'LANGUAGE'}
+                </span>
+                <div className="flex items-center bg-[#0A1128]/90 border border-white/20 rounded-full p-0.5">
+                  <button
+                    type="button"
+                    onClick={() => setLang('vi')}
+                    className={`px-3 py-1 rounded-full text-[11px] font-bold tracking-wider transition-all duration-200 cursor-pointer ${
+                      lang === 'vi'
+                        ? 'bg-white text-[#0F1A41] shadow-xs'
+                        : 'text-white/70 hover:text-white'
+                    }`}
+                  >
+                    VI
+                  </button>
+                  <button
+                    type="button"
+                    onClick={() => setLang('en')}
+                    className={`px-3 py-1 rounded-full text-[11px] font-bold tracking-wider transition-all duration-200 cursor-pointer ${
+                      lang === 'en'
+                        ? 'bg-white text-[#0F1A41] shadow-xs'
+                        : 'text-white/70 hover:text-white'
+                    }`}
+                  >
+                    EN
+                  </button>
+                </div>
+              </div>
 
-            <a
-              href="tel:0878253545"
-              className="w-full py-3 px-4 text-center font-bold text-xs uppercase tracking-wider text-white/80 flex items-center justify-center gap-2 rounded-full bg-white/5 border border-white/15 hover:border-white transition-colors"
-            >
-              <Phone size={14} className="text-white/80" />
-              <span>{t('nav.hotline', 'HOTLINE 24/7: 0878 253 545')}</span>
-            </a>
-          </div>
+              <a
+                href="/contact"
+                onClick={(e) => {
+                  if (!e.metaKey && !e.ctrlKey && !e.shiftKey && !e.altKey) {
+                    e.preventDefault();
+                    handleNavClick('/contact');
+                  }
+                }}
+                className="w-full py-3.5 px-6 text-center font-bold text-xs uppercase tracking-[0.16em] text-white border border-white/25 hover:border-white hover:bg-white/10 rounded-full transition-all duration-200 active:scale-[0.99] cursor-pointer"
+              >
+                {t('nav.contactCta', 'LIÊN HỆ NGAY')}
+              </a>
+            </div>
+          </nav>
         </div>
       )}
     </>

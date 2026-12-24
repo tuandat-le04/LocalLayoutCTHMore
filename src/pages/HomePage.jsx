@@ -881,7 +881,7 @@ export default function HomePage({ onOpenModal }) {
                     </div>
 
                     <div className="min-w-0 flex-1 w-full">
-                      <div className="font-serif text-[17px] sm:text-[24px] lg:text-[27px] font-normal text-[#0F1A41] group-hover:text-[#7A4B30] tracking-tight leading-none mb-1 sm:mb-1.5 transition-colors duration-300">
+                      <div className="font-serif text-[15px] sm:text-[24px] lg:text-[27px] font-normal text-[#0F1A41] group-hover:text-[#7A4B30] tracking-tight leading-none mb-1 sm:mb-1.5 transition-colors duration-300">
                         {renderHeroStatValue(stat.value)}
                       </div>
                       <div className="font-sans text-[8.5px] sm:text-[9.5px] font-bold uppercase tracking-[0.08em] sm:tracking-[0.12em] text-[#7A4B30] leading-tight sm:leading-snug mb-0 sm:mb-0.5">

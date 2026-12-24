@@ -290,26 +290,26 @@ export default function BrandsPage({ onOpenModal }) {
 
           {/* Quick Metrics Bar for Investors */}
           <div className="grid grid-cols-2 sm:grid-cols-4 gap-4 sm:gap-6 mt-8 max-w-3xl border-t border-white/10 pt-6">
-            <div>
-              <div className="font-serif text-2xl sm:text-3xl font-bold text-[#B9887B] tracking-tight">05</div>
+            <div className="min-w-0">
+              <div className="font-serif text-xl sm:text-2xl md:text-3xl font-bold text-[#B9887B] tracking-tight">05</div>
               <div className="font-sans text-[10.5px] font-bold tracking-[0.15em] text-white/70 uppercase mt-0.5">
                 {isEN ? 'Curated Brands' : 'Phân khúc độc bản'}
               </div>
             </div>
-            <div>
-              <div className="font-serif text-2xl sm:text-3xl font-bold text-[#B9887B] tracking-tight">95%+</div>
+            <div className="min-w-0">
+              <div className="font-serif text-xl sm:text-2xl md:text-3xl font-bold text-[#B9887B] tracking-tight">95%+</div>
               <div className="font-sans text-[10.5px] font-bold tracking-[0.15em] text-white/70 uppercase mt-0.5">
                 {isEN ? 'Average Occupancy' : 'Tỷ lệ kín phòng'}
               </div>
             </div>
-            <div>
-              <div className="font-serif text-2xl sm:text-3xl font-bold text-[#B9887B] tracking-tight whitespace-nowrap">$450 – $5.000</div>
+            <div className="min-w-0">
+              <div className="font-serif text-xl sm:text-2xl md:text-3xl font-bold text-[#B9887B] tracking-tight">$450 – $5.000</div>
               <div className="font-sans text-[10.5px] font-bold tracking-[0.15em] text-white/70 uppercase mt-0.5">
                 {isEN ? 'Dynamic Rate Range' : 'Phổ giá linh hoạt'}
               </div>
             </div>
-            <div>
-              <div className="font-serif text-2xl sm:text-3xl font-bold text-[#B9887B] tracking-tight">{SYSTEM_METRICS.properties}</div>
+            <div className="min-w-0">
+              <div className="font-serif text-xl sm:text-2xl md:text-3xl font-bold text-[#B9887B] tracking-tight">{SYSTEM_METRICS.properties}</div>
               <div className="font-sans text-[10.5px] font-bold tracking-[0.15em] text-white/70 uppercase mt-0.5">
                 {isEN ? 'Properties Managed' : 'Tòa nhà vận hành'}
               </div>

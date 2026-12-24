@@ -382,33 +382,6 @@ export default function AboutPage({ onOpenModal }) {
         </p>
       </PageHero>
 
-      {/* Sticky Quick-Jump Bar */}
-      <nav aria-label={isEN ? 'Section navigation' : 'Điều hướng nhanh'} className="sticky top-[64px] md:top-[72px] z-30 bg-[#FFFEFB]/95 backdrop-blur-md border-b border-[#0F1A41]/10 shadow-2xs">
-        <div className="max-w-7xl mx-auto px-4 md:px-8 py-2.5 flex items-center gap-2 overflow-x-auto no-scrollbar">
-          {[
-            { id: 'history', label: isEN ? 'Milestones' : 'Lịch sử 15 năm' },
-            { id: 'ecosystem', label: isEN ? 'Ecosystem' : 'Hệ sinh thái' },
-            { id: 'lifecycle', label: isEN ? 'Lifecycle' : 'Vòng đời BĐS' },
-            { id: 'brand-arch', label: isEN ? '5 Brands' : '5 Thương hiệu' },
-            { id: 'models', label: isEN ? 'Models' : 'Mô hình' },
-            { id: 'track-record', label: isEN ? 'Track Record' : 'Dấu ấn' },
-            { id: 'capabilities', label: isEN ? 'Capabilities' : 'Năng lực' },
-          ].map((nav) => (
-            <button
-              key={nav.id}
-              type="button"
-              onClick={() => {
-                const el = document.getElementById(nav.id);
-                if (el) el.scrollIntoView({ behavior: 'smooth', block: 'start' });
-              }}
-              className="px-3.5 py-1.5 rounded-full text-[11px] font-bold uppercase tracking-wider whitespace-nowrap shrink-0 bg-[#F4EFEA] hover:bg-[#0F1A41] text-[#0F1A41] hover:text-white border border-[#0F1A41]/10 transition-colors cursor-pointer"
-            >
-              {nav.label}
-            </button>
-          ))}
-        </div>
-      </nav>
-
       {/* ── 2. Lịch sử phát triển (15 năm phát triển và đồng hành — 5 mốc thời gian) ── */}
       <section id="history" className="scroll-mt-28 py-10 md:py-20 bg-[#F4EFEA] text-[#0F1A41] border-b border-[#0F1A41]/10">
         <div className="max-w-[1300px] mx-auto px-6 md:px-8">
@@ -698,8 +671,8 @@ export default function AboutPage({ onOpenModal }) {
           </div>
 
           <div className="grid grid-cols-2 lg:grid-cols-4 gap-3.5 sm:gap-6">
-            <div className="p-6 rounded-2xl bg-white/[0.04] border border-white/10 hover:border-[#B9887B]/50 transition-colors">
-              <div className="font-serif text-4xl font-bold text-[#B9887B] mb-2">
+            <div className="p-4 sm:p-6 min-w-0 rounded-2xl bg-white/[0.04] border border-white/10 hover:border-[#B9887B]/50 transition-colors">
+              <div className="font-serif text-2xl sm:text-3xl lg:text-4xl font-bold text-[#B9887B] mb-2">
                 {SYSTEM_METRICS.properties}
               </div>
               <p className="text-xs font-semibold uppercase tracking-wider text-white/85">
@@ -707,8 +680,8 @@ export default function AboutPage({ onOpenModal }) {
               </p>
             </div>
 
-            <div className="p-6 rounded-2xl bg-white/[0.04] border border-white/10 hover:border-[#B9887B]/50 transition-colors">
-              <div className="font-serif text-4xl font-bold text-[#B9887B] mb-2">
+            <div className="p-4 sm:p-6 min-w-0 rounded-2xl bg-white/[0.04] border border-white/10 hover:border-[#B9887B]/50 transition-colors">
+              <div className="font-serif text-2xl sm:text-3xl lg:text-4xl font-bold text-[#B9887B] mb-2">
                 {isEN ? SYSTEM_METRICS.units.en : SYSTEM_METRICS.units.vi}
               </div>
               <p className="text-xs font-semibold uppercase tracking-wider text-white/85">
@@ -716,8 +689,8 @@ export default function AboutPage({ onOpenModal }) {
               </p>
             </div>
 
-            <div className="p-6 rounded-2xl bg-white/[0.04] border border-white/10 hover:border-[#B9887B]/50 transition-colors">
-              <div className="font-serif text-4xl font-bold text-[#B9887B] mb-2">
+            <div className="p-4 sm:p-6 min-w-0 rounded-2xl bg-white/[0.04] border border-white/10 hover:border-[#B9887B]/50 transition-colors">
+              <div className="font-serif text-2xl sm:text-3xl lg:text-4xl font-bold text-[#B9887B] mb-2">
                 {isEN ? SYSTEM_METRICS.aum.enPlus : '3.800+'}
               </div>
               <p className="text-xs font-semibold uppercase tracking-wider text-white/85">
@@ -725,8 +698,8 @@ export default function AboutPage({ onOpenModal }) {
               </p>
             </div>
 
-            <div className="p-6 rounded-2xl bg-white/[0.04] border border-white/10 hover:border-[#B9887B]/50 transition-colors">
-              <div className="font-serif text-4xl font-bold text-[#B9887B] mb-2">
+            <div className="p-4 sm:p-6 min-w-0 rounded-2xl bg-white/[0.04] border border-white/10 hover:border-[#B9887B]/50 transition-colors">
+              <div className="font-serif text-2xl sm:text-3xl lg:text-4xl font-bold text-[#B9887B] mb-2">
                 {isEN ? SYSTEM_METRICS.guests2025.en : SYSTEM_METRICS.guests2025.vi}
               </div>
               <p className="text-xs font-semibold uppercase tracking-wider text-white/85">
