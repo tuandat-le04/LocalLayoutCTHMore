@@ -182,7 +182,7 @@ export default function InsightsPage() {
                   onClick={() => setSelectedArticle(featuredArticle)}
                   className="px-5 py-2.5 bg-[#0A1128] hover:bg-[#1C2D6B] text-white text-xs font-bold uppercase tracking-[0.12em] rounded-full transition-colors inline-flex items-center gap-2 cursor-pointer"
                 >
-                  <span>{isEN ? 'Read analysis' : 'Đọc bài phân tích'}</span>
+                  <span>{isEN ? 'Read article' : 'Đọc bài viết'}</span>
                   <ArrowUpRight size={14} />
                 </button>
               </div>

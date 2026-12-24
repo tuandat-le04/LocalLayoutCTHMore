@@ -84,8 +84,8 @@ export default function Insights() {
               </div>
 
               <div className="p-6 sm:p-7 pt-0 border-t border-[#0F1A41]/5 mt-4">
-                <span className="inline-flex items-center gap-1.5 text-xs font-sans font-bold uppercase tracking-wider text-[#B9887B] group-hover:text-[#0F1A41] transition-colors pt-4">
-                  <span>Đọc bài phân tích</span>
+                <span className="inline-flex items-center gap-1.5 text-xs font-sans font-bold uppercase tracking-wider text-[#8A5A3D] group-hover:text-[#0F1A41] transition-colors pt-4">
+                  <span>Đọc bài viết</span>
                   <ArrowUpRight size={13} className="transform group-hover:translate-x-0.5 group-hover:-translate-y-0.5 transition-transform" />
                 </span>
               </div>
