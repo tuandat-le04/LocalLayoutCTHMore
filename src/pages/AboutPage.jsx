@@ -10,6 +10,9 @@ import {
   ArrowRight,
   ArrowUpRight,
   Building2,
+  ChevronDown,
+  ChevronLeft,
+  ChevronRight,
   Compass,
   Cpu,
   Layers,
@@ -327,8 +330,7 @@ export default function AboutPage({ onOpenModal }) {
   };
 
   const milestones = isEN ? timelineDataEN : timelineData;
-  const selectedMilestone = milestones[activeMilestone] || milestones[0];
-  const milestoneCounter = `${String(activeMilestone + 1).padStart(2, '0')} / ${String(milestones.length).padStart(2, '0')}`;
+  const selectedMilestone = activeMilestone !== null ? milestones[activeMilestone] || milestones[0] : null;
 
   return (
     <div className="about-page font-sans bg-[#F4EFEA] text-[#0F1A41]">
@@ -408,125 +410,146 @@ export default function AboutPage({ onOpenModal }) {
       </nav>
 
       {/* ── 2. Lịch sử phát triển (15 năm phát triển và đồng hành — 5 mốc thời gian) ── */}
-      <section id="history" className="scroll-mt-28 py-12 md:py-20 bg-[#F4EFEA] text-[#0F1A41] border-b border-[#0F1A41]/10">
-        <div className="max-w-7xl mx-auto px-6 md:px-8">
-          <div className="text-center max-w-3xl mx-auto mb-12">
-            <p className="text-[11px] font-bold tracking-[0.25em] text-[#B9887B] uppercase mb-3">
+      <section id="history" className="scroll-mt-28 py-10 md:py-20 bg-[#F4EFEA] text-[#0F1A41] border-b border-[#0F1A41]/10">
+        <div className="max-w-[1300px] mx-auto px-6 md:px-8">
+          <div className="text-center max-w-2xl mx-auto mb-6 md:mb-12">
+            <p className="text-[11px] font-bold tracking-[0.22em] text-[#B9887B] uppercase mb-2">
               {isEN ? 'CITYHOUSE MILESTONES' : 'DẤU ẤN CITYHOUSE'}
             </p>
-            <h2 className="font-serif text-3xl sm:text-4xl md:text-[42px] font-normal text-[#0F1A41] uppercase tracking-tight mb-4">
+            <h2 className="font-serif text-2xl sm:text-3xl md:text-4xl font-normal text-[#0F1A41] uppercase tracking-tight leading-tight">
               {isEN ? '15 Years of Growth & Partnership' : '15 năm phát triển và đồng hành'}
             </h2>
-            <div className="w-10 h-[1px] bg-[#B9887B] mx-auto mb-5"></div>
-            <p className="text-sm sm:text-base text-[#0F1A41]/75 leading-relaxed">
+            <div className="mx-auto mt-4 h-[1px] w-10 bg-[#B9887B]/70" />
+            <p className="mt-4 text-sm sm:text-base text-[#0F1A41]/75 leading-relaxed">
               {isEN
                 ? 'From hands-on hospitality operations to an ecosystem of income-generating real estate, CityHouse has steadily expanded its capabilities in development, commercialization and asset management.'
                 : 'Từ nền tảng vận hành lưu trú thực tế đến hệ sinh thái bất động sản dòng tiền, CityHouse từng bước mở rộng năng lực phát triển, khai thác và quản lý tài sản.'}
             </p>
           </div>
 
-          {/* 5-Milestone Horizontal Tab Bar */}
-          <div className="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-5 border-b border-[#0F1A41]/15 mb-10">
-            {milestones.map((item, idx) => {
-              const isActive = activeMilestone === idx;
-              return (
-                <button
-                  key={item.year}
-                  type="button"
-                  onClick={() => setActiveMilestone(idx)}
-                  className={`relative py-4 px-3 text-center transition-all duration-300 cursor-pointer group ${
-                    idx === milestones.length - 1 ? 'col-span-2 sm:col-span-1' : ''
-                  }`}
-                >
-                  <span
-                    className={`font-serif text-2xl sm:text-3xl font-normal block transition-colors ${
-                      isActive ? 'text-[#0F1A41]' : 'text-[#0F1A41]/35 group-hover:text-[#0F1A41]/70'
-                    }`}
+          {/* Minimalist Luxury Horizontal Timeline (same responsive pattern as HomePage) */}
+          <div className="mx-auto max-w-5xl">
+            {/* Hairline Tab Strip */}
+            <div className="grid grid-cols-5 border-b border-[#0F1A41]/12">
+              {milestones.map((item, idx) => {
+                const isActive = activeMilestone === idx;
+                return (
+                  <button
+                    key={item.year}
+                    type="button"
+                    aria-expanded={isActive}
+                    onClick={() => setActiveMilestone(isActive ? null : idx)}
+                    className="group relative pb-3.5 sm:pb-5 pt-1 px-0.5 sm:px-3 text-center transition-colors cursor-pointer focus:outline-none"
                   >
-                    {item.year}
-                  </span>
-                  <span
-                    className={`mt-1 block font-sans text-[10px] font-bold uppercase tracking-[0.18em] transition-colors ${
-                      isActive ? 'text-[#B9887B]' : 'text-[#0F1A41]/40 group-hover:text-[#0F1A41]/70'
-                    }`}
-                  >
-                    {item.tag}
-                  </span>
-                  <span
-                    className={`absolute bottom-0 left-0 right-0 h-[2px] transition-all duration-300 ${
-                      isActive ? 'bg-[#8A5A3D] opacity-100' : 'bg-transparent opacity-0'
-                    }`}
-                  />
-                </button>
-              );
-            })}
-          </div>
-
-          {/* Active Milestone Showcase Card */}
-          <div className="grid grid-cols-1 lg:grid-cols-12 bg-white rounded-2xl border border-[#0F1A41]/10 shadow-sm overflow-hidden items-stretch">
-            <div className="lg:col-span-5 relative aspect-[16/10] lg:aspect-auto lg:min-h-[340px] bg-[#0F1A41] overflow-hidden">
-              {selectedMilestone.image && (
-                <img
-                  key={selectedMilestone.year}
-                  src={selectedMilestone.image}
-                  alt={`${selectedMilestone.year} - ${selectedMilestone.title}`}
-                  className="absolute inset-0 w-full h-full object-cover object-center transition-transform duration-700"
-                  loading="lazy"
-                />
-              )}
-              <div className="absolute inset-0 bg-gradient-to-t from-[#0F1A41]/80 via-transparent to-transparent" />
-              <div className="absolute bottom-4 left-4 right-4 flex items-center justify-between text-white">
-                <span className="px-3 py-1 rounded-full bg-[#0F1A41]/90 border border-[#B9887B]/40 text-[10px] font-bold uppercase tracking-wider text-[#B9887B]">
-                  {selectedMilestone.highlight}
-                </span>
-                <span className="text-[11px] font-bold tracking-widest text-white/80">
-                  {milestoneCounter}
-                </span>
-              </div>
-            </div>
-
-            <div className="lg:col-span-7 p-7 sm:p-10 flex flex-col justify-between">
-              <div>
-                <div className="flex items-center justify-between gap-4 mb-4">
-                  <span className="font-sans text-[11px] font-bold uppercase tracking-[0.2em] text-[#B9887B]">
-                    {selectedMilestone.year} · {selectedMilestone.tag}
-                  </span>
-                  <span className="text-[11px] font-semibold tracking-widest text-[#0F1A41]/45">
-                    {milestoneCounter}
-                  </span>
-                </div>
-                <h3 className="font-serif text-xl sm:text-2xl font-semibold text-[#0F1A41] mb-4 leading-snug">
-                  {selectedMilestone.title}
-                </h3>
-                <p className="text-sm sm:text-base text-[#0F1A41]/75 leading-relaxed">
-                  {selectedMilestone.desc}
-                </p>
-              </div>
-
-              <div className="mt-8 pt-5 border-t border-[#0F1A41]/10 flex items-center justify-between gap-4">
-                <div className="flex items-center gap-2">
-                  {milestones.map((m, i) => (
-                    <button
-                      key={m.year}
-                      type="button"
-                      onClick={() => setActiveMilestone(i)}
-                      aria-label={`${m.year} - ${m.tag}`}
-                      className={`h-1.5 rounded-full transition-all cursor-pointer ${
-                        i === activeMilestone ? 'w-8 bg-[#B9887B]' : 'w-2.5 bg-[#0F1A41]/20 hover:bg-[#0F1A41]/40'
+                    <span
+                      className={`block font-serif text-[13px] sm:text-xl md:text-[26px] font-light leading-none tracking-tight whitespace-nowrap transition-colors duration-300 ${
+                        isActive
+                          ? 'text-[#0F1A41]'
+                          : 'text-[#0F1A41]/35 group-hover:text-[#0F1A41]/75'
                       }`}
+                    >
+                      {item.year}
+                    </span>
+                    <span
+                      className={`hidden md:block font-sans mt-2 text-[10px] font-bold uppercase tracking-[0.16em] line-clamp-1 transition-colors duration-300 ${
+                        isActive
+                          ? 'text-[#8A5A3D]'
+                          : 'text-[#0F1A41]/40 group-hover:text-[#0F1A41]/70'
+                      }`}
+                    >
+                      {item.tag}
+                    </span>
+
+                    {/* Active Underline Indicator */}
+                    <span
+                      className={`absolute left-2 right-2 sm:left-4 sm:right-4 -bottom-[1px] h-[2px] transition-all duration-300 ${
+                        isActive
+                          ? 'bg-[#8A5A3D] opacity-100'
+                          : 'bg-[#8A5A3D]/40 opacity-0 group-hover:opacity-60'
+                      }`}
+                      aria-hidden="true"
                     />
-                  ))}
-                </div>
-                <button
-                  type="button"
-                  onClick={() => setActiveMilestone((activeMilestone + 1) % milestones.length)}
-                  className="inline-flex items-center gap-1.5 text-xs font-bold uppercase tracking-wider text-[#0F1A41] hover:text-[#B9887B] transition-colors cursor-pointer"
-                >
-                  <span>{isEN ? 'Next milestone' : 'Cột mốc tiếp theo'}</span>
-                  <ArrowRight size={13} />
-                </button>
-              </div>
+                  </button>
+                );
+              })}
             </div>
+
+            {/* Editorial Split Detail Panel */}
+            {selectedMilestone && (
+              <div className="mt-5 md:mt-7 rounded-2xl bg-white border border-[#0F1A41]/10 shadow-sm overflow-hidden">
+                <div className="grid grid-cols-1 md:grid-cols-12 items-stretch">
+                  {/* Text & Controls */}
+                  <div className="md:col-span-7 p-4 sm:p-9 lg:p-10 flex flex-col justify-between gap-4 sm:gap-6">
+                    <div>
+                      <div className="flex items-center justify-between gap-4 mb-3">
+                        <span className="font-sans text-[10px] font-bold uppercase tracking-[0.22em] text-[#B9887B]">
+                          0{activeMilestone + 1} / 0{milestones.length} &nbsp;·&nbsp; {selectedMilestone.year}
+                        </span>
+                        <button
+                          type="button"
+                          onClick={() => setActiveMilestone(null)}
+                          className="font-sans inline-flex items-center gap-1 text-[10px] font-bold uppercase tracking-[0.18em] text-[#0F1A41]/45 hover:text-[#8A5A3D] transition-colors cursor-pointer"
+                        >
+                          <span>{isEN ? 'Close' : 'Thu gọn'}</span>
+                          <ChevronDown size={13} className="rotate-180" />
+                        </button>
+                      </div>
+
+                      <h3 className="font-serif text-xl sm:text-[26px] font-normal text-[#0F1A41] leading-snug">
+                        {selectedMilestone.title}
+                      </h3>
+                      <div className="mt-3 mb-4 h-[1px] w-10 bg-[#B9887B]/60" />
+
+                      <p className="font-sans text-sm sm:text-[15px] font-light leading-relaxed text-[#0F1A41]/75">
+                        {selectedMilestone.desc}
+                      </p>
+                    </div>
+
+                    {/* Minimalist Prev / Next */}
+                    <div className="pt-4 border-t border-[#0F1A41]/8 flex items-center justify-between">
+                      {activeMilestone > 0 ? (
+                        <button
+                          type="button"
+                          onClick={() => setActiveMilestone(activeMilestone - 1)}
+                          className="font-sans inline-flex items-center gap-1.5 text-[11px] font-bold uppercase tracking-[0.16em] text-[#0F1A41]/60 hover:text-[#8A5A3D] transition-colors cursor-pointer"
+                        >
+                          <ChevronLeft size={14} />
+                          <span>{isEN ? 'Previous' : 'Mốc trước'}</span>
+                        </button>
+                      ) : (
+                        <span aria-hidden="true" />
+                      )}
+
+                      {activeMilestone < milestones.length - 1 ? (
+                        <button
+                          type="button"
+                          onClick={() => setActiveMilestone(activeMilestone + 1)}
+                          className="font-sans inline-flex items-center gap-1.5 text-[11px] font-bold uppercase tracking-[0.16em] text-[#0F1A41]/60 hover:text-[#8A5A3D] transition-colors cursor-pointer"
+                        >
+                          <span>{isEN ? 'Next' : 'Mốc tiếp theo'}</span>
+                          <ChevronRight size={14} />
+                        </button>
+                      ) : (
+                        <span aria-hidden="true" />
+                      )}
+                    </div>
+                  </div>
+
+                  {/* Architectural Photo */}
+                  <div className="md:col-span-5 relative aspect-[16/9] md:aspect-auto md:min-h-[300px] w-full overflow-hidden bg-[#E9E1D2]">
+                    {selectedMilestone.image && (
+                      <img
+                        key={selectedMilestone.year}
+                        src={selectedMilestone.image}
+                        alt={`${selectedMilestone.year} - ${selectedMilestone.title}`}
+                        loading="lazy"
+                        className="absolute inset-0 w-full h-full object-cover object-center"
+                      />
+                    )}
+                  </div>
+                </div>
+              </div>
+            )}
           </div>
         </div>
       </section>
