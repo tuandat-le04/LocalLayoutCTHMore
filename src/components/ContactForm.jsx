@@ -154,10 +154,10 @@ export default function ContactForm({
             aria-invalid={Boolean(errors.fullName)}
             aria-describedby={errors.fullName ? 'formFullName-error' : 'formFullName-hint'}
             placeholder={isEN ? "e.g. Johnathan Miller" : "Ví dụ: Nguyễn Văn An"}
-            className={`w-full px-3.5 py-2.5 bg-[#FFFEFB] border rounded-xl text-xs sm:text-[13px] text-[#0F1A41] placeholder:text-[#0F1A41]/45 focus:outline-none focus:bg-white focus:ring-1 transition-all duration-200 ${
+            className={`w-full px-3.5 py-2.5 bg-[#FCFBF9] border rounded-xl text-xs sm:text-[13px] text-[#0F1A41] placeholder:text-[#0F1A41]/40 focus:outline-none focus:bg-white focus:ring-1 transition-all duration-200 ${
               errors.fullName
                 ? 'border-red-500 focus:border-red-600 focus:ring-red-600'
-                : 'border-[#0F1A41]/15 focus:border-[#0F1A41] focus:ring-[#0F1A41]'
+                : 'border-[#0F1A41]/12 focus:border-[#B9887B] focus:ring-[#B9887B]/40'
             }`}
             value={formData.fullName}
             onChange={(e) => {
@@ -188,10 +188,10 @@ export default function ContactForm({
             aria-invalid={Boolean(errors.phone)}
             aria-describedby={errors.phone ? 'formPhone-error' : 'formPhone-hint'}
             placeholder={isEN ? "e.g. +84 912 345 678" : "Ví dụ: 0912 345 678"}
-            className={`w-full px-3.5 py-2.5 bg-[#FFFEFB] border rounded-xl text-xs sm:text-[13px] text-[#0F1A41] placeholder:text-[#0F1A41]/45 focus:outline-none focus:bg-white focus:ring-1 transition-all duration-200 ${
+            className={`w-full px-3.5 py-2.5 bg-[#FCFBF9] border rounded-xl text-xs sm:text-[13px] text-[#0F1A41] placeholder:text-[#0F1A41]/40 focus:outline-none focus:bg-white focus:ring-1 transition-all duration-200 ${
               errors.phone
                 ? 'border-red-500 focus:border-red-600 focus:ring-red-600'
-                : 'border-[#0F1A41]/15 focus:border-[#0F1A41] focus:ring-[#0F1A41]'
+                : 'border-[#0F1A41]/12 focus:border-[#B9887B] focus:ring-[#B9887B]/40'
             }`}
             value={formData.phone}
             onChange={(e) => {
@@ -219,7 +219,7 @@ export default function ContactForm({
           <select
             id="formPropertyType"
             name="propertyType"
-            className="w-full px-3.5 py-2.5 bg-[#FFFEFB] border border-[#0F1A41]/15 rounded-xl text-xs sm:text-[13px] text-[#0F1A41] focus:outline-none focus:bg-white focus:border-[#0F1A41] focus:ring-1 focus:ring-[#0F1A41] cursor-pointer transition-all duration-200 appearance-none pr-10"
+            className="w-full px-3.5 py-2.5 bg-[#FCFBF9] border border-[#0F1A41]/12 rounded-xl text-xs sm:text-[13px] text-[#0F1A41] focus:outline-none focus:bg-white focus:border-[#B9887B] focus:ring-1 focus:ring-[#B9887B]/40 cursor-pointer transition-all duration-200 appearance-none pr-10"
             value={formData.propertyType}
             onChange={(e) => setFormData({ ...formData, propertyType: e.target.value })}
           >
@@ -244,20 +244,20 @@ export default function ContactForm({
                 type="button"
                 key={item.id}
                 onClick={() => setFormData({ ...formData, interest: item.id })}
-                className={`flex items-center gap-2 px-2.5 py-2 sm:px-3 sm:py-2.5 rounded-xl border text-[11px] sm:text-xs text-left cursor-pointer transition-all duration-200 ${
+                className={`flex items-center gap-2.5 px-3 py-2.5 rounded-xl border text-[11px] sm:text-xs text-left cursor-pointer transition-all duration-200 ${
                   isSelected
-                    ? 'bg-[#0F1A41] border-[#0F1A41] text-white shadow-sm font-semibold'
-                    : 'bg-[#F4EFEA]/50 border-[#0F1A41]/12 text-[#0F1A41]/80 hover:bg-white hover:border-[#0F1A41]/30 font-medium'
+                    ? 'bg-white border-[#B9887B] ring-1 ring-[#B9887B]/25 text-[#0F1A41] font-semibold'
+                    : 'bg-[#F8F5F0]/70 border-[#0F1A41]/10 text-[#0F1A41]/70 hover:bg-white hover:border-[#0F1A41]/25 font-normal'
                 }`}
               >
                 <span
-                  className={`w-3 h-3 rounded-full flex items-center justify-center shrink-0 border transition-all ${
+                  className={`w-3.5 h-3.5 rounded-full flex items-center justify-center shrink-0 border transition-all ${
                     isSelected
-                      ? 'border-[#C79A3B] bg-[#C79A3B]'
-                      : 'border-[#0F1A41]/25 bg-transparent'
+                      ? 'border-[#B9887B] bg-[#B9887B]'
+                      : 'border-[#0F1A41]/25 bg-white'
                   }`}
                 >
-                  {isSelected && <span className="w-1 h-1 bg-white rounded-full"></span>}
+                  {isSelected && <span className="w-1.5 h-1.5 bg-white rounded-full"></span>}
                 </span>
                 <span className="leading-snug line-clamp-2">{item.label}</span>
               </button>
@@ -324,13 +324,13 @@ export default function ContactForm({
       </div>
 
       {/* Security & Response Guarantee */}
-      <div className="flex flex-col sm:flex-row items-start sm:items-center justify-between gap-2 text-[11px] text-[#0F1A41]/70 pt-1 font-sans">
+      <div className="flex flex-col sm:flex-row items-start sm:items-center justify-between gap-2 text-[11px] text-[#0F1A41]/65 pt-1 font-sans">
         <span className="inline-flex items-center gap-1.5">
           <LuxuryIcon name="shieldCheck" size={14} strokeWidth={1.5} className="text-[#B9887B] shrink-0" />
           <span>{isEN ? '100% Asset Data Confidentiality' : 'Bảo mật dữ liệu tài sản 100%'}</span>
         </span>
         <span className="inline-flex items-center gap-1.5">
-          <LuxuryIcon name="clock" size={13} strokeWidth={1.4} className="text-[#C79A3B] shrink-0" />
+          <LuxuryIcon name="clock" size={13} strokeWidth={1.4} className="text-[#B9887B] shrink-0" />
           <span>{isEN ? <>Specialist response within <strong>24 hours</strong></> : <>Phản hồi chuyên gia trong <strong>24 giờ</strong></>}</span>
         </span>
       </div>
@@ -339,10 +339,10 @@ export default function ContactForm({
       <button
         type="submit"
         disabled={submitting}
-        className="w-full py-3 sm:py-3.5 px-6 text-center text-xs font-bold uppercase tracking-[0.14em] rounded-full transition-all duration-300 flex items-center justify-center gap-2 cursor-pointer bg-[#0F1A41] hover:bg-[#1C2D6B] disabled:opacity-60 disabled:cursor-not-allowed text-white shadow-[0_8px_25px_rgba(15,26,65,0.22)] hover:shadow-[0_12px_30px_rgba(15,26,65,0.32)] hover:-translate-y-0.5 mt-1 font-sans group"
+        className="w-full py-3.5 px-6 text-center text-xs font-bold uppercase tracking-[0.16em] rounded-full transition-all duration-300 flex items-center justify-center gap-2 cursor-pointer bg-[#0F1A41] hover:bg-[#192960] disabled:opacity-60 disabled:cursor-not-allowed text-white mt-1 font-sans group"
       >
         <span>{submitting ? (isEN ? 'SENDING...' : 'ĐANG GỬI...') : effectiveSubmitLabel}</span>
-        <LuxuryIcon name="arrowUpRight" size={15} strokeWidth={1.5} className="text-[#C79A3B] group-hover:translate-x-0.5 group-hover:-translate-y-0.5 transition-transform" />
+        <LuxuryIcon name="arrowUpRight" size={15} strokeWidth={1.5} className="text-[#B9887B] group-hover:translate-x-0.5 group-hover:-translate-y-0.5 transition-transform" />
       </button>
     </form>
   );

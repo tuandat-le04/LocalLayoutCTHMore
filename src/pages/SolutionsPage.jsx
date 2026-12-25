@@ -738,22 +738,22 @@ export default function SolutionsPage({ onOpenModal }) {
             </p>
           </div>
 
-          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4 xl:gap-5">
+          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 border-t border-b border-white/12 divide-y sm:divide-y-0 lg:divide-x divide-white/12">
             {metricsList.map((metric, i) => (
-              <div 
+              <div
                 key={i}
-                className="bg-white/5 border border-white/10 p-4 xl:p-5 flex flex-col justify-between hover:border-[#B9887B] transition-colors rounded-2xl overflow-hidden"
+                className="py-7 sm:py-8 lg:px-7 first:lg:pl-0 last:lg:pr-0 flex flex-col justify-between"
               >
                 <div>
-                  <div className="font-serif text-3xl sm:text-4xl xl:text-5xl font-bold text-[#B9887B] mb-3 flex flex-wrap items-baseline">
+                  <div className="font-serif text-3xl sm:text-4xl xl:text-5xl font-light text-[#B9887B] mb-3 flex flex-wrap items-baseline tracking-tight">
                     <span>{metric.value}</span>
                     {metric.unit && (
-                      <span className="text-base sm:text-lg font-normal ml-1.5 text-[#B9887B] tracking-normal">
+                      <span className="text-sm sm:text-base font-normal ml-1.5 text-[#B9887B]/85 tracking-normal">
                         {metric.unit}
                       </span>
                     )}
                   </div>
-                  <p className="font-sans text-xs tracking-tight text-white/85 font-medium leading-relaxed">
+                  <p className="font-sans text-[11px] uppercase tracking-[0.14em] text-white/75 font-medium leading-relaxed">
                     {metric.desc}
                   </p>
                 </div>
@@ -793,67 +793,51 @@ export default function SolutionsPage({ onOpenModal }) {
             </button>
           </div>
 
-          <div className="flex items-center justify-end lg:hidden mb-3">
-            <span className="font-sans text-[10px] font-semibold uppercase tracking-[0.16em] text-[#0F1A41]/45 flex items-center gap-1">
-              <span>{isEN ? 'Swipe to explore 3 pillars' : 'Vuốt ngang xem 3 trụ cột'}</span>
-              <ArrowRight size={11} />
-            </span>
-          </div>
-
-          <div className="flex lg:grid lg:grid-cols-3 gap-5 lg:gap-8 overflow-x-auto lg:overflow-visible snap-x snap-mandatory no-scrollbar -mx-6 px-6 lg:mx-0 lg:px-0 pb-3 lg:pb-0">
-            {solutionsList.map((sol, index) => {
-              const cardTheme = getCardStepTheme(index, solutionsList.length, { surface: 'cream' });
-              return (
-                <div
-                  key={index}
-                  className={`${cardTheme.card} ${cardTheme.cardHover} w-[82vw] sm:w-[58vw] lg:w-auto shrink-0 snap-start border overflow-hidden flex flex-col justify-between transition-all duration-300 group rounded-2xl`}
-                >
-                  <div>
-                    <div className="relative aspect-[16/10] overflow-hidden bg-gray-100">
-                      <img
-                        src={sol.image}
-                        alt={sol.title}
-                        className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-700"
-                      />
-                      <div className="absolute top-3 left-3 bg-[#0F1A41] text-white text-[9px] font-bold uppercase tracking-wider px-3 py-1 rounded-full">
-                        {sol.code}
-                      </div>
-                    </div>
-
-                    <div className="p-6">
-                      <h3 className={`font-serif text-lg sm:text-xl font-semibold ${cardTheme.title} mb-2 ${cardTheme.titleHover} transition-colors leading-snug`}>
-                        {sol.title}
-                      </h3>
-                      <p className={`font-sans text-xs ${cardTheme.accent} font-semibold mb-3`}>
-                        {sol.subtitle}
-                      </p>
-                      <p className={`font-sans text-sm ${cardTheme.body} leading-relaxed mb-6 font-normal`}>
-                        {sol.desc}
-                      </p>
-
-                      <div className={`space-y-2 border-t ${cardTheme.divider} pt-4`}>
-                        {sol.items.map((item, idx) => (
-                          <div key={idx} className={`flex items-center gap-2 text-xs ${cardTheme.body} font-medium`}>
-                            <span className={`w-1.5 h-1.5 rounded-full ${cardTheme.dot} shrink-0`}></span>
-                            <span>{item}</span>
-                          </div>
-                        ))}
-                      </div>
+          <div className="grid grid-cols-1 lg:grid-cols-3 border-t border-[#0F1A41]/15 divide-y lg:divide-y-0 lg:divide-x divide-[#0F1A41]/12">
+            {solutionsList.map((sol, index) => (
+              <div
+                key={index}
+                onClick={() => navigate(sol.path)}
+                className="py-8 lg:py-10 lg:px-8 first:lg:pl-0 last:lg:pr-0 flex flex-col justify-between transition-all duration-300 group cursor-pointer"
+              >
+                <div>
+                  <div className="relative aspect-[16/10] overflow-hidden bg-[#E9E1D2] mb-6 rounded-xl">
+                    <img
+                      src={sol.image}
+                      alt={sol.title}
+                      className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-700"
+                    />
+                    <div className="absolute top-3 left-3 bg-[#0F1A41]/90 text-white text-[9px] font-bold uppercase tracking-[0.18em] px-3 py-1 rounded-full">
+                      {sol.code}
                     </div>
                   </div>
 
-                  <div className="p-6 pt-0 mt-auto">
-                    <button
-                      onClick={() => navigate(sol.path)}
-                      className={`w-full py-3.5 px-4 text-center font-sans text-xs font-bold uppercase tracking-wider border rounded-full transition-all cursor-pointer flex items-center justify-center gap-2 ${cardTheme.outlineBtn}`}
-                    >
-                      <span>{isEN ? 'EXPLORE SOLUTION' : 'KHÁM PHÁ GIẢI PHÁP'}</span>
-                      <ArrowRight size={13} />
-                    </button>
+                  <h3 className="font-serif text-xl sm:text-2xl font-normal text-[#0F1A41] mb-2 group-hover:text-[#8A5A3D] transition-colors leading-snug">
+                    {sol.title}
+                  </h3>
+                  <p className="font-sans text-[11px] text-[#B9887B] font-bold uppercase tracking-[0.14em] mb-3">
+                    {sol.subtitle}
+                  </p>
+                  <p className="font-sans text-sm text-[#0F1A41]/75 leading-relaxed mb-6 font-light">
+                    {sol.desc}
+                  </p>
+
+                  <div className="space-y-2 border-t border-[#0F1A41]/10 pt-4">
+                    {sol.items.map((item, idx) => (
+                      <div key={idx} className="flex items-center gap-2.5 text-xs text-[#0F1A41]/75 font-light">
+                        <span className="w-1 h-1 rounded-full bg-[#B9887B] shrink-0"></span>
+                        <span>{item}</span>
+                      </div>
+                    ))}
                   </div>
                 </div>
-              );
-            })}
+
+                <div className="pt-6 mt-6 border-t border-[#0F1A41]/10 flex items-center justify-between text-[11px] font-bold uppercase tracking-[0.16em] text-[#0F1A41]/75 group-hover:text-[#8A5A3D] transition-colors">
+                  <span>{isEN ? 'EXPLORE SOLUTION' : 'KHÁM PHÁ GIẢI PHÁP'}</span>
+                  <ArrowRight size={14} className="group-hover:translate-x-1 transition-transform" />
+                </div>
+              </div>
+            ))}
           </div>
 
         </div>
@@ -1028,42 +1012,35 @@ export default function SolutionsPage({ onOpenModal }) {
             <div className="w-12 h-[1px] bg-[#B9887B] mx-auto mt-4"></div>
           </div>
 
-          <div className="flex items-center justify-end lg:hidden mb-3">
-            <span className="font-sans text-[10px] font-semibold uppercase tracking-[0.16em] text-white/50 flex items-center gap-1">
-              <span>{isEN ? 'Swipe 5 product lines' : 'Vuốt xem 5 dòng sản phẩm'}</span>
-              <ArrowRight size={11} />
-            </span>
-          </div>
-
-          <div className="flex lg:grid lg:grid-cols-5 gap-4 lg:gap-6 overflow-x-auto lg:overflow-visible snap-x snap-mandatory no-scrollbar -mx-6 px-6 lg:mx-0 lg:px-0 pb-3 lg:pb-0">
+          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 border-t border-b border-white/12 divide-y sm:divide-y-0 lg:divide-x divide-white/12">
             {brandList.map((brand) => (
               <div
                 key={brand.code}
                 onClick={() => navigate('/thuong-hieu')}
-                className="w-[70vw] sm:w-[44vw] lg:w-auto shrink-0 snap-start bg-white/5 border border-white/10 p-5 sm:p-6 flex flex-col justify-between hover:border-[#B9887B] transition-colors group rounded-2xl cursor-pointer"
+                className="py-7 lg:py-8 lg:px-6 first:lg:pl-0 last:lg:pr-0 flex flex-col justify-between hover:bg-white/[0.02] transition-colors group cursor-pointer"
               >
                 <div>
                   <div className="flex items-center justify-between mb-4">
-                    <span className="font-serif text-xl font-light text-[#B9887B]/60 group-hover:text-[#B9887B] transition-colors">
+                    <span className="font-serif text-sm font-light text-[#B9887B]/70 group-hover:text-[#B9887B] transition-colors">
                       {brand.code}
                     </span>
-                    <span className="text-[9px] font-sans font-bold uppercase tracking-wider text-white/60 border border-white/15 px-2 py-0.5 rounded-full">
+                    <span className="text-[9px] font-sans font-bold uppercase tracking-[0.14em] text-white/50">
                       {brand.badge}
                     </span>
                   </div>
-                  <h3 className="font-serif text-2xl font-bold text-white mb-1">
+                  <h3 className="font-serif text-2xl font-normal text-white tracking-wide mb-1">
                     {brand.brand}
                   </h3>
-                  <div className="font-sans text-xs text-[#B9887B] font-semibold mb-3">
+                  <div className="font-sans text-[11px] uppercase tracking-[0.12em] text-[#B9887B] font-medium mb-4">
                     {brand.tagline}
                   </div>
                   <p className="font-sans text-xs text-white/70 leading-relaxed font-light">
                     {brand.desc}
                   </p>
                 </div>
-                <div className="mt-5 pt-3 border-t border-white/10 flex items-center justify-between text-[10px] font-bold uppercase tracking-wider text-white/60 group-hover:text-[#B9887B] transition-colors">
+                <div className="mt-6 flex items-center gap-2 text-[10px] font-bold uppercase tracking-[0.16em] text-white/45 group-hover:text-[#B9887B] transition-colors">
                   <span>{isEN ? 'Explore Brand' : 'Khám phá'}</span>
-                  <ArrowRight size={12} />
+                  <ArrowRight size={12} className="group-hover:translate-x-1 transition-transform" />
                 </div>
               </div>
             ))}
@@ -1090,33 +1067,30 @@ export default function SolutionsPage({ onOpenModal }) {
             </p>
           </div>
 
-          <div className="flex md:grid md:grid-cols-3 gap-5 md:gap-8 overflow-x-auto md:overflow-visible snap-x snap-mandatory no-scrollbar -mx-6 px-6 md:mx-0 md:px-0 pb-3 md:pb-0">
-            {processList.map((proc, idx) => {
-              const cardTheme = getCardStepTheme(idx, processList.length, { surface: 'cream' });
-              return (
-                <div
-                  key={proc.step}
-                  className={`${cardTheme.card} ${cardTheme.cardHover} w-[80vw] sm:w-[56vw] md:w-auto shrink-0 snap-start border p-6 sm:p-8 flex flex-col justify-between transition-all rounded-2xl`}
-                >
-                  <div>
-                    <div className={`font-serif text-4xl font-light ${cardTheme.accent} mb-4`}>
-                      {proc.step}
-                    </div>
-                    <h3 className={`font-serif text-lg sm:text-xl font-semibold ${cardTheme.title} mb-4 leading-snug`}>
-                      {proc.title}
-                    </h3>
-                    <ul className={`space-y-2.5 text-sm ${cardTheme.body} font-sans`}>
-                      {proc.points.map((pt, i) => (
-                        <li key={i} className="flex items-start gap-2">
-                          <span className={`w-1.5 h-1.5 rounded-full ${cardTheme.dot} mt-1.5 shrink-0`}></span>
-                          <span className="leading-relaxed">{pt}</span>
-                        </li>
-                      ))}
-                    </ul>
+          <div className="grid grid-cols-1 md:grid-cols-3 border-t border-b border-[#0F1A41]/15 divide-y md:divide-y-0 md:divide-x divide-[#0F1A41]/12">
+            {processList.map((proc) => (
+              <div
+                key={proc.step}
+                className="py-8 md:py-10 md:px-8 first:md:pl-0 last:md:pr-0 flex flex-col justify-between"
+              >
+                <div>
+                  <div className="font-serif text-3xl sm:text-4xl font-light text-[#B9887B] mb-4">
+                    {proc.step}
                   </div>
+                  <h3 className="font-serif text-xl font-normal text-[#0F1A41] mb-4 leading-snug">
+                    {proc.title}
+                  </h3>
+                  <ul className="space-y-2.5 text-sm text-[#0F1A41]/75 font-sans font-light">
+                    {proc.points.map((pt, i) => (
+                      <li key={i} className="flex items-start gap-2.5">
+                        <span className="w-1 h-1 rounded-full bg-[#B9887B] mt-2 shrink-0"></span>
+                        <span className="leading-relaxed">{pt}</span>
+                      </li>
+                    ))}
+                  </ul>
                 </div>
-              );
-            })}
+              </div>
+            ))}
           </div>
 
         </div>
@@ -1138,47 +1112,45 @@ export default function SolutionsPage({ onOpenModal }) {
             <div className="w-12 h-[1px] bg-[#B9887B] mx-auto mt-4"></div>
           </div>
 
-          <div className="flex md:grid md:grid-cols-3 gap-5 md:gap-8 overflow-x-auto md:overflow-visible snap-x snap-mandatory no-scrollbar -mx-6 px-6 md:mx-0 md:px-0 pb-3 md:pb-0">
-            {partnershipList.map((model, idx) => {
-              const cardTheme = getCardStepTheme(idx, partnershipList.length, { surface: 'cream' });
-              return (
-                <div
-                  key={model.num}
-                  className={`${cardTheme.card} ${cardTheme.cardHover} w-[80vw] sm:w-[56vw] md:w-auto shrink-0 snap-start border p-6 sm:p-8 flex flex-col justify-between transition-all duration-300 group rounded-2xl`}
-                >
-                  <div>
-                    <div className="flex items-center justify-between mb-4">
-                      <span className={`font-serif text-2xl font-light ${cardTheme.accent}`}>
-                        {model.num}
-                      </span>
-                      <span className={`text-[10px] font-sans font-bold uppercase tracking-wider border px-3 py-1 rounded-full ${cardTheme.tagChip}`}>
-                        {model.badge}
-                      </span>
-                    </div>
-
-                    <h3 className={`font-serif text-lg sm:text-xl font-semibold ${cardTheme.title} mb-3 ${cardTheme.titleHover} transition-colors`}>
-                      {model.name}
-                    </h3>
-
-                    <p className={`font-sans text-sm ${cardTheme.body} leading-relaxed mb-6 font-normal`}>
-                      {model.desc}
-                    </p>
+          <div className="grid grid-cols-1 md:grid-cols-3 border-t border-b border-[#0F1A41]/15 divide-y md:divide-y-0 md:divide-x divide-[#0F1A41]/12">
+            {partnershipList.map((model) => (
+              <div
+                key={model.num}
+                className="py-8 md:py-10 md:px-8 first:md:pl-0 last:md:pr-0 flex flex-col justify-between transition-all duration-300 group"
+              >
+                <div>
+                  <div className="flex items-center justify-between mb-4">
+                    <span className="font-serif text-2xl font-light text-[#B9887B]">
+                      {model.num}
+                    </span>
+                    <span className="text-[10px] font-sans font-bold uppercase tracking-[0.16em] text-[#0F1A41]/55">
+                      {model.badge}
+                    </span>
                   </div>
 
-                  <div className={`pt-4 border-t ${cardTheme.divider}`}>
-                    <div className={`text-[11px] ${cardTheme.accent} font-semibold mb-4`}>
-                      ★ {model.highlight}
-                    </div>
-                    <button
-                      onClick={handleCtaClick}
-                      className={`w-full py-3 px-4 text-center font-sans text-xs font-bold uppercase tracking-wider border rounded-full transition-all cursor-pointer shadow-xs ${cardTheme.outlineBtn}`}
-                    >
-                      {isEN ? 'REGISTER PARTNERSHIP' : 'ĐĂNG KÝ HỢP TÁC'}
-                    </button>
-                  </div>
+                  <h3 className="font-serif text-xl sm:text-2xl font-normal text-[#0F1A41] mb-3 group-hover:text-[#8A5A3D] transition-colors">
+                    {model.name}
+                  </h3>
+
+                  <p className="font-sans text-sm text-[#0F1A41]/75 leading-relaxed mb-6 font-light">
+                    {model.desc}
+                  </p>
                 </div>
-              );
-            })}
+
+                <div className="pt-5 border-t border-[#0F1A41]/10">
+                  <div className="text-[11px] text-[#8A5A3D] font-medium mb-5">
+                    ★ {model.highlight}
+                  </div>
+                  <button
+                    onClick={handleCtaClick}
+                    className="inline-flex items-center gap-2 font-sans text-xs font-bold uppercase tracking-[0.16em] text-[#0F1A41] hover:text-[#B9887B] transition-colors cursor-pointer"
+                  >
+                    <span>{isEN ? 'REGISTER PARTNERSHIP' : 'ĐĂNG KÝ HỢP TÁC'}</span>
+                    <ArrowRight size={13} className="group-hover:translate-x-1 transition-transform" />
+                  </button>
+                </div>
+              </div>
+            ))}
           </div>
 
         </div>
@@ -1235,12 +1207,12 @@ export default function SolutionsPage({ onOpenModal }) {
                 </div>
               </div>
 
-              {/* Direct Support Card */}
-              <div className="p-5 rounded-2xl bg-white border border-[#0F1A41]/10 shadow-sm space-y-2.5">
-                <div className="text-[11px] font-bold uppercase text-[#B9887B] tracking-wider">
+              {/* Direct Support Info (minimalist hairline) */}
+              <div className="pt-6 border-t border-[#0F1A41]/12 space-y-2.5">
+                <div className="text-[11px] font-bold uppercase text-[#B9887B] tracking-[0.16em]">
                   {isEN ? 'HEAD OFFICE' : 'VĂN PHÒNG CHÍNH'}
                 </div>
-                <p className="text-xs text-[#0F1A41]/80 leading-relaxed flex items-start gap-2">
+                <p className="text-xs text-[#0F1A41]/80 leading-relaxed flex items-start gap-2 font-light">
                   <MapPin size={14} className="text-[#B9887B] shrink-0 mt-0.5" />
                   <span>{isEN ? COMPANY_INFO.address.en : COMPANY_INFO.address.viShort}</span>
                 </p>
@@ -1264,7 +1236,7 @@ export default function SolutionsPage({ onOpenModal }) {
             </div>
 
             {/* Right Column: Contact Form */}
-            <div className="lg:col-span-7 bg-white p-6 sm:p-8 rounded-2xl shadow-xl border border-[#0F1A41]/10">
+            <div className="lg:col-span-7 bg-[#FFFEFB] p-6 sm:p-10 border border-[#0F1A41]/12 rounded-2xl">
               <ContactForm
                 title={isEN ? 'REGISTER FOR ADVISORY' : 'ĐĂNG KÝ TƯ VẤN'}
                 submitLabel={isEN ? 'SUBMIT ADVISORY REQUEST' : 'GỬI YÊU CẦU TƯ VẤN'}

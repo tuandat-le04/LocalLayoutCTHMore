@@ -68,53 +68,45 @@ export default function FormPrivilegeBanner({
     const displayItems = items || defaultItems;
 
     return (
-      <div className={`relative overflow-hidden rounded-2xl bg-gradient-to-br from-[#FFFEFB] via-[#F4EFEA] to-[#E9E1D2]/60 p-3.5 sm:p-4 border border-[#B9887B]/35 shadow-[0_4px_20px_rgba(15,26,65,0.04)] text-[#0F1A41] ${className}`}>
-        {/* Shimmer top metallic hairline accent */}
-        <div className="absolute inset-x-0 top-0 h-[1.5px] bg-gradient-to-r from-transparent via-[#B9887B]/80 to-transparent pointer-events-none" />
-        
-        {/* Subtle decorative background watermark glow */}
-        <div className="absolute -top-12 -right-12 w-32 h-32 rounded-full bg-[#B9887B]/10 blur-2xl pointer-events-none" />
-
+      <div className={`relative overflow-hidden rounded-2xl bg-[#F8F5F0] p-4 sm:p-5 border border-[#0F1A41]/10 text-[#0F1A41] ${className}`}>
         {/* Header Bar */}
-        <div className="relative flex items-start gap-2.5 sm:gap-3 pb-2.5 mb-2.5 border-b border-[#B9887B]/20">
-          {/* Jewel Medallion Shield */}
-          <div className="relative shrink-0 flex items-center justify-center w-8.5 h-8.5 rounded-xl bg-gradient-to-br from-[#FFFFFF] via-[#F4EFEA] to-[#E9E1D2] border border-[#B9887B]/45 shadow-[0_2px_8px_rgba(185,136,123,0.22)] mt-0.5">
-            <LuxuryIcon name="shieldCheck" size={17} strokeWidth={1.6} className="text-[#8A5A3D]" />
-            <span className="absolute -top-0.5 -right-0.5 w-2 h-2 rounded-full bg-[#B9887B] border border-white ring-1 ring-[#B9887B]/30" />
-          </div>
-
-          <div className="min-w-0 flex-1">
-            <div className="flex flex-wrap items-center justify-between gap-x-2 gap-y-1 mb-1">
-              <span className="text-[9.5px] font-sans font-bold uppercase tracking-[0.16em] leading-snug text-[#8A5A3D]">
+        <div className="flex items-center justify-between gap-3 pb-3 mb-3 border-b border-[#0F1A41]/8">
+          <div className="flex items-center gap-2.5 min-w-0">
+            <div className="shrink-0 flex items-center justify-center w-8 h-8 rounded-xl bg-white border border-[#B9887B]/30 text-[#B9887B]">
+              <LuxuryIcon name="shieldCheck" size={16} strokeWidth={1.5} />
+            </div>
+            <div className="min-w-0">
+              <span className="text-[9.5px] font-sans font-bold uppercase tracking-[0.16em] text-[#B9887B] block">
                 {defaultEyebrow}
               </span>
-              <span className="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full text-[9.5px] font-bold uppercase tracking-wider bg-[#0F1A41] text-[#E9E1D2] border border-[#C79A3B]/30 shadow-xs shrink-0">
-                <span className="w-1.5 h-1.5 rounded-full bg-[#C79A3B] animate-pulse" />
-                {defaultBadgeText}
-              </span>
+              <h4 className="font-serif text-[13px] sm:text-sm font-medium text-[#0F1A41] leading-snug truncate">
+                {title || (isEN ? 'Exclusive Privileges for Property Owners' : 'Quyền lợi đặc quyền của Chủ tài sản')}
+              </h4>
             </div>
-            <h4 className="font-serif text-[clamp(11.5px,3.1vw,13.5px)] lg:text-[13px] font-bold text-[#0F1A41] tracking-[-0.015em] leading-[1.35] text-balance">
-              {title || (isEN ? 'EXCLUSIVE PRIVILEGES FOR PROPERTY OWNERS' : 'QUYỀN LỢI ĐẶC QUYỀN CỦA CHỦ TÀI SẢN')}
-            </h4>
           </div>
+
+          <span className="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full text-[9.5px] font-bold uppercase tracking-[0.12em] bg-[#B9887B]/12 text-[#8A5A3D] border border-[#B9887B]/25 shrink-0">
+            <span className="w-1.5 h-1.5 rounded-full bg-[#B9887B]" />
+            {defaultBadgeText}
+          </span>
         </div>
 
         {/* Benefit Items List */}
-        <ul className="relative flex flex-col gap-1.5 sm:gap-2 text-[11px] sm:text-xs text-[#0F1A41]/85">
+        <ul className="flex flex-col gap-2 text-[11.5px] sm:text-xs text-[#0F1A41]/80">
           {displayItems.map((item, idx) => (
-            <li key={idx} className="flex items-start gap-2">
-              <span className="mt-0.5 inline-flex items-center justify-center w-4 h-4 rounded-full bg-gradient-to-br from-[#FFFFFF] to-[#F4EFEA] text-[#8A5A3D] border border-[#B9887B]/40 shrink-0 shadow-2xs">
-                <LuxuryIcon name="check" size={9} strokeWidth={2.4} />
+            <li key={idx} className="flex items-start gap-2.5">
+              <span className="mt-0.5 inline-flex items-center justify-center w-4 h-4 rounded-full bg-white text-[#B9887B] border border-[#B9887B]/35 shrink-0">
+                <LuxuryIcon name="check" size={9} strokeWidth={2.2} />
               </span>
               <div className="leading-snug sm:leading-relaxed">
                 <span>{item.title} </span>
                 {item.highlight && (
-                  <strong className="text-[#0F1A41] font-bold underline decoration-[#B9887B]/50 underline-offset-2">
+                  <strong className="text-[#0F1A41] font-semibold">
                     {item.highlight}
                   </strong>
                 )}
                 {item.desc && (
-                  <span className="hidden sm:block text-[10.5px] text-[#0F1A41]/65 font-normal mt-0.5">
+                  <span className="hidden sm:block text-[10.5px] text-[#0F1A41]/55 font-light mt-0.5">
                     {item.desc}
                   </span>
                 )}
@@ -122,42 +114,25 @@ export default function FormPrivilegeBanner({
             </li>
           ))}
         </ul>
-
-        {/* Micro Guarantee & Commitment Footer */}
-        <div className="relative mt-3.5 pt-2.5 border-t border-[#B9887B]/15 flex flex-wrap items-center justify-between gap-2 text-[10px] sm:text-[10.5px] text-[#0F1A41]/70 font-sans">
-          <span className="flex items-center gap-1.5">
-            <LuxuryIcon name="lock" size={11} className="text-[#8A5A3D] shrink-0" />
-            <span>{isEN ? '100% asset dossier confidentiality under private wealth standards' : 'Bảo mật 100% hồ sơ theo tiêu chuẩn quản lý gia sản'}</span>
-          </span>
-          <span className="flex items-center gap-1 text-[#8A5A3D] font-semibold">
-            <LuxuryIcon name="clock" size={11} className="shrink-0" />
-            <span>{isEN ? 'Response within 24 business hours' : 'Phản hồi trong 24 giờ làm việc'}</span>
-          </span>
-        </div>
       </div>
     );
   }
 
   // Default: Compact Variant
   return (
-    <div className={`relative overflow-hidden rounded-xl bg-gradient-to-br from-[#FFFEFB] via-[#F4EFEA] to-[#E9E1D2]/60 p-3 sm:p-3.5 border border-[#B9887B]/35 shadow-[0_2px_12px_rgba(15,26,65,0.04)] text-[#0F1A41] ${className}`}>
-      {/* Top metallic shimmer hairline */}
-      <div className="absolute inset-x-0 top-0 h-[1.5px] bg-gradient-to-r from-transparent via-[#B9887B]/70 to-transparent pointer-events-none" />
-      
+    <div className={`relative overflow-hidden rounded-xl bg-[#F8F5F0] p-3.5 border border-[#0F1A41]/10 text-[#0F1A41] ${className}`}>
       <div className="flex items-center gap-3">
-        {/* Jewel Medallion Emblem */}
-        <div className="relative shrink-0 flex items-center justify-center w-8 h-8 rounded-lg bg-gradient-to-br from-[#FFFFFF] via-[#F4EFEA] to-[#E9E1D2] border border-[#B9887B]/45 shadow-[0_2px_6px_rgba(185,136,123,0.18)]">
-          <LuxuryIcon name="shieldCheck" size={16} strokeWidth={1.6} className="text-[#8A5A3D]" />
-          <span className="absolute -top-0.5 -right-0.5 w-1.5 h-1.5 rounded-full bg-[#B9887B] border border-white" />
+        <div className="shrink-0 flex items-center justify-center w-8 h-8 rounded-lg bg-white border border-[#B9887B]/30 text-[#B9887B]">
+          <LuxuryIcon name="shieldCheck" size={16} strokeWidth={1.5} />
         </div>
 
         {/* Content */}
         <div className="flex-1 min-w-0">
           <div className="flex items-center justify-between gap-1.5 mb-0.5">
-            <span className="text-[9.5px] font-sans font-bold uppercase tracking-[0.16em] text-[#8A5A3D] truncate">
+            <span className="text-[9.5px] font-sans font-bold uppercase tracking-[0.16em] text-[#B9887B] truncate">
               {defaultEyebrow}
             </span>
-            <span className="inline-flex items-center gap-1 px-2 py-0.5 rounded-full text-[9px] font-bold uppercase tracking-wider bg-[#0F1A41] text-[#E9E1D2] border border-[#C79A3B]/30 shadow-2xs shrink-0">
+            <span className="inline-flex items-center gap-1 px-2 py-0.5 rounded-full text-[9px] font-bold uppercase tracking-wider bg-[#B9887B]/12 text-[#8A5A3D] border border-[#B9887B]/25 shrink-0">
               <span className="w-1 h-1 rounded-full bg-[#C79A3B]" />
               {defaultBadgeText}
             </span>

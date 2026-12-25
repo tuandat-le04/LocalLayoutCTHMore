@@ -464,9 +464,9 @@ export default function ProjectsPage({ onOpenModal }) {
         ) : (
           /* Consistent Projects Grid */
           <>
-            <div className="grid grid-cols-2 lg:grid-cols-3 gap-3 sm:gap-5 lg:gap-6">
+            <div className="grid grid-cols-2 lg:grid-cols-3 gap-4 sm:gap-6 lg:gap-8">
               {paginatedProjects.map((p) => (
-              <article key={p.id} className="bg-white border border-[#0F1A41]/10 rounded-xl sm:rounded-2xl overflow-hidden flex flex-col hover:shadow-xl transition-all group">
+              <article key={p.id} className="bg-white border border-[#0F1A41]/10 rounded-xl sm:rounded-2xl overflow-hidden flex flex-col hover:border-[#B9887B]/60 transition-all duration-300 group">
               {/* Card Image with Click to Open Detail Page */}
               <div
                 onClick={() => navigate(`/dang-hoat-dong/${p.slug}`)}
@@ -478,32 +478,32 @@ export default function ProjectsPage({ onOpenModal }) {
                   className="w-full h-full object-cover transition-transform duration-700 group-hover:scale-105"
                   loading="lazy"
                 />
-                <div className="absolute top-2 left-2 sm:top-3 sm:left-3 bg-[#B9887B] text-white text-[8px] sm:text-[9px] font-sans font-bold uppercase tracking-wider px-2 sm:px-3 py-0.5 sm:py-1 rounded-full max-w-[75%] truncate">
+                <div className="absolute top-2 left-2 sm:top-3 sm:left-3 bg-[#0F1A41]/85 backdrop-blur-xs text-white text-[8px] sm:text-[9px] font-sans font-bold uppercase tracking-[0.16em] px-2.5 sm:px-3 py-1 rounded-full max-w-[75%] truncate">
                   {p.tag}
                 </div>
 
                 {p.agodaScore && p.agodaUrl && (
-                  <div className="absolute bottom-2 right-2 sm:bottom-3 sm:right-3 bg-[#0F1A41]/90 backdrop-blur-md text-white text-[9.5px] sm:text-[11px] font-sans px-2 sm:px-3 py-0.5 sm:py-1 flex items-center gap-1 border border-white/20 rounded-full">
+                  <div className="absolute bottom-2 right-2 sm:bottom-3 sm:right-3 bg-[#0F1A41]/90 backdrop-blur-md text-white text-[9.5px] sm:text-[11px] font-sans px-2.5 py-0.5 flex items-center gap-1 border border-white/15 rounded-full">
                     <Star size={10} className="fill-[#C79A3B] text-[#C79A3B] sm:w-3 sm:h-3" />
                     <span>{p.agodaScore}</span>
                   </div>
                 )}
 
                 {/* Subtle overlay hint on hover */}
-                <div className="hidden sm:flex absolute inset-0 bg-[#0F1A41]/30 opacity-0 group-hover:opacity-100 transition-opacity items-center justify-center">
-                  <span className="bg-white/95 text-[#0F1A41] text-xs font-sans font-bold px-3.5 py-1.5 rounded-full shadow-lg flex items-center gap-1.5">
+                <div className="hidden sm:flex absolute inset-0 bg-[#0F1A41]/25 opacity-0 group-hover:opacity-100 transition-opacity items-center justify-center">
+                  <span className="bg-white/95 text-[#0F1A41] text-[11px] font-sans font-bold uppercase tracking-[0.14em] px-4 py-2 rounded-full flex items-center gap-1.5">
                     <Eye size={13} className="text-[#B9887B]" />
-                    {isEN ? 'View Details' : 'Xem trang chi tiết'}
+                    {isEN ? 'View Details' : 'Xem chi tiết'}
                   </span>
                 </div>
               </div>
 
-              <div className="p-3 sm:p-5 flex flex-col flex-grow">
-                <div className="flex justify-between items-center gap-1 mb-1.5 sm:mb-2">
-                  <span className="font-sans text-[9.5px] sm:text-[11px] text-[#B9887B] font-bold truncate">
+              <div className="p-3.5 sm:p-6 flex flex-col flex-grow">
+                <div className="flex justify-between items-center gap-2 mb-2">
+                  <span className="font-sans text-[9.5px] sm:text-[10.5px] text-[#B9887B] font-bold uppercase tracking-[0.14em] truncate">
                     {p.brand} <span className="hidden sm:inline">COLLECTION</span>
                   </span>
-                  <span className="font-sans text-[8.5px] sm:text-[10px] text-green-700 bg-green-50 px-1.5 sm:px-2.5 py-0.5 border border-green-200 rounded-full shrink-0">
+                  <span className="font-sans text-[9px] sm:text-[10px] text-[#0F1A41]/60 font-medium uppercase tracking-wider shrink-0">
                     {p.occupancy
                       ? (isEN ? p.occupancy : `${p.occupancy}`)
                       : (isEN ? 'Active' : 'Vận hành')}
@@ -512,30 +512,30 @@ export default function ProjectsPage({ onOpenModal }) {
 
                 <h3
                   onClick={() => navigate(`/dang-hoat-dong/${p.slug}`)}
-                  className="font-serif text-sm sm:text-lg font-semibold mb-2 sm:mb-2.5 group-hover:text-[#B9887B] transition-colors cursor-pointer line-clamp-2 leading-snug"
+                  className="font-serif text-sm sm:text-xl font-normal mb-3 group-hover:text-[#8A5A3D] transition-colors cursor-pointer line-clamp-2 leading-snug"
                 >
                   {p.name}
                 </h3>
 
-                {/* Compact Information Box */}
-                <div className="space-y-1 sm:space-y-1.5 text-[10.5px] sm:text-xs text-[#0F1A41]/85 font-sans mb-2.5 sm:mb-4 bg-[#FFFEFB] p-2 sm:p-3 rounded-lg border border-[#0F1A41]/8">
-                  <div className="flex items-start gap-1.5 sm:gap-2">
-                    <MapPin size={11} className="text-[#0F1A41]/60 shrink-0 mt-0.5 sm:w-3 sm:h-3" />
+                {/* Hairline Metadata List (no inner box) */}
+                <div className="space-y-1.5 text-[11px] sm:text-xs text-[#0F1A41]/75 font-sans mb-3 sm:mb-4 pt-2.5 border-t border-[#0F1A41]/10 font-light">
+                  <div className="flex items-start gap-2">
+                    <MapPin size={12} className="text-[#B9887B] shrink-0 mt-0.5" />
                     <span className="truncate">{p.district || p.fullAddress}</span>
                   </div>
-                  <div className="flex items-center gap-1.5 sm:gap-2">
-                    <Building2 size={11} className="text-[#0F1A41]/60 shrink-0 sm:w-3 sm:h-3" />
+                  <div className="flex items-center gap-2">
+                    <Building2 size={12} className="text-[#B9887B] shrink-0" />
                     <span className="truncate">
                       <span className="hidden sm:inline">{isEN ? 'Scale: ' : 'Quy mô: '}</span>
-                      <strong>{p.rooms}</strong>
+                      <strong className="font-medium text-[#0F1A41]">{p.rooms}</strong>
                     </span>
                   </div>
-                  <div className="hidden sm:block text-[11px] text-[#0F1A41]/60 pt-1 border-t border-[#0F1A41]/6 truncate">
-                    {isEN ? 'Solution:' : 'Giải pháp:'} <span className="text-[#0F1A41] font-bold">{p.solutionLabel || p.service || (isEN ? 'Full Asset Management' : 'Quản lý Toàn diện')}</span>
+                  <div className="hidden sm:block text-[11px] text-[#0F1A41]/60 pt-1 truncate">
+                    {isEN ? 'Solution:' : 'Giải pháp:'} <span className="text-[#0F1A41] font-medium">{p.solutionLabel || p.service || (isEN ? 'Full Asset Management' : 'Quản lý Toàn diện')}</span>
                   </div>
                 </div>
 
-                <p className="hidden sm:line-clamp-2 text-xs text-[#0F1A41]/75 leading-relaxed mb-4">{p.description}</p>
+                <p className="hidden sm:line-clamp-2 text-xs text-[#0F1A41]/70 leading-relaxed font-light mb-4">{p.description}</p>
 
                 {/* Card Actions Footer */}
                 <div className="border-t border-[#0F1A41]/10 pt-2.5 sm:pt-3.5 mt-auto space-y-2.5">

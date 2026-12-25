@@ -920,7 +920,7 @@ export default function HomePage({ onOpenModal }) {
             </span>
           </div>
 
-          <div className="flex md:grid md:grid-cols-3 gap-3.5 md:gap-6 overflow-x-auto md:overflow-visible snap-x snap-mandatory no-scrollbar -mx-6 px-6 md:mx-0 md:px-0 pb-1 md:pb-0">
+          <div className="grid grid-cols-1 md:grid-cols-3 border-t border-b border-white/12 divide-y md:divide-y-0 md:divide-x divide-white/12">
             {[
               {
                 num: '01',
@@ -946,35 +946,32 @@ export default function HomePage({ onOpenModal }) {
                   : 'Thiết lập hệ thống vận hành, kinh doanh đa kênh và kiểm soát doanh thu minh bạch.',
                 href: '/giai-phap/khai-thac-van-hanh',
               },
-            ].map((stage, idx, arr) => {
-              const cardTheme = getCardStepTheme(idx, arr.length, { surface: 'dark' });
-              return (
-                <div
-                  key={stage.num}
-                  className={`w-[80vw] sm:w-[58vw] md:w-auto shrink-0 snap-start ${cardTheme.card} ${cardTheme.cardHover} border rounded-2xl p-5 sm:p-7 flex flex-col justify-between transition-all group`}
-                >
-                  <div>
-                    <span className={`font-sans text-[11px] font-bold tracking-[0.2em] ${cardTheme.accent} block mb-2.5 sm:mb-3`}>
-                      {stage.num}
-                    </span>
-                    <h3 className={`font-serif text-lg sm:text-xl font-semibold ${cardTheme.title} mb-2 sm:mb-3 leading-snug`}>
-                      {stage.title}
-                    </h3>
-                    <p className={`font-sans text-[13px] sm:text-sm ${cardTheme.body} leading-relaxed mb-5 sm:mb-6`}>
-                      {stage.desc}
-                    </p>
-                  </div>
-                  <a
-                    href={stage.href}
-                    onClick={(e) => handleSpaLink(stage.href, e)}
-                    className={`inline-flex items-center gap-2 text-[11px] font-bold uppercase tracking-[0.14em] ${cardTheme.cta} transition-colors mt-auto`}
-                  >
-                    <span>{isEN ? 'View matching solution' : 'Xem giải pháp phù hợp'}</span>
-                    <ArrowRight size={14} className="transition-transform group-hover:translate-x-1" />
-                  </a>
+            ].map((stage) => (
+              <div
+                key={stage.num}
+                className="py-7 md:py-8 md:px-8 first:md:pl-0 last:md:pr-0 flex flex-col justify-between transition-all group"
+              >
+                <div>
+                  <span className="font-serif text-lg font-light tracking-[0.14em] text-[#B9887B] block mb-3">
+                    {stage.num}
+                  </span>
+                  <h3 className="font-serif text-xl font-normal text-white mb-3 leading-snug">
+                    {stage.title}
+                  </h3>
+                  <p className="font-sans text-[13px] sm:text-sm text-white/70 leading-relaxed mb-6 font-light">
+                    {stage.desc}
+                  </p>
                 </div>
-              );
-            })}
+                <a
+                  href={stage.href}
+                  onClick={(e) => handleSpaLink(stage.href, e)}
+                  className="inline-flex items-center gap-2 text-[11px] font-bold uppercase tracking-[0.16em] text-white/75 group-hover:text-[#B9887B] transition-colors mt-auto"
+                >
+                  <span>{isEN ? 'View matching solution' : 'Xem giải pháp phù hợp'}</span>
+                  <ArrowRight size={14} className="transition-transform group-hover:translate-x-1" />
+                </a>
+              </div>
+            ))}
           </div>
         </div>
       </section>
@@ -1036,15 +1033,15 @@ export default function HomePage({ onOpenModal }) {
             </div>
           </div>
 
-          {/* 5 Concise Brand Teaser Cards (Horizontal Snap on Mobile, Grid on Desktop) */}
-          <div className="flex sm:grid sm:grid-cols-2 lg:grid-cols-5 gap-3.5 sm:gap-4 overflow-x-auto sm:overflow-visible snap-x snap-mandatory no-scrollbar -mx-6 px-6 sm:mx-0 sm:px-0 pb-2 sm:pb-0">
+          {/* 5 Concise Brand Teaser Cards (Architectural Editorial) */}
+          <div className="flex sm:grid sm:grid-cols-2 lg:grid-cols-5 gap-4 overflow-x-auto sm:overflow-visible snap-x snap-mandatory no-scrollbar -mx-6 px-6 sm:mx-0 sm:px-0 pb-2 sm:pb-0">
             {signatureBrands.map((brand) => (
               <a
                 key={brand.code}
                 href="/thuong-hieu"
                 onClick={(e) => handleBrandLink(brand.code, e)}
-                className="w-[68vw] sm:w-auto shrink-0 snap-start group bg-white hover:bg-[#FFFEFB] border border-[#0F1A41]/10 hover:border-[#B9887B] rounded-2xl overflow-hidden flex flex-col justify-between transition-all duration-300 hover:-translate-y-1 hover:shadow-xl cursor-pointer shadow-sm"
-                style={{ borderTop: `3px solid ${brand.accent}` }}
+                className="w-[68vw] sm:w-auto shrink-0 snap-start group bg-[#FFFEFB] border border-[#0F1A41]/10 hover:border-[#B9887B] rounded-2xl overflow-hidden flex flex-col justify-between transition-all duration-300 cursor-pointer"
+                style={{ borderTop: `2px solid ${brand.accent}` }}
               >
                 <div>
                   <div className="relative aspect-[16/10] overflow-hidden bg-[#0F1A41]">
@@ -1057,7 +1054,7 @@ export default function HomePage({ onOpenModal }) {
                     <div className="absolute inset-0 bg-gradient-to-t from-[#0F1A41]/85 via-transparent to-black/15" />
                     <div className="absolute bottom-3 left-3.5 flex items-center gap-2">
                       <span
-                        className="w-2 h-2 rounded-full shrink-0"
+                        className="w-1.5 h-1.5 rounded-full shrink-0"
                         style={{ backgroundColor: brand.accent }}
                       />
                       <span className="font-serif text-xl tracking-wide text-white">
@@ -1493,48 +1490,45 @@ export default function HomePage({ onOpenModal }) {
             );
           })()}
 
-          {/* 3 Core Asset Solutions: Desktop Grid (>= md) */}
-          <div className="hidden md:grid md:grid-cols-3 gap-6 md:gap-8 mb-20">
-            {assetSolutions.map((sol, idx) => {
-              const cardTheme = getCardStepTheme(idx, assetSolutions.length, { surface: 'cream' });
-              return (
-                <div
-                  key={sol.id}
-                  className={`${cardTheme.card} ${cardTheme.cardHover} border rounded-2xl p-6 sm:p-8 flex flex-col justify-between transition-all duration-300 group`}
-                >
-                  <div>
-                    <div className={`flex items-center justify-between mb-6 pb-4 border-b ${cardTheme.divider}`}>
-                      <span className={`font-sans text-[10px] font-bold tracking-[0.2em] ${cardTheme.accent} uppercase`}>
-                        {sol.code}
-                      </span>
-                      <span className={`font-serif text-3xl ${cardTheme.numGhost} font-light transition-colors`}>
-                        {sol.id}
-                      </span>
-                    </div>
-                    <h3 className={`font-serif text-lg sm:text-xl font-semibold ${cardTheme.title} mb-6 leading-snug ${cardTheme.titleHover} transition-colors`}>
-                      {sol.title}
-                    </h3>
-                    <ul className="space-y-3 mb-8">
-                      {sol.items.map((item, itemIdx) => (
-                        <li key={itemIdx} className={`font-sans flex items-start gap-2.5 text-sm ${cardTheme.body} leading-relaxed font-normal`}>
-                          <span className={`w-1.5 h-1.5 rounded-full ${cardTheme.dot} mt-2 shrink-0`}></span>
-                          <span>{item}</span>
-                        </li>
-                      ))}
-                    </ul>
+          {/* 3 Core Asset Solutions: Desktop Editorial Hairline Grid (>= md) */}
+          <div className="hidden md:grid md:grid-cols-3 border-t border-b border-[#0F1A41]/15 divide-x divide-[#0F1A41]/12 mb-20">
+            {assetSolutions.map((sol) => (
+              <div
+                key={sol.id}
+                className="py-8 md:px-8 first:md:pl-0 last:md:pr-0 flex flex-col justify-between transition-all duration-300 group"
+              >
+                <div>
+                  <div className="flex items-center justify-between mb-6 pb-4 border-b border-[#0F1A41]/10">
+                    <span className="font-sans text-[10px] font-bold tracking-[0.2em] text-[#B9887B] uppercase">
+                      {sol.code}
+                    </span>
+                    <span className="font-serif text-3xl text-[#0F1A41]/25 group-hover:text-[#B9887B] font-light transition-colors">
+                      {sol.id}
+                    </span>
                   </div>
-
-                  <a
-                    href={sol.path}
-                    onClick={(e) => handleSpaLink(sol.path, e)}
-                    className={`font-sans inline-flex items-center gap-2 text-[11px] font-bold uppercase tracking-[0.14em] ${cardTheme.cta} transition-colors cursor-pointer mt-auto`}
-                  >
-                    {t('home.exploreSolution', 'KHÁM PHÁ GIẢI PHÁP')}
-                    <ArrowRight size={13} className="transition-transform group-hover:translate-x-1" />
-                  </a>
+                  <h3 className="font-serif text-xl font-normal text-[#0F1A41] mb-5 leading-snug group-hover:text-[#8A5A3D] transition-colors">
+                    {sol.title}
+                  </h3>
+                  <ul className="space-y-3 mb-8">
+                    {sol.items.map((item, itemIdx) => (
+                      <li key={itemIdx} className="font-sans flex items-start gap-2.5 text-sm text-[#0F1A41]/75 leading-relaxed font-light">
+                        <span className="w-1 h-1 rounded-full bg-[#B9887B] mt-2 shrink-0"></span>
+                        <span>{item}</span>
+                      </li>
+                    ))}
+                  </ul>
                 </div>
-              );
-            })}
+
+                <a
+                  href={sol.path}
+                  onClick={(e) => handleSpaLink(sol.path, e)}
+                  className="font-sans inline-flex items-center gap-2 text-[11px] font-bold uppercase tracking-[0.16em] text-[#0F1A41]/75 group-hover:text-[#8A5A3D] transition-colors cursor-pointer mt-auto"
+                >
+                  {t('home.exploreSolution', 'KHÁM PHÁ GIẢI PHÁP')}
+                  <ArrowRight size={13} className="transition-transform group-hover:translate-x-1" />
+                </a>
+              </div>
+            ))}
           </div>
 
           {/* ── Sub-component: DỰ ÁN TIÊU BIỂU ── */}
@@ -1702,12 +1696,12 @@ export default function HomePage({ onOpenModal }) {
             </span>
           </div>
 
-          {/* Awards Cards (Horizontal Snap on Mobile, Grid on Desktop) */}
-          <div className="flex sm:grid sm:grid-cols-2 lg:grid-cols-3 gap-3.5 sm:gap-6 overflow-x-auto sm:overflow-visible snap-x snap-mandatory no-scrollbar -mx-6 px-6 sm:mx-0 sm:px-0 pb-1 sm:pb-0">
+          {/* Awards Editorial Grid */}
+          <div className="flex sm:grid sm:grid-cols-2 lg:grid-cols-3 gap-4 sm:gap-6 overflow-x-auto sm:overflow-visible snap-x snap-mandatory no-scrollbar -mx-6 px-6 sm:mx-0 sm:px-0 pb-1 sm:pb-0">
             {awardsData.map((award, idx) => (
               <div
                 key={idx}
-                className="w-[76vw] sm:w-auto shrink-0 snap-start bg-white border border-[#E9E1D2] rounded-2xl p-5 sm:p-6 hover:shadow-md transition-shadow relative overflow-hidden"
+                className="w-[76vw] sm:w-auto shrink-0 snap-start bg-[#FFFEFB] border border-[#0F1A41]/10 rounded-2xl p-6 hover:border-[#B9887B]/60 transition-colors relative overflow-hidden"
               >
                 <div className="flex items-center justify-between mb-4">
                   <span className="font-sans text-[9px] font-bold tracking-[0.16em] uppercase px-2.5 py-1 rounded-full bg-[#0F1A41] text-white">
@@ -1723,7 +1717,7 @@ export default function HomePage({ onOpenModal }) {
                 </h3>
 
                 <div className="flex items-baseline gap-2 mb-3">
-                  <span className="font-serif text-3xl font-bold text-[#B9887B]">
+                  <span className="font-serif text-3xl font-light text-[#B9887B]">
                     {award.score}
                   </span>
                   <span className="font-sans text-xs text-[#0F1A41]/50 font-medium">
@@ -1735,7 +1729,7 @@ export default function HomePage({ onOpenModal }) {
                   </span>
                 </div>
 
-                <div className="font-sans pt-3 border-t border-[#E9E1D2] flex justify-between items-center text-xs text-[#0F1A41]/70">
+                <div className="font-sans pt-3 border-t border-[#0F1A41]/10 flex justify-between items-center text-xs text-[#0F1A41]/70">
                   <span className="font-medium text-[#C79A3B]">{award.goldCircle}</span>
                   <span className="text-[11px] text-[#0F1A41]/40">{award.history}</span>
                 </div>
@@ -1780,42 +1774,42 @@ export default function HomePage({ onOpenModal }) {
             </div>
           </div>
 
-          {/* Insights Cards (Horizontal Snap on Mobile, Grid on Desktop) */}
-          <div className="flex md:grid md:grid-cols-3 gap-4 md:gap-6 overflow-x-auto md:overflow-visible snap-x snap-mandatory no-scrollbar -mx-6 px-6 md:mx-0 md:px-0 pb-1 md:pb-0">
+          {/* Insights Editorial Grid */}
+          <div className="flex md:grid md:grid-cols-3 gap-5 md:gap-6 overflow-x-auto md:overflow-visible snap-x snap-mandatory no-scrollbar -mx-6 px-6 md:mx-0 md:px-0 pb-1 md:pb-0">
             {insightsData.map((article) => (
               <a
                 key={article.id}
                 href="/goc-nhin"
                 onClick={(e) => handleSpaLink('/goc-nhin', e)}
-                className="w-[80vw] sm:w-[58vw] md:w-auto shrink-0 snap-start bg-white border border-[#E9E1D2] rounded-2xl overflow-hidden hover:shadow-md transition-all cursor-pointer group flex flex-col justify-between"
+                className="w-[80vw] sm:w-[58vw] md:w-auto shrink-0 snap-start bg-[#FFFEFB] border border-[#0F1A41]/10 rounded-2xl overflow-hidden hover:border-[#B9887B]/60 transition-all cursor-pointer group flex flex-col justify-between"
               >
-                <div className="relative aspect-[16/10] overflow-hidden bg-gray-100">
+                <div className="relative aspect-[16/10] overflow-hidden bg-[#E9E1D2]">
                   <img
                     src={article.image}
                     alt={article.title}
                     className="w-full h-full object-cover transition-transform duration-500 group-hover:scale-105"
                   />
-                  <span className="font-sans absolute top-3 left-3 bg-[#0F1A41] text-white text-[9px] font-bold uppercase tracking-wider px-2.5 py-1 rounded-full">
+                  <span className="font-sans absolute top-3 left-3 bg-[#0F1A41]/90 text-white text-[9px] font-bold uppercase tracking-[0.16em] px-2.5 py-1 rounded-full">
                     {article.tag}
                   </span>
                 </div>
 
-                <div className="p-4 sm:p-6 flex flex-col flex-1 justify-between">
+                <div className="p-5 sm:p-6 flex flex-col flex-1 justify-between">
                   <div>
-                    <div className="font-sans flex items-center gap-3 text-[11px] text-[#0F1A41]/50 mb-2 sm:mb-3">
+                    <div className="font-sans flex items-center gap-3 text-[11px] text-[#0F1A41]/50 mb-2.5">
                       <span>{article.date}</span>
                       <span>•</span>
                       <span>{article.readTime}</span>
                     </div>
-                    <h3 className="font-serif text-base sm:text-xl font-semibold text-[#0F1A41] group-hover:text-[#8A5A3D] transition-colors mb-2 sm:mb-3 leading-snug line-clamp-2">
+                    <h3 className="font-serif text-base sm:text-xl font-normal text-[#0F1A41] group-hover:text-[#8A5A3D] transition-colors mb-2.5 leading-snug line-clamp-2">
                       {article.title}
                     </h3>
-                    <p className="font-sans text-[13px] sm:text-sm text-[#0F1A41]/75 leading-relaxed font-normal mb-4 sm:mb-6 line-clamp-2">
+                    <p className="font-sans text-[13px] sm:text-sm text-[#0F1A41]/70 leading-relaxed font-light mb-5 line-clamp-2">
                       {article.desc}
                     </p>
                   </div>
 
-                  <div className="font-sans flex items-center gap-1.5 text-[11px] font-bold text-[#8A5A3D] uppercase tracking-wider pt-3 border-t border-[#0F1A41]/10">
+                  <div className="font-sans flex items-center gap-1.5 text-[11px] font-bold text-[#8A5A3D] uppercase tracking-[0.14em] pt-3 border-t border-[#0F1A41]/10">
                     <span>{t('home.readMore', 'Đọc tiếp')}</span>
                     <ArrowRight size={12} className="transition-transform group-hover:translate-x-1" />
                   </div>
@@ -1905,55 +1899,48 @@ export default function HomePage({ onOpenModal }) {
                   ? 'Instead of theoretical estimates, projections are benchmarked against actual ADR, operating expenses, and renewal rates from comparable buildings in our active portfolio.'
                   : 'Thay vì ước tính lý thuyết, mọi phương án tài chính đều đối chiếu trực tiếp từ hiệu suất thực tế (ADR, chi phí vận hành, tỷ lệ gia hạn) của các tòa nhà tương đồng trong hệ thống.',
               },
-            ].map((item, idx, arr) => {
+            ].map((item, idx) => {
               const isOpen = openAdvantageIdx === idx;
-              const cardTheme = getCardStepTheme(idx, arr.length, { surface: 'white' });
               return (
                 <button
                   key={idx}
                   type="button"
                   aria-expanded={isOpen}
                   onClick={() => setOpenAdvantageIdx(isOpen ? null : idx)}
-                  className={`text-left w-full ${cardTheme.card} border rounded-2xl p-3.5 sm:p-5 flex flex-col gap-1.5 sm:gap-2 transition-all cursor-pointer ${isOpen
-                    ? 'border-[#B9887B] shadow-sm ring-1 ring-[#B9887B]/30'
-                    : 'hover:border-[#B9887B]/60'
-                    }`}
+                  className={`text-left w-full py-5 border-b border-[#0F1A41]/12 flex flex-col gap-2 transition-colors cursor-pointer group ${
+                    isOpen ? 'border-[#B9887B]' : 'hover:border-[#0F1A41]/30'
+                  }`}
                 >
                   <div className="flex items-center justify-between w-full">
-                    <span className={`font-sans text-[10px] font-bold ${cardTheme.accent} tracking-widest`}>
-                      0{idx + 1}
-                    </span>
+                    <div className="flex items-baseline gap-4">
+                      <span className="font-serif text-sm text-[#B9887B] tracking-widest">
+                        0{idx + 1}
+                      </span>
+                      <h3 className="font-serif text-lg sm:text-xl font-normal text-[#0F1A41] group-hover:text-[#8A5A3D] transition-colors leading-snug">
+                        {item.title}
+                      </h3>
+                    </div>
                     <ChevronDown
-                      size={14}
-                      className={`${cardTheme.accent} transition-transform duration-200 ${isOpen ? 'rotate-180' : ''
-                        }`}
+                      size={16}
+                      className={`text-[#B9887B] shrink-0 transition-transform duration-200 ${isOpen ? 'rotate-180' : ''}`}
                     />
                   </div>
-                  <h3 className={`font-serif text-[15px] sm:text-base font-bold ${cardTheme.title} leading-snug`}>
-                    {item.title}
-                  </h3>
 
                   {isOpen && (
-                    <div className={`pt-2.5 sm:pt-3 mt-1 border-t ${cardTheme.divider} space-y-2`}>
-                      <p className={`font-sans text-xs ${cardTheme.body} leading-relaxed`}>
+                    <div className="pt-2 pl-8 sm:pl-9 space-y-2">
+                      <p className="font-sans text-xs sm:text-sm text-[#0F1A41]/75 leading-relaxed font-light">
                         {item.desc}
                       </p>
-                      <div className="space-y-1">
-                        <p className={`font-sans text-[11px] font-semibold ${cardTheme.title} leading-snug`}>
+                      <div className="space-y-1 pt-1 border-t border-[#0F1A41]/8">
+                        <p className="font-sans text-xs font-medium text-[#0F1A41] leading-snug">
                           {item.faqQuestion}
                         </p>
-                        <p className={`font-sans text-xs ${cardTheme.body} leading-relaxed`}>
+                        <p className="font-sans text-xs text-[#0F1A41]/70 leading-relaxed font-light">
                           {item.faqAnswer}
                         </p>
                       </div>
                     </div>
                   )}
-
-                  <span className={`hidden sm:inline font-sans text-[10px] font-bold uppercase tracking-wider ${cardTheme.accent} pt-1`}>
-                    {isOpen
-                      ? (isEN ? 'Show less' : 'Thu gọn')
-                      : (isEN ? 'Learn more' : 'Xem thêm')}
-                  </span>
                 </button>
               );
             })}
