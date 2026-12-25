@@ -185,19 +185,30 @@ const OPERATING_MODELS = [
   },
 ];
 
-const CORPORATE_NETWORK = [
-  'THACO',
-  'SUZUKI',
-  'SHOPEE',
-  'FPT',
-  'SUMITOMO',
-  'PwC',
-  'DELOITTE',
-  'KPMG',
-  'ADIDAS',
-  'NIKE',
-  'CORPORATE',
-  '300+',
+const CORPORATE_PARTNER_LOGOS = [
+  { name: 'AEON', src: '/images/partners/aeon-tOPM7ntzTs.webp' },
+  { name: 'Bosch', src: '/images/partners/bosch-bzsB5pTaTg.webp' },
+  { name: 'FPT', src: '/images/partners/fpt-ZqwBEM3w16.webp' },
+  { name: 'DHL', src: '/images/partners/dhl-zP3Og8TkMM.webp' },
+  { name: 'H&M', src: '/images/partners/hm-ilUkVCfzW7.webp' },
+  { name: 'Doosan', src: '/images/partners/doosan-LqD3sdtsoq.webp' },
+  { name: 'CJ Foods', src: '/images/partners/cjfood-NKlvbandeY.webp' },
+  { name: 'Cathay Life', src: '/images/partners/cathay-life-oRxM6XatWJ.webp' },
+  { name: 'Garena', src: '/images/partners/garena-l6jqsmZZKn.webp' },
+  { name: 'Hansol', src: '/images/partners/hansol-TrbxsbDkBU.webp' },
+  { name: 'British International School HCMC', src: '/images/partners/british-SvxrnPj9bo.webp' },
+  { name: 'CRCC', src: '/images/partners/crcc-xUm7UH5qUV.webp' },
+  { name: 'Daikin', src: '/images/partners/12-tkevv8T0bG.webp' },
+  { name: 'TOTO', src: '/images/partners/8-PxMSNm60KX.webp' },
+  { name: 'An Gia', src: '/images/partners/1-kSARO4Cv6K.webp' },
+];
+
+const ECOSYSTEM_PARTNER_LOGOS = [
+  { name: 'Booking.com', src: '/images/partners/2-B8owsxn27Y.webp' },
+  { name: 'Agoda', src: '/images/partners/11-wSV4Ed9GBg.webp' },
+  { name: 'Traveloka', src: '/images/partners/9-rn8s02ZlB9.webp' },
+  { name: 'VietQR', src: '/images/partners/vietqr-uK1BYjWqYu.webp' },
+  { name: 'OnePay', src: '/images/partners/onepay-i0d24Z0D0C.webp' },
 ];
 
 const TRACK_RECORD_CASES = [
@@ -875,7 +886,7 @@ export default function AboutPage({ onOpenModal }) {
       <section className="py-16 md:py-24 bg-[#FFFEFB] text-[#0F1A41] border-b border-[#0F1A41]/10">
         <div className="max-w-7xl mx-auto px-6 md:px-8">
           <div className="grid grid-cols-1 lg:grid-cols-12 gap-12 items-center">
-            <div className="lg:col-span-6 space-y-5">
+            <div className="lg:col-span-5 space-y-5">
               <p className="text-[11px] font-bold tracking-[0.22em] text-[#B9887B] uppercase flex items-center gap-2">
                 <span className="w-1.5 h-1.5 rotate-45 bg-[#B9887B]"></span>
                 Demand Network
@@ -912,20 +923,52 @@ export default function AboutPage({ onOpenModal }) {
               </p>
             </div>
 
-            <div className="lg:col-span-6">
-              <div className="grid grid-cols-2 sm:grid-cols-3 border-t border-l border-[#0F1A41]/10">
-                {CORPORATE_NETWORK.map((partner) => (
+            <div className="lg:col-span-7 space-y-5">
+              <div className="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 border-t border-l border-[#0F1A41]/10 bg-white">
+                {CORPORATE_PARTNER_LOGOS.map((partner) => (
                   <div
-                    key={partner}
-                    className={`py-6 px-4 border-r border-b border-[#0F1A41]/10 text-center font-sans text-xs font-semibold tracking-[0.18em] uppercase transition-colors ${
-                      partner === '300+'
-                        ? 'text-[#B9887B] bg-[#F4EFEA]/50'
-                        : 'text-[#0F1A41]/65 hover:text-[#0F1A41] hover:bg-[#F4EFEA]/30'
-                    }`}
+                    key={partner.name}
+                    title={partner.name}
+                    className="group h-24 sm:h-28 px-4 py-3 border-r border-b border-[#0F1A41]/10 flex items-center justify-center bg-white hover:bg-[#F4EFEA]/45 transition-colors duration-300"
                   >
-                    {partner}
+                    <img
+                      src={partner.src}
+                      alt={partner.name}
+                      loading="lazy"
+                      className="max-h-14 w-auto max-w-[85%] object-contain mix-blend-multiply group-hover:scale-105 transition-transform duration-300"
+                    />
                   </div>
                 ))}
+                <div className="h-24 sm:h-28 px-4 py-3 border-r border-b border-[#0F1A41]/10 flex flex-col items-center justify-center bg-[#F4EFEA]/65 text-center">
+                  <span className="font-serif text-2xl sm:text-3xl font-light text-[#B9887B] leading-none">
+                    300+
+                  </span>
+                  <span className="mt-1.5 font-sans text-[10px] font-semibold tracking-[0.16em] uppercase text-[#0F1A41]/60">
+                    {isEN ? 'Partners' : 'Đối tác'}
+                  </span>
+                </div>
+              </div>
+
+              <div className="pt-2">
+                <p className="text-[10px] font-semibold tracking-[0.2em] uppercase text-[#0F1A41]/45 mb-3">
+                  {isEN ? 'Distribution & Payment Ecosystem' : 'Hệ sinh thái phân phối & thanh toán'}
+                </p>
+                <div className="grid grid-cols-3 sm:grid-cols-5 border-t border-l border-[#0F1A41]/10 bg-white">
+                  {ECOSYSTEM_PARTNER_LOGOS.map((partner) => (
+                    <div
+                      key={partner.name}
+                      title={partner.name}
+                      className="group h-16 px-3 py-2 border-r border-b border-[#0F1A41]/10 flex items-center justify-center bg-white hover:bg-[#F4EFEA]/45 transition-colors duration-300"
+                    >
+                      <img
+                        src={partner.src}
+                        alt={partner.name}
+                        loading="lazy"
+                        className="max-h-9 w-auto max-w-[88%] object-contain mix-blend-multiply group-hover:scale-105 transition-transform duration-300"
+                      />
+                    </div>
+                  ))}
+                </div>
               </div>
             </div>
           </div>
