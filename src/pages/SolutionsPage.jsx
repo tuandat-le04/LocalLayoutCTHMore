@@ -613,7 +613,7 @@ export default function SolutionsPage({ onOpenModal }) {
             <p className="font-sans text-[11px] font-bold uppercase tracking-[0.2em] text-[#B9887B] mb-2">
               {isEN ? 'DIAGNOSTICS & CHALLENGES' : 'THỰC TRẠNG & THÁCH THỨC'}
             </p>
-            <h2 className="font-serif text-2xl sm:text-3xl md:text-4xl font-normal text-[#0F1A41] uppercase tracking-wide">
+            <h2 className="font-serif text-2xl sm:text-3xl md:text-4xl font-normal text-[#0F1A41] leading-[1.2] tracking-tight uppercase">
               {isEN ? 'COMMON PAIN POINTS OF PROPERTY OWNERS' : 'KHÓ KHĂN CỦA CHỦ TÒA NHÀ'}
             </h2>
             <p className="font-sans text-xs sm:text-sm text-[#0F1A41]/65 mt-2">
@@ -818,7 +818,7 @@ export default function SolutionsPage({ onOpenModal }) {
                   <p className="font-sans text-[11px] text-[#B9887B] font-bold uppercase tracking-[0.14em] mb-3">
                     {sol.subtitle}
                   </p>
-                  <p className="font-sans text-sm text-[#0F1A41]/75 leading-relaxed mb-6 font-light">
+                  <p className="font-sans text-sm text-[#0F1A41]/75 leading-relaxed mb-6 font-normal">
                     {sol.desc}
                   </p>
 
@@ -1031,10 +1031,10 @@ export default function SolutionsPage({ onOpenModal }) {
                   <h3 className="font-serif text-2xl font-normal text-white tracking-wide mb-1">
                     {brand.brand}
                   </h3>
-                  <div className="font-sans text-[11px] uppercase tracking-[0.12em] text-[#B9887B] font-medium mb-4">
+                  <div className="font-sans text-[11px] font-medium uppercase tracking-[0.14em] text-[#B9887B] mb-4">
                     {brand.tagline}
                   </div>
-                  <p className="font-sans text-xs text-white/70 leading-relaxed font-light">
+                  <p className="font-sans text-xs text-white/70 leading-relaxed font-normal">
                     {brand.desc}
                   </p>
                 </div>
@@ -1059,10 +1059,10 @@ export default function SolutionsPage({ onOpenModal }) {
             <p className="font-sans text-[11px] font-bold uppercase tracking-[0.2em] text-[#B9887B] mb-2">
               {isEN ? 'COLLABORATION ROADMAP' : 'LỘ TRÌNH ĐỒNG HÀNH'}
             </p>
-            <h2 className="font-serif text-3xl sm:text-4xl font-normal text-[#0F1A41] uppercase tracking-wide">
+            <h2 className="font-serif text-2xl sm:text-3xl md:text-4xl font-normal text-[#0F1A41] leading-[1.2] tracking-tight uppercase">
               {isEN ? 'Value Creation Process.' : 'Qui trình Kiến tạo giá trị.'}
             </h2>
-            <p className="font-sans text-xs sm:text-sm text-[#0F1A41]/60 mt-3 font-light">
+            <p className="font-sans text-xs sm:text-sm text-[#0F1A41]/60 mt-3 font-normal">
               {isEN ? 'Fiduciary transparency guaranteed at every single milestone' : 'Cam kết minh bạch trong từng giai đoạn'}
             </p>
           </div>
@@ -1080,7 +1080,7 @@ export default function SolutionsPage({ onOpenModal }) {
                   <h3 className="font-serif text-xl font-normal text-[#0F1A41] mb-4 leading-snug">
                     {proc.title}
                   </h3>
-                  <ul className="space-y-2.5 text-sm text-[#0F1A41]/75 font-sans font-light">
+                  <ul className="space-y-2.5 text-sm text-[#0F1A41]/75 font-sans font-normal">
                     {proc.points.map((pt, i) => (
                       <li key={i} className="flex items-start gap-2.5">
                         <span className="w-1 h-1 rounded-full bg-[#B9887B] mt-2 shrink-0"></span>
@@ -1106,7 +1106,7 @@ export default function SolutionsPage({ onOpenModal }) {
             <p className="font-sans text-[11px] font-bold uppercase tracking-[0.2em] text-[#B9887B] mb-2">
               {isEN ? 'SUSTAINABLE PARTNERSHIPS' : 'HỢP TÁC BỀN VỮNG'}
             </p>
-            <h2 className="font-serif text-3xl sm:text-4xl font-normal text-[#0F1A41] uppercase tracking-wide">
+            <h2 className="font-serif text-2xl sm:text-3xl md:text-4xl font-normal text-[#0F1A41] leading-[1.2] tracking-tight uppercase">
               {isEN ? 'COOPERATION MODELS' : 'PHƯƠNG THỨC HỢP TÁC'}
             </h2>
             <div className="w-12 h-[1px] bg-[#B9887B] mx-auto mt-4"></div>
@@ -1132,7 +1132,7 @@ export default function SolutionsPage({ onOpenModal }) {
                     {model.name}
                   </h3>
 
-                  <p className="font-sans text-sm text-[#0F1A41]/75 leading-relaxed mb-6 font-light">
+                  <p className="font-sans text-sm text-[#0F1A41]/75 leading-relaxed mb-6 font-normal">
                     {model.desc}
                   </p>
                 </div>
@@ -1212,7 +1212,7 @@ export default function SolutionsPage({ onOpenModal }) {
                 <div className="text-[11px] font-bold uppercase text-[#B9887B] tracking-[0.16em]">
                   {isEN ? 'HEAD OFFICE' : 'VĂN PHÒNG CHÍNH'}
                 </div>
-                <p className="text-xs text-[#0F1A41]/80 leading-relaxed flex items-start gap-2 font-light">
+                <p className="text-xs text-[#0F1A41]/80 leading-relaxed flex items-start gap-2 font-normal">
                   <MapPin size={14} className="text-[#B9887B] shrink-0 mt-0.5" />
                   <span>{isEN ? COMPANY_INFO.address.en : COMPANY_INFO.address.viShort}</span>
                 </p>

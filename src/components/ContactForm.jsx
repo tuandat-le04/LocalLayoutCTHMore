@@ -118,7 +118,7 @@ export default function ContactForm({
       {(title || subtitle) && (
         <div className="mb-1">
           {title && (
-            <h3 className="font-serif text-xl sm:text-2xl font-bold text-[#0F1A41] leading-snug">
+            <h3 className="font-serif text-xl sm:text-2xl font-semibold text-[#0F1A41] leading-snug">
               {title}
             </h3>
           )}

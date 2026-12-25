@@ -432,7 +432,7 @@ export default function ConsultingRenovationPage({ onOpenModal }) {
                   <span className="w-1.5 h-1.5 rotate-45 bg-[#B9887B]"></span>
                   {isEN ? 'ASSET REGENERATION MINDSET' : 'TƯ DUY TÁI TẠO TÀI SẢN'}
                 </div>
-                <h2 className="font-serif text-3xl sm:text-4xl text-[#0F1A41] leading-tight mb-4 font-normal">
+                <h2 className="font-serif text-2xl sm:text-3xl md:text-4xl font-normal text-[#0F1A41] leading-[1.2] tracking-tight mb-4">
                   {isEN ? 'Not every asset needs' : 'Không phải mọi tài sản đều cần'}<br />
                   <span className="italic text-[#B9887B]">
                     {isEN ? 'to be redone from scratch.' : 'làm lại từ đầu.'}

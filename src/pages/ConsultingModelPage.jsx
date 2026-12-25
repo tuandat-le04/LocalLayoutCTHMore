@@ -567,7 +567,7 @@ export default function ConsultingModelPage({ onOpenModal }) {
                   <span className="w-1.5 h-1.5 rotate-45 bg-[#B9887B]"></span>
                   {isEN ? 'ASSET MANAGEMENT PERSPECTIVE' : 'GÓC NHÌN QUẢN LÝ TÀI SẢN'}
                 </div>
-                <h2 className="font-serif text-3xl sm:text-4xl text-[#0F1A41] leading-tight mb-4 font-normal">
+                <h2 className="font-serif text-2xl sm:text-3xl md:text-4xl font-normal text-[#0F1A41] leading-[1.2] tracking-tight mb-4">
                   {isEN ? 'A great asset needs a system' : 'Một tài sản tốt cần một hệ thống'}<br />
                   <span className="italic text-[#B9887B]">
                     {isEN ? 'strong enough to run well every day.' : 'đủ mạnh để vận hành tốt mỗi ngày.'}
@@ -699,7 +699,7 @@ export default function ConsultingModelPage({ onOpenModal }) {
                 <span className="w-2 h-2 rounded-full bg-[#B9887B]"></span>
                 {isEN ? 'THREE SOLUTION GROUPS' : 'BA NHÓM GIẢI PHÁP'}
               </p>
-              <h2 className="font-serif text-3xl sm:text-4xl text-[#0F1A41] leading-snug">
+              <h2 className="font-serif text-2xl sm:text-3xl md:text-4xl font-normal text-[#0F1A41] leading-[1.2] tracking-tight">
                 {isEN ? 'From operational foundation' : 'Từ nền tảng vận hành'}<br />
                 <em>{isEN ? 'to asset performance.' : 'đến hiệu quả tài sản.'}</em>
               </h2>
@@ -1019,7 +1019,7 @@ export default function ConsultingModelPage({ onOpenModal }) {
                 <span className="w-2 h-2 rounded-full bg-[#B9887B]"></span>
                 {isEN ? 'OPERATING PROPERTIES' : 'BẤT ĐỘNG SẢN ĐANG VẬN HÀNH'}
               </p>
-              <h2 className="font-serif text-3xl sm:text-4xl text-[#0F1A41] leading-snug mb-2">
+              <h2 className="font-serif text-2xl sm:text-3xl md:text-4xl font-normal text-[#0F1A41] leading-[1.2] tracking-tight mb-2">
                 {isEN ? 'Experience accumulated' : 'Kinh nghiệm được tích lũy'}<br />
                 <em>{isEN ? 'from actual operations.' : 'từ hoạt động thực tế.'}</em>
               </h2>

@@ -170,16 +170,16 @@ export default function ProjectsPage({ onOpenModal }) {
         {/* Quick Stats Strip */}
         <div className="grid grid-cols-1 sm:grid-cols-3 gap-6 mt-10 max-w-2xl border-t border-white/10 pt-6 font-sans">
           <div>
-            <div className="font-serif text-3xl font-bold text-[#B9887B]">40+</div>
-            <div className="font-sans text-[11px] font-bold text-white/70 mt-1 uppercase tracking-wider">{isEN ? 'Operational Buildings' : 'Tòa nhà đang vận hành'}</div>
+            <div className="font-serif text-3xl sm:text-4xl font-normal text-[#B9887B] tracking-tight leading-none">40+</div>
+            <div className="font-sans text-[11px] font-bold text-white/70 mt-1.5 uppercase tracking-wider">{isEN ? 'Operational Buildings' : 'Tòa nhà đang vận hành'}</div>
           </div>
           <div>
-            <div className="font-serif text-3xl font-bold text-[#B9887B]">1.000+</div>
-            <div className="font-sans text-[11px] font-bold text-white/70 mt-1 uppercase tracking-wider">{isEN ? 'Prime Accommodations' : 'Đơn vị lưu trú cao cấp'}</div>
+            <div className="font-serif text-3xl sm:text-4xl font-normal text-[#B9887B] tracking-tight leading-none">1.000+</div>
+            <div className="font-sans text-[11px] font-bold text-white/70 mt-1.5 uppercase tracking-wider">{isEN ? 'Prime Accommodations' : 'Đơn vị lưu trú cao cấp'}</div>
           </div>
           <div>
-            <div className="font-serif text-3xl font-bold text-[#B9887B]">95%+</div>
-            <div className="font-sans text-[11px] font-bold text-white/70 mt-1 uppercase tracking-wider">{isEN ? 'Average Stable Occupancy' : 'Công suất phòng ổn định'}</div>
+            <div className="font-serif text-3xl sm:text-4xl font-normal text-[#B9887B] tracking-tight leading-none">95%+</div>
+            <div className="font-sans text-[11px] font-bold text-white/70 mt-1.5 uppercase tracking-wider">{isEN ? 'Average Stable Occupancy' : 'Công suất phòng ổn định'}</div>
           </div>
         </div>
       </PageHero>
@@ -698,7 +698,7 @@ export default function ProjectsPage({ onOpenModal }) {
               <span className="text-[10px] font-sans font-bold uppercase tracking-[0.2em] text-[#B9887B] block mb-1">
                 {isEN ? 'CONNECT WITH DEVELOPMENT TEAM' : 'KẾT NỐI ĐỘI NGŨ PHÁT TRIỂN'}
               </span>
-              <h3 className="font-serif text-xl sm:text-2xl font-semibold text-[#0F1A41] leading-tight">
+              <h3 className="font-serif text-xl sm:text-2xl font-semibold text-[#0F1A41] leading-snug">
                 {isEN ? 'Register for Property Site Survey' : 'Đăng Ký Khảo Sát Bất Động Sản'}
               </h3>
               <p className="text-sm text-[#0F1A41]/75 mt-1 leading-relaxed">

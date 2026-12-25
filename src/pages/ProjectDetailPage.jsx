@@ -373,7 +373,7 @@ export default function ProjectDetailPage({ slug, onOpenModal }) {
                 <Building2 size={15} />
                 <span>{isEN ? `STANDARD METRICS — ASSET #${project.id}` : `THÔNG SỐ TIÊU CHUẨN — DỰ ÁN #${project.id}`}</span>
               </div>
-              <h2 className="font-serif text-2xl md:text-3xl font-bold text-[#0F1A41]">
+              <h2 className="font-serif text-2xl sm:text-3xl font-normal text-[#0F1A41] leading-[1.2] tracking-tight">
                 {isEN ? 'Technical Dossier & Operating Model' : 'Hồ sơ kỹ thuật và Mô hình vận hành'}
               </h2>
             </div>
@@ -575,7 +575,7 @@ export default function ProjectDetailPage({ slug, onOpenModal }) {
                 <span className="font-sans text-xs text-[#B9887B] font-bold uppercase tracking-wider block mb-1">
                   {isEN ? `CASE STUDY #${project.id} — EMPIRICAL DATA` : `CASE STUDY #${project.id} — DỮ LIỆU ĐO LƯỜNG THỰC TẾ`}
                 </span>
-                <h2 className="font-serif text-2xl md:text-3xl font-bold text-[#0F1A41]">
+                <h2 className="font-serif text-2xl sm:text-3xl font-normal text-[#0F1A41] leading-[1.2] tracking-tight">
                   {isEN ? 'Investment Thesis & Implementation Strategy' : 'Phân tích bài toán đầu tư và Chiến lược triển khai'}
                 </h2>
               </div>
@@ -700,7 +700,7 @@ export default function ProjectDetailPage({ slug, onOpenModal }) {
               <span className="font-sans text-xs text-[#B9887B] font-bold uppercase tracking-wider block mb-1">
                 {isEN ? 'REALITY SPACES & STANDARDS' : 'KHÔNG GIAN VÀ TIÊU CHUẨN THỰC TẾ'}
               </span>
-              <h2 className="font-serif text-2xl font-bold text-[#0F1A41]">
+              <h2 className="font-serif text-2xl sm:text-3xl font-normal text-[#0F1A41] leading-[1.2] tracking-tight">
                 {isEN ? 'Architectural and Interior Gallery' : 'Bộ sưu tập hình ảnh kiến trúc và nội thất'}
               </h2>
             </div>

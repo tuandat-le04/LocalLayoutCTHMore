@@ -388,7 +388,7 @@ export default function AboutPage({ onOpenModal }) {
             <p className="text-[11px] font-bold tracking-[0.22em] text-[#B9887B] uppercase mb-2">
               {isEN ? 'CITYHOUSE MILESTONES' : 'DẤU ẤN CITYHOUSE'}
             </p>
-            <h2 className="font-serif text-2xl sm:text-3xl md:text-4xl font-normal text-[#0F1A41] uppercase tracking-tight leading-tight">
+            <h2 className="font-serif text-2xl sm:text-3xl md:text-4xl font-normal text-[#0F1A41] uppercase tracking-tight leading-[1.2]">
               {isEN ? '15 Years of Growth & Partnership' : '15 năm phát triển và đồng hành'}
             </h2>
             <div className="mx-auto mt-4 h-[1px] w-10 bg-[#B9887B]/70" />
@@ -1073,7 +1073,7 @@ export default function AboutPage({ onOpenModal }) {
           <p className="text-[11px] font-bold tracking-[0.25em] text-[#B9887B] uppercase mb-3">
             CityHouse Philosophy
           </p>
-          <h2 className="font-serif text-3xl sm:text-4xl font-normal text-white mb-6">
+          <h2 className="font-serif text-2xl sm:text-3xl md:text-4xl font-normal text-white leading-[1.2] tracking-tight mb-6">
             Distinctive Stays, Uniquely Crafted.
           </h2>
           <p className="text-sm sm:text-base text-white/70 max-w-2xl mx-auto leading-relaxed font-light mb-12">

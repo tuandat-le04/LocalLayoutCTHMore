@@ -542,7 +542,7 @@ export default function ConsultingInvestmentPage({ onOpenModal }) {
                   <span className="w-1.5 h-1.5 rotate-45 bg-[#B9887B]"></span>
                   {isEN ? 'ASSET DEVELOPMENT PERSPECTIVE' : 'GÓC NHÌN PHÁT TRIỂN TÀI SẢN'}
                 </div>
-                <h2 className="font-serif text-3xl sm:text-4xl text-[#0F1A41] leading-tight mb-4 font-normal">
+                <h2 className="font-serif text-2xl sm:text-3xl md:text-4xl font-normal text-[#0F1A41] leading-[1.2] tracking-tight mb-4">
                   {isEN ? 'Not just completing' : 'Không chỉ hoàn thành'}<br />
                   <span className="italic text-[#B9887B]">
                     {isEN ? 'a building.' : 'một công trình.'}
@@ -675,7 +675,7 @@ export default function ConsultingInvestmentPage({ onOpenModal }) {
                 <span className="w-2 h-2 rounded-full bg-[#B9887B]"></span>
                 {isEN ? 'THREE PILLARS OF DEVELOPMENT' : 'BA TRỤ CỘT PHÁT TRIỂN'}
               </p>
-              <h2 className="font-serif text-3xl sm:text-4xl text-[#0F1A41] leading-snug">
+              <h2 className="font-serif text-2xl sm:text-3xl md:text-4xl font-normal text-[#0F1A41] leading-[1.2] tracking-tight">
                 {isEN ? 'From investment decision' : 'Từ quyết định đầu tư'}<br />
                 <em>{isEN ? 'to commercialization.' : 'đến khả năng thương mại hóa.'}</em>
               </h2>
@@ -758,7 +758,7 @@ export default function ConsultingInvestmentPage({ onOpenModal }) {
                 <span className="w-2 h-2 rounded-full bg-[#B9887B]"></span>
                 {isEN ? 'DESIGN LINKED TO OPERATIONS' : 'THIẾT KẾ GẮN VỚI VẬN HÀNH'}
               </p>
-              <h2 className="font-serif text-3xl sm:text-4xl text-[#0F1A41] leading-snug mb-4">
+              <h2 className="font-serif text-2xl sm:text-3xl md:text-4xl font-normal text-[#0F1A41] leading-[1.2] tracking-tight mb-4">
                 {isEN ? 'Every space must support' : 'Mỗi không gian cần hỗ trợ'}<br />
                 <em>{isEN ? 'how the asset works.' : 'cách tài sản hoạt động.'}</em>
               </h2>
@@ -960,7 +960,7 @@ export default function ConsultingInvestmentPage({ onOpenModal }) {
                 <span className="w-2 h-2 rounded-full bg-[#B9887B]"></span>
                 {isEN ? 'VERIFIED BY OPERATION' : 'TƯ VẤN ĐƯỢC KIỂM CHỨNG BẰNG VẬN HÀNH'}
               </p>
-              <h2 className="font-serif text-3xl sm:text-4xl text-[#0F1A41] leading-snug mb-2">
+              <h2 className="font-serif text-2xl sm:text-3xl md:text-4xl font-normal text-[#0F1A41] leading-[1.2] tracking-tight mb-2">
                 {isEN ? 'Consulting verified' : 'Tư vấn được kiểm chứng'}<br />
                 <em>{isEN ? 'by operation.' : 'bằng vận hành.'}</em>
               </h2>

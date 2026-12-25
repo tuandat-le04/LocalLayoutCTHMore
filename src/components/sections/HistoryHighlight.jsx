@@ -46,7 +46,7 @@ export default function HistoryHighlight() {
             DẤU ẤN 15 NĂM ĐỒNG HÀNH (2009 – 2026)
           </p>
 
-          <h2 className="text-white mb-4">
+          <h2 className="font-serif text-2xl sm:text-3xl md:text-4xl font-normal text-white leading-[1.2] tracking-tight mb-4">
             Nền tảng thực chiến<br />
             từ <em>những công trình biểu tượng</em>
           </h2>
