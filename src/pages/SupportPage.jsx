@@ -262,7 +262,7 @@ export default function SupportPage({ onOpenModal }) {
               Kết nối trực tiếp với đội ngũ phụ trách
             </h2>
             <p className="text-sm sm:text-base text-white/75 mt-2">
-              Chúng tôi luôn sẵn sàng lắng nghe mọi ý kiến đóng góp và giải quyết vướng mắc nhanh chóng nhất.
+              Chúng tôi luôn lắng nghe mọi ý kiến đóng góp và giải quyết vướng mắc nhanh chóng.
             </p>
           </div>
 
@@ -326,11 +326,10 @@ export default function SupportPage({ onOpenModal }) {
             <button
               key={cat.id}
               onClick={() => setActiveCategory(cat.id)}
-              className={`px-4 py-2 rounded-full text-xs font-semibold tracking-wider transition-all cursor-pointer ${
-                activeCategory === cat.id
-                  ? 'bg-[#0F1A41] text-white shadow-md'
-                  : 'bg-white text-[#0F1A41]/70 hover:bg-[#0F1A41]/5 border border-[#0F1A41]/10'
-              }`}
+              className={`px-4 py-2 rounded-full text-xs font-semibold tracking-wider transition-all cursor-pointer ${activeCategory === cat.id
+                ? 'bg-[#0F1A41] text-white shadow-md'
+                : 'bg-white text-[#0F1A41]/70 hover:bg-[#0F1A41]/5 border border-[#0F1A41]/10'
+                }`}
             >
               {cat.label}
             </button>
@@ -354,9 +353,8 @@ export default function SupportPage({ onOpenModal }) {
                     <span className="font-serif text-base sm:text-lg font-semibold text-[#0F1A41] pr-2">
                       {faq.question}
                     </span>
-                    <div className={`w-8 h-8 rounded-full flex items-center justify-center shrink-0 transition-transform ${
-                      isOpen ? 'bg-[#B9887B] text-white rotate-180' : 'bg-[#0F1A41]/5 text-[#0F1A41]'
-                    }`}>
+                    <div className={`w-8 h-8 rounded-full flex items-center justify-center shrink-0 transition-transform ${isOpen ? 'bg-[#B9887B] text-white rotate-180' : 'bg-[#0F1A41]/5 text-[#0F1A41]'
+                      }`}>
                       <ChevronDown size={16} />
                     </div>
                   </button>
@@ -422,7 +420,7 @@ export default function SupportPage({ onOpenModal }) {
                     placeholder="Nguyễn Văn A"
                     value={formData.name}
                     onChange={(e) => setFormData({ ...formData, name: e.target.value })}
-                    className="w-full px-4 py-3 text-xs bg-[#F4EFEA]/40 border border-[#0F1A41]/15 rounded-xl focus:outline-none focus:border-[#B9887B] transition-all"
+                    className="w-full px-4 py-3 text-[13px] text-[#0F1A41] placeholder:text-[#0F1A41]/50 bg-[#F4EFEA]/50 border border-[#0F1A41]/15 rounded-xl focus:outline-none focus:bg-white focus:border-[#B9887B] focus:ring-2 focus:ring-[#B9887B]/15 transition-all"
                   />
                 </div>
 
@@ -436,7 +434,7 @@ export default function SupportPage({ onOpenModal }) {
                     placeholder="0901 234 567"
                     value={formData.phone}
                     onChange={(e) => setFormData({ ...formData, phone: e.target.value })}
-                    className="w-full px-4 py-3 text-xs bg-[#F4EFEA]/40 border border-[#0F1A41]/15 rounded-xl focus:outline-none focus:border-[#B9887B] transition-all"
+                    className="w-full px-4 py-3 text-[13px] text-[#0F1A41] placeholder:text-[#0F1A41]/50 bg-[#F4EFEA]/50 border border-[#0F1A41]/15 rounded-xl focus:outline-none focus:bg-white focus:border-[#B9887B] focus:ring-2 focus:ring-[#B9887B]/15 transition-all"
                   />
                 </div>
               </div>
@@ -451,7 +449,7 @@ export default function SupportPage({ onOpenModal }) {
                     placeholder="example@gmail.com"
                     value={formData.email}
                     onChange={(e) => setFormData({ ...formData, email: e.target.value })}
-                    className="w-full px-4 py-3 text-xs bg-[#F4EFEA]/40 border border-[#0F1A41]/15 rounded-xl focus:outline-none focus:border-[#B9887B] transition-all"
+                    className="w-full px-4 py-3 text-[13px] text-[#0F1A41] placeholder:text-[#0F1A41]/50 bg-[#F4EFEA]/50 border border-[#0F1A41]/15 rounded-xl focus:outline-none focus:bg-white focus:border-[#B9887B] focus:ring-2 focus:ring-[#B9887B]/15 transition-all"
                   />
                 </div>
 
@@ -462,15 +460,17 @@ export default function SupportPage({ onOpenModal }) {
                   <select
                     value={formData.subject}
                     onChange={(e) => setFormData({ ...formData, subject: e.target.value })}
-                    className="w-full px-4 py-3 text-xs bg-[#F4EFEA]/40 border border-[#0F1A41]/15 rounded-xl focus:outline-none focus:border-[#B9887B] transition-all"
+                    className={`w-full px-4 py-3 text-[13px] bg-[#F4EFEA]/50 border border-[#0F1A41]/15 rounded-xl focus:outline-none focus:bg-white focus:border-[#B9887B] focus:ring-2 focus:ring-[#B9887B]/15 transition-all ${
+                      formData.subject ? 'text-[#0F1A41]' : 'text-[#0F1A41]/60'
+                    }`}
                   >
-                    <option value="">Chọn chủ đề</option>
-                    <option value="owner">Tư vấn quản lý & ủy thác tài sản</option>
-                    <option value="booking">Thắc mắc về đặt phòng & lưu trú</option>
-                    <option value="billing">Hóa đơn, thanh toán & hợp đồng</option>
-                    <option value="technical">Bảo trì kỹ thuật công trình</option>
-                    <option value="partner">Hợp tác kinh doanh & nhà thầu</option>
-                    <option value="other">Yêu cầu khác</option>
+                    <option value="" className="text-[#0F1A41]/60">Chọn chủ đề</option>
+                    <option value="owner" className="text-[#0F1A41]">Tư vấn quản lý & ủy thác tài sản</option>
+                    <option value="booking" className="text-[#0F1A41]">Thắc mắc về đặt phòng & lưu trú</option>
+                    <option value="billing" className="text-[#0F1A41]">Hóa đơn, thanh toán & hợp đồng</option>
+                    <option value="technical" className="text-[#0F1A41]">Bảo trì kỹ thuật công trình</option>
+                    <option value="partner" className="text-[#0F1A41]">Hợp tác kinh doanh & nhà thầu</option>
+                    <option value="other" className="text-[#0F1A41]">Yêu cầu khác</option>
                   </select>
                 </div>
               </div>
@@ -485,7 +485,7 @@ export default function SupportPage({ onOpenModal }) {
                   placeholder="Mô tả cụ thể câu hỏi hoặc yêu cầu cần hỗ trợ..."
                   value={formData.message}
                   onChange={(e) => setFormData({ ...formData, message: e.target.value })}
-                  className="w-full px-4 py-3 text-xs bg-[#F4EFEA]/40 border border-[#0F1A41]/15 rounded-xl focus:outline-none focus:border-[#B9887B] transition-all"
+                  className="w-full px-4 py-3 text-[13px] text-[#0F1A41] placeholder:text-[#0F1A41]/50 bg-[#F4EFEA]/50 border border-[#0F1A41]/15 rounded-xl focus:outline-none focus:bg-white focus:border-[#B9887B] focus:ring-2 focus:ring-[#B9887B]/15 transition-all"
                 />
               </div>
 

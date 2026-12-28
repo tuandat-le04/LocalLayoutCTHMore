@@ -5,6 +5,7 @@ import { useNavigation } from '../context/NavigationContext.jsx';
 import { useLanguage } from '../context/LanguageContext.jsx';
 import { SYSTEM_METRICS } from '../data/siteConfig.js';
 import { timelineData, timelineDataEN } from '../data/timeline.js';
+import TimelineYear from '../components/common/TimelineYear.jsx';
 import {
   ArrowRight,
   ArrowUpRight,
@@ -422,34 +423,30 @@ export default function AboutPage({ onOpenModal }) {
                     type="button"
                     aria-expanded={isActive}
                     onClick={() => setActiveMilestone(isActive ? null : idx)}
-                    className="group relative pb-3.5 sm:pb-5 pt-1 px-0.5 sm:px-3 text-center transition-colors cursor-pointer focus:outline-none"
+                    className="group relative flex flex-col items-center justify-start pb-3.5 sm:pb-5 pt-1 px-0.5 sm:px-3 text-center transition-colors cursor-pointer focus:outline-none"
                   >
+                    <TimelineYear
+                      year={item.year}
+                      className={`font-serif text-[15px] sm:text-xl md:text-[26px] font-light leading-none tracking-tight transition-colors duration-300 ${isActive
+                        ? 'text-[#0F1A41]'
+                        : 'text-[#0F1A41]/35 group-hover:text-[#0F1A41]/75'
+                        }`}
+                    />
                     <span
-                      className={`block font-serif text-[13px] sm:text-xl md:text-[26px] font-light leading-none tracking-tight whitespace-nowrap transition-colors duration-300 ${
-                        isActive
-                          ? 'text-[#0F1A41]'
-                          : 'text-[#0F1A41]/35 group-hover:text-[#0F1A41]/75'
-                      }`}
-                    >
-                      {item.year}
-                    </span>
-                    <span
-                      className={`hidden md:block font-sans mt-2 text-[10px] font-bold uppercase tracking-[0.16em] line-clamp-1 transition-colors duration-300 ${
-                        isActive
-                          ? 'text-[#8A5A3D]'
-                          : 'text-[#0F1A41]/40 group-hover:text-[#0F1A41]/70'
-                      }`}
+                      className={`hidden md:block font-sans mt-2 text-[10px] font-bold uppercase tracking-[0.16em] line-clamp-1 transition-colors duration-300 ${isActive
+                        ? 'text-[#8A5A3D]'
+                        : 'text-[#0F1A41]/40 group-hover:text-[#0F1A41]/70'
+                        }`}
                     >
                       {item.tag}
                     </span>
 
                     {/* Active Underline Indicator */}
                     <span
-                      className={`absolute left-2 right-2 sm:left-4 sm:right-4 -bottom-[1px] h-[2px] transition-all duration-300 ${
-                        isActive
-                          ? 'bg-[#8A5A3D] opacity-100'
-                          : 'bg-[#8A5A3D]/40 opacity-0 group-hover:opacity-60'
-                      }`}
+                      className={`absolute left-2 right-2 sm:left-4 sm:right-4 -bottom-[1px] h-[2px] transition-all duration-300 ${isActive
+                        ? 'bg-[#8A5A3D] opacity-100'
+                        : 'bg-[#8A5A3D]/40 opacity-0 group-hover:opacity-60'
+                        }`}
                       aria-hidden="true"
                     />
                   </button>
@@ -465,7 +462,7 @@ export default function AboutPage({ onOpenModal }) {
                   <div className="md:col-span-7 p-4 sm:p-9 lg:p-10 flex flex-col justify-between gap-4 sm:gap-6">
                     <div>
                       <div className="flex items-center justify-between gap-4 mb-3">
-                        <span className="font-sans text-[10px] font-bold uppercase tracking-[0.22em] text-[#B9887B]">
+                        <span className="font-sans text-[10px] font-bold uppercase tracking-[0.22em] text-[#B9887B] lining-nums tabular-nums">
                           0{activeMilestone + 1} / 0{milestones.length} &nbsp;·&nbsp; {selectedMilestone.year}
                         </span>
                         <button
@@ -788,7 +785,7 @@ export default function AboutPage({ onOpenModal }) {
               Brand Architecture
             </p>
             <h2 className="font-serif text-2xl sm:text-3xl md:text-4xl font-normal text-white leading-[1.2] tracking-tight mb-4">
-              {isEN ? '5 brands — 5 positioning strategies' : '5 thương hiệu — 5 chiến lược định vị'}
+              {isEN ? '5 brands — 5 positioning strategies' : '5 thương hiệu - 5 chiến lược định vị'}
             </h2>
             <p className="text-sm sm:text-base text-white/70 leading-relaxed font-light">
               {isEN
@@ -846,7 +843,7 @@ export default function AboutPage({ onOpenModal }) {
               {isEN ? 'Operating Models' : 'Mô hình khai thác'}
             </p>
             <h2 className="font-serif text-2xl sm:text-3xl md:text-4xl font-normal text-[#0F1A41] leading-[1.2] tracking-tight mb-4">
-              {isEN ? 'One asset — multiple operating possibilities' : 'Một tài sản — nhiều khả năng khai thác'}
+              {isEN ? 'One asset — multiple operating possibilities' : 'Một tài sản - nhiều khả năng khai thác'}
             </h2>
             <p className="text-sm sm:text-base text-[#0F1A41]/75 leading-relaxed font-light">
               {isEN

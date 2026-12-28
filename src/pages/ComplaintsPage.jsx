@@ -207,7 +207,7 @@ export default function ComplaintsPage({ onOpenModal }) {
                   </div>
                   <div>
                     <div className="text-white/60 text-[10px] uppercase font-bold tracking-wider">HOTLINE ĐIỀU HÀNH & KHIẾU NẠI</div>
-                    <a href="tel:0878253545" className="text-lg font-serif font-bold text-white hover:text-[#B9887B] transition-colors">
+                    <a href="tel:0878253545" className="inline-block mt-0.5 text-xl font-sans font-bold tracking-wider tabular-nums text-white hover:text-[#B9887B] transition-colors">
                       0878 253 545
                     </a>
                   </div>
@@ -336,7 +336,7 @@ export default function ComplaintsPage({ onOpenModal }) {
                         placeholder="Nguyễn Văn A"
                         value={formData.fullName}
                         onChange={(e) => setFormData({ ...formData, fullName: e.target.value })}
-                        className="w-full px-4 py-3 text-xs bg-[#F4EFEA]/40 border border-[#0F1A41]/15 rounded-xl focus:outline-none focus:border-[#B9887B] transition-all"
+                        className="w-full px-4 py-3 text-[13px] text-[#0F1A41] placeholder:text-[#0F1A41]/50 bg-[#F4EFEA]/50 border border-[#0F1A41]/15 rounded-xl focus:outline-none focus:bg-white focus:border-[#B9887B] focus:ring-2 focus:ring-[#B9887B]/15 transition-all"
                       />
                     </div>
 
@@ -350,7 +350,7 @@ export default function ComplaintsPage({ onOpenModal }) {
                         placeholder="0901 234 567"
                         value={formData.phone}
                         onChange={(e) => setFormData({ ...formData, phone: e.target.value })}
-                        className="w-full px-4 py-3 text-xs bg-[#F4EFEA]/40 border border-[#0F1A41]/15 rounded-xl focus:outline-none focus:border-[#B9887B] transition-all"
+                        className="w-full px-4 py-3 text-[13px] text-[#0F1A41] placeholder:text-[#0F1A41]/50 bg-[#F4EFEA]/50 border border-[#0F1A41]/15 rounded-xl focus:outline-none focus:bg-white focus:border-[#B9887B] focus:ring-2 focus:ring-[#B9887B]/15 transition-all"
                       />
                     </div>
                   </div>
@@ -366,7 +366,7 @@ export default function ComplaintsPage({ onOpenModal }) {
                         placeholder="example@gmail.com"
                         value={formData.email}
                         onChange={(e) => setFormData({ ...formData, email: e.target.value })}
-                        className="w-full px-4 py-3 text-xs bg-[#F4EFEA]/40 border border-[#0F1A41]/15 rounded-xl focus:outline-none focus:border-[#B9887B] transition-all"
+                        className="w-full px-4 py-3 text-[13px] text-[#0F1A41] placeholder:text-[#0F1A41]/50 bg-[#F4EFEA]/50 border border-[#0F1A41]/15 rounded-xl focus:outline-none focus:bg-white focus:border-[#B9887B] focus:ring-2 focus:ring-[#B9887B]/15 transition-all"
                       />
                     </div>
 
@@ -377,7 +377,7 @@ export default function ComplaintsPage({ onOpenModal }) {
                       <select
                         value={formData.role}
                         onChange={(e) => setFormData({ ...formData, role: e.target.value })}
-                        className="w-full px-4 py-3 text-xs bg-[#F4EFEA]/40 border border-[#0F1A41]/15 rounded-xl focus:outline-none focus:border-[#B9887B] transition-all"
+                        className="w-full px-4 py-3 text-[13px] text-[#0F1A41] bg-[#F4EFEA]/50 border border-[#0F1A41]/15 rounded-xl focus:outline-none focus:bg-white focus:border-[#B9887B] focus:ring-2 focus:ring-[#B9887B]/15 transition-all"
                       >
                         <option value="owner">Chủ sở hữu / Chủ đầu tư bất động sản</option>
                         <option value="resident">Khách lưu trú / Cư dân tại tòa nhà</option>
@@ -396,11 +396,13 @@ export default function ComplaintsPage({ onOpenModal }) {
                       <select
                         value={formData.projectSlug}
                         onChange={(e) => setFormData({ ...formData, projectSlug: e.target.value })}
-                        className="w-full px-4 py-3 text-xs bg-[#F4EFEA]/40 border border-[#0F1A41]/15 rounded-xl focus:outline-none focus:border-[#B9887B] transition-all"
+                        className={`w-full px-4 py-3 text-[13px] bg-[#F4EFEA]/50 border border-[#0F1A41]/15 rounded-xl focus:outline-none focus:bg-white focus:border-[#B9887B] focus:ring-2 focus:ring-[#B9887B]/15 transition-all ${
+                          formData.projectSlug ? 'text-[#0F1A41]' : 'text-[#0F1A41]/60'
+                        }`}
                       >
-                        <option value="">Chọn dự án (Hoặc để trống nếu khác)</option>
+                        <option value="" className="text-[#0F1A41]/60">Chọn dự án (Hoặc để trống nếu khác)</option>
                         {projects.map((p) => (
-                          <option key={p.id} value={p.slug}>
+                          <option key={p.id} value={p.slug} className="text-[#0F1A41]">
                             {p.name} ({p.district})
                           </option>
                         ))}
@@ -414,7 +416,7 @@ export default function ComplaintsPage({ onOpenModal }) {
                       <select
                         value={formData.issueCategory}
                         onChange={(e) => setFormData({ ...formData, issueCategory: e.target.value })}
-                        className="w-full px-4 py-3 text-xs bg-[#F4EFEA]/40 border border-[#0F1A41]/15 rounded-xl focus:outline-none focus:border-[#B9887B] transition-all"
+                        className="w-full px-4 py-3 text-[13px] text-[#0F1A41] bg-[#F4EFEA]/50 border border-[#0F1A41]/15 rounded-xl focus:outline-none focus:bg-white focus:border-[#B9887B] focus:ring-2 focus:ring-[#B9887B]/15 transition-all"
                       >
                         <option value="operation">Vận hành buồng phòng & Vệ sinh môi trường</option>
                         <option value="technical">Kỹ thuật cơ điện, Thang máy & Thiết bị</option>
@@ -465,7 +467,7 @@ export default function ComplaintsPage({ onOpenModal }) {
                       placeholder="Ví dụ: Về việc chậm đối soát báo cáo doanh thu tháng trước hoặc Máy lạnh phòng 302 không mát..."
                       value={formData.title}
                       onChange={(e) => setFormData({ ...formData, title: e.target.value })}
-                      className="w-full px-4 py-3 text-xs bg-[#F4EFEA]/40 border border-[#0F1A41]/15 rounded-xl focus:outline-none focus:border-[#B9887B] transition-all"
+                      className="w-full px-4 py-3 text-[13px] text-[#0F1A41] placeholder:text-[#0F1A41]/50 bg-[#F4EFEA]/50 border border-[#0F1A41]/15 rounded-xl focus:outline-none focus:bg-white focus:border-[#B9887B] focus:ring-2 focus:ring-[#B9887B]/15 transition-all"
                     />
                   </div>
 
@@ -480,7 +482,7 @@ export default function ComplaintsPage({ onOpenModal }) {
                       placeholder="Mô tả cụ thể thời gian, vị trí, diễn biến sự việc và hướng xử lý Quý vị mong muốn..."
                       value={formData.content}
                       onChange={(e) => setFormData({ ...formData, content: e.target.value })}
-                      className="w-full px-4 py-3 text-xs bg-[#F4EFEA]/40 border border-[#0F1A41]/15 rounded-xl focus:outline-none focus:border-[#B9887B] transition-all"
+                      className="w-full px-4 py-3 text-[13px] text-[#0F1A41] placeholder:text-[#0F1A41]/50 bg-[#F4EFEA]/50 border border-[#0F1A41]/15 rounded-xl focus:outline-none focus:bg-white focus:border-[#B9887B] focus:ring-2 focus:ring-[#B9887B]/15 transition-all"
                     />
                   </div>
 

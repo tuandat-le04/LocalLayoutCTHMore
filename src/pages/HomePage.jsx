@@ -1,5 +1,6 @@
 import React, { useState, useRef } from 'react';
 import LuxuryIcon from '../components/common/LuxuryIcon.jsx';
+import TimelineYear from '../components/common/TimelineYear.jsx';
 import ContactForm from '../components/ContactForm.jsx';
 import {
   ArrowRight,
@@ -1259,16 +1260,15 @@ export default function HomePage({ onOpenModal }) {
                     type="button"
                     aria-expanded={isActive}
                     onClick={() => setActiveMilestoneIdx(isActive ? null : idx)}
-                    className="group relative pb-3.5 sm:pb-5 pt-1 px-0.5 sm:px-3 text-center transition-colors cursor-pointer focus:outline-none"
+                    className="group relative flex flex-col items-center justify-start pb-3.5 sm:pb-5 pt-1 px-0.5 sm:px-3 text-center transition-colors cursor-pointer focus:outline-none"
                   >
-                    <span
-                      className={`block font-serif text-[13px] sm:text-xl md:text-[26px] font-light leading-none tracking-tight whitespace-nowrap transition-colors duration-300 ${isActive
+                    <TimelineYear
+                      year={item.year}
+                      className={`font-serif text-[15px] sm:text-xl md:text-[26px] font-light leading-none tracking-tight transition-colors duration-300 ${isActive
                         ? 'text-[#0F1A41]'
                         : 'text-[#0F1A41]/35 group-hover:text-[#0F1A41]/75'
                         }`}
-                    >
-                      {item.year}
-                    </span>
+                    />
                     <span
                       className={`hidden md:block font-sans mt-2 text-[10px] font-bold uppercase tracking-[0.16em] line-clamp-1 transition-colors duration-300 ${isActive
                         ? 'text-[#8A5A3D]'
@@ -1299,7 +1299,7 @@ export default function HomePage({ onOpenModal }) {
                   <div className="md:col-span-7 p-4 sm:p-9 lg:p-10 flex flex-col justify-between gap-4 sm:gap-6">
                     <div>
                       <div className="flex items-center justify-between gap-4 mb-3">
-                        <span className="font-sans text-[10px] font-bold uppercase tracking-[0.22em] text-[#B9887B]">
+                        <span className="font-sans text-[10px] font-bold uppercase tracking-[0.22em] text-[#B9887B] lining-nums tabular-nums">
                           0{activeMilestoneIdx + 1} / 0{timelineMilestones.length} &nbsp;·&nbsp; {activeMilestone.year}
                         </span>
                         <button

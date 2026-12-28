@@ -1,6 +1,7 @@
 import React, { useState, useRef } from 'react';
 import { ArrowRight, Calendar } from 'lucide-react';
 import { timelineData, timelineDataEN } from '../../data/timeline.js';
+import TimelineYear from '../common/TimelineYear.jsx';
 import { SYSTEM_METRICS } from '../../data/siteConfig.js';
 import { useLanguage } from '../../context/LanguageContext.jsx';
 
@@ -101,13 +102,12 @@ export default function Story() {
                     </div>
 
                     {/* Year Label */}
-                    <span
+                    <TimelineYear
+                      year={item.year}
                       className={`font-serif text-lg font-bold mt-2.5 transition-colors ${
                         isActive ? 'text-[#B9887B]' : 'text-white/80 group-hover:text-white'
                       }`}
-                    >
-                      {item.year}
-                    </span>
+                    />
 
                     {/* Milestone Mini Tag */}
                     <span className="font-sans text-[10.5px] uppercase tracking-wider text-white/50 mt-1 line-clamp-1 max-w-[140px] group-hover:text-white/80 transition-colors font-medium">
@@ -160,9 +160,11 @@ export default function Story() {
 
                   {/* Floating Year Badge (Top-Left) */}
                   <div className="absolute top-3.5 left-3.5 bg-[#0F1A41]/95 backdrop-blur-md px-3.5 py-1.5 rounded border border-[#B9887B]/40 shadow-lg">
-                    <span className="font-serif text-xl sm:text-2xl font-bold text-[#B9887B]">
-                      {item.year}
-                    </span>
+                    <TimelineYear
+                      year={item.year}
+                      inline
+                      className="font-serif text-xl sm:text-2xl font-bold text-[#B9887B]"
+                    />
                   </div>
 
                   {/* Step Sequence Badge (Top-Right) */}
