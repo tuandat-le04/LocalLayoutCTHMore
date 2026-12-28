@@ -1,12 +1,10 @@
 import React, { useState } from 'react';
 import PageHero from '../components/PageHero.jsx';
+import HeroStatsStrip from '../components/common/HeroStatsStrip.jsx';
 import LuxuryIcon, { LuxuryCheckBadge } from '../components/common/LuxuryIcon.jsx';
 import {
   ChevronRight,
   CheckCircle2,
-  TrendingUp,
-  Building,
-  Users,
   Compass,
   ArrowRight,
   ShieldCheck,
@@ -507,51 +505,21 @@ export default function SolutionsPage({ onOpenModal }) {
   const currentCase = projectsList[selectedCaseIndex] || projectsList[0];
   const currentChallenge = challengesList[activeChallengeIndex] || challengesList[0];
 
-  const renderMetricValue = (rawValue) => {
-    const str = String(rawValue || '').trim();
-    if (str.endsWith('+')) {
-      return (
-        <>
-          <span>{str.slice(0, -1)}</span>
-          <sup className="font-sans text-[17px] sm:text-[19px] font-medium text-[#8A5A3D] ml-0.5 align-super">+</sup>
-        </>
-      );
-    }
-    const unitMatch = str.match(/^([0-9.,]+)\s*(.+)$/);
-    if (unitMatch) {
-      return (
-        <>
-          <span>{unitMatch[1]}</span>
-          <span className="font-serif italic text-[20px] sm:text-[23px] font-normal text-[#8A5A3D] ml-1.5">
-            {unitMatch[2]}
-          </span>
-        </>
-      );
-    }
-    return str;
-  };
-
   const heroMetrics = [
     {
-      num: '01',
-      icon: Building,
+      id: 'properties',
       value: SYSTEM_METRICS.properties,
       label: isEN ? 'PROPERTIES' : 'BẤT ĐỘNG SẢN',
-      sub: isEN ? 'Over 1,000 living units' : 'Hơn 1.000 Đơn vị lưu trú',
     },
     {
-      num: '02',
-      icon: Users,
+      id: 'guests',
       value: isEN ? SYSTEM_METRICS.guests2025.en : SYSTEM_METRICS.guests2025.vi,
       label: isEN ? '2025 GUEST ARRIVALS' : 'LƯỢT KHÁCH NĂM 2025',
-      sub: isEN ? 'Portfolio-wide guest stays' : 'Khách lưu trú toàn hệ thống',
     },
     {
-      num: '03',
-      icon: TrendingUp,
+      id: 'aum',
       value: isEN ? SYSTEM_METRICS.aum.en : SYSTEM_METRICS.aum.vi,
       label: isEN ? 'ASSETS UNDER MANAGEMENT' : 'TỔNG TÀI SẢN QUẢN LÝ',
-      sub: isEN ? 'Current portfolio valuation under management' : 'Giá trị danh mục đang quản lý',
     },
   ];
 
@@ -595,55 +563,14 @@ export default function SolutionsPage({ onOpenModal }) {
             </button>
           </>
         }
-      />
-
-      {/* 3 Elevated System Metrics — Architectural Ivory Bridge */}
-      <section
-        aria-label={isEN ? 'System portfolio metrics' : 'Chỉ số quy mô hệ thống'}
-        className="relative z-20 bg-[#F4EFEA] py-8 md:py-10 border-b border-[#0F1A41]/10"
       >
-        <div className="max-w-[1300px] mx-auto px-6 md:px-8">
-          <div className="relative overflow-hidden rounded-2xl bg-[#FFFEFB] border border-[#B9887B]/30 shadow-[0_20px_48px_-18px_rgba(15,26,65,0.14)]">
-            <span
-              className="pointer-events-none absolute inset-x-0 top-0 h-[2px] bg-gradient-to-r from-transparent via-[#B9887B]/75 to-transparent"
-              aria-hidden="true"
-            />
-            <div className="grid grid-cols-1 md:grid-cols-3 divide-y md:divide-y-0 md:divide-x divide-[#0F1A41]/10">
-              {heroMetrics.map((metric) => {
-                const Icon = metric.icon;
-                return (
-                  <div
-                    key={metric.num}
-                    className="p-5 sm:p-6 md:px-8 md:py-7 flex items-start justify-between gap-4"
-                  >
-                    <div className="min-w-0">
-                      <div className="flex items-center gap-3 mb-3">
-                        <div className="w-8 h-8 rounded-full border border-[#B9887B]/40 bg-[#F4EFEA] flex items-center justify-center text-[#8A5A3D] shrink-0">
-                          <Icon className="w-4 h-4" strokeWidth={1.5} />
-                        </div>
-                        <span className="font-sans text-[10.5px] uppercase tracking-[0.16em] font-bold text-[#8A5A3D]">
-                          {metric.label}
-                        </span>
-                      </div>
-
-                      <div className="font-serif text-[30px] sm:text-[34px] lg:text-[38px] font-normal text-[#0F1A41] tracking-tight leading-none mb-1.5">
-                        {renderMetricValue(metric.value)}
-                      </div>
-                      <p className="font-sans text-xs text-[#0F1A41]/65 leading-relaxed mb-0">
-                        {metric.sub}
-                      </p>
-                    </div>
-
-                    <span className="font-serif text-xs text-[#0F1A41]/25 shrink-0">
-                      {metric.num}
-                    </span>
-                  </div>
-                );
-              })}
-            </div>
-          </div>
-        </div>
-      </section>
+        <HeroStatsStrip
+          items={heroMetrics}
+          variant="dark"
+          className="mt-10 max-w-2xl"
+          ariaLabel={isEN ? 'System portfolio metrics' : 'Chỉ số quy mô hệ thống'}
+        />
+      </PageHero>
 
       {/* ══════════════════════════════════════════════════════════
           2. KHÓ KHĂN CỦA CHỦ TÒA NHÀ (Interactive Selector: Thực trạng vs Giải pháp)

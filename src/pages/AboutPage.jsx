@@ -366,8 +366,8 @@ export default function AboutPage({ onOpenModal }) {
         }
         description={
           isEN
-            ? 'CityHouse partners with Property Owners throughout the real estate lifecycle — from investment direction and product development to renovation, repositioning, commercial operation and management. Pursuing one consistent objective: helping each asset generate effective cash flow today while building sustainable value for generations.'
-            : 'CityHouse đồng hành cùng Chủ đầu tư xuyên suốt vòng đời bất động sản — từ định hướng đầu tư, phát triển sản phẩm, cải tạo và tái định vị đến khai thác và quản lý vận hành. Với kinh nghiệm tích lũy qua nhiều mô hình bất động sản lưu trú tại TP.HCM, CityHouse hướng đến một mục tiêu nhất quán: giúp mỗi tài sản tạo dòng tiền hiệu quả hôm nay và bồi đắp giá trị bền vững qua nhiều thế hệ.'
+            ? 'CityHouse partners with Property Owners across the hospitality real estate lifecycle — from investment, renovation, and repositioning to operations, driving steady cash flow and lasting value.'
+            : 'CityHouse đồng hành cùng Chủ đầu tư xuyên suốt vòng đời bất động sản lưu trú — từ đầu tư, cải tạo, tái định vị đến vận hành, giúp tài sản tạo dòng tiền hiệu quả và bền vững qua nhiều thế hệ.'
         }
         actions={
           <>

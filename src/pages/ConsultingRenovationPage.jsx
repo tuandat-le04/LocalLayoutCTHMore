@@ -1,5 +1,6 @@
 import React, { useState } from 'react';
-import LuxuryIcon, { LuxuryCheckBadge } from '../components/common/LuxuryIcon.jsx';
+import { LuxuryCheckBadge } from '../components/common/LuxuryIcon.jsx';
+import ConsultingPerspectiveSection from '../components/sections/ConsultingPerspectiveSection.jsx';
 import {
   ArrowUpRight,
   ChevronRight,
@@ -422,124 +423,43 @@ export default function ConsultingRenovationPage({ onOpenModal }) {
       </section>
 
       {/* ── 2. Asset Regeneration Mindset ── */}
-      <section className="py-16 md:py-24 bg-white text-[#0F1A41] border-b border-[#0F1A41]/10">
-        <div className="max-w-7xl mx-auto px-6">
-          <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-10 items-stretch">
-            {/* Left Column: Mindset & 4 Core Lenses */}
-            <div className="lg:col-span-6 flex flex-col justify-between">
-              <div>
-                <div className="inline-flex items-center gap-2 font-sans text-[11px] uppercase tracking-[0.2em] text-[#B9887B] font-bold mb-3">
-                  <span className="w-1.5 h-1.5 rotate-45 bg-[#B9887B]"></span>
-                  {isEN ? 'ASSET REGENERATION MINDSET' : 'TƯ DUY TÁI TẠO TÀI SẢN'}
-                </div>
-                <h2 className="font-serif text-2xl sm:text-3xl md:text-4xl font-normal text-[#0F1A41] leading-[1.2] tracking-tight mb-4">
-                  {isEN ? 'Not every asset needs' : 'Không phải mọi tài sản đều cần'}<br />
-                  <span className="italic text-[#B9887B]">
-                    {isEN ? 'to be redone from scratch.' : 'làm lại từ đầu.'}
-                  </span>
-                </h2>
-                <p className="text-sm text-[#0F1A41]/75 leading-relaxed font-normal mb-3">
-                  {isEN
-                    ? 'An effective renovation program begins with accurately identifying the gap between current status and potential. Some assets only need adjustments to products and sales; others need space upgrades, brand changes, or operational model shifts.'
-                    : 'Một chương trình cải tạo hiệu quả bắt đầu bằng việc nhận diện chính xác khoảng cách giữa hiện trạng và tiềm năng. Có những tài sản chỉ cần điều chỉnh sản phẩm và cách bán; có những tài sản cần nâng cấp không gian, thay đổi thương hiệu hoặc chuyển đổi mô hình khai thác.'}
-                </p>
-                <p className="text-sm text-[#0F1A41]/85 leading-relaxed font-medium mb-6">
-                  {isEN
-                    ? 'CityHouse prioritizes interventions that make the clearest impact on customer experience and commercial efficiency, while controlling investment capital and operational disruption.'
-                    : 'CityHouse ưu tiên những can thiệp tạo tác động rõ nhất đến trải nghiệm khách hàng và hiệu quả thương mại, đồng thời kiểm soát vốn đầu tư và thời gian gián đoạn vận hành.'}
-                </p>
-
-                <div className="grid grid-cols-1 sm:grid-cols-2 gap-3.5">
-                  {mindsetPillars.map((mp, idx) => {
-                    const cardTheme = getCardStepTheme(idx, mindsetPillars.length, { surface: 'white' });
-                    return (
-                      <div
-                        key={idx}
-                        className={`group p-4 rounded-xl border transition-all duration-300 ${cardTheme.card} ${cardTheme.cardHover}`}
-                      >
-                        <div className="flex items-start gap-3">
-                          <div className={`w-9 h-9 rounded-lg border flex items-center justify-center shrink-0 transition-colors duration-300 ${cardTheme.iconBox}`}>
-                            <LuxuryIcon name={mp.icon} size={17} strokeWidth={1.3} />
-                          </div>
-                          <div>
-                            <strong className={`text-xs sm:text-[13px] font-bold ${cardTheme.title} block mb-0.5`}>
-                              {mp.title}
-                            </strong>
-                            <p className={`text-xs ${cardTheme.body} leading-relaxed`}>
-                              {mp.desc}
-                            </p>
-                          </div>
-                        </div>
-                      </div>
-                    );
-                  })}
-                </div>
-              </div>
-            </div>
-
-            {/* Right Column: Asset Health Check Visual & Philosophy */}
-            <div className="lg:col-span-6 flex flex-col justify-between gap-4">
-              <div className="relative rounded-2xl overflow-hidden border border-[#0F1A41]/10 shadow-lg bg-[#0F1A41] group aspect-[16/10] min-h-[260px]">
-                <img
-                  src="https://cityhousemore.com/images/kimnguyen-sau.webp"
-                  alt={isEN ? 'CityHouse space after upgrading' : 'Không gian CityHouse sau khi được nâng cấp'}
-                  className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-700"
-                />
-                <div className="absolute inset-0 bg-gradient-to-t from-[#0F1A41]/85 via-[#0F1A41]/25 to-transparent"></div>
-
-                <div className="absolute top-4 left-4 bg-[#0F1A41]/85 backdrop-blur-md px-3.5 py-1.5 rounded-full border border-white/15 text-white flex items-center gap-2">
-                  <span className="w-1.5 h-1.5 rounded-full bg-[#B9887B] animate-pulse"></span>
-                  <span className="font-sans text-[10.5px] uppercase tracking-wider font-bold">
-                    ASSET HEALTH CHECK
-                  </span>
-                </div>
-
-                <div className="absolute bottom-4 left-4 right-4 bg-[#0F1A41]/85 backdrop-blur-md border border-white/15 rounded-xl p-4 text-white">
-                  <div className="text-[10px] font-bold uppercase tracking-widest text-[#B9887B] mb-1">
-                    ASSET HEALTH CHECK
-                  </div>
-                  <p className="text-xs sm:text-sm text-white/90 font-medium">
-                    {isEN
-                      ? 'Multi-dimensional diagnosis before determining renovation scope.'
-                      : 'Chẩn đoán đa chiều trước khi xác định phạm vi cải tạo.'}
-                  </p>
-                </div>
-              </div>
-
-              <div className="p-5 sm:p-6 rounded-2xl bg-[#0F1A41] text-white border border-[#B9887B]/25 shadow-md flex flex-col justify-between">
-                <div>
-                  <div className="flex items-center justify-between gap-2 mb-2.5 pb-2.5 border-b border-white/10">
-                    <div className="flex items-center gap-2 text-[#B9887B] text-xs font-bold uppercase tracking-wider">
-                      <LuxuryIcon name="palette" size={15} strokeWidth={1.3} />
-                      <span>{isEN ? 'CityHouse Renovation Philosophy' : 'Phương châm cải tạo CityHouse'}</span>
-                    </div>
-                    <span className="text-[10.5px] text-[#B9887B] uppercase tracking-wider font-semibold">
-                      {isEN ? 'Architecture & Operations' : 'Kiến trúc & Vận hành'}
-                    </span>
-                  </div>
-
-                  <p className="font-serif text-xs sm:text-[13px] text-white/90 italic leading-relaxed mb-3.5">
-                    {isEN
-                      ? '"Prioritizing interventions that deliver the clearest impact on guest experience and commercial yield, while strictly controlling capital expenditure and operational downtime."'
-                      : '"Ưu tiên những can thiệp tạo tác động rõ nhất đến trải nghiệm khách hàng và hiệu quả thương mại, đồng thời kiểm soát vốn đầu tư và thời gian gián đoạn vận hành."'}
-                  </p>
-                </div>
-
-                <div className="grid grid-cols-1 sm:grid-cols-2 gap-2 pt-2 border-t border-white/10 text-[11px] text-white/75">
-                  <div className="flex items-center gap-2">
-                    <span className="w-1.5 h-1.5 rotate-45 bg-[#B9887B] shrink-0"></span>
-                    <span>{isEN ? 'Distinguish symptoms from root causes' : 'Phân biệt triệu chứng với nguyên nhân cốt lõi'}</span>
-                  </div>
-                  <div className="flex items-center gap-2">
-                    <span className="w-1.5 h-1.5 rotate-45 bg-[#B9887B] shrink-0"></span>
-                    <span>{isEN ? 'Control CAPEX & business disruption' : 'Kiểm soát vốn đầu tư & gián đoạn vận hành'}</span>
-                  </div>
-                </div>
-              </div>
-            </div>
-          </div>
-        </div>
-      </section>
+      <ConsultingPerspectiveSection
+        eyebrow={isEN ? 'ASSET REGENERATION MINDSET' : 'TƯ DUY TÁI TẠO TÀI SẢN'}
+        titleLine1={isEN ? 'Not every asset needs' : 'Không phải mọi tài sản đều cần'}
+        titleLine2={isEN ? 'to be redone from scratch.' : 'làm lại từ đầu.'}
+        leadCopy={
+          isEN
+            ? 'An effective renovation program begins with accurately identifying the gap between current status and potential. Some assets only need adjustments to products and sales; others need space upgrades, brand changes, or operational model shifts.'
+            : 'Một chương trình cải tạo hiệu quả bắt đầu bằng việc nhận diện chính xác khoảng cách giữa hiện trạng và tiềm năng. Có những tài sản chỉ cần điều chỉnh sản phẩm và cách bán; có những tài sản cần nâng cấp không gian, thay đổi thương hiệu hoặc chuyển đổi mô hình khai thác.'
+        }
+        subCopy={
+          isEN
+            ? 'CityHouse prioritizes interventions that make the clearest impact on customer experience and commercial efficiency, while controlling investment capital and operational disruption.'
+            : 'CityHouse ưu tiên những can thiệp tạo tác động rõ nhất đến trải nghiệm khách hàng và hiệu quả thương mại, đồng thời kiểm soát vốn đầu tư và thời gian gián đoạn vận hành.'
+        }
+        items={mindsetPillars}
+        itemsLayout="grid"
+        image="https://cityhousemore.com/images/kimnguyen-sau.webp"
+        imageAlt={isEN ? 'CityHouse space after upgrading' : 'Không gian CityHouse sau khi được nâng cấp'}
+        imageCaption="ASSET HEALTH CHECK"
+        captionLabel="ASSET HEALTH CHECK"
+        captionNote={
+          isEN
+            ? 'Multi-dimensional diagnosis before determining renovation scope.'
+            : 'Chẩn đoán đa chiều trước khi xác định phạm vi cải tạo.'
+        }
+        quoteTitle={isEN ? 'CityHouse Renovation Philosophy' : 'Phương châm cải tạo CityHouse'}
+        quoteMeta={isEN ? 'Architecture & Operations' : 'Kiến trúc & Vận hành'}
+        quoteText={
+          isEN
+            ? '"Prioritizing interventions that deliver the clearest impact on guest experience and commercial yield, while strictly controlling capital expenditure and operational downtime."'
+            : '"Ưu tiên những can thiệp tạo tác động rõ nhất đến trải nghiệm khách hàng và hiệu quả thương mại, đồng thời kiểm soát vốn đầu tư và thời gian gián đoạn vận hành."'
+        }
+        quotePoints={[
+          isEN ? 'Distinguish symptoms from root causes' : 'Phân biệt triệu chứng với nguyên nhân cốt lõi',
+          isEN ? 'Control CAPEX & business disruption' : 'Kiểm soát vốn đầu tư & gián đoạn vận hành',
+        ]}
+      />
 
       {/* ── 3. Asset Diagnosis ── */}
       <section id="chan-doan" className="py-20 md:py-24 bg-[#F4EFEA] text-[#0F1A41]">

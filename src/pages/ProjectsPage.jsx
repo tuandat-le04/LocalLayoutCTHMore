@@ -6,6 +6,7 @@ import { useLanguage } from '../context/LanguageContext.jsx';
 import ContactForm from '../components/ContactForm.jsx';
 import ProjectDetailModal from '../components/ProjectDetailModal.jsx';
 import PageHero from '../components/PageHero.jsx';
+import HeroStatsStrip from '../components/common/HeroStatsStrip.jsx';
 
 const ITEMS_PER_PAGE = 6;
 const VALID_BRAND_CODES = ['MARK', 'SOUL', 'VIBE', 'TERA', 'NEST', 'OFFICE'];
@@ -177,20 +178,28 @@ export default function ProjectsPage({ onOpenModal }) {
         }
       >
         {/* Quick Stats Strip */}
-        <div className="grid grid-cols-1 sm:grid-cols-3 gap-6 mt-10 max-w-2xl border-t border-white/10 pt-6 font-sans">
-          <div>
-            <div className="font-serif text-3xl sm:text-4xl font-normal text-[#B9887B] tracking-tight leading-none">40+</div>
-            <div className="font-sans text-[11px] font-bold text-white/70 mt-1.5 uppercase tracking-wider">{isEN ? 'Operational Buildings' : 'Tòa nhà đang vận hành'}</div>
-          </div>
-          <div>
-            <div className="font-serif text-3xl sm:text-4xl font-normal text-[#B9887B] tracking-tight leading-none">1.000+</div>
-            <div className="font-sans text-[11px] font-bold text-white/70 mt-1.5 uppercase tracking-wider">{isEN ? 'Prime Accommodations' : 'Đơn vị lưu trú cao cấp'}</div>
-          </div>
-          <div>
-            <div className="font-serif text-3xl sm:text-4xl font-normal text-[#B9887B] tracking-tight leading-none">95%+</div>
-            <div className="font-sans text-[11px] font-bold text-white/70 mt-1.5 uppercase tracking-wider">{isEN ? 'Average Stable Occupancy' : 'Công suất phòng ổn định'}</div>
-          </div>
-        </div>
+        <HeroStatsStrip
+          variant="dark"
+          className="mt-10 max-w-2xl"
+          ariaLabel={isEN ? 'Portfolio quick metrics' : 'Chỉ số danh mục tài sản'}
+          items={[
+            {
+              id: 'buildings',
+              value: '40+',
+              label: isEN ? 'Operational Buildings' : 'Tòa nhà đang vận hành',
+            },
+            {
+              id: 'units',
+              value: '1.000+',
+              label: isEN ? 'Prime Accommodations' : 'Đơn vị lưu trú cao cấp',
+            },
+            {
+              id: 'occupancy',
+              value: '95%+',
+              label: isEN ? 'Average Stable Occupancy' : 'Công suất phòng ổn định',
+            },
+          ]}
+        />
       </PageHero>
 
       {/* Multi-Filter Section */}

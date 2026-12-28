@@ -478,39 +478,50 @@ export default function CareersPage({ onOpenModal }) {
         }
       >
         {/* 3 Candidate Audience Highlights */}
-        <div className="grid grid-cols-1 sm:grid-cols-3 gap-4 mt-10 max-w-3xl">
-          <div className="p-4 rounded-xl bg-white/[0.05] border border-white/10 hover:border-[#B9887B]/50 transition-colors backdrop-blur-[2px]">
-            <span className="text-[11px] font-sans font-bold text-[#B9887B] uppercase tracking-wider block mb-1">
-              {isEN ? '01 · Internships' : '01 · Thực Tập Sinh'}
-            </span>
-            <p className="text-xs text-white/80 leading-relaxed">
-              {isEN
+        <div
+          aria-label={isEN ? 'Career pathways' : 'Lộ trình nghề nghiệp'}
+          className="grid grid-cols-1 sm:grid-cols-3 border-t border-white/25 divide-y sm:divide-y-0 sm:divide-x divide-white/25 mt-10 pt-5 sm:pt-6 max-w-3xl font-sans"
+        >
+          {[
+            {
+              num: '01',
+              title: isEN ? 'Internships' : 'Thực Tập Sinh',
+              desc: isEN
                 ? `Real-world immersion across our ${SYSTEM_METRICS.properties} active hospitality properties.`
-                : `Bắt đầu bằng trải nghiệm thực tế trên hệ thống ${SYSTEM_METRICS.properties} tòa nhà đang vận hành.`}
-            </p>
-          </div>
-
-          <div className="p-4 rounded-xl bg-white/[0.05] border border-white/10 hover:border-[#B9887B]/50 transition-colors backdrop-blur-[2px]">
-            <span className="text-[11px] font-sans font-bold text-[#B9887B] uppercase tracking-wider block mb-1">
-              {isEN ? '02 · Fresh Graduates' : '02 · Mới Tốt Nghiệp'}
-            </span>
-            <p className="text-xs text-white/80 leading-relaxed">
-              {isEN
+                : `Bắt đầu bằng trải nghiệm thực tế trên hệ thống ${SYSTEM_METRICS.properties} tòa nhà đang vận hành.`,
+            },
+            {
+              num: '02',
+              title: isEN ? 'Fresh Graduates' : 'Mới Tốt Nghiệp',
+              desc: isEN
                 ? 'Build robust foundational expertise in asset stewardship and premium operations.'
-                : 'Xây dựng nền tảng nghề nghiệp vững chắc trong ngành hospitality và quản lý gia sản.'}
-            </p>
-          </div>
-
-          <div className="p-4 rounded-xl bg-white/[0.05] border border-white/10 hover:border-[#B9887B]/50 transition-colors backdrop-blur-[2px]">
-            <span className="text-[11px] font-sans font-bold text-[#B9887B] uppercase tracking-wider block mb-1">
-              {isEN ? '03 · Experienced Professionals' : '03 · Có Kinh Nghiệm'}
-            </span>
-            <p className="text-xs text-white/80 leading-relaxed">
-              {isEN
+                : 'Xây dựng nền tảng nghề nghiệp vững chắc trong ngành hospitality và quản lý gia sản.',
+            },
+            {
+              num: '03',
+              title: isEN ? 'Experienced Professionals' : 'Có Kinh Nghiệm',
+              desc: isEN
                 ? 'Broaden leadership scope, manage asset clusters, and lead high-impact projects.'
-                : 'Mở rộng chuyên môn, tự chủ quản trị và dẫn dắt các dự án quy mô lớn.'}
-            </p>
-          </div>
+                : 'Mở rộng chuyên môn, tự chủ quản trị và dẫn dắt các dự án quy mô lớn.',
+            },
+          ].map((item) => (
+            <div
+              key={item.num}
+              className="py-4 first:pt-0 last:pb-0 sm:py-0 sm:px-6 first:sm:pl-0 last:sm:pr-0 min-w-0"
+            >
+              <div className="flex items-baseline gap-1.5 mb-1.5">
+                <span className="font-serif text-lg sm:text-xl font-normal text-[#B9887B] leading-none">
+                  {item.num}
+                </span>
+                <span className="font-sans text-[11px] font-bold text-[#B9887B] uppercase tracking-wider">
+                  · {item.title}
+                </span>
+              </div>
+              <p className="font-sans text-xs text-white/75 leading-relaxed mb-0">
+                {item.desc}
+              </p>
+            </div>
+          ))}
         </div>
 
         <div className="flex flex-wrap items-center gap-3 sm:gap-4 mt-8">

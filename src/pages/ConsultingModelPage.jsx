@@ -1,5 +1,6 @@
 import React, { useState } from 'react';
-import LuxuryIcon, { LuxuryCheckBadge } from '../components/common/LuxuryIcon.jsx';
+import { LuxuryCheckBadge } from '../components/common/LuxuryIcon.jsx';
+import ConsultingPerspectiveSection from '../components/sections/ConsultingPerspectiveSection.jsx';
 import {
   ArrowUpRight,
   ChevronRight,
@@ -558,137 +559,42 @@ export default function ConsultingModelPage({ onOpenModal }) {
       </section>
 
       {/* ── 2. Asset Management Perspective ── */}
-      <section className="py-16 md:py-24 bg-white text-[#0F1A41] border-b border-[#0F1A41]/10">
-        <div className="max-w-7xl mx-auto px-6">
-          <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-10 items-stretch">
-            <div className="lg:col-span-6 flex flex-col justify-between">
-              <div>
-                <div className="inline-flex items-center gap-2 font-sans text-[11px] uppercase tracking-[0.2em] text-[#B9887B] font-bold mb-3">
-                  <span className="w-1.5 h-1.5 rotate-45 bg-[#B9887B]"></span>
-                  {isEN ? 'ASSET MANAGEMENT PERSPECTIVE' : 'GÓC NHÌN QUẢN LÝ TÀI SẢN'}
-                </div>
-                <h2 className="font-serif text-2xl sm:text-3xl md:text-4xl font-normal text-[#0F1A41] leading-[1.2] tracking-tight mb-4">
-                  {isEN ? 'A great asset needs a system' : 'Một tài sản tốt cần một hệ thống'}<br />
-                  <span className="italic text-[#B9887B]">
-                    {isEN ? 'strong enough to run well every day.' : 'đủ mạnh để vận hành tốt mỗi ngày.'}
-                  </span>
-                </h2>
-                <p className="text-sm text-[#0F1A41]/75 leading-relaxed font-normal mb-3">
-                  {isEN
-                    ? 'Operational efficiency does not come from a single department. Revenue, guest experience, costs, maintenance, and staffing constantly interact with one another.'
-                    : 'Hiệu quả khai thác không đến từ một bộ phận riêng lẻ. Doanh thu, trải nghiệm khách hàng, chi phí, bảo trì và nhân sự luôn tác động lẫn nhau.'}
-                </p>
-                <p className="text-sm text-[#0F1A41]/85 leading-relaxed font-medium mb-6">
-                  {isEN
-                    ? 'CityHouse manages the entire operational value chain with a dual objective: generating stable cash flow today and preserving asset quality for the long term.'
-                    : 'CityHouse quản lý toàn bộ chuỗi giá trị vận hành với mục tiêu kép: tạo dòng tiền ổn định trong hiện tại và gìn giữ chất lượng tài sản cho dài hạn.'}
-                </p>
-
-                <div className="space-y-3.5">
-                  {managementValues.map((mv, idx) => {
-                    const cardTheme = getCardStepTheme(idx, managementValues.length, { surface: 'white' });
-                    return (
-                      <div
-                        key={mv.num}
-                        className={`group p-4 rounded-xl border transition-all duration-300 ${cardTheme.card} ${cardTheme.cardHover}`}
-                      >
-                        <div className="flex items-start gap-3.5">
-                          <div className={`w-9 h-9 rounded-lg border flex items-center justify-center shrink-0 mt-0.5 transition-colors duration-300 ${cardTheme.iconBox}`}>
-                            <LuxuryIcon name={mv.icon} size={17} strokeWidth={1.3} />
-                          </div>
-                          <div className="flex-1 min-w-0">
-                            <div className="flex items-center justify-between gap-2 mb-1">
-                              <strong className={`text-xs sm:text-[13px] font-bold ${cardTheme.title}`}>
-                                {mv.title}
-                              </strong>
-                              <span className={`text-[10px] font-bold uppercase tracking-wider px-2.5 py-0.5 rounded-full border shrink-0 ${cardTheme.tagChip}`}>
-                                {mv.num}
-                              </span>
-                            </div>
-                            <p className={`text-xs ${cardTheme.body} leading-relaxed`}>
-                              {mv.desc}
-                            </p>
-                          </div>
-                        </div>
-                      </div>
-                    );
-                  })}
-                </div>
-              </div>
-            </div>
-
-            <div className="lg:col-span-6 flex flex-col justify-between gap-4">
-              <div className="relative rounded-2xl overflow-hidden border border-[#0F1A41]/10 shadow-lg bg-[#0F1A41] group aspect-[16/10] min-h-[280px] sm:min-h-[300px]">
-                <img
-                  src="https://cityhousemore.com/uploads/gallery/gallery-1782188869260-747061.webp"
-                  alt={isEN ? 'CityHouse MARK Atelier Thao Dien Operations' : 'Quản lý vận hành CityHouse MARK Atelier Thảo Điền'}
-                  className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-700"
-                />
-                <div className="absolute inset-0 bg-gradient-to-t from-[#0F1A41]/85 via-[#0F1A41]/20 to-transparent"></div>
-
-                <div className="absolute top-4 left-4 bg-[#0F1A41]/80 backdrop-blur-md px-3.5 py-1.5 rounded-full border border-white/15 text-white flex items-center gap-2">
-                  <span className="w-1.5 h-1.5 rounded-full bg-[#B9887B] animate-pulse"></span>
-                  <span className="font-sans text-[10.5px] uppercase tracking-wider font-bold">
-                    {isEN ? 'Flagship Asset: MARK Atelier Thao Dien' : 'Tài sản tiêu biểu: MARK Atelier Thảo Điền'}
-                  </span>
-                </div>
-
-                <div className="absolute bottom-2.5 sm:bottom-3 left-2.5 sm:left-3 right-2.5 sm:right-3 grid grid-cols-3 gap-1.5 sm:gap-2">
-                  <div className="bg-[#0F1A41]/85 backdrop-blur-md border border-white/10 rounded-lg p-2 text-center text-white">
-                    <div className="font-serif text-base sm:text-lg font-bold text-[#B9887B] leading-none mb-0.5">6</div>
-                    <div className="text-[10px] text-white/70 uppercase tracking-tight">
-                      {isEN ? 'Core Functions' : 'Khối chức năng'}
-                    </div>
-                  </div>
-                  <div className="bg-[#0F1A41]/85 backdrop-blur-md border border-white/10 rounded-lg p-2 text-center text-white">
-                    <div className="font-serif text-base sm:text-lg font-bold text-[#B9887B] leading-none mb-0.5">24/7</div>
-                    <div className="text-[10px] text-white/70 uppercase tracking-tight">
-                      {isEN ? 'Service Standard' : 'Tiêu chuẩn vận hành'}
-                    </div>
-                  </div>
-                  <div className="bg-[#0F1A41]/85 backdrop-blur-md border border-white/10 rounded-lg p-2 text-center text-white">
-                    <div className="font-serif text-base sm:text-lg font-bold text-[#B9887B] leading-none mb-0.5">{SYSTEM_METRICS.properties}</div>
-                    <div className="text-[10px] text-white/70 uppercase tracking-tight">
-                      {isEN ? 'Active Buildings' : 'Tòa nhà vận hành'}
-                    </div>
-                  </div>
-                </div>
-              </div>
-
-              <div className="p-5 sm:p-6 rounded-2xl bg-[#0F1A41] text-white border border-[#B9887B]/25 shadow-md flex flex-col justify-between">
-                <div>
-                  <div className="flex items-center justify-between gap-2 mb-2.5 pb-2.5 border-b border-white/10">
-                    <div className="flex items-center gap-2 text-[#B9887B] text-xs font-bold uppercase tracking-wider">
-                      <LuxuryIcon name="shieldCheck" size={15} strokeWidth={1.3} />
-                      <span>{isEN ? 'Dual Operational Objective' : 'Mục tiêu kép trong vận hành'}</span>
-                    </div>
-                    <span className="text-[10.5px] text-[#B9887B] uppercase tracking-wider font-semibold">
-                      {isEN ? 'Cash Flow & Asset Care' : 'Dòng tiền & Bảo toàn tài sản'}
-                    </span>
-                  </div>
-
-                  <p className="font-serif text-xs sm:text-[13px] text-white/90 italic leading-relaxed mb-3.5">
-                    {isEN
-                      ? '"Every operational metric—from guest feedback and direct bookings to preventive maintenance—is tracked to translate daily execution into sustainable asset value."'
-                      : '"Mỗi chỉ số từ trải nghiệm khách hàng, đặt phòng trực tiếp đến bảo trì phòng ngừa đều được theo dõi để biến vận hành hàng ngày thành giá trị tài sản bền vững."'}
-                  </p>
-                </div>
-
-                <div className="grid grid-cols-1 sm:grid-cols-2 gap-2 pt-2 border-t border-white/10 text-[11px] text-white/75">
-                  <div className="flex items-center gap-2">
-                    <span className="w-1.5 h-1.5 rotate-45 bg-[#B9887B] shrink-0"></span>
-                    <span>{isEN ? 'Transparent owner reporting' : 'Báo cáo minh bạch cho chủ sở hữu'}</span>
-                  </div>
-                  <div className="flex items-center gap-2">
-                    <span className="w-1.5 h-1.5 rotate-45 bg-[#B9887B] shrink-0"></span>
-                    <span>{isEN ? 'Proactive lifecycle maintenance' : 'Bảo trì chủ động theo vòng đời'}</span>
-                  </div>
-                </div>
-              </div>
-            </div>
-          </div>
-        </div>
-      </section>
+      <ConsultingPerspectiveSection
+        eyebrow={isEN ? 'ASSET MANAGEMENT PERSPECTIVE' : 'GÓC NHÌN QUẢN LÝ TÀI SẢN'}
+        titleLine1={isEN ? 'A great asset needs a system' : 'Một tài sản tốt cần một hệ thống'}
+        titleLine2={isEN ? 'strong enough to run well every day.' : 'đủ mạnh để vận hành tốt mỗi ngày.'}
+        leadCopy={
+          isEN
+            ? 'Operational efficiency does not come from a single department. Revenue, guest experience, costs, maintenance, and staffing constantly interact with one another.'
+            : 'Hiệu quả khai thác không đến từ một bộ phận riêng lẻ. Doanh thu, trải nghiệm khách hàng, chi phí, bảo trì và nhân sự luôn tác động lẫn nhau.'
+        }
+        subCopy={
+          isEN
+            ? 'CityHouse manages the entire operational value chain with a dual objective: generating stable cash flow today and preserving asset quality for the long term.'
+            : 'CityHouse quản lý toàn bộ chuỗi giá trị vận hành với mục tiêu kép: tạo dòng tiền ổn định trong hiện tại và gìn giữ chất lượng tài sản cho dài hạn.'
+        }
+        items={managementValues}
+        itemsLayout="rows"
+        image="https://cityhousemore.com/uploads/gallery/gallery-1782188869260-747061.webp"
+        imageAlt={isEN ? 'CityHouse MARK Atelier Thao Dien Operations' : 'Quản lý vận hành CityHouse MARK Atelier Thảo Điền'}
+        imageCaption={isEN ? 'Flagship Asset · MARK Atelier Thao Dien' : 'Tài sản tiêu biểu · MARK Atelier Thảo Điền'}
+        metrics={[
+          { value: '6', label: isEN ? 'Core Functions' : 'Khối chức năng' },
+          { value: '24/7', label: isEN ? 'Service Standard' : 'Tiêu chuẩn vận hành' },
+          { value: SYSTEM_METRICS.properties, label: isEN ? 'Active Buildings' : 'Tòa nhà vận hành' },
+        ]}
+        quoteTitle={isEN ? 'Dual Operational Objective' : 'Mục tiêu kép trong vận hành'}
+        quoteMeta={isEN ? 'Cash Flow & Asset Care' : 'Dòng tiền & Bảo toàn tài sản'}
+        quoteText={
+          isEN
+            ? '"Every operational metric—from guest feedback and direct bookings to preventive maintenance—is tracked to translate daily execution into sustainable asset value."'
+            : '"Mỗi chỉ số từ trải nghiệm khách hàng, đặt phòng trực tiếp đến bảo trì phòng ngừa đều được theo dõi để biến vận hành hàng ngày thành giá trị tài sản bền vững."'
+        }
+        quotePoints={[
+          isEN ? 'Transparent owner reporting' : 'Báo cáo minh bạch cho chủ sở hữu',
+          isEN ? 'Proactive lifecycle maintenance' : 'Bảo trì chủ động theo vòng đời',
+        ]}
+      />
 
       {/* ── 3. Three Solution Groups (Interactive Tabs) ── */}
       <section id="ba-nhom-giai-phap" className="py-20 md:py-28 text-[#0F1A41]">

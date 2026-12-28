@@ -1,5 +1,6 @@
 import React, { useState } from 'react';
-import LuxuryIcon, { LuxuryCheckBadge } from '../components/common/LuxuryIcon.jsx';
+import { LuxuryCheckBadge } from '../components/common/LuxuryIcon.jsx';
+import ConsultingPerspectiveSection from '../components/sections/ConsultingPerspectiveSection.jsx';
 import {
   ArrowUpRight,
   ChevronRight,
@@ -532,139 +533,42 @@ export default function ConsultingInvestmentPage({ onOpenModal }) {
       </section>
 
       {/* ── 2. Asset Development Perspective ── */}
-      <section className="py-16 md:py-24 bg-white text-[#0F1A41] border-b border-[#0F1A41]/10">
-        <div className="max-w-7xl mx-auto px-6">
-          <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-10 items-stretch">
-            {/* Left Column: Perspective & 3 Value Pillars */}
-            <div className="lg:col-span-6 flex flex-col justify-between">
-              <div>
-                <div className="inline-flex items-center gap-2 font-sans text-[11px] uppercase tracking-[0.2em] text-[#B9887B] font-bold mb-3">
-                  <span className="w-1.5 h-1.5 rotate-45 bg-[#B9887B]"></span>
-                  {isEN ? 'ASSET DEVELOPMENT PERSPECTIVE' : 'GÓC NHÌN PHÁT TRIỂN TÀI SẢN'}
-                </div>
-                <h2 className="font-serif text-2xl sm:text-3xl md:text-4xl font-normal text-[#0F1A41] leading-[1.2] tracking-tight mb-4">
-                  {isEN ? 'Not just completing' : 'Không chỉ hoàn thành'}<br />
-                  <span className="italic text-[#B9887B]">
-                    {isEN ? 'a building.' : 'một công trình.'}
-                  </span>
-                </h2>
-                <p className="text-sm text-[#0F1A41]/75 leading-relaxed font-normal mb-3">
-                  {isEN
-                    ? "The value of real estate is not solely determined by location, scale, or total investment. Long-term efficiency also depends on selecting the right model, developing the right product, and creating an experience that meets the market's actual needs."
-                    : 'Giá trị của bất động sản không chỉ được quyết định bởi vị trí, quy mô hay tổng vốn đầu tư. Hiệu quả dài hạn còn phụ thuộc vào việc lựa chọn đúng mô hình, phát triển đúng sản phẩm và tạo ra trải nghiệm phù hợp với nhu cầu thực tế của thị trường.'}
-                </p>
-                <p className="text-sm text-[#0F1A41]/85 leading-relaxed font-medium mb-6">
-                  {isEN
-                    ? "CityHouse's goal is to form an asset capable of operating efficiently, generating stable cash flow, and maintaining competitiveness in the long term."
-                    : 'Mục tiêu của CityHouse là hình thành một tài sản có khả năng vận hành hiệu quả, tạo dòng tiền ổn định và duy trì sức cạnh tranh trong dài hạn.'}
-                </p>
-
-                <div className="space-y-3.5">
-                  {valueCards.map((vc, idx) => {
-                    const cardTheme = getCardStepTheme(idx, valueCards.length, { surface: 'white' });
-                    return (
-                      <div
-                        key={vc.num}
-                        className={`group p-4 sm:p-4.5 rounded-2xl border transition-all duration-300 ${cardTheme.card} ${cardTheme.cardHover}`}
-                      >
-                        <div className="flex items-start gap-3.5">
-                          <div className={`w-10 h-10 rounded-xl border flex items-center justify-center shrink-0 mt-0.5 shadow-xs transition-all duration-300 ${cardTheme.iconBox}`}>
-                            <LuxuryIcon name={vc.icon} size={18} strokeWidth={1.4} />
-                          </div>
-                          <div className="flex-1 min-w-0">
-                            <div className="flex items-center justify-between gap-2 mb-1">
-                              <strong className={`font-serif text-sm sm:text-[15px] font-bold ${cardTheme.title} ${cardTheme.titleHover} transition-colors`}>
-                                {vc.title}
-                              </strong>
-                              <span className={`font-sans text-[11px] font-bold tracking-widest ${cardTheme.accent} shrink-0`}>
-                                {vc.num}
-                              </span>
-                            </div>
-                            <p className={`text-xs ${cardTheme.body} leading-relaxed`}>
-                              {vc.desc}
-                            </p>
-                          </div>
-                        </div>
-                      </div>
-                    );
-                  })}
-                </div>
-              </div>
-            </div>
-
-            {/* Right Column: Featured Project Proof & Operational Commitment */}
-            <div className="lg:col-span-6 flex flex-col justify-between gap-4">
-              <div className="relative rounded-2xl overflow-hidden border border-[#0F1A41]/10 shadow-lg bg-[#0F1A41] group aspect-[16/10] min-h-[280px] sm:min-h-[300px]">
-                <img
-                  src="https://cityhousemore.com/uploads/gallery/gallery-1782203499266-983125.webp"
-                  alt={isEN ? 'CityHouse More Investment Advisory' : 'Tư vấn đầu tư dự án CityHouse More'}
-                  className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-700"
-                />
-                <div className="absolute inset-0 bg-gradient-to-t from-[#0F1A41]/85 via-[#0F1A41]/20 to-transparent"></div>
-
-                <div className="absolute top-4 left-4 bg-[#0F1A41]/80 backdrop-blur-md px-3.5 py-1.5 rounded-full border border-white/15 text-white flex items-center gap-2">
-                  <span className="w-1.5 h-1.5 rounded-full bg-[#B9887B] animate-pulse"></span>
-                  <span className="font-sans text-[10.5px] uppercase tracking-wider font-bold">
-                    {isEN ? 'Featured Asset: CityHouse Collection' : 'Hệ sinh thái bảo chứng: CityHouse Collection'}
-                  </span>
-                </div>
-
-                <div className="absolute bottom-2.5 sm:bottom-3 left-2.5 sm:left-3 right-2.5 sm:right-3 grid grid-cols-3 gap-1.5 sm:gap-2">
-                  <div className="bg-[#0F1A41]/85 backdrop-blur-md border border-white/10 rounded-lg p-2 text-center text-white">
-                    <div className="font-serif text-base sm:text-lg font-bold text-[#B9887B] leading-none mb-0.5">{SYSTEM_METRICS.properties}</div>
-                    <div className="text-[10px] text-white/70 uppercase tracking-tight">
-                      {isEN ? 'Active Buildings' : 'Tòa nhà vận hành'}
-                    </div>
-                  </div>
-                  <div className="bg-[#0F1A41]/85 backdrop-blur-md border border-white/10 rounded-lg p-2 text-center text-white">
-                    <div className="font-serif text-base sm:text-lg font-bold text-[#B9887B] leading-none mb-0.5">5</div>
-                    <div className="text-[10px] text-white/70 uppercase tracking-tight">
-                      {isEN ? 'Brand Models' : 'Định vị thương hiệu'}
-                    </div>
-                  </div>
-                  <div className="bg-[#0F1A41]/85 backdrop-blur-md border border-white/10 rounded-lg p-2 text-center text-white">
-                    <div className="font-serif text-base sm:text-lg font-bold text-[#B9887B] leading-none mb-0.5">15+</div>
-                    <div className="text-[10px] text-white/70 uppercase tracking-tight">
-                      {isEN ? 'Years Experience' : 'Năm kinh nghiệm'}
-                    </div>
-                  </div>
-                </div>
-              </div>
-
-              <div className="p-5 sm:p-6 rounded-2xl bg-[#0F1A41] text-white border border-[#B9887B]/25 shadow-md flex flex-col justify-between">
-                <div>
-                  <div className="flex items-center justify-between gap-2 mb-2.5 pb-2.5 border-b border-white/10">
-                    <div className="flex items-center gap-2 text-[#B9887B] text-xs font-bold uppercase tracking-wider">
-                      <LuxuryIcon name="shieldCheck" size={15} strokeWidth={1.3} />
-                      <span>{isEN ? 'Operational Commitment' : 'Cam kết đồng hành khai thác'}</span>
-                    </div>
-                    <span className="text-[10.5px] text-[#B9887B] uppercase tracking-wider font-semibold">
-                      {isEN ? 'Verified Performance' : 'Thực chứng vận hành'}
-                    </span>
-                  </div>
-
-                  <p className="font-serif text-xs sm:text-[13px] text-white/90 italic leading-relaxed mb-3.5">
-                    {isEN
-                      ? '"We accompany investors from the initial research and product development decisions all the way through to market launch and long-term operational optimization."'
-                      : '"Chúng tôi đồng hành từ quyết định đầu tư, phát triển sản phẩm, định vị thương hiệu đến lúc tài sản chính thức gia nhập thị trường và tối ưu vận hành dài hạn."'}
-                  </p>
-                </div>
-
-                <div className="grid grid-cols-1 sm:grid-cols-2 gap-2 pt-2 border-t border-white/10 text-[11px] text-white/75">
-                  <div className="flex items-center gap-2">
-                    <span className="w-1.5 h-1.5 rotate-45 bg-[#B9887B] shrink-0"></span>
-                    <span>{isEN ? 'Strategy linked to real operations' : 'Chiến lược gắn với thực tế vận hành'}</span>
-                  </div>
-                  <div className="flex items-center gap-2">
-                    <span className="w-1.5 h-1.5 rotate-45 bg-[#B9887B] shrink-0"></span>
-                    <span>{isEN ? 'Project-specific financial modeling' : 'Mô hình tài chính theo từng dự án'}</span>
-                  </div>
-                </div>
-              </div>
-            </div>
-          </div>
-        </div>
-      </section>
+      <ConsultingPerspectiveSection
+        eyebrow={isEN ? 'ASSET DEVELOPMENT PERSPECTIVE' : 'GÓC NHÌN PHÁT TRIỂN TÀI SẢN'}
+        titleLine1={isEN ? 'Not just completing' : 'Không chỉ hoàn thành'}
+        titleLine2={isEN ? 'a building.' : 'một công trình.'}
+        leadCopy={
+          isEN
+            ? "The value of real estate is not solely determined by location, scale, or total investment. Long-term efficiency also depends on selecting the right model, developing the right product, and creating an experience that meets the market's actual needs."
+            : 'Giá trị của bất động sản không chỉ được quyết định bởi vị trí, quy mô hay tổng vốn đầu tư. Hiệu quả dài hạn còn phụ thuộc vào việc lựa chọn đúng mô hình, phát triển đúng sản phẩm và tạo ra trải nghiệm phù hợp với nhu cầu thực tế của thị trường.'
+        }
+        subCopy={
+          isEN
+            ? "CityHouse's goal is to form an asset capable of operating efficiently, generating stable cash flow, and maintaining competitiveness in the long term."
+            : 'Mục tiêu của CityHouse là hình thành một tài sản có khả năng vận hành hiệu quả, tạo dòng tiền ổn định và duy trì sức cạnh tranh trong dài hạn.'
+        }
+        items={valueCards}
+        itemsLayout="rows"
+        image="https://cityhousemore.com/uploads/gallery/gallery-1782203499266-983125.webp"
+        imageAlt={isEN ? 'CityHouse More Investment Advisory' : 'Tư vấn đầu tư dự án CityHouse More'}
+        imageCaption={isEN ? 'CityHouse Collection · Operating Ecosystem' : 'Hệ sinh thái CityHouse Collection'}
+        metrics={[
+          { value: SYSTEM_METRICS.properties, label: isEN ? 'Active Buildings' : 'Tòa nhà vận hành' },
+          { value: '5', label: isEN ? 'Brand Models' : 'Định vị thương hiệu' },
+          { value: '15+', label: isEN ? 'Years Experience' : 'Năm kinh nghiệm' },
+        ]}
+        quoteTitle={isEN ? 'Operational Commitment' : 'Cam kết đồng hành khai thác'}
+        quoteMeta={isEN ? 'Verified Performance' : 'Thực chứng vận hành'}
+        quoteText={
+          isEN
+            ? '"We accompany investors from the initial research and product development decisions all the way through to market launch and long-term operational optimization."'
+            : '"Chúng tôi đồng hành từ quyết định đầu tư, phát triển sản phẩm, định vị thương hiệu đến lúc tài sản chính thức gia nhập thị trường và tối ưu vận hành dài hạn."'
+        }
+        quotePoints={[
+          isEN ? 'Strategy linked to real operations' : 'Chiến lược gắn với thực tế vận hành',
+          isEN ? 'Project-specific financial modeling' : 'Mô hình tài chính theo từng dự án',
+        ]}
+      />
 
       {/* ── 3. Three Pillars of Development (Interactive Tabs) ── */}
       <section id="ba-tru-cot" className="py-20 md:py-28 text-[#0F1A41]">

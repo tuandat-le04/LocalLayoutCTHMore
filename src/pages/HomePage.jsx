@@ -1,5 +1,6 @@
 import React, { useState, useRef } from 'react';
 import LuxuryIcon from '../components/common/LuxuryIcon.jsx';
+import HeroStatsStrip from '../components/common/HeroStatsStrip.jsx';
 import TimelineYear from '../components/common/TimelineYear.jsx';
 import ContactForm from '../components/ContactForm.jsx';
 import {
@@ -7,17 +8,14 @@ import {
   ChevronRight,
   ChevronLeft,
   ChevronDown,
-  Building,
   Sparkles,
   Star,
   ShieldCheck,
   Compass,
-  TrendingUp,
   MapPin,
   CheckCircle2,
   Phone,
   Flag,
-  Users,
   Clock,
   ArrowUpRight,
   Award
@@ -639,52 +637,21 @@ export default function HomePage({ onOpenModal }) {
     }
   };
 
-  const renderHeroStatValue = (rawValue) => {
-    const str = String(rawValue || '').trim();
-    if (str.endsWith('+')) {
-      const base = str.slice(0, -1);
-      return (
-        <>
-          <span>{base}</span>
-          <sup className="font-sans text-[15px] sm:text-[17px] font-medium text-[#7A4B30] ml-0.5 align-super">+</sup>
-        </>
-      );
-    }
-    const unitMatch = str.match(/^([0-9.,]+)\s*(.+)$/);
-    if (unitMatch) {
-      return (
-        <>
-          <span>{unitMatch[1]}</span>
-          <span className="font-serif text-[17px] sm:text-[19px] font-normal italic text-[#7A4B30] ml-1.5">
-            {unitMatch[2]}
-          </span>
-        </>
-      );
-    }
-    return str;
-  };
-
   const heroSystemStats = [
     {
       id: 'properties',
-      icon: Building,
       value: t('home.heroStat1Val', '40+'),
       label: t('home.heroStat1Label', 'BẤT ĐỘNG SẢN'),
-      sub: t('home.heroStat1Sub', 'Hơn 1.000 Đơn vị lưu trú'),
     },
     {
       id: 'guests',
-      icon: Users,
       value: t('home.heroStat2Val', '200.000+'),
       label: t('home.heroStat2Label', 'LƯỢT KHÁCH NĂM 2025'),
-      sub: t('home.heroStat2Sub', 'Khách lưu trú toàn hệ thống'),
     },
     {
       id: 'aum',
-      icon: TrendingUp,
       value: t('home.heroStat3Val', '5.000 Tỷ'),
       label: t('home.heroStat3Label', 'TỔNG TÀI SẢN QUẢN LÝ'),
-      sub: t('home.heroStat3Sub', 'Giá trị danh mục CityHouse đang quản lý'),
     },
   ];
 
@@ -783,11 +750,6 @@ export default function HomePage({ onOpenModal }) {
         {/* Hero Central Content */}
         <div className="relative z-20 w-full max-w-[1300px] mx-auto px-4 sm:px-6 md:px-8 py-6 sm:py-10 lg:py-10">
           <div className="max-w-[620px] text-[#0F1A41]">
-            {/* Tagline */}
-            <p className="font-sans text-[11px] font-bold tracking-[0.25em] text-[#8A5A3D] uppercase mb-2.5 sm:mb-3">
-              {t('home.heroTag', 'CITYHOUSE')}
-            </p>
-
             {/* Headline (Playfair Display) */}
             <h1 className="font-serif text-3xl sm:text-4xl md:text-[44px] lg:text-[48px] font-normal leading-[1.12] mb-3 md:mb-3.5 text-[#0F1A41] tracking-tight">
               <span className="block">{t('home.heroTitle1', 'QUẢN LÝ GIA SẢN')}</span>{' '}
@@ -841,53 +803,14 @@ export default function HomePage({ onOpenModal }) {
               </a>
             </div>
 
-            {/* Sub-badge */}
-            <div className="mt-4 md:mt-5 flex items-center gap-3 sm:gap-3.5">
-              <div className="w-8 h-8 sm:w-9 sm:h-9 rounded-full border border-[#0F1A41]/30 flex items-center justify-center shrink-0">
-                <Flag className="w-3.5 h-3.5 sm:w-4 sm:h-4 text-[#0F1A41]" />
-              </div>
-              <span className="font-sans text-xs sm:text-[13px] font-medium text-[#0F1A41]/80">
-                {t('home.heroCompanion', 'Đồng hành từ chiến lược đến vận hành')}
-              </span>
-            </div>
 
-            {/* Harmonious System Metrics Cards (40+ | 200.000+ | 5.000 Tỷ) */}
-            <div className="mt-5 sm:mt-6 grid grid-cols-3 gap-2 sm:gap-3">
-              {heroSystemStats.map((stat) => {
-                const Icon = stat.icon;
-                return (
-                  <div
-                    key={stat.id}
-                    className="relative overflow-hidden rounded-xl bg-gradient-to-br from-[#EFE6DC] via-[#E8DDD1] to-[#E0D2C3] border border-[#B9887B]/35 p-2.5 sm:p-4 shadow-[0_12px_28px_-12px_rgba(15,26,65,0.22)] flex flex-col items-start"
-                  >
-                    {/* Subtle terracotta top hairline */}
-                    <span
-                      className="pointer-events-none absolute top-0 inset-x-0 h-[2px] bg-gradient-to-r from-[#8A5A3D]/85 via-[#B9887B]/45 to-transparent"
-                      aria-hidden="true"
-                    />
-
-                    {/* Icon */}
-                    <div className="flex items-center justify-between w-full mb-1.5 sm:mb-2.5 shrink-0">
-                      <div className="w-6 h-6 sm:w-7 sm:h-7 rounded-full border border-[#8A5A3D]/45 bg-[#8A5A3D]/12 flex items-center justify-center text-[#7A4B30]">
-                        <Icon className="w-3 h-3 sm:w-3.5 sm:h-3.5" strokeWidth={1.5} />
-                      </div>
-                    </div>
-
-                    <div className="min-w-0 flex-1 w-full">
-                      <div className="font-serif text-[15px] sm:text-[24px] lg:text-[27px] font-normal text-[#0F1A41] tracking-tight leading-none mb-1 sm:mb-1.5">
-                        {renderHeroStatValue(stat.value)}
-                      </div>
-                      <div className="font-sans text-[8.5px] sm:text-[9.5px] font-bold uppercase tracking-[0.08em] sm:tracking-[0.12em] text-[#7A4B30] leading-tight sm:leading-snug mb-0 sm:mb-0.5">
-                        {stat.label}
-                      </div>
-                      <p className="hidden sm:block font-sans text-[11px] text-[#0F1A41]/80 leading-snug mb-0">
-                        {stat.sub}
-                      </p>
-                    </div>
-                  </div>
-                );
-              })}
-            </div>
+            {/* Minimalist Quick Stats Strip (40+ | 200.000+ | 5.000 Tỷ) */}
+            <HeroStatsStrip
+              items={heroSystemStats}
+              variant="light"
+              className="mt-6 sm:mt-7"
+              ariaLabel={isEN ? 'System portfolio metrics' : 'Chỉ số quy mô hệ thống'}
+            />
           </div>
         </div>
 
