@@ -380,7 +380,7 @@ export default function ConsultationPage({ onOpenModal }) {
                   <div className="grid grid-cols-1 lg:grid-cols-12 items-stretch">
                     {/* Visual Column */}
                     <div
-                      className={`lg:col-span-5 relative min-h-[380px] lg:min-h-[580px] overflow-hidden bg-[#0F1A41] ${
+                      className={`lg:col-span-5 relative aspect-[16/10] lg:aspect-auto lg:min-h-[520px] overflow-hidden bg-[#0F1A41] ${
                         isEven ? 'lg:order-2' : 'lg:order-1'
                       }`}
                     >

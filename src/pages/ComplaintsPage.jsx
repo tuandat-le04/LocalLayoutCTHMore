@@ -106,17 +106,17 @@ export default function ComplaintsPage({ onOpenModal }) {
   return (
     <div className="complaints-page font-sans bg-[#F4EFEA] min-h-screen">
       {/* ── 1. Hero Section ── */}
-      <section className="inner-hero section-pad font-sans relative overflow-hidden bg-gradient-to-b from-[#0A1128] via-[#0F1A41] to-[#0A1128] text-white">
-        <div className="max-w-6xl mx-auto px-6 relative z-10 pt-28 pb-16">
-          <p className="text-[11px] font-bold tracking-[0.25em] text-[#B9887B] uppercase mb-4 flex items-center gap-2">
-            <span className="w-1.5 h-1.5 rotate-45 bg-[#B9887B]"></span>
+      <section className="page-hero font-sans bg-gradient-to-b from-[#0A1128] via-[#0F1A41] to-[#0A1128] text-white">
+        <div className="page-hero__grain" aria-hidden="true" />
+        <div className="page-hero__inner">
+          <p className="page-hero__eyebrow">
             TRỰC TIẾP TỚI BAN GIÁM ĐỐC & KIỂM SOÁT CHẤT LƯỢNG — CITYHOUSE MORE
           </p>
-          <h1 className="font-serif text-3xl sm:text-4xl md:text-5xl lg:text-[52px] text-white leading-[1.15] font-normal tracking-tight mb-5">
+          <h1 className="page-hero__title">
             Tiếp nhận khiếu nại<br />
-            <span className="text-[#B9887B] font-serif italic">& giải quyết dứt điểm</span>
+            <em>& giải quyết dứt điểm</em>
           </h1>
-          <p className="lead text-sm sm:text-base md:text-[17px] text-[#F4EFEA]/80 max-w-2xl leading-[1.7] font-normal mb-6">
+          <p className="page-hero__desc mb-6">
             Mọi ý kiến không hài lòng về chất lượng quản lý, vận hành buồng phòng, bảo trì kỹ thuật hay tính chính xác của báo cáo tài chính đều được tiếp nhận với tinh thần trách nhiệm cao nhất.
           </p>
 

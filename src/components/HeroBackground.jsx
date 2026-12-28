@@ -3,31 +3,31 @@ import React from 'react';
 const HERO_VARIANTS = {
   solutions: {
     image: '/images/hero/solutions-atelier.jpg',
-    focus: 'right 40%',
+    focus: 'center 38%',
   },
   portfolio: {
     image: '/images/hero/portfolio.jpg',
-    focus: '70% 45%',
+    focus: 'center 45%',
   },
   advisory: {
     image: '/images/hero/advisory.jpg',
-    focus: '75% 40%',
+    focus: '65% 40%',
   },
   investment: {
     image: '/images/hero/investment.jpg',
-    focus: '70% 40%',
+    focus: '65% 40%',
   },
   renovation: {
     image: '/images/hero/renovation.jpg',
-    focus: '60% 40%',
+    focus: 'center 35%',
   },
   operations: {
     image: '/images/hero/operations.jpg',
-    focus: '75% 30%',
+    focus: '65% 30%',
   },
   about: {
     image: '/images/hero/about.jpg',
-    focus: '65% 45%',
+    focus: 'center 45%',
   },
   insights: {
     image: '/images/hero/insights.jpg',
@@ -39,18 +39,19 @@ const HERO_VARIANTS = {
   },
   contact: {
     image: '/images/hero/contact.jpg',
-    focus: '65% 55%',
+    focus: 'center 55%',
   },
   brands: {
     image: '/images/hero/brands.jpg',
-    focus: '65% 35%',
+    focus: 'center 35%',
   },
 };
 
 /**
- * HeroBackground — Unified Midnight Navy (#0F1A41) full-bleed hero backdrop
- * with directional gradient scrim, bottom navy blend, and subtle grain texture.
- * Background scale is synchronized globally via `--hero-bg-scale` in `src/styles/base.css`.
+ * HeroBackground — Unified Midnight Navy (#0F1A41) hero backdrop
+ * with consistent right-anchored media stage, directional gradient scrim,
+ * bottom navy blend, and subtle grain texture.
+ * Background scale is synchronized globally via `--hero-bg-scale` and `--hero-media-width` in `src/styles/base.css`.
  */
 export default function HeroBackground({ variant = 'solutions', image, focus, scale, showGrain = true }) {
   const config = HERO_VARIANTS[variant] || HERO_VARIANTS.solutions;
@@ -68,6 +69,7 @@ export default function HeroBackground({ variant = 'solutions', image, focus, sc
           fetchPriority="high"
           decoding="async"
           style={{
+            '--hero-focus': objectPosition,
             objectPosition,
             ...(config.scale || scale !== undefined ? { '--hero-origin': objectPosition } : {}),
             ...(resolvedScale !== undefined ? { '--hero-bg-scale': resolvedScale } : {}),

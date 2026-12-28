@@ -10,6 +10,7 @@ export default function PageHero({
   variant = 'solutions',
   image,
   focus,
+  scale,
   eyebrow,
   title,
   description,
@@ -23,7 +24,7 @@ export default function PageHero({
       className={`page-hero font-sans ${className}`.trim()}
       style={focus ? { '--hero-focus': focus } : undefined}
     >
-      <HeroBackground variant={variant} image={image} focus={focus} showGrain={showGrain} />
+      <HeroBackground variant={variant} image={image} focus={focus} scale={scale} showGrain={showGrain} />
       <div className="page-hero__inner">
         {eyebrow && <p className="page-hero__eyebrow">{eyebrow}</p>}
         {title && <h1 className="page-hero__title">{title}</h1>}

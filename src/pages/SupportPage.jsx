@@ -130,19 +130,19 @@ export default function SupportPage({ onOpenModal }) {
   return (
     <div className="support-page font-sans bg-[#F4EFEA] min-h-screen">
       {/* ── 1. Hero Section ── */}
-      <section className="inner-hero section-pad font-sans relative overflow-hidden bg-gradient-to-b from-[#0A1128] via-[#0F1A41] to-[#0A1128] text-white">
-        <div className="max-w-6xl mx-auto px-6 relative z-10 pt-28 pb-16">
-          <p className="text-[11px] font-bold tracking-[0.25em] text-[#B9887B] uppercase mb-4 flex items-center gap-2">
-            <span className="w-1.5 h-1.5 rotate-45 bg-[#B9887B]"></span>
+      <section className="page-hero font-sans bg-gradient-to-b from-[#0A1128] via-[#0F1A41] to-[#0A1128] text-white">
+        <div className="page-hero__grain" aria-hidden="true" />
+        <div className="page-hero__inner">
+          <p className="page-hero__eyebrow">
             {isEN ? 'HELP CENTER & FIDUCIARY SUPPORT — CITYHOUSE MORE' : 'TRUNG TÂM TRỢ GIÚP & HỖ TRỢ — CITYHOUSE MORE'}
           </p>
-          <h1 className="font-serif text-3xl sm:text-4xl md:text-5xl lg:text-[52px] text-white leading-[1.15] font-normal tracking-tight mb-5">
+          <h1 className="page-hero__title">
             {isEN ? 'We Are Always Dedicated' : 'Chúng tôi luôn sẵn sàng'}<br />
-            <span className="text-[#B9887B] font-serif italic">
+            <em>
               {isEN ? 'to Accompanying Your Stewardship' : 'đồng hành và hỗ trợ bạn'}
-            </span>
+            </em>
           </h1>
-          <p className="lead text-sm sm:text-base md:text-[17px] text-[#F4EFEA]/80 max-w-2xl leading-[1.7] font-normal mb-8">
+          <p className="page-hero__desc mb-8">
             {isEN
               ? 'Find prompt answers regarding property operations, hospitality standards, master lease partnerships, or connect directly with CityHouse More dedicated concierge.'
               : 'Tìm kiếm nhanh câu trả lời cho các thắc mắc về vận hành tài sản, quy chuẩn lưu trú, chính sách hợp tác hoặc liên hệ trực tiếp với bộ phận chăm sóc chuyên biệt của CityHouse More.'}

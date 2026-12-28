@@ -637,7 +637,7 @@
 }
 
 .project-card-full:hover .project-card-image img {
-  transform: scale(1.06);
+  transform: scale(var(--media-hover-scale, 1.05));
 }
 
 .project-badge-tag {
@@ -890,7 +890,7 @@
 }
 
 .insight-card:hover .insight-img-wrap img {
-  transform: scale(1.06);
+  transform: scale(var(--media-hover-scale, 1.05));
 }
 
 .insight-body {

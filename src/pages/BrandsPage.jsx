@@ -11,7 +11,7 @@ import {
 import { useNavigation } from '../context/NavigationContext.jsx';
 import { useLanguage } from '../context/LanguageContext.jsx';
 import { SYSTEM_METRICS } from '../data/siteConfig.js';
-import HeroBackground from '../components/HeroBackground.jsx';
+import PageHero from '../components/PageHero.jsx';
 
 const BRAND_PORTFOLIO = [
   {
@@ -261,62 +261,59 @@ export default function BrandsPage({ onOpenModal }) {
 
   return (
     <div className="brands-page font-sans">
-      {/* ── Page Hero: Focused và High Impact ── */}
-      <section className="inner-hero section-pad relative overflow-hidden bg-[#0F1A41] text-white">
-        <HeroBackground variant="brands" />
-        <div className="max-w-7xl mx-auto relative z-10">
-          <p className="text-[11px] font-bold tracking-[0.25em] text-[#B9887B] uppercase mb-4 flex items-center gap-2">
-            <span className="w-1.5 h-1.5 rotate-45 bg-[#B9887B]"></span>
-            {isEN ? 'BRAND ECOSYSTEM — CITYHOUSE MORE' : 'HỆ SINH THÁI THƯƠNG HIỆU — CITYHOUSE MORE'}
-          </p>
-          <h1 className="font-serif text-3xl sm:text-4xl md:text-5xl lg:text-[52px] text-white leading-[1.15] font-normal tracking-tight mb-5">
-            {isEN ? (
-              <>
-                5 DISTINCT BRANDS<br />
-                <span className="text-[#B9887B] font-serif italic block mt-1.5">PRECISION ASSET POSITIONING</span>
-              </>
-            ) : (
-              <>
-                5 DÒNG THƯƠNG HIỆU<br />
-                <span className="text-[#B9887B] font-serif italic block mt-1.5">ĐỊNH VỊ CHÍNH XÁC CHO TÀI SẢN</span>
-              </>
-            )}
-          </h1>
-          <p className="lead text-sm sm:text-base md:text-lg text-[#F4EFEA]/80 max-w-2xl leading-relaxed mt-4 font-normal">
-            {isEN
-              ? 'Every real estate asset achieves optimal net revenue only when paired with the right brand tier. CityHouse standardizes 5 hospitality models catering to tailored target tenant profiles.'
-              : 'Mỗi bất động sản chỉ phát huy tối đa doanh thu khi gắn đúng phân khúc thương hiệu. CityHouse chuẩn hóa 5 mô hình lưu trú với tệp khách hàng và tiêu chuẩn vận hành riêng biệt.'}
-          </p>
-
-          {/* Quick Metrics Bar for Investors */}
-          <div className="grid grid-cols-2 sm:grid-cols-4 gap-4 sm:gap-6 mt-8 max-w-3xl border-t border-white/10 pt-6">
-            <div className="min-w-0">
-              <div className="font-serif text-xl sm:text-2xl md:text-3xl font-bold text-[#B9887B] tracking-tight">05</div>
-              <div className="font-sans text-[10.5px] font-bold tracking-[0.15em] text-white/70 uppercase mt-0.5">
-                {isEN ? 'Curated Brands' : 'Phân khúc độc bản'}
-              </div>
+      {/* ── Page Hero: Unified PageHero System ── */}
+      <PageHero
+        variant="brands"
+        eyebrow={isEN ? 'BRAND ECOSYSTEM — CITYHOUSE MORE' : 'HỆ SINH THÁI THƯƠNG HIỆU — CITYHOUSE MORE'}
+        title={
+          isEN ? (
+            <>
+              5 DISTINCT BRANDS
+              <br />
+              <em>PRECISION ASSET POSITIONING</em>
+            </>
+          ) : (
+            <>
+              5 DÒNG THƯƠNG HIỆU
+              <br />
+              <em>ĐỊNH VỊ CHÍNH XÁC CHO TÀI SẢN</em>
+            </>
+          )
+        }
+        description={
+          isEN
+            ? 'Every real estate asset achieves optimal net revenue only when paired with the right brand tier. CityHouse standardizes 5 hospitality models catering to tailored target tenant profiles.'
+            : 'Mỗi bất động sản chỉ phát huy tối đa doanh thu khi gắn đúng phân khúc thương hiệu. CityHouse chuẩn hóa 5 mô hình lưu trú với tệp khách hàng và tiêu chuẩn vận hành riêng biệt.'
+        }
+      >
+        {/* Quick Metrics Bar for Investors */}
+        <div className="grid grid-cols-2 sm:grid-cols-4 gap-4 sm:gap-6 mt-8 max-w-3xl border-t border-white/10 pt-6">
+          <div className="min-w-0">
+            <div className="font-serif text-xl sm:text-2xl md:text-3xl font-bold text-[#B9887B] tracking-tight">05</div>
+            <div className="font-sans text-[10.5px] font-bold tracking-[0.15em] text-white/70 uppercase mt-0.5">
+              {isEN ? 'Curated Brands' : 'Phân khúc độc bản'}
             </div>
-            <div className="min-w-0">
-              <div className="font-serif text-xl sm:text-2xl md:text-3xl font-bold text-[#B9887B] tracking-tight">95%+</div>
-              <div className="font-sans text-[10.5px] font-bold tracking-[0.15em] text-white/70 uppercase mt-0.5">
-                {isEN ? 'Average Occupancy' : 'Tỷ lệ kín phòng'}
-              </div>
+          </div>
+          <div className="min-w-0">
+            <div className="font-serif text-xl sm:text-2xl md:text-3xl font-bold text-[#B9887B] tracking-tight">95%+</div>
+            <div className="font-sans text-[10.5px] font-bold tracking-[0.15em] text-white/70 uppercase mt-0.5">
+              {isEN ? 'Average Occupancy' : 'Tỷ lệ kín phòng'}
             </div>
-            <div className="min-w-0">
-              <div className="font-serif text-xl sm:text-2xl md:text-3xl font-bold text-[#B9887B] tracking-tight">$450 – $5.000</div>
-              <div className="font-sans text-[10.5px] font-bold tracking-[0.15em] text-white/70 uppercase mt-0.5">
-                {isEN ? 'Dynamic Rate Range' : 'Phổ giá linh hoạt'}
-              </div>
+          </div>
+          <div className="min-w-0">
+            <div className="font-serif text-xl sm:text-2xl md:text-3xl font-bold text-[#B9887B] tracking-tight">$450 – $5.000</div>
+            <div className="font-sans text-[10.5px] font-bold tracking-[0.15em] text-white/70 uppercase mt-0.5">
+              {isEN ? 'Dynamic Rate Range' : 'Phổ giá linh hoạt'}
             </div>
-            <div className="min-w-0">
-              <div className="font-serif text-xl sm:text-2xl md:text-3xl font-bold text-[#B9887B] tracking-tight">{SYSTEM_METRICS.properties}</div>
-              <div className="font-sans text-[10.5px] font-bold tracking-[0.15em] text-white/70 uppercase mt-0.5">
-                {isEN ? 'Properties Managed' : 'Tòa nhà vận hành'}
-              </div>
+          </div>
+          <div className="min-w-0">
+            <div className="font-serif text-xl sm:text-2xl md:text-3xl font-bold text-[#B9887B] tracking-tight">{SYSTEM_METRICS.properties}</div>
+            <div className="font-sans text-[10.5px] font-bold tracking-[0.15em] text-white/70 uppercase mt-0.5">
+              {isEN ? 'Properties Managed' : 'Tòa nhà vận hành'}
             </div>
           </div>
         </div>
-      </section>
+      </PageHero>
 
       {/* ── Brand Navigation Bar và Mode Switcher ── */}
       <section className="bg-[#F4EFEA] border-b border-[#0F1A41]/10 sticky top-[72px] z-30 shadow-xs backdrop-blur-md bg-opacity-95 font-sans">
@@ -391,7 +388,7 @@ export default function BrandsPage({ onOpenModal }) {
             <div className="bg-white border border-[#0F1A41]/10 rounded-2xl overflow-hidden shadow-sm transition-all duration-300">
               <div className="grid grid-cols-1 lg:grid-cols-12 items-stretch">
                 {/* Visual Anchor (5 Cols): Clean, Cinematic Presentation */}
-                <div className="lg:col-span-5 relative min-h-[380px] lg:min-h-[580px] bg-[#0F1A41] overflow-hidden group font-sans flex flex-col justify-between p-6">
+                <div className="lg:col-span-5 relative aspect-[16/10] lg:aspect-auto lg:min-h-[520px] bg-[#0F1A41] overflow-hidden group font-sans flex flex-col justify-between p-6">
                   <img
                     src={activeBrand.image}
                     alt={activeBrand.name}

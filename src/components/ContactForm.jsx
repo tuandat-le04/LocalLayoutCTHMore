@@ -154,7 +154,7 @@ export default function ContactForm({
             aria-invalid={Boolean(errors.fullName)}
             aria-describedby={errors.fullName ? 'formFullName-error' : 'formFullName-hint'}
             placeholder={isEN ? "e.g. Johnathan Miller" : "Ví dụ: Nguyễn Văn An"}
-            className={`w-full px-3.5 py-2.5 bg-[#FCFBF9] border rounded-xl text-xs sm:text-[13px] text-[#0F1A41] placeholder:text-[#0F1A41]/40 focus:outline-none focus:bg-white focus:ring-1 transition-all duration-200 ${
+            className={`w-full px-3.5 py-2.5 bg-[#FFFEFB] border rounded-xl text-xs sm:text-[13px] text-[#0F1A41] placeholder:text-[#0F1A41]/40 focus:outline-none focus:bg-white focus:ring-1 transition-all duration-200 ${
               errors.fullName
                 ? 'border-red-500 focus:border-red-600 focus:ring-red-600'
                 : 'border-[#0F1A41]/12 focus:border-[#B9887B] focus:ring-[#B9887B]/40'
@@ -188,7 +188,7 @@ export default function ContactForm({
             aria-invalid={Boolean(errors.phone)}
             aria-describedby={errors.phone ? 'formPhone-error' : 'formPhone-hint'}
             placeholder={isEN ? "e.g. +84 912 345 678" : "Ví dụ: 0912 345 678"}
-            className={`w-full px-3.5 py-2.5 bg-[#FCFBF9] border rounded-xl text-xs sm:text-[13px] text-[#0F1A41] placeholder:text-[#0F1A41]/40 focus:outline-none focus:bg-white focus:ring-1 transition-all duration-200 ${
+            className={`w-full px-3.5 py-2.5 bg-[#FFFEFB] border rounded-xl text-xs sm:text-[13px] text-[#0F1A41] placeholder:text-[#0F1A41]/40 focus:outline-none focus:bg-white focus:ring-1 transition-all duration-200 ${
               errors.phone
                 ? 'border-red-500 focus:border-red-600 focus:ring-red-600'
                 : 'border-[#0F1A41]/12 focus:border-[#B9887B] focus:ring-[#B9887B]/40'
@@ -219,7 +219,7 @@ export default function ContactForm({
           <select
             id="formPropertyType"
             name="propertyType"
-            className="w-full px-3.5 py-2.5 bg-[#FCFBF9] border border-[#0F1A41]/12 rounded-xl text-xs sm:text-[13px] text-[#0F1A41] focus:outline-none focus:bg-white focus:border-[#B9887B] focus:ring-1 focus:ring-[#B9887B]/40 cursor-pointer transition-all duration-200 appearance-none pr-10"
+            className="w-full px-3.5 py-2.5 bg-[#FFFEFB] border border-[#0F1A41]/12 rounded-xl text-xs sm:text-[13px] text-[#0F1A41] focus:outline-none focus:bg-white focus:border-[#B9887B] focus:ring-1 focus:ring-[#B9887B]/40 cursor-pointer transition-all duration-200 appearance-none pr-10"
             value={formData.propertyType}
             onChange={(e) => setFormData({ ...formData, propertyType: e.target.value })}
           >
@@ -236,28 +236,34 @@ export default function ContactForm({
         <label className="text-[10.5px] font-sans font-bold uppercase tracking-[0.12em] text-[#0F1A41]">
           {isEN ? 'Primary Advisory Need' : 'Nhu cầu quan tâm chính'}
         </label>
-        <div className="grid grid-cols-2 gap-2">
+        <div
+          role="radiogroup"
+          aria-label={isEN ? 'Primary Advisory Need' : 'Nhu cầu quan tâm chính'}
+          className="grid grid-cols-2 gap-2"
+        >
           {interestOptions.map((item) => {
             const isSelected = formData.interest === item.id;
             return (
               <button
                 type="button"
+                role="radio"
+                aria-checked={isSelected}
                 key={item.id}
                 onClick={() => setFormData({ ...formData, interest: item.id })}
                 className={`flex items-center gap-2.5 px-3 py-2.5 rounded-xl border text-[11px] sm:text-xs text-left cursor-pointer transition-all duration-200 ${
                   isSelected
-                    ? 'bg-white border-[#B9887B] ring-1 ring-[#B9887B]/25 text-[#0F1A41] font-semibold'
-                    : 'bg-[#F8F5F0]/70 border-[#0F1A41]/10 text-[#0F1A41]/70 hover:bg-white hover:border-[#0F1A41]/25 font-normal'
+                    ? 'border-[#B9887B] bg-white text-[#0F1A41] font-semibold ring-1 ring-[#B9887B]/25 shadow-2xs'
+                    : 'border-[#0F1A41]/12 bg-[#FFFEFB] hover:bg-white hover:border-[#B9887B]/45 text-[#0F1A41]/85 font-normal'
                 }`}
               >
                 <span
-                  className={`w-3.5 h-3.5 rounded-full flex items-center justify-center shrink-0 border transition-all ${
+                  className={`w-4 h-4 rounded-full flex items-center justify-center shrink-0 border transition-colors ${
                     isSelected
-                      ? 'border-[#B9887B] bg-[#B9887B]'
-                      : 'border-[#0F1A41]/25 bg-white'
+                      ? 'border-[#B9887B] bg-[#B9887B] text-white'
+                      : 'border-[#0F1A41]/25 bg-white text-transparent'
                   }`}
                 >
-                  {isSelected && <span className="w-1.5 h-1.5 bg-white rounded-full"></span>}
+                  {isSelected && <LuxuryIcon name="check" size={10} strokeWidth={2.5} />}
                 </span>
                 <span className="leading-snug line-clamp-2">{item.label}</span>
               </button>
@@ -271,16 +277,16 @@ export default function ContactForm({
         <button
           type="button"
           onClick={() => setShowOptional(!showOptional)}
-          className="inline-flex items-center gap-1.5 text-[11px] font-sans font-semibold text-[#0F1A41]/70 hover:text-[#B9887B] transition-colors cursor-pointer py-1"
+          className="inline-flex items-center gap-1.5 text-[11px] font-sans font-semibold text-[#0F1A41]/75 hover:text-[#8A5A3D] transition-colors cursor-pointer py-1"
         >
           <span>{showOptional ? (isEN ? '− Collapse additional details' : '− Thu gọn thông tin bổ sung') : (isEN ? '+ Add Email & property notes (Optional)' : '+ Thêm Email hoặc thông tin chi tiết (Tùy chọn)')}</span>
           <LuxuryIcon name="chevronDown" size={13} strokeWidth={1.4} className={`transform transition-transform ${showOptional ? 'rotate-180' : ''}`} />
         </button>
 
         {showOptional && (
-          <div className="mt-2.5 flex flex-col gap-3 p-4 bg-[#F4EFEA]/50 border border-[#0F1A41]/10 rounded-xl animate-fadeIn">
+          <div className="mt-2.5 flex flex-col gap-3 p-4 bg-[#F4EFEA]/60 border border-[#0F1A41]/10 rounded-xl animate-fadeIn">
             <div className="flex flex-col gap-1.5">
-              <label htmlFor="formEmail" className="text-[10.5px] font-sans font-bold uppercase tracking-wider text-[#0F1A41]/70">
+              <label htmlFor="formEmail" className="text-[10.5px] font-sans font-bold uppercase tracking-wider text-[#0F1A41]/75">
                 {isEN ? 'Email for PDF Report (Optional)' : 'Email nhận báo cáo (Tùy chọn)'}
               </label>
               <input
@@ -291,7 +297,7 @@ export default function ContactForm({
                 aria-invalid={Boolean(errors.email)}
                 aria-describedby={errors.email ? 'formEmail-error' : undefined}
                 placeholder="name@gmail.com"
-                className="w-full px-3.5 py-2.5 bg-white border border-[#0F1A41]/15 rounded-xl text-xs text-[#0F1A41] placeholder:text-[#0F1A41]/45 focus:outline-none focus:border-[#0F1A41] focus:ring-1 focus:ring-[#0F1A41] transition-all"
+                className="w-full px-3.5 py-2.5 bg-[#FFFEFB] border border-[#0F1A41]/12 rounded-xl text-xs text-[#0F1A41] placeholder:text-[#0F1A41]/40 focus:outline-none focus:bg-white focus:border-[#B9887B] focus:ring-1 focus:ring-[#B9887B]/40 transition-all"
                 value={formData.email}
                 onChange={(e) => {
                   setFormData({ ...formData, email: e.target.value });
@@ -306,7 +312,7 @@ export default function ContactForm({
             </div>
 
             <div className="flex flex-col gap-1.5">
-              <label htmlFor="formNote" className="text-[10.5px] font-sans font-bold uppercase tracking-wider text-[#0F1A41]/70">
+              <label htmlFor="formNote" className="text-[10.5px] font-sans font-bold uppercase tracking-wider text-[#0F1A41]/75">
                 {isEN ? 'Property Notes (Location, current occupancy, scale...)' : 'Ghi chú về vị trí hoặc quy mô tài sản (Tùy chọn)'}
               </label>
               <textarea
@@ -314,7 +320,7 @@ export default function ContactForm({
                 name="note"
                 rows={2}
                 placeholder={isEN ? "e.g. 35-room building in District 3, currently looking for full operations partner..." : "Ví dụ: Tòa nhà 30 phòng tại Quận 3, hiện đang trống 10 phòng..."}
-                className="w-full px-3.5 py-2.5 bg-white border border-[#0F1A41]/15 rounded-xl text-xs text-[#0F1A41] placeholder:text-[#0F1A41]/45 focus:outline-none focus:border-[#0F1A41] focus:ring-1 focus:ring-[#0F1A41] resize-none transition-all"
+                className="w-full px-3.5 py-2.5 bg-[#FFFEFB] border border-[#0F1A41]/12 rounded-xl text-xs text-[#0F1A41] placeholder:text-[#0F1A41]/40 focus:outline-none focus:bg-white focus:border-[#B9887B] focus:ring-1 focus:ring-[#B9887B]/40 resize-none transition-all"
                 value={formData.note}
                 onChange={(e) => setFormData({ ...formData, note: e.target.value })}
               />
@@ -326,11 +332,11 @@ export default function ContactForm({
       {/* Security & Response Guarantee */}
       <div className="flex flex-col sm:flex-row items-start sm:items-center justify-between gap-2 text-[11px] text-[#0F1A41]/65 pt-1 font-sans">
         <span className="inline-flex items-center gap-1.5">
-          <LuxuryIcon name="shieldCheck" size={14} strokeWidth={1.5} className="text-[#B9887B] shrink-0" />
+          <LuxuryIcon name="shieldCheck" size={14} strokeWidth={1.5} className="text-[#8A5A3D] shrink-0" />
           <span>{isEN ? '100% Asset Data Confidentiality' : 'Bảo mật dữ liệu tài sản 100%'}</span>
         </span>
         <span className="inline-flex items-center gap-1.5">
-          <LuxuryIcon name="clock" size={13} strokeWidth={1.4} className="text-[#B9887B] shrink-0" />
+          <LuxuryIcon name="clock" size={13} strokeWidth={1.4} className="text-[#8A5A3D] shrink-0" />
           <span>{isEN ? <>Specialist response within <strong>24 hours</strong></> : <>Phản hồi chuyên gia trong <strong>24 giờ</strong></>}</span>
         </span>
       </div>

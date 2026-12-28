@@ -51,26 +51,26 @@ export default function TermsPage({ onOpenModal }) {
   return (
     <div className="terms-page font-sans bg-[#F4EFEA] min-h-screen">
       {/* ── 1. Hero Section ── */}
-      <section className="relative w-full overflow-hidden bg-gradient-to-b from-[#0A1128] via-[#0F1A41] to-[#0A1128] text-white pt-28 pb-14 md:pt-36 md:pb-20 border-b border-[#B9887B]/25">
+      <section className="page-hero font-sans bg-gradient-to-b from-[#0A1128] via-[#0F1A41] to-[#0A1128] text-white">
+        <div className="page-hero__grain" aria-hidden="true" />
         {/* Subtle Ambient Glow */}
         <div className="pointer-events-none absolute inset-0 opacity-10">
           <div className="absolute -top-32 -right-32 w-96 h-96 bg-[#B9887B] rounded-full blur-3xl"></div>
           <div className="absolute -bottom-32 -left-32 w-96 h-96 bg-[#B9887B] rounded-full blur-3xl"></div>
         </div>
 
-        <div className="max-w-7xl mx-auto px-6 relative z-10">
+        <div className="page-hero__inner">
           <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-12 items-center">
             {/* Left: Heading & Metadata */}
             <div className="lg:col-span-7">
-              <p className="text-[11px] font-bold tracking-[0.25em] text-[#B9887B] uppercase mb-4 flex items-center gap-2">
-                <span className="w-1.5 h-1.5 rotate-45 bg-[#B9887B]"></span>
+              <p className="page-hero__eyebrow">
                 VĂN BẢN QUY PHẠM & TIÊU CHUẨN DỊCH VỤ — CITYHOUSE MORE
               </p>
-              <h1 className="font-serif text-3xl sm:text-4xl md:text-5xl lg:text-[52px] text-white leading-[1.15] font-normal tracking-tight mb-5">
+              <h1 className="page-hero__title">
                 Điều khoản & Điều kiện<br />
-                <span className="text-[#B9887B] font-serif italic">sử dụng dịch vụ</span>
+                <em>sử dụng dịch vụ</em>
               </h1>
-              <p className="text-sm sm:text-base md:text-[17px] text-[#F4EFEA]/80 max-w-2xl leading-[1.7] font-normal mb-6">
+              <p className="page-hero__desc mb-6">
                 Quy định nền tảng xác lập quyền, nghĩa vụ và nguyên tắc hợp tác giữa CityHouse More, Chủ sở hữu bất động sản ủy thác và Quý khách hàng lưu trú trong toàn bộ hệ thống.
               </p>
 

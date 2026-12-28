@@ -666,7 +666,6 @@ export default function HomePage({ onOpenModal }) {
   const heroSystemStats = [
     {
       id: 'properties',
-      href: '/dang-hoat-dong',
       icon: Building,
       value: t('home.heroStat1Val', '40+'),
       label: t('home.heroStat1Label', 'BẤT ĐỘNG SẢN'),
@@ -674,7 +673,6 @@ export default function HomePage({ onOpenModal }) {
     },
     {
       id: 'guests',
-      href: '/ve-he-thong',
       icon: Users,
       value: t('home.heroStat2Val', '200.000+'),
       label: t('home.heroStat2Label', 'LƯỢT KHÁCH NĂM 2025'),
@@ -682,7 +680,6 @@ export default function HomePage({ onOpenModal }) {
     },
     {
       id: 'aum',
-      href: '/giai-phap',
       icon: TrendingUp,
       value: t('home.heroStat3Val', '5.000 Tỷ'),
       label: t('home.heroStat3Label', 'TỔNG TÀI SẢN QUẢN LÝ'),
@@ -731,7 +728,7 @@ export default function HomePage({ onOpenModal }) {
           SECTION 0: HERO (TƯƠNG THÍCH CHUẨN XÁC VỚI CITYHOUSEMORE.COM)
           Split Screen: Left Linen Cream Text + Integrated System Panel | Right Video
       ══════════════════════════════════════════════════════════ */}
-      <section className="relative w-full min-h-0 sm:min-h-[540px] lg:min-h-[min(calc(100dvh-68px),720px)] flex flex-col justify-center overflow-hidden bg-[#0F1A41]">
+      <section className="relative w-full min-h-0 sm:min-h-[540px] lg:min-h-[var(--hero-height)] flex flex-col justify-center overflow-hidden bg-[#0F1A41]">
 
         {/* Desktop Split Layout (xl screens) */}
         <div className="absolute inset-0 z-0 hidden xl:flex">
@@ -742,6 +739,7 @@ export default function HomePage({ onOpenModal }) {
           <div className="relative h-full w-[42vw] max-w-[640px] shrink-0 overflow-hidden bg-[#0F1A41] z-0">
             <video
               className="absolute inset-0 block w-full h-full object-cover object-center"
+              style={{ transform: 'scale(var(--hero-bg-scale, 1))' }}
               autoPlay
               muted
               loop
@@ -857,11 +855,9 @@ export default function HomePage({ onOpenModal }) {
               {heroSystemStats.map((stat) => {
                 const Icon = stat.icon;
                 return (
-                  <a
+                  <div
                     key={stat.id}
-                    href={stat.href}
-                    onClick={(e) => handleSpaLink(stat.href, e)}
-                    className="group relative overflow-hidden rounded-xl bg-gradient-to-br from-[#EFE6DC] via-[#E8DDD1] to-[#E0D2C3] border border-[#B9887B]/35 hover:border-[#8A5A3D]/80 p-2.5 sm:p-4 shadow-[0_12px_28px_-12px_rgba(15,26,65,0.22)] hover:shadow-[0_18px_34px_-12px_rgba(15,26,65,0.28)] hover:-translate-y-0.5 transition-all duration-300 flex flex-col items-start cursor-pointer"
+                    className="relative overflow-hidden rounded-xl bg-gradient-to-br from-[#EFE6DC] via-[#E8DDD1] to-[#E0D2C3] border border-[#B9887B]/35 p-2.5 sm:p-4 shadow-[0_12px_28px_-12px_rgba(15,26,65,0.22)] flex flex-col items-start"
                   >
                     {/* Subtle terracotta top hairline */}
                     <span
@@ -869,19 +865,15 @@ export default function HomePage({ onOpenModal }) {
                       aria-hidden="true"
                     />
 
-                    {/* Icon & subtle arrow */}
+                    {/* Icon */}
                     <div className="flex items-center justify-between w-full mb-1.5 sm:mb-2.5 shrink-0">
-                      <div className="w-6 h-6 sm:w-7 sm:h-7 rounded-full border border-[#8A5A3D]/45 bg-[#8A5A3D]/12 group-hover:border-[#8A5A3D] group-hover:bg-[#8A5A3D]/20 flex items-center justify-center text-[#7A4B30] transition-colors">
+                      <div className="w-6 h-6 sm:w-7 sm:h-7 rounded-full border border-[#8A5A3D]/45 bg-[#8A5A3D]/12 flex items-center justify-center text-[#7A4B30]">
                         <Icon className="w-3 h-3 sm:w-3.5 sm:h-3.5" strokeWidth={1.5} />
                       </div>
-                      <ArrowUpRight
-                        size={13}
-                        className="hidden sm:block text-[#0F1A41]/40 group-hover:text-[#7A4B30] group-hover:translate-x-0.5 group-hover:-translate-y-0.5 transition-all shrink-0"
-                      />
                     </div>
 
                     <div className="min-w-0 flex-1 w-full">
-                      <div className="font-serif text-[15px] sm:text-[24px] lg:text-[27px] font-normal text-[#0F1A41] group-hover:text-[#7A4B30] tracking-tight leading-none mb-1 sm:mb-1.5 transition-colors duration-300">
+                      <div className="font-serif text-[15px] sm:text-[24px] lg:text-[27px] font-normal text-[#0F1A41] tracking-tight leading-none mb-1 sm:mb-1.5">
                         {renderHeroStatValue(stat.value)}
                       </div>
                       <div className="font-sans text-[8.5px] sm:text-[9.5px] font-bold uppercase tracking-[0.08em] sm:tracking-[0.12em] text-[#7A4B30] leading-tight sm:leading-snug mb-0 sm:mb-0.5">
@@ -891,7 +883,7 @@ export default function HomePage({ onOpenModal }) {
                         {stat.sub}
                       </p>
                     </div>
-                  </a>
+                  </div>
                 );
               })}
             </div>
@@ -1835,10 +1827,13 @@ export default function HomePage({ onOpenModal }) {
                 {isEN ? 'Why Choose CityHouse?' : 'Vì sao chọn CityHouse?'}
               </h2>
             </div>
+            <p className="font-sans text-xs sm:text-sm text-[#0F1A41]/55 font-normal">
+              {isEN ? 'Select a pillar below to view details' : 'Chọn từng mục bên dưới để xem giải đáp chi tiết'}
+            </p>
           </div>
 
-          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 gap-2.5 sm:gap-5 items-start">
-            {[
+          {(() => {
+            const coreAdvantages = [
               {
                 title: isEN ? 'Proven Track Record' : 'Kinh nghiệm thực tiễn',
                 desc: isEN
@@ -1899,52 +1894,113 @@ export default function HomePage({ onOpenModal }) {
                   ? 'Instead of theoretical estimates, projections are benchmarked against actual ADR, operating expenses, and renewal rates from comparable buildings in our active portfolio.'
                   : 'Thay vì ước tính lý thuyết, mọi phương án tài chính đều đối chiếu trực tiếp từ hiệu suất thực tế (ADR, chi phí vận hành, tỷ lệ gia hạn) của các tòa nhà tương đồng trong hệ thống.',
               },
-            ].map((item, idx) => {
-              const isOpen = openAdvantageIdx === idx;
-              return (
-                <button
-                  key={idx}
-                  type="button"
-                  aria-expanded={isOpen}
-                  onClick={() => setOpenAdvantageIdx(isOpen ? null : idx)}
-                  className={`text-left w-full py-5 border-b border-[#0F1A41]/12 flex flex-col gap-2 transition-colors cursor-pointer group ${
-                    isOpen ? 'border-[#B9887B]' : 'hover:border-[#0F1A41]/30'
-                  }`}
-                >
-                  <div className="flex items-center justify-between w-full">
-                    <div className="flex items-baseline gap-4">
-                      <span className="font-serif text-sm text-[#B9887B] tracking-widest">
-                        0{idx + 1}
-                      </span>
-                      <h3 className="font-serif text-lg sm:text-xl font-normal text-[#0F1A41] group-hover:text-[#8A5A3D] transition-colors leading-snug">
-                        {item.title}
-                      </h3>
-                    </div>
-                    <ChevronDown
-                      size={16}
-                      className={`text-[#B9887B] shrink-0 transition-transform duration-200 ${isOpen ? 'rotate-180' : ''}`}
-                    />
-                  </div>
+            ];
+            const activeAdvantage = openAdvantageIdx !== null ? coreAdvantages[openAdvantageIdx] : null;
 
-                  {isOpen && (
-                    <div className="pt-2 pl-8 sm:pl-9 space-y-2">
-                      <p className="font-sans text-xs sm:text-sm text-[#0F1A41]/75 leading-relaxed font-light">
-                        {item.desc}
-                      </p>
-                      <div className="space-y-1 pt-1 border-t border-[#0F1A41]/8">
-                        <p className="font-sans text-xs font-medium text-[#0F1A41] leading-snug">
-                          {item.faqQuestion}
-                        </p>
-                        <p className="font-sans text-xs text-[#0F1A41]/70 leading-relaxed font-light">
-                          {item.faqAnswer}
-                        </p>
+            return (
+              <>
+                <div className="grid grid-cols-1 lg:grid-cols-5 lg:gap-6 lg:items-stretch">
+                  {coreAdvantages.map((item, idx) => {
+                    const isOpen = openAdvantageIdx === idx;
+                    return (
+                      <div key={idx} className="flex flex-col">
+                        <button
+                          type="button"
+                          aria-expanded={isOpen}
+                          onClick={() => setOpenAdvantageIdx(isOpen ? null : idx)}
+                          className={`relative text-left w-full lg:h-full py-5 border-b flex flex-col justify-start gap-2.5 transition-colors cursor-pointer group ${
+                            isOpen
+                              ? 'border-[#8A5A3D]'
+                              : 'border-[#0F1A41]/12 hover:border-[#0F1A41]/35'
+                          }`}
+                        >
+                          <div className="flex items-center justify-between gap-3 w-full">
+                            <span className="font-serif text-sm text-[#B9887B] tracking-widest leading-none">
+                              0{idx + 1}
+                            </span>
+                            <ChevronDown
+                              size={16}
+                              className={`text-[#B9887B] shrink-0 transition-transform duration-200 ${
+                                isOpen ? 'rotate-180 text-[#8A5A3D]' : 'group-hover:text-[#8A5A3D]'
+                              }`}
+                            />
+                          </div>
+
+                          <h3
+                            className={`font-serif text-lg xl:text-[19px] font-normal transition-colors leading-snug ${
+                              isOpen ? 'text-[#8A5A3D]' : 'text-[#0F1A41] group-hover:text-[#8A5A3D]'
+                            }`}
+                          >
+                            {item.title}
+                          </h3>
+
+                          <span
+                            className={`hidden lg:block absolute inset-x-0 -bottom-[1px] h-[2px] transition-opacity duration-200 ${
+                              isOpen ? 'bg-[#8A5A3D] opacity-100' : 'opacity-0'
+                            }`}
+                            aria-hidden="true"
+                          />
+                        </button>
+
+                        {/* Mobile / Tablet Inline Accordion Answer (< lg) */}
+                        {isOpen && (
+                          <div className="lg:hidden py-4 pl-2 pr-1 border-b border-[#0F1A41]/12 space-y-2.5 bg-[#F4EFEA]/40 px-4 rounded-b-xl">
+                            <p className="font-sans text-xs sm:text-sm text-[#0F1A41]/80 leading-relaxed font-normal">
+                              {item.desc}
+                            </p>
+                            <div className="space-y-1.5 pt-2 border-t border-[#0F1A41]/10">
+                              <p className="font-sans text-xs sm:text-sm font-semibold text-[#0F1A41] leading-snug">
+                                {item.faqQuestion}
+                              </p>
+                              <p className="font-sans text-xs sm:text-sm text-[#0F1A41]/75 leading-relaxed font-light">
+                                {item.faqAnswer}
+                              </p>
+                            </div>
+                          </div>
+                        )}
                       </div>
+                    );
+                  })}
+                </div>
+
+                {/* Desktop Editorial Detail Panel (>= lg) */}
+                {activeAdvantage && (
+                  <div className="hidden lg:block mt-6 rounded-2xl bg-[#F4EFEA]/65 border border-[#B9887B]/30 p-7 transition-all">
+                    <div className="flex items-start justify-between gap-6">
+                      <div className="grid grid-cols-12 gap-8 w-full items-start">
+                        <div className="col-span-4 pr-4 border-r border-[#0F1A41]/10">
+                          <span className="font-sans text-[10px] font-bold uppercase tracking-[0.2em] text-[#8A5A3D] block mb-2">
+                            0{openAdvantageIdx + 1} · {activeAdvantage.title}
+                          </span>
+                          <p className="font-sans text-sm text-[#0F1A41]/80 leading-relaxed font-normal">
+                            {activeAdvantage.desc}
+                          </p>
+                        </div>
+
+                        <div className="col-span-8 space-y-2">
+                          <p className="font-serif text-lg text-[#0F1A41] leading-snug">
+                            {activeAdvantage.faqQuestion}
+                          </p>
+                          <p className="font-sans text-sm text-[#0F1A41]/75 leading-relaxed font-light">
+                            {activeAdvantage.faqAnswer}
+                          </p>
+                        </div>
+                      </div>
+
+                      <button
+                        type="button"
+                        onClick={() => setOpenAdvantageIdx(null)}
+                        className="font-sans inline-flex items-center gap-1 text-[10px] font-bold uppercase tracking-[0.18em] text-[#0F1A41]/45 hover:text-[#8A5A3D] transition-colors shrink-0 cursor-pointer pt-0.5"
+                      >
+                        <span>{isEN ? 'Close' : 'Thu gọn'}</span>
+                        <ChevronDown size={13} className="rotate-180" />
+                      </button>
                     </div>
-                  )}
-                </button>
-              );
-            })}
-          </div>
+                  </div>
+                )}
+              </>
+            );
+          })()}
         </div>
       </section>
 

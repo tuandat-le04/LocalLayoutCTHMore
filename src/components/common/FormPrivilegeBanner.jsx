@@ -25,7 +25,7 @@ export default function FormPrivilegeBanner({
         <div className="flex items-center gap-3">
           <div className="relative shrink-0 flex items-center justify-center w-8 h-8 rounded-lg bg-[#B9887B]/20 border border-[#B9887B]/40 text-[#B9887B] shadow-inner">
             <LuxuryIcon name="shieldCheck" size={16} strokeWidth={1.6} />
-            <span className="absolute -top-0.5 -right-0.5 w-1.5 h-1.5 rounded-full bg-[#C79A3B]" />
+            <span className="absolute -top-0.5 -right-0.5 w-1.5 h-1.5 rounded-full bg-[#B9887B]" />
           </div>
           <div className="flex-1 min-w-0">
             <span className="text-[10px] font-sans font-bold uppercase tracking-[0.18em] text-[#B9887B] block mb-0.5">
@@ -68,15 +68,15 @@ export default function FormPrivilegeBanner({
     const displayItems = items || defaultItems;
 
     return (
-      <div className={`relative overflow-hidden rounded-2xl bg-[#F8F5F0] p-4 sm:p-5 border border-[#0F1A41]/10 text-[#0F1A41] ${className}`}>
+      <div className={`relative overflow-hidden rounded-2xl bg-gradient-to-br from-[#FFFEFB] via-[#FAF6F0] to-[#F4EFEA] p-4 sm:p-5 border border-[#B9887B]/25 text-[#0F1A41] ${className}`}>
         {/* Header Bar */}
         <div className="flex items-center justify-between gap-3 pb-3 mb-3 border-b border-[#0F1A41]/8">
           <div className="flex items-center gap-2.5 min-w-0">
-            <div className="shrink-0 flex items-center justify-center w-8 h-8 rounded-xl bg-white border border-[#B9887B]/30 text-[#B9887B]">
+            <div className="shrink-0 flex items-center justify-center w-8 h-8 rounded-xl bg-[#F4EFEA] border border-[#B9887B]/30 text-[#8A5A3D]">
               <LuxuryIcon name="shieldCheck" size={16} strokeWidth={1.5} />
             </div>
             <div className="min-w-0">
-              <span className="text-[9.5px] font-sans font-bold uppercase tracking-[0.16em] text-[#B9887B] block">
+              <span className="text-[9.5px] font-sans font-bold uppercase tracking-[0.16em] text-[#8A5A3D] block">
                 {defaultEyebrow}
               </span>
               <h4 className="font-serif text-[13px] sm:text-sm font-medium text-[#0F1A41] leading-snug truncate">
@@ -120,20 +120,20 @@ export default function FormPrivilegeBanner({
 
   // Default: Compact Variant
   return (
-    <div className={`relative overflow-hidden rounded-xl bg-[#F8F5F0] p-3.5 border border-[#0F1A41]/10 text-[#0F1A41] ${className}`}>
+    <div className={`relative overflow-hidden rounded-xl bg-gradient-to-br from-[#FFFEFB] via-[#FAF6F0] to-[#F4EFEA] p-3.5 border border-[#B9887B]/25 text-[#0F1A41] ${className}`}>
       <div className="flex items-center gap-3">
-        <div className="shrink-0 flex items-center justify-center w-8 h-8 rounded-lg bg-white border border-[#B9887B]/30 text-[#B9887B]">
+        <div className="shrink-0 flex items-center justify-center w-8 h-8 rounded-lg bg-[#F4EFEA] border border-[#B9887B]/30 text-[#8A5A3D]">
           <LuxuryIcon name="shieldCheck" size={16} strokeWidth={1.5} />
         </div>
 
         {/* Content */}
         <div className="flex-1 min-w-0">
           <div className="flex items-center justify-between gap-1.5 mb-0.5">
-            <span className="text-[9.5px] font-sans font-bold uppercase tracking-[0.16em] text-[#B9887B] truncate">
+            <span className="text-[9.5px] font-sans font-bold uppercase tracking-[0.16em] text-[#8A5A3D] truncate">
               {defaultEyebrow}
             </span>
             <span className="inline-flex items-center gap-1 px-2 py-0.5 rounded-full text-[9px] font-bold uppercase tracking-wider bg-[#B9887B]/12 text-[#8A5A3D] border border-[#B9887B]/25 shrink-0">
-              <span className="w-1 h-1 rounded-full bg-[#C79A3B]" />
+              <span className="w-1 h-1 rounded-full bg-[#B9887B]" />
               {defaultBadgeText}
             </span>
           </div>
@@ -141,11 +141,11 @@ export default function FormPrivilegeBanner({
             {title || (
               isEN ? (
                 <>
-                  On-site Inspection &amp; Cash Flow Projection <strong className="font-bold text-[#0F1A41] underline decoration-[#B9887B]/40 underline-offset-2">100% Complimentary</strong>
+                  On-site Inspection &amp; Cash Flow Projection <strong className="font-bold text-[#8A5A3D]">100% Complimentary</strong>
                 </>
               ) : (
                 <>
-                  Khảo sát hiện trạng &amp; Báo cáo dòng tiền <strong className="font-bold text-[#0F1A41] underline decoration-[#B9887B]/40 underline-offset-2">hoàn toàn miễn phí</strong>
+                  Khảo sát hiện trạng &amp; Báo cáo dòng tiền <strong className="font-bold text-[#8A5A3D]">hoàn toàn miễn phí</strong>
                 </>
               )
             )}

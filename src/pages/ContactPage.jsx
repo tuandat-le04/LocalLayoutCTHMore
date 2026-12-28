@@ -3,7 +3,7 @@ import ContactForm from '../components/ContactForm.jsx';
 import { useLanguage } from '../context/LanguageContext.jsx';
 import { Phone, Mail, MapPin, Clock, ShieldCheck, Building2 } from 'lucide-react';
 import { COMPANY_INFO } from '../data/siteConfig.js';
-import HeroBackground from '../components/HeroBackground.jsx';
+import PageHero from '../components/PageHero.jsx';
 
 export default function ContactPage() {
   const { isEN } = useLanguage();
@@ -11,33 +11,30 @@ export default function ContactPage() {
   return (
     <div className="contact-page font-sans">
       {/* Hero */}
-      <section className="inner-hero section-pad relative overflow-hidden font-sans">
-        <HeroBackground variant="contact" />
-        <div className="relative z-10">
-        <p className="text-[11px] font-bold tracking-[0.25em] text-[#B9887B] uppercase mb-4 flex items-center gap-2 font-sans">
-          <span className="w-1.5 h-1.5 rotate-45 bg-[#B9887B]"></span>
-          {isEN ? 'CONNECT WITH US — CITYHOUSE MORE' : 'KẾT NỐI VỚI CHÚNG TÔI — CITYHOUSE MORE'}
-        </p>
-        <h1 className="font-serif text-3xl sm:text-4xl md:text-5xl lg:text-[52px] text-white leading-[1.15] font-normal tracking-tight mb-5">
-          {isEN ? (
+      <PageHero
+        variant="contact"
+        eyebrow={isEN ? 'CONNECT WITH US — CITYHOUSE MORE' : 'KẾT NỐI VỚI CHÚNG TÔI — CITYHOUSE MORE'}
+        title={
+          isEN ? (
             <>
-              <span className="block">Begin the Journey of</span>{' '}
-              <span className="block text-[#B9887B] font-serif italic">sustainable wealth management</span>
+              Begin the Journey of
+              <br />
+              <em>sustainable wealth management</em>
             </>
           ) : (
             <>
-              <span className="block">Khởi đầu hành trình</span>{' '}
-              <span className="block text-[#B9887B] font-serif italic">quản lý gia sản vững bền</span>
+              Khởi đầu hành trình
+              <br />
+              <em>quản lý gia sản vững bền</em>
             </>
-          )}
-        </h1>
-        <p className="lead text-sm sm:text-base md:text-lg text-[#F4EFEA]/80 max-w-2xl leading-relaxed font-normal font-sans">
-          {isEN
+          )
+        }
+        description={
+          isEN
             ? 'Our senior team of hospitality and private asset specialists is ready to listen, conduct on-site feasibility surveys, and design sustainable, high-yield solutions for your property.'
-            : 'Đội ngũ chuyên gia của CityHouse More luôn sẵn sàng lắng nghe, khảo sát thực tế và đồng hành cùng Quý đối tác để kiến tạo giải pháp sinh lời bền vững nhất cho bất động sản.'}
-        </p>
-        </div>
-      </section>
+            : 'Đội ngũ chuyên gia của CityHouse More luôn sẵn sàng lắng nghe, khảo sát thực tế và đồng hành cùng Quý đối tác để kiến tạo giải pháp sinh lời bền vững nhất cho bất động sản.'
+        }
+      />
 
       {/* Main Contact Section */}
       <section className="section-pad bg-[#F4EFEA] text-[#0F1A41]">
