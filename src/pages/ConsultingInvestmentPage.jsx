@@ -499,25 +499,25 @@ export default function ConsultingInvestmentPage({ onOpenModal }) {
       />
 
       {/* ── 1b. 3 Starting Points (Standalone Section) ── */}
-      <section className="py-12 md:py-16 bg-[#0B1433] text-white border-b border-white/10 font-sans">
+      <section className="py-8 md:py-12 bg-[#0B1433] text-white border-b border-white/10 font-sans">
         <div className="max-w-7xl mx-auto px-6 md:px-8">
-          <div className="grid grid-cols-1 md:grid-cols-3 gap-4">
+          <div className="flex md:grid md:grid-cols-3 gap-3 md:gap-4 overflow-x-auto md:overflow-visible snap-x snap-mandatory no-scrollbar -mx-6 px-6 md:mx-0 md:px-0 pb-1 md:pb-0">
             {startingPoints.map((sp, idx) => {
               const cardTheme = getCardStepTheme(idx, startingPoints.length, { surface: 'dark' });
               return (
                 <button
                   key={idx}
                   onClick={() => scrollToSection('ba-tru-cot')}
-                  className={`text-left p-5 rounded-2xl border transition-all duration-300 flex flex-col justify-between group cursor-pointer ${cardTheme.card} ${cardTheme.cardHover}`}
+                  className={`text-left w-[76vw] max-w-[290px] md:w-auto md:max-w-none shrink-0 snap-start p-4 sm:p-5 rounded-2xl border transition-all duration-300 flex flex-col justify-between group cursor-pointer ${cardTheme.card} ${cardTheme.cardHover}`}
                 >
                   <div>
-                    <div className="text-[10px] font-bold uppercase tracking-[0.18em] text-[#B9887B] mb-2">
+                    <div className="text-[10px] font-bold uppercase tracking-[0.18em] text-[#B9887B] mb-1.5">
                       {sp.badge}
                     </div>
-                    <h2 className="font-serif text-lg sm:text-xl font-bold text-white mb-2 group-hover:text-[#B9887B] transition-colors">
+                    <h2 className="font-serif text-base sm:text-xl font-bold text-white mb-1.5 group-hover:text-[#B9887B] transition-colors">
                       {sp.title}
                     </h2>
-                    <p className="text-xs text-white/75 leading-relaxed mb-4">
+                    <p className="text-xs text-white/75 leading-relaxed mb-3">
                       {sp.desc}
                     </p>
                   </div>
@@ -571,9 +571,9 @@ export default function ConsultingInvestmentPage({ onOpenModal }) {
       />
 
       {/* ── 3. Three Pillars of Development (Interactive Tabs) ── */}
-      <section id="ba-tru-cot" className="py-20 md:py-28 text-[#0F1A41]">
+      <section id="ba-tru-cot" className="py-10 md:py-18 text-[#0F1A41]">
         <div className="max-w-7xl mx-auto px-6">
-          <div className="flex flex-col lg:flex-row lg:items-end justify-between gap-6 mb-12">
+          <div className="flex flex-col lg:flex-row lg:items-end justify-between gap-4 md:gap-6 mb-7 md:mb-10">
             <div>
               <p className="eyebrow eyebrow-accent flex items-center gap-1.5 mb-3 text-[#B9887B]">
                 <span className="w-2 h-2 rounded-full bg-[#B9887B]"></span>
@@ -654,9 +654,9 @@ export default function ConsultingInvestmentPage({ onOpenModal }) {
       </section>
 
       {/* ── 4. Design Linked to Operations ── */}
-      <section className="py-20 md:py-24 bg-white text-[#0F1A41] border-t border-[#0F1A41]/10">
+      <section className="py-10 md:py-18 bg-white text-[#0F1A41] border-t border-[#0F1A41]/10">
         <div className="max-w-7xl mx-auto px-6">
-          <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 items-start">
+          <div className="grid grid-cols-1 lg:grid-cols-12 gap-7 lg:gap-10 items-start">
             <div className="lg:col-span-5">
               <p className="eyebrow eyebrow-accent flex items-center gap-1.5 mb-3 text-[#B9887B]">
                 <span className="w-2 h-2 rounded-full bg-[#B9887B]"></span>
@@ -699,9 +699,9 @@ export default function ConsultingInvestmentPage({ onOpenModal }) {
       </section>
 
       {/* ── 5. CityHouse Collection (5 Brand Positionings) ── */}
-      <section className="py-20 md:py-24 bg-[#0F1A41] text-white border-t border-white/10">
+      <section className="py-10 md:py-16 bg-[#0F1A41] text-white border-t border-white/10">
         <div className="max-w-7xl mx-auto px-6">
-          <div className="flex flex-col md:flex-row md:items-end justify-between gap-6 mb-14">
+          <div className="flex flex-col md:flex-row md:items-end justify-between gap-4 mb-7 md:mb-10">
             <div className="max-w-2xl">
               <p className="eyebrow eyebrow-accent flex items-center gap-1.5 mb-3 text-[#B9887B]">
                 <span className="w-2 h-2 rounded-full bg-[#B9887B]"></span>
@@ -731,24 +731,24 @@ export default function ConsultingInvestmentPage({ onOpenModal }) {
               <button
                 key={b.code}
                 onClick={() => navigate('/thuong-hieu')}
-                className="w-full py-6 px-4 -mx-4 rounded-xl hover:bg-white/[0.04] transition-colors grid grid-cols-1 md:grid-cols-12 gap-4 items-center text-left group cursor-pointer"
+                className="w-full py-4 sm:py-5 px-3 sm:px-4 -mx-3 sm:-mx-4 rounded-xl hover:bg-white/[0.04] transition-colors grid grid-cols-12 gap-2 sm:gap-4 items-center text-left group cursor-pointer"
               >
-                <div className="md:col-span-3 flex items-center gap-4">
-                  <span className="font-serif text-sm text-[#B9887B] font-bold">{b.num}</span>
-                  <strong className="font-serif text-2xl font-bold tracking-wider text-white group-hover:text-[#B9887B] transition-colors">
+                <div className="col-span-5 md:col-span-3 flex items-center gap-2.5 sm:gap-4">
+                  <span className="font-serif text-xs sm:text-sm text-[#B9887B] font-bold">{b.num}</span>
+                  <strong className="font-serif text-lg sm:text-2xl font-bold tracking-wider text-white group-hover:text-[#B9887B] transition-colors">
                     {b.code}
                   </strong>
                 </div>
-                <div className="md:col-span-3">
-                  <span className="font-sans text-xs sm:text-[13px] font-medium uppercase tracking-[0.16em] text-[#B9887B]">
+                <div className="col-span-6 md:col-span-3">
+                  <span className="font-sans text-[10px] sm:text-[13px] font-medium uppercase tracking-[0.12em] sm:tracking-[0.16em] text-[#B9887B]">
                     {b.tagline}
                   </span>
                 </div>
-                <div className="md:col-span-5">
+                <div className="col-span-11 md:col-span-5">
                   <p className="text-xs sm:text-sm text-white/75 leading-relaxed">{b.desc}</p>
                 </div>
-                <div className="md:col-span-1 flex justify-end">
-                  <ArrowUpRight size={18} className="text-white/40 group-hover:text-[#B9887B] group-hover:translate-x-0.5 group-hover:-translate-y-0.5 transition-all" />
+                <div className="col-span-1 flex justify-end">
+                  <ArrowUpRight size={16} className="text-white/40 group-hover:text-[#B9887B] group-hover:translate-x-0.5 group-hover:-translate-y-0.5 transition-all" />
                 </div>
               </button>
             ))}
@@ -757,9 +757,9 @@ export default function ConsultingInvestmentPage({ onOpenModal }) {
       </section>
 
       {/* ── 6. Development Process (7 Steps) ── */}
-      <section className="py-20 md:py-28 bg-[#F4EFEA] text-[#0F1A41]">
+      <section className="py-10 md:py-18 bg-[#F4EFEA] text-[#0F1A41]">
         <div className="max-w-7xl mx-auto px-6">
-          <div className="text-center max-w-2xl mx-auto mb-16">
+          <div className="text-center max-w-2xl mx-auto mb-7 md:mb-12">
             <p className="eyebrow eyebrow-accent flex items-center justify-center gap-1.5 mb-3 text-[#B9887B]">
               <span className="w-2 h-2 rounded-full bg-[#B9887B]"></span>
               {isEN ? 'DEVELOPMENT PROCESS' : 'QUY TRÌNH PHÁT TRIỂN'}
@@ -802,9 +802,9 @@ export default function ConsultingInvestmentPage({ onOpenModal }) {
       </section>
 
       {/* ── 7. Deliverables Dossier ── */}
-      <section className="py-20 md:py-24 bg-[#0F1A41] text-white border-t border-white/10">
+      <section className="py-10 md:py-18 bg-[#0F1A41] text-white border-t border-white/10">
         <div className="max-w-7xl mx-auto px-6">
-          <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 items-start">
+          <div className="grid grid-cols-1 lg:grid-cols-12 gap-7 lg:gap-10 items-start">
             <div className="lg:col-span-5">
               <p className="eyebrow eyebrow-accent flex items-center gap-1.5 mb-3 text-[#B9887B]">
                 <span className="w-2 h-2 rounded-full bg-[#B9887B]"></span>
@@ -856,9 +856,9 @@ export default function ConsultingInvestmentPage({ onOpenModal }) {
       </section>
 
       {/* ── 8. Case Studies Verified by Operation ── */}
-      <section className="py-20 md:py-28 bg-white text-[#0F1A41] border-t border-[#0F1A41]/10">
+      <section className="py-10 md:py-18 bg-white text-[#0F1A41] border-t border-[#0F1A41]/10">
         <div className="max-w-7xl mx-auto px-6">
-          <div className="flex flex-col md:flex-row md:items-end justify-between gap-6 mb-16">
+          <div className="flex flex-col md:flex-row md:items-end justify-between gap-4 mb-7 md:mb-10">
             <div>
               <p className="eyebrow eyebrow-accent flex items-center gap-1.5 mb-3 text-[#B9887B]">
                 <span className="w-2 h-2 rounded-full bg-[#B9887B]"></span>
@@ -883,8 +883,8 @@ export default function ConsultingInvestmentPage({ onOpenModal }) {
             </button>
           </div>
 
-          <div className="grid grid-cols-1 md:grid-cols-2 gap-8">
-            <div className="rounded-2xl border border-[#0F1A41]/10 overflow-hidden bg-[#F4EFEA]/50 hover:shadow-xl transition-all">
+          <div className="flex md:grid md:grid-cols-2 gap-4 md:gap-8 overflow-x-auto md:overflow-visible snap-x snap-mandatory no-scrollbar -mx-6 px-6 md:mx-0 md:px-0 pb-2 md:pb-0">
+            <div className="w-[82vw] max-w-[340px] md:w-auto md:max-w-none shrink-0 snap-start rounded-2xl border border-[#0F1A41]/10 overflow-hidden bg-[#F4EFEA]/50 hover:shadow-xl transition-all">
               <div className="aspect-[16/10] overflow-hidden relative">
                 <img
                   src="https://cityhousemore.com/uploads/gallery/gallery-1782189975616-358643.webp"
@@ -910,7 +910,7 @@ export default function ConsultingInvestmentPage({ onOpenModal }) {
               </div>
             </div>
 
-            <div className="rounded-2xl border border-[#0F1A41]/10 overflow-hidden bg-[#F4EFEA]/50 hover:shadow-xl transition-all">
+            <div className="w-[82vw] max-w-[340px] md:w-auto md:max-w-none shrink-0 snap-start rounded-2xl border border-[#0F1A41]/10 overflow-hidden bg-[#F4EFEA]/50 hover:shadow-xl transition-all">
               <div className="aspect-[16/10] overflow-hidden relative">
                 <img
                   src="https://cityhousemore.com/uploads/gallery/gallery-1782195854527-583048.webp"
@@ -940,7 +940,7 @@ export default function ConsultingInvestmentPage({ onOpenModal }) {
       </section>
 
       {/* ── 9. Dedicated Booking Form ── */}
-      <section id="tu-van-form" className="py-20 md:py-28 bg-[#F4EFEA] text-[#0F1A41]">
+      <section id="tu-van-form" className="py-12 md:py-20 bg-[#F4EFEA] text-[#0F1A41]">
         <div className="max-w-5xl mx-auto px-6">
           <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 items-start">
             <div className="lg:col-span-5">

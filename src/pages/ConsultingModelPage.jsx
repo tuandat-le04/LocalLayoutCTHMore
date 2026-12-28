@@ -525,25 +525,25 @@ export default function ConsultingModelPage({ onOpenModal }) {
       />
 
       {/* ── 1b. 3 Hero Pillars (Standalone Section) ── */}
-      <section className="py-12 md:py-16 bg-[#0B1433] text-white border-b border-white/10 font-sans">
+      <section className="py-8 md:py-12 bg-[#0B1433] text-white border-b border-white/10 font-sans">
         <div className="max-w-7xl mx-auto px-6 md:px-8">
-          <div className="grid grid-cols-1 md:grid-cols-3 gap-4">
+          <div className="flex md:grid md:grid-cols-3 gap-3 md:gap-4 overflow-x-auto md:overflow-visible snap-x snap-mandatory no-scrollbar -mx-6 px-6 md:mx-0 md:px-0 pb-1 md:pb-0">
             {heroPillars.map((hp, idx) => {
               const cardTheme = getCardStepTheme(idx, heroPillars.length, { surface: 'dark' });
               return (
                 <button
                   key={idx}
                   onClick={() => scrollToSection(hp.target)}
-                  className={`text-left p-5 rounded-2xl border transition-all duration-300 flex flex-col justify-between group cursor-pointer ${cardTheme.card} ${cardTheme.cardHover}`}
+                  className={`text-left w-[76vw] max-w-[290px] md:w-auto md:max-w-none shrink-0 snap-start p-4 sm:p-5 rounded-2xl border transition-all duration-300 flex flex-col justify-between group cursor-pointer ${cardTheme.card} ${cardTheme.cardHover}`}
                 >
                   <div>
-                    <div className="text-[10px] font-bold uppercase tracking-[0.18em] text-[#B9887B] mb-2">
+                    <div className="text-[10px] font-bold uppercase tracking-[0.18em] text-[#B9887B] mb-1.5">
                       {hp.badge}
                     </div>
-                    <h2 className="font-serif text-lg sm:text-xl font-bold text-white mb-2 group-hover:text-[#B9887B] transition-colors">
+                    <h2 className="font-serif text-base sm:text-xl font-bold text-white mb-1.5 group-hover:text-[#B9887B] transition-colors">
                       {hp.title}
                     </h2>
-                    <p className="text-xs text-white/75 leading-relaxed mb-4">
+                    <p className="text-xs text-white/75 leading-relaxed mb-3">
                       {hp.desc}
                     </p>
                   </div>
@@ -597,9 +597,9 @@ export default function ConsultingModelPage({ onOpenModal }) {
       />
 
       {/* ── 3. Three Solution Groups (Interactive Tabs) ── */}
-      <section id="ba-nhom-giai-phap" className="py-20 md:py-28 text-[#0F1A41]">
+      <section id="ba-nhom-giai-phap" className="py-10 md:py-18 text-[#0F1A41]">
         <div className="max-w-7xl mx-auto px-6">
-          <div className="flex flex-col lg:flex-row lg:items-end justify-between gap-6 mb-12">
+          <div className="flex flex-col lg:flex-row lg:items-end justify-between gap-4 md:gap-6 mb-7 md:mb-10">
             <div>
               <p className="eyebrow eyebrow-accent flex items-center gap-1.5 mb-3 text-[#B9887B]">
                 <span className="w-2 h-2 rounded-full bg-[#B9887B]"></span>
@@ -678,9 +678,9 @@ export default function ConsultingModelPage({ onOpenModal }) {
       </section>
 
       {/* ── 4. Operational Ecosystem (6 Departments) ── */}
-      <section className="py-20 md:py-24 bg-white text-[#0F1A41] border-t border-[#0F1A41]/10">
+      <section className="py-10 md:py-18 bg-white text-[#0F1A41] border-t border-[#0F1A41]/10">
         <div className="max-w-7xl mx-auto px-6">
-          <div className="max-w-2xl mb-14">
+          <div className="max-w-2xl mb-7 md:mb-10">
             <p className="eyebrow eyebrow-accent flex items-center gap-1.5 mb-3 text-[#B9887B]">
               <span className="w-2 h-2 rounded-full bg-[#B9887B]"></span>
               {isEN ? 'OPERATIONAL ECOSYSTEM' : 'HỆ SINH THÁI VẬN HÀNH'}
@@ -721,9 +721,9 @@ export default function ConsultingModelPage({ onOpenModal }) {
       </section>
 
       {/* ── 5. Performance Control (ASSET PERFORMANCE OVERVIEW) ── */}
-      <section id="kiem-soat-hieu-qua" className="py-20 md:py-24 bg-[#0A1128] text-white border-t border-white/10">
+      <section id="kiem-soat-hieu-qua" className="py-10 md:py-18 bg-[#0A1128] text-white border-t border-white/10">
         <div className="max-w-7xl mx-auto px-6">
-          <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 items-center">
+          <div className="grid grid-cols-1 lg:grid-cols-12 gap-7 lg:gap-10 items-center">
             <div className="lg:col-span-5">
               <p className="eyebrow eyebrow-accent flex items-center gap-1.5 mb-3 text-[#B9887B]">
                 <span className="w-2 h-2 rounded-full bg-[#B9887B]"></span>
@@ -761,22 +761,22 @@ export default function ConsultingModelPage({ onOpenModal }) {
                 </div>
 
                 {/* Top 3 KPIs */}
-                <div className="grid grid-cols-1 sm:grid-cols-3 gap-3 sm:gap-4 mb-6 pb-6 border-b border-white/10">
-                  <div className="p-4 rounded-xl bg-white/[0.04] border border-white/10">
-                    <div className="text-[11px] text-white/65 mb-1">
-                      {isEN ? 'Occupancy' : 'Công suất phòng'}
+                <div className="grid grid-cols-3 gap-2.5 sm:gap-4 mb-5 pb-5 border-b border-white/10">
+                  <div className="p-3 sm:p-4 rounded-xl bg-white/[0.04] border border-white/10">
+                    <div className="text-[10px] sm:text-[11px] text-white/65 mb-1 truncate">
+                      {isEN ? 'Occupancy' : 'Công suất'}
                     </div>
-                    <div className="font-serif text-2xl sm:text-3xl font-bold text-[#B9887B]">82%</div>
+                    <div className="font-serif text-xl sm:text-3xl font-bold text-[#B9887B]">82%</div>
                   </div>
-                  <div className="p-4 rounded-xl bg-white/[0.04] border border-white/10">
-                    <div className="text-[11px] text-white/65 mb-1">
-                      {isEN ? 'Avg. Daily Rate' : 'Giá bán bình quân'}
+                  <div className="p-3 sm:p-4 rounded-xl bg-white/[0.04] border border-white/10">
+                    <div className="text-[10px] sm:text-[11px] text-white/65 mb-1 truncate">
+                      {isEN ? 'Avg. Rate' : 'Giá bình quân'}
                     </div>
-                    <div className="font-serif text-2xl sm:text-3xl font-bold text-[#B9887B]">1.48M</div>
+                    <div className="font-serif text-xl sm:text-3xl font-bold text-[#B9887B]">1.48M</div>
                   </div>
-                  <div className="p-4 rounded-xl bg-white/[0.04] border border-white/10">
-                    <div className="text-[11px] text-white/65 mb-1">RevPAR</div>
-                    <div className="font-serif text-2xl sm:text-3xl font-bold text-[#B9887B]">1.21M</div>
+                  <div className="p-3 sm:p-4 rounded-xl bg-white/[0.04] border border-white/10">
+                    <div className="text-[10px] sm:text-[11px] text-white/65 mb-1 truncate">RevPAR</div>
+                    <div className="font-serif text-xl sm:text-3xl font-bold text-[#B9887B]">1.21M</div>
                   </div>
                 </div>
 
@@ -804,9 +804,9 @@ export default function ConsultingModelPage({ onOpenModal }) {
       </section>
 
       {/* ── 6. Takeover Roadmap (7 Steps) ── */}
-      <section className="py-20 md:py-28 bg-[#F4EFEA] text-[#0F1A41]">
+      <section className="py-10 md:py-18 bg-[#F4EFEA] text-[#0F1A41]">
         <div className="max-w-7xl mx-auto px-6">
-          <div className="text-center max-w-2xl mx-auto mb-16">
+          <div className="text-center max-w-2xl mx-auto mb-7 md:mb-12">
             <p className="eyebrow eyebrow-accent flex items-center justify-center gap-1.5 mb-3 text-[#B9887B]">
               <span className="w-2 h-2 rounded-full bg-[#B9887B]"></span>
               {isEN ? 'TAKEOVER ROADMAP' : 'LỘ TRÌNH TIẾP QUẢN'}
@@ -849,9 +849,9 @@ export default function ConsultingModelPage({ onOpenModal }) {
       </section>
 
       {/* ── 7. Cooperation Models (3 Models) ── */}
-      <section className="py-20 md:py-24 bg-[#0F1A41] text-white border-t border-white/10">
+      <section className="py-10 md:py-18 bg-[#0F1A41] text-white border-t border-white/10">
         <div className="max-w-7xl mx-auto px-6">
-          <div className="text-center max-w-2xl mx-auto mb-16">
+          <div className="text-center max-w-2xl mx-auto mb-7 md:mb-12">
             <p className="eyebrow eyebrow-accent flex items-center justify-center gap-1.5 mb-3 text-[#B9887B]">
               <span className="w-2 h-2 rounded-full bg-[#B9887B]"></span>
               {isEN ? 'COOPERATION MODELS' : 'MÔ HÌNH HỢP TÁC'}
@@ -917,9 +917,9 @@ export default function ConsultingModelPage({ onOpenModal }) {
       </section>
 
       {/* ── 8. Operating Properties (Real Operational Proof) ── */}
-      <section className="py-20 md:py-28 bg-white text-[#0F1A41] border-t border-[#0F1A41]/10">
+      <section className="py-10 md:py-18 bg-white text-[#0F1A41] border-t border-[#0F1A41]/10">
         <div className="max-w-7xl mx-auto px-6">
-          <div className="flex flex-col md:flex-row md:items-end justify-between gap-6 mb-16">
+          <div className="flex flex-col md:flex-row md:items-end justify-between gap-4 mb-7 md:mb-10">
             <div>
               <p className="eyebrow eyebrow-accent flex items-center gap-1.5 mb-3 text-[#B9887B]">
                 <span className="w-2 h-2 rounded-full bg-[#B9887B]"></span>
@@ -944,8 +944,8 @@ export default function ConsultingModelPage({ onOpenModal }) {
             </button>
           </div>
 
-          <div className="grid grid-cols-1 md:grid-cols-2 gap-8">
-            <div className="rounded-2xl border border-[#0F1A41]/10 overflow-hidden bg-[#F4EFEA]/50 hover:shadow-xl transition-all">
+          <div className="flex md:grid md:grid-cols-2 gap-4 md:gap-8 overflow-x-auto md:overflow-visible snap-x snap-mandatory no-scrollbar -mx-6 px-6 md:mx-0 md:px-0 pb-2 md:pb-0">
+            <div className="w-[82vw] max-w-[340px] md:w-auto md:max-w-none shrink-0 snap-start rounded-2xl border border-[#0F1A41]/10 overflow-hidden bg-[#F4EFEA]/50 hover:shadow-xl transition-all">
               <div className="aspect-[16/10] overflow-hidden relative">
                 <img
                   src="https://cityhousemore.com/uploads/gallery/gallery-1782189975616-358643.webp"
@@ -975,7 +975,7 @@ export default function ConsultingModelPage({ onOpenModal }) {
               </div>
             </div>
 
-            <div className="rounded-2xl border border-[#0F1A41]/10 overflow-hidden bg-[#F4EFEA]/50 hover:shadow-xl transition-all">
+            <div className="w-[82vw] max-w-[340px] md:w-auto md:max-w-none shrink-0 snap-start rounded-2xl border border-[#0F1A41]/10 overflow-hidden bg-[#F4EFEA]/50 hover:shadow-xl transition-all">
               <div className="aspect-[16/10] overflow-hidden relative">
                 <img
                   src="https://cityhousemore.com/uploads/gallery/gallery-1782188869260-747061.webp"
@@ -1009,7 +1009,7 @@ export default function ConsultingModelPage({ onOpenModal }) {
       </section>
 
       {/* ── 9. Dedicated Booking Form ── */}
-      <section id="mo-hinh-form" className="py-20 md:py-28 bg-[#F4EFEA] text-[#0F1A41]">
+      <section id="mo-hinh-form" className="py-12 md:py-20 bg-[#F4EFEA] text-[#0F1A41]">
         <div className="max-w-5xl mx-auto px-6">
           <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 items-start">
             <div className="lg:col-span-5">

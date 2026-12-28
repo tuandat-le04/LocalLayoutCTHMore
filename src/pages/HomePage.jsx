@@ -819,11 +819,11 @@ export default function HomePage({ onOpenModal }) {
       {/* ══════════════════════════════════════════════════════════
           SECTION 1: BẠN ĐANG Ở GIAI ĐOẠN NÀO? (ĐỊNH HƯỚNG NHANH)
       ══════════════════════════════════════════════════════════ */}
-      <section id="stage-selector" className="w-full bg-[#0F1A41] text-white py-10 md:py-20 border-t border-[#B9887B]/25 font-sans">
+      <section id="stage-selector" className="w-full bg-[#0F1A41] text-white py-9 md:py-16 border-t border-[#B9887B]/25 font-sans">
         <div className="max-w-[1300px] mx-auto px-6 md:px-8">
-          <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-2 mb-6 md:mb-10">
+          <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-2 mb-5 md:mb-9">
             <div className="max-w-2xl">
-              <p className="font-sans text-[11px] font-bold uppercase tracking-[0.2em] text-[#B9887B] mb-2">
+              <p className="font-sans text-[11px] font-bold uppercase tracking-[0.2em] text-[#B9887B] mb-1.5">
                 {isEN ? 'WHAT SUPPORT DO YOU NEED?' : 'BẠN ĐANG CẦN HỖ TRỢ ĐIỀU GÌ?'}
               </p>
               <h2 className="font-serif text-2xl sm:text-3xl md:text-4xl font-normal text-white leading-[1.2] tracking-tight">
@@ -836,7 +836,7 @@ export default function HomePage({ onOpenModal }) {
             </span>
           </div>
 
-          <div className="grid grid-cols-1 md:grid-cols-3 border-t border-b border-white/12 divide-y md:divide-y-0 md:divide-x divide-white/12">
+          <div className="flex md:grid md:grid-cols-3 gap-3 md:gap-0 overflow-x-auto md:overflow-visible snap-x snap-mandatory no-scrollbar -mx-6 px-6 md:mx-0 md:px-0 md:border-t md:border-b md:border-white/12 md:divide-x md:divide-white/12">
             {[
               {
                 num: '01',
@@ -865,16 +865,16 @@ export default function HomePage({ onOpenModal }) {
             ].map((stage) => (
               <div
                 key={stage.num}
-                className="py-7 md:py-8 md:px-8 first:md:pl-0 last:md:pr-0 flex flex-col justify-between transition-all group"
+                className="w-[76vw] max-w-[285px] md:w-auto md:max-w-none shrink-0 snap-start rounded-xl md:rounded-none border border-white/12 md:border-0 bg-white/[0.03] md:bg-transparent p-5 md:py-7 md:px-8 first:md:pl-0 last:md:pr-0 flex flex-col justify-between transition-all group"
               >
                 <div>
-                  <span className="font-serif text-lg font-light tracking-[0.14em] text-[#B9887B] block mb-3">
+                  <span className="font-serif text-base sm:text-lg font-light tracking-[0.14em] text-[#B9887B] block mb-2">
                     {stage.num}
                   </span>
-                  <h3 className="font-serif text-xl font-normal text-white mb-3 leading-snug">
+                  <h3 className="font-serif text-lg sm:text-xl font-normal text-white mb-2 leading-snug">
                     {stage.title}
                   </h3>
-                  <p className="font-sans text-[13px] sm:text-sm text-white/70 leading-relaxed mb-6 font-light">
+                  <p className="font-sans text-xs sm:text-sm text-white/70 leading-relaxed mb-4 md:mb-6 font-light">
                     {stage.desc}
                   </p>
                 </div>
@@ -1590,7 +1590,7 @@ export default function HomePage({ onOpenModal }) {
       {/* ══════════════════════════════════════════════════════════
           SECTION 3: DẤU ẤN ĐƯỢC GHI NHẬN (AGODA AWARDS & REVIEWS)
       ══════════════════════════════════════════════════════════ */}
-      <section className="overflow-hidden bg-[#F4EFEA] py-10 sm:py-16 lg:py-24 border-t border-[#0F1A41]/10 font-sans">
+      <section className="overflow-hidden bg-[#F4EFEA] py-9 sm:py-14 lg:py-20 border-t border-[#0F1A41]/10 font-sans">
         <div className="max-w-[1300px] mx-auto px-6 md:px-8">
 
           <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-3 mb-6 md:mb-12">
@@ -1658,7 +1658,7 @@ export default function HomePage({ onOpenModal }) {
       {/* ══════════════════════════════════════════════════════════
           SECTION 4: GÓC NHÌN VÀ PHÂN TÍCH (INSIGHTS)
       ══════════════════════════════════════════════════════════ */}
-      <section id="news" className="w-full bg-[#F4EFEA] py-10 md:py-20 border-t border-[#e5dfd5]/60 font-sans">
+      <section id="news" className="w-full bg-[#F4EFEA] py-9 md:py-16 border-t border-[#e5dfd5]/60 font-sans">
         <div className="max-w-[1300px] mx-auto px-6 md:px-8">
 
           <div className="mb-6 md:mb-10 flex flex-col lg:flex-row lg:items-end lg:justify-between gap-4 md:gap-6">
@@ -1739,7 +1739,7 @@ export default function HomePage({ onOpenModal }) {
       {/* ══════════════════════════════════════════════════════════
           SECTION 4.5: LỢI THẾ KHÁC BIỆT (FAQ-STYLE EXPANDABLE CARDS)
       ══════════════════════════════════════════════════════════ */}
-      <section id="core-advantages" className="w-full bg-white py-10 md:py-20 border-t border-[#0F1A41]/10 font-sans">
+      <section id="core-advantages" className="w-full bg-white py-9 md:py-16 border-t border-[#0F1A41]/10 font-sans">
         <div className="max-w-[1300px] mx-auto px-6 md:px-8">
           <div className="flex flex-col md:flex-row md:items-end justify-between gap-4 mb-6 md:mb-10">
             <div className="max-w-2xl">

@@ -396,20 +396,20 @@ export default function ConsultingRenovationPage({ onOpenModal }) {
       />
 
       {/* ── 1b. 3 Signs (Standalone Section) ── */}
-      <section className="py-12 md:py-16 bg-[#0B1433] text-white border-b border-white/10 font-sans">
+      <section className="py-8 md:py-12 bg-[#0B1433] text-white border-b border-white/10 font-sans">
         <div className="max-w-7xl mx-auto px-6 md:px-8">
-          <div className="grid grid-cols-1 md:grid-cols-3 gap-4">
+          <div className="flex md:grid md:grid-cols-3 gap-3 md:gap-4 overflow-x-auto md:overflow-visible snap-x snap-mandatory no-scrollbar -mx-6 px-6 md:mx-0 md:px-0 pb-1 md:pb-0">
             {signs.map((s, idx) => {
               const cardTheme = getCardStepTheme(idx, signs.length, { surface: 'dark' });
               return (
                 <div
                   key={idx}
-                  className={`p-5 rounded-2xl border transition-all ${cardTheme.card} ${cardTheme.cardHover}`}
+                  className={`w-[76vw] max-w-[290px] md:w-auto md:max-w-none shrink-0 snap-start p-4 sm:p-5 rounded-2xl border transition-all ${cardTheme.card} ${cardTheme.cardHover}`}
                 >
-                  <div className="text-[10px] font-bold uppercase tracking-[0.18em] text-[#B9887B] mb-2">
+                  <div className="text-[10px] font-bold uppercase tracking-[0.18em] text-[#B9887B] mb-1.5">
                     {s.badge}
                   </div>
-                  <h2 className="font-serif text-lg sm:text-xl font-bold text-white mb-2">
+                  <h2 className="font-serif text-base sm:text-xl font-bold text-white mb-1.5">
                     {s.title}
                   </h2>
                   <p className="text-xs text-white/75 leading-relaxed">
@@ -462,46 +462,46 @@ export default function ConsultingRenovationPage({ onOpenModal }) {
       />
 
       {/* ── 3. Asset Diagnosis ── */}
-      <section id="chan-doan" className="py-20 md:py-24 bg-[#F4EFEA] text-[#0F1A41]">
+      <section id="chan-doan" className="py-10 md:py-18 bg-[#F4EFEA] text-[#0F1A41]">
         <div className="max-w-7xl mx-auto px-6">
-          <div className="text-center max-w-2xl mx-auto mb-14">
-            <p className="eyebrow eyebrow-accent flex items-center justify-center gap-1.5 mb-3 text-[#B9887B]">
+          <div className="text-center max-w-2xl mx-auto mb-7 md:mb-10">
+            <p className="eyebrow eyebrow-accent flex items-center justify-center gap-1.5 mb-2 text-[#B9887B]">
               <span className="w-2 h-2 rounded-full bg-[#B9887B]"></span>
               {isEN ? 'ASSET DIAGNOSIS' : 'CHẨN ĐOÁN TÀI SẢN'}
             </p>
-            <h2 className="font-serif text-2xl sm:text-3xl md:text-4xl font-normal text-[#0F1A41] leading-[1.2] tracking-tight mb-3">
+            <h2 className="font-serif text-2xl sm:text-3xl md:text-4xl font-normal text-[#0F1A41] leading-[1.2] tracking-tight mb-2.5">
               {isEN ? 'Find the right problem' : 'Tìm đúng vấn đề'}<br />
               <em>{isEN ? 'before investing budget.' : 'trước khi đầu tư ngân sách.'}</em>
             </h2>
-            <p className="text-sm sm:text-base text-[#0F1A41]/75 leading-relaxed">
+            <p className="text-xs sm:text-base text-[#0F1A41]/75 leading-relaxed">
               {isEN
                 ? 'Evaluate combined business data, actual experience, and product suitability to distinguish symptoms from core causes.'
                 : 'Đánh giá kết hợp dữ liệu kinh doanh, trải nghiệm thực tế và mức độ phù hợp của sản phẩm để phân biệt triệu chứng với nguyên nhân cốt lõi.'}
             </p>
           </div>
 
-          <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
+          <div className="flex md:grid md:grid-cols-2 gap-3.5 md:gap-6 overflow-x-auto md:overflow-visible snap-x snap-mandatory no-scrollbar -mx-6 px-6 md:mx-0 md:px-0 pb-2 md:pb-0">
             {diagnosisItems.map((item, idx) => {
               const cardTheme = getCardStepTheme(idx, diagnosisItems.length, { surface: 'cream' });
               return (
                 <div
                   key={item.num}
-                  className={`p-6 sm:p-7 rounded-2xl border transition-all duration-300 flex items-start justify-between gap-4 ${cardTheme.card} ${cardTheme.cardHover}`}
+                  className={`w-[82vw] max-w-[330px] md:w-auto md:max-w-none shrink-0 snap-start p-5 sm:p-7 rounded-2xl border transition-all duration-300 flex flex-col sm:flex-row items-start justify-between gap-3 sm:gap-4 ${cardTheme.card} ${cardTheme.cardHover}`}
                 >
-                  <div className="flex items-start gap-4">
-                    <span className={`font-serif text-2xl font-bold ${cardTheme.accent} shrink-0`}>
+                  <div className="flex items-start gap-3.5">
+                    <span className={`font-serif text-xl sm:text-2xl font-bold ${cardTheme.accent} shrink-0`}>
                       {item.num}
                     </span>
                     <div>
-                      <h3 className={`font-serif text-lg sm:text-xl font-semibold ${cardTheme.title} mb-1.5`}>
+                      <h3 className={`font-serif text-base sm:text-xl font-semibold ${cardTheme.title} mb-1`}>
                         {item.title}
                       </h3>
-                      <p className={`text-sm ${cardTheme.body} leading-relaxed`}>
+                      <p className={`text-xs sm:text-sm ${cardTheme.body} leading-relaxed`}>
                         {item.desc}
                       </p>
                     </div>
                   </div>
-                  <span className={`text-[10px] font-bold uppercase tracking-wider px-3 py-1 rounded-full border shrink-0 ${cardTheme.pill}`}>
+                  <span className={`text-[10px] font-bold uppercase tracking-wider px-2.5 py-0.5 rounded-full border shrink-0 ${cardTheme.pill}`}>
                     {item.tag}
                   </span>
                 </div>
@@ -512,9 +512,9 @@ export default function ConsultingRenovationPage({ onOpenModal }) {
       </section>
 
       {/* ── 4. Three Levels of Intervention (Interactive Tabs) ── */}
-      <section id="ba-cap-do" className="py-20 md:py-28 bg-white text-[#0F1A41] border-t border-[#0F1A41]/10">
+      <section id="ba-cap-do" className="py-10 md:py-18 bg-white text-[#0F1A41] border-t border-[#0F1A41]/10">
         <div className="max-w-7xl mx-auto px-6">
-          <div className="flex flex-col lg:flex-row lg:items-end justify-between gap-6 mb-12">
+          <div className="flex flex-col lg:flex-row lg:items-end justify-between gap-4 md:gap-6 mb-7 md:mb-10">
             <div>
               <p className="eyebrow eyebrow-accent flex items-center gap-1.5 mb-3 text-[#B9887B]">
                 <span className="w-2 h-2 rounded-full bg-[#B9887B]"></span>
@@ -593,9 +593,9 @@ export default function ConsultingRenovationPage({ onOpenModal }) {
       </section>
 
       {/* ── 5. Investment Priority Matrix ── */}
-      <section className="py-20 md:py-24 bg-[#0A1128] text-white border-t border-white/10">
+      <section className="py-10 md:py-18 bg-[#0A1128] text-white border-t border-white/10">
         <div className="max-w-7xl mx-auto px-6">
-          <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 items-start">
+          <div className="grid grid-cols-1 lg:grid-cols-12 gap-7 lg:gap-10 items-start">
             <div className="lg:col-span-5">
               <p className="eyebrow eyebrow-accent flex items-center gap-1.5 mb-3 text-[#B9887B]">
                 <span className="w-2 h-2 rounded-full bg-[#B9887B]"></span>
@@ -657,40 +657,40 @@ export default function ConsultingRenovationPage({ onOpenModal }) {
       </section>
 
       {/* ── 6. Transformation Roadmap (7 Steps) ── */}
-      <section className="py-20 md:py-28 bg-[#F4EFEA] text-[#0F1A41]">
+      <section className="py-10 md:py-18 bg-[#F4EFEA] text-[#0F1A41]">
         <div className="max-w-7xl mx-auto px-6">
-          <div className="text-center max-w-2xl mx-auto mb-16">
-            <p className="eyebrow eyebrow-accent flex items-center justify-center gap-1.5 mb-3 text-[#B9887B]">
+          <div className="text-center max-w-2xl mx-auto mb-7 md:mb-12">
+            <p className="eyebrow eyebrow-accent flex items-center justify-center gap-1.5 mb-2 text-[#B9887B]">
               <span className="w-2 h-2 rounded-full bg-[#B9887B]"></span>
               {isEN ? 'TRANSFORMATION ROADMAP' : 'LỘ TRÌNH CHUYỂN ĐỔI'}
             </p>
-            <h2 className="font-serif text-2xl sm:text-3xl md:text-4xl font-normal text-[#0F1A41] leading-[1.2] tracking-tight mb-3">
+            <h2 className="font-serif text-2xl sm:text-3xl md:text-4xl font-normal text-[#0F1A41] leading-[1.2] tracking-tight mb-2.5">
               {isEN ? 'A clear plan from' : 'Một kế hoạch rõ ràng'}<br />
               <em>{isEN ? 'diagnosis to relaunch.' : 'từ chẩn đoán đến tái ra mắt.'}</em>
             </h2>
-            <p className="text-sm sm:text-base text-[#0F1A41]/75 leading-relaxed">
+            <p className="text-xs sm:text-base text-[#0F1A41]/75 leading-relaxed">
               {isEN
                 ? 'Each phase has decision criteria, handover documents, and coordination points, helping to limit late changes and control business disruption.'
                 : 'Từng giai đoạn đều có tiêu chí ra quyết định, hồ sơ bàn giao và đầu mối phối hợp, giúp hạn chế thay đổi muộn và kiểm soát gián đoạn kinh doanh.'}
             </p>
           </div>
 
-          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-5">
+          <div className="flex sm:grid sm:grid-cols-2 lg:grid-cols-4 gap-3.5 sm:gap-5 overflow-x-auto sm:overflow-visible snap-x snap-mandatory no-scrollbar -mx-6 px-6 sm:mx-0 sm:px-0 pb-2 sm:pb-0">
             {roadmapSteps.map((st, idx) => {
               const cardTheme = getCardStepTheme(idx, roadmapSteps.length, { surface: 'cream' });
               return (
                 <div
                   key={st.num}
-                  className={`p-6 rounded-2xl border transition-all duration-300 flex flex-col justify-between ${cardTheme.card} ${cardTheme.cardHover}`}
+                  className={`w-[74vw] sm:w-auto shrink-0 snap-start p-5 sm:p-6 rounded-2xl border transition-all duration-300 flex flex-col justify-between ${cardTheme.card} ${cardTheme.cardHover}`}
                 >
                   <div>
-                    <span className={`inline-block font-serif text-2xl font-bold ${cardTheme.accent} mb-3`}>
+                    <span className={`inline-block font-serif text-xl sm:text-2xl font-bold ${cardTheme.accent} mb-2`}>
                       {st.num}
                     </span>
-                    <h3 className={`font-serif text-lg sm:text-xl font-semibold ${cardTheme.title} mb-2 leading-snug`}>
+                    <h3 className={`font-serif text-base sm:text-xl font-semibold ${cardTheme.title} mb-1.5 leading-snug`}>
                       {st.title}
                     </h3>
-                    <p className={`text-sm ${cardTheme.body} leading-relaxed`}>
+                    <p className={`text-xs sm:text-sm ${cardTheme.body} leading-relaxed`}>
                       {st.desc}
                     </p>
                   </div>
@@ -702,10 +702,10 @@ export default function ConsultingRenovationPage({ onOpenModal }) {
       </section>
 
       {/* ── 7. Case Study: VIBE Abora ── */}
-      <section className="py-20 md:py-28 bg-white text-[#0F1A41] border-t border-[#0F1A41]/10">
+      <section className="py-10 md:py-18 bg-white text-[#0F1A41] border-t border-[#0F1A41]/10">
         <div className="max-w-7xl mx-auto px-6">
-          <div className="max-w-3xl mx-auto text-center mb-16">
-            <p className="eyebrow eyebrow-accent flex items-center justify-center gap-1.5 mb-3 text-[#B9887B]">
+          <div className="max-w-3xl mx-auto text-center mb-7 md:mb-10">
+            <p className="eyebrow eyebrow-accent flex items-center justify-center gap-1.5 mb-2 text-[#B9887B]">
               <span className="w-2 h-2 rounded-full bg-[#B9887B]"></span>
               {isEN ? 'FEATURED CASE STUDY' : 'CASE STUDY ĐIỂN HÌNH'}
             </p>
@@ -713,46 +713,46 @@ export default function ConsultingRenovationPage({ onOpenModal }) {
               {isEN ? 'Reviving VIBE Abora District 3' : 'Hồi sinh VIBE Abora Quận 3'}<br />
               <em>{isEN ? '+60% room rate in 50 days' : 'tăng 60% giá phòng sau 50 ngày'}</em>
             </h2>
-            <p className="text-sm sm:text-base text-[#0F1A41]/75 mt-3 leading-relaxed">
+            <p className="text-xs sm:text-base text-[#0F1A41]/75 mt-2.5 leading-relaxed">
               {isEN
                 ? 'A legacy 6-story building previously operating as low-cost rentals with over 40% vacancy. CityHouse advised on comprehensive restructuring into a contemporary Wabi-sabi boutique residence.'
                 : 'Tòa nhà cũ 6 tầng trước đây hoạt động theo mô hình phòng trọ giá rẻ, tỷ lệ trống buồng phòng trên 40%. CityHouse đã tư vấn tái cấu trúc toàn diện thành chuỗi boutique phong cách Wabi-sabi đương đại.'}
             </p>
           </div>
 
-          <div className="grid grid-cols-1 md:grid-cols-3 gap-6 text-center">
-            <div className="p-6 rounded-2xl bg-[#F4EFEA] border border-[#0F1A41]/5">
-              <div className="font-serif text-4xl font-bold text-[#B9887B] mb-2">
+          <div className="grid grid-cols-3 gap-2.5 sm:gap-6 text-center">
+            <div className="p-3.5 sm:p-6 rounded-xl sm:rounded-2xl bg-[#F4EFEA] border border-[#0F1A41]/5">
+              <div className="font-serif text-xl sm:text-4xl font-bold text-[#B9887B] mb-1 sm:mb-2">
                 {isEN ? '50 Days' : '50 Ngày'}
               </div>
-              <div className="text-xs font-bold text-[#0F1A41] uppercase">
+              <div className="text-[10px] sm:text-xs font-bold text-[#0F1A41] uppercase leading-tight">
                 {isEN ? 'Completion Timeline' : 'Thời Gian Hoàn Thiện'}
               </div>
-              <p className="text-[11px] text-[#0F1A41]/60 mt-1">
+              <p className="hidden sm:block text-[11px] text-[#0F1A41]/60 mt-1">
                 {isEN ? 'Turnkey itemized BOQ fit-out with zero overruns' : 'Thi công trọn gói bóc tách BOQ không phát sinh chi phí'}
               </p>
             </div>
-            <div className="p-6 rounded-2xl bg-[#F4EFEA] border border-[#0F1A41]/5">
-              <div className="font-serif text-4xl font-bold text-[#B9887B] mb-2">+62%</div>
-              <div className="text-xs font-bold text-[#0F1A41] uppercase">
+            <div className="p-3.5 sm:p-6 rounded-xl sm:rounded-2xl bg-[#F4EFEA] border border-[#0F1A41]/5">
+              <div className="font-serif text-xl sm:text-4xl font-bold text-[#B9887B] mb-1 sm:mb-2">+62%</div>
+              <div className="text-[10px] sm:text-xs font-bold text-[#0F1A41] uppercase leading-tight">
                 {isEN ? 'Room Rate Growth' : 'Tăng Trưởng Giá Thuê'}
               </div>
-              <p className="text-[11px] text-[#0F1A41]/60 mt-1">
+              <p className="hidden sm:block text-[11px] text-[#0F1A41]/60 mt-1">
                 {isEN ? 'Repositioned to capture international & corporate guests' : 'Từ 8 triệu/tháng lên 13 triệu/tháng cho tệp khách FDI'}
               </p>
             </div>
-            <div className="p-6 rounded-2xl bg-[#F4EFEA] border border-[#0F1A41]/5">
-              <div className="font-serif text-4xl font-bold text-[#B9887B] mb-2">97%</div>
-              <div className="text-xs font-bold text-[#0F1A41] uppercase">
-                {isEN ? 'Year-Round Occupancy' : 'Công Suất Phòng Quanh Năm'}
+            <div className="p-3.5 sm:p-6 rounded-xl sm:rounded-2xl bg-[#F4EFEA] border border-[#0F1A41]/5">
+              <div className="font-serif text-xl sm:text-4xl font-bold text-[#B9887B] mb-1 sm:mb-2">97%</div>
+              <div className="text-[10px] sm:text-xs font-bold text-[#0F1A41] uppercase leading-tight">
+                {isEN ? 'Year-Round Occupancy' : 'Công Suất Quanh Năm'}
               </div>
-              <p className="text-[11px] text-[#0F1A41]/60 mt-1">
+              <p className="hidden sm:block text-[11px] text-[#0F1A41]/60 mt-1">
                 {isEN ? 'Consistent demand across OTA channels and expats' : 'Lấp đầy liên tục qua 8 kênh OTA và khách chuyên gia'}
               </p>
             </div>
           </div>
 
-          <div className="text-center mt-10">
+          <div className="text-center mt-6 md:mt-10">
             <button
               onClick={() => navigate('/danh-muc-tai-san')}
               className="text-xs font-bold uppercase tracking-wider text-[#0F1A41] hover:text-[#B9887B] transition-colors inline-flex items-center gap-1 cursor-pointer"
@@ -765,7 +765,7 @@ export default function ConsultingRenovationPage({ onOpenModal }) {
       </section>
 
       {/* ── 8. Dedicated Booking Form ── */}
-      <section id="cai-tao-form" className="py-20 md:py-28 bg-[#F4EFEA] text-[#0F1A41]">
+      <section id="cai-tao-form" className="py-12 md:py-20 bg-[#F4EFEA] text-[#0F1A41]">
         <div className="max-w-5xl mx-auto px-6">
           <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 items-start">
             <div className="lg:col-span-5">

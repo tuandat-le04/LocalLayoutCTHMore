@@ -175,158 +175,158 @@ export default function SupportPage({ onOpenModal }) {
       </section>
 
       {/* ── 2. Quick Navigation Portals ── */}
-      <section className="max-w-6xl mx-auto px-6 -mt-10 relative z-20">
-        <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
+      <section className="max-w-6xl mx-auto px-6 -mt-8 relative z-20">
+        <div className="flex md:grid md:grid-cols-3 gap-3.5 md:gap-6 overflow-x-auto md:overflow-visible snap-x snap-mandatory no-scrollbar -mx-6 px-6 md:mx-0 md:px-0 pb-2 md:pb-0">
           {/* Card 1: Điều khoản */}
           <div
             onClick={() => navigate('/dieu-khoan-dieu-kien')}
-            className="bg-white p-7 rounded-2xl border border-[#0F1A41]/10 shadow-md hover:shadow-xl hover:border-[#B9887B] transition-all cursor-pointer group flex flex-col justify-between"
+            className="w-[78vw] max-w-[290px] md:w-auto md:max-w-none shrink-0 snap-start bg-white p-5 md:p-7 rounded-2xl border border-[#0F1A41]/10 shadow-md hover:shadow-xl hover:border-[#B9887B] transition-all cursor-pointer group flex flex-col justify-between"
           >
             <div>
-              <div className="w-12 h-12 rounded-xl bg-[#0F1A41]/5 text-[#B9887B] flex items-center justify-center mb-5 group-hover:bg-[#B9887B] group-hover:text-white transition-colors">
-                <FileText size={22} />
+              <div className="w-10 h-10 md:w-12 md:h-12 rounded-xl bg-[#0F1A41]/5 text-[#B9887B] flex items-center justify-center mb-3.5 md:mb-5 group-hover:bg-[#B9887B] group-hover:text-white transition-colors">
+                <FileText size={20} />
               </div>
-              <h3 className="font-serif text-lg sm:text-xl font-semibold text-[#0F1A41] mb-2 group-hover:text-[#B9887B] transition-colors">
+              <h3 className="font-serif text-base sm:text-xl font-semibold text-[#0F1A41] mb-1.5 group-hover:text-[#B9887B] transition-colors">
                 {isEN ? 'Terms & Conditions' : 'Điều khoản & Điều kiện'}
               </h3>
-              <p className="text-sm text-[#0F1A41]/75 leading-relaxed">
+              <p className="text-xs sm:text-sm text-[#0F1A41]/75 leading-relaxed">
                 {isEN
                   ? 'Operational benchmarks, rights and fiduciary obligations of property owners and corporate residents.'
                   : 'Quy định về phạm vi áp dụng, tiêu chuẩn vận hành, nghĩa vụ hợp tác của Chủ tài sản và Khách hàng.'}
               </p>
             </div>
-            <div className="mt-5 pt-4 border-t border-[#0F1A41]/5 flex items-center text-xs font-bold text-[#B9887B] tracking-wider uppercase gap-1 group-hover:gap-2 transition-all">
+            <div className="mt-4 pt-3 border-t border-[#0F1A41]/5 flex items-center text-[11px] font-bold text-[#B9887B] tracking-wider uppercase gap-1 group-hover:gap-2 transition-all">
               <span>{isEN ? 'View Details' : 'Xem chi tiết'}</span>
-              <ArrowRight size={14} />
+              <ArrowRight size={13} />
             </div>
           </div>
 
           {/* Card 2: Bảo mật */}
           <div
             onClick={() => navigate('/chinh-sach-bao-mat')}
-            className="bg-white p-7 rounded-2xl border border-[#0F1A41]/10 shadow-md hover:shadow-xl hover:border-[#B9887B] transition-all cursor-pointer group flex flex-col justify-between"
+            className="w-[78vw] max-w-[290px] md:w-auto md:max-w-none shrink-0 snap-start bg-white p-5 md:p-7 rounded-2xl border border-[#0F1A41]/10 shadow-md hover:shadow-xl hover:border-[#B9887B] transition-all cursor-pointer group flex flex-col justify-between"
           >
             <div>
-              <div className="w-12 h-12 rounded-xl bg-[#0F1A41]/5 text-[#B9887B] flex items-center justify-center mb-5 group-hover:bg-[#B9887B] group-hover:text-white transition-colors">
-                <ShieldCheck size={22} />
+              <div className="w-10 h-10 md:w-12 md:h-12 rounded-xl bg-[#0F1A41]/5 text-[#B9887B] flex items-center justify-center mb-3.5 md:mb-5 group-hover:bg-[#B9887B] group-hover:text-white transition-colors">
+                <ShieldCheck size={20} />
               </div>
-              <h3 className="font-serif text-lg sm:text-xl font-semibold text-[#0F1A41] mb-2 group-hover:text-[#B9887B] transition-colors">
+              <h3 className="font-serif text-base sm:text-xl font-semibold text-[#0F1A41] mb-1.5 group-hover:text-[#B9887B] transition-colors">
                 {isEN ? 'Privacy Policy' : 'Chính sách bảo mật'}
               </h3>
-              <p className="text-sm text-[#0F1A41]/75 leading-relaxed">
+              <p className="text-xs sm:text-sm text-[#0F1A41]/75 leading-relaxed">
                 {isEN
                   ? 'Fiduciary commitment to 100% confidentiality of property financials, revenue figures and personal data.'
                   : 'Cam kết bảo vệ 100% thông tin gia sản, dữ liệu doanh thu kinh doanh và quyền riêng tư theo tiêu chuẩn quốc tế.'}
               </p>
             </div>
-            <div className="mt-5 pt-4 border-t border-[#0F1A41]/5 flex items-center text-xs font-bold text-[#B9887B] tracking-wider uppercase gap-1 group-hover:gap-2 transition-all">
+            <div className="mt-4 pt-3 border-t border-[#0F1A41]/5 flex items-center text-[11px] font-bold text-[#B9887B] tracking-wider uppercase gap-1 group-hover:gap-2 transition-all">
               <span>{isEN ? 'View Details' : 'Xem chi tiết'}</span>
-              <ArrowRight size={14} />
+              <ArrowRight size={13} />
             </div>
           </div>
 
           {/* Card 3: Gửi khiếu nại */}
           <div
             onClick={() => navigate('/khieu-nai')}
-            className="bg-white p-7 rounded-2xl border border-[#0F1A41]/10 shadow-md hover:shadow-xl hover:border-[#B9887B] transition-all cursor-pointer group flex flex-col justify-between"
+            className="w-[78vw] max-w-[290px] md:w-auto md:max-w-none shrink-0 snap-start bg-white p-5 md:p-7 rounded-2xl border border-[#0F1A41]/10 shadow-md hover:shadow-xl hover:border-[#B9887B] transition-all cursor-pointer group flex flex-col justify-between"
           >
             <div>
-              <div className="w-12 h-12 rounded-xl bg-[#0F1A41]/5 text-[#B9887B] flex items-center justify-center mb-5 group-hover:bg-[#B9887B] group-hover:text-white transition-colors">
-                <AlertCircle size={22} />
+              <div className="w-10 h-10 md:w-12 md:h-12 rounded-xl bg-[#0F1A41]/5 text-[#B9887B] flex items-center justify-center mb-3.5 md:mb-5 group-hover:bg-[#B9887B] group-hover:text-white transition-colors">
+                <AlertCircle size={20} />
               </div>
-              <h3 className="font-serif text-lg sm:text-xl font-semibold text-[#0F1A41] mb-2 group-hover:text-[#B9887B] transition-colors">
+              <h3 className="font-serif text-base sm:text-xl font-semibold text-[#0F1A41] mb-1.5 group-hover:text-[#B9887B] transition-colors">
                 {isEN ? 'Submit Inquiry & Grievance' : 'Gửi khiếu nại & Phản hồi'}
               </h3>
-              <p className="text-sm text-[#0F1A41]/75 leading-relaxed">
+              <p className="text-xs sm:text-sm text-[#0F1A41]/75 leading-relaxed">
                 {isEN
                   ? 'Structured 4-step SLA incident resolution framework, with formal response guaranteed within 24 working hours.'
                   : 'Quy trình tiếp nhận và giải quyết khiếu nại 4 bước rõ ràng, phản hồi chính thức trong 24 giờ làm việc.'}
               </p>
             </div>
-            <div className="mt-5 pt-4 border-t border-[#0F1A41]/5 flex items-center text-xs font-bold text-[#B9887B] tracking-wider uppercase gap-1 group-hover:gap-2 transition-all">
+            <div className="mt-4 pt-3 border-t border-[#0F1A41]/5 flex items-center text-[11px] font-bold text-[#B9887B] tracking-wider uppercase gap-1 group-hover:gap-2 transition-all">
               <span>{isEN ? 'Submit Inquiry' : 'Gửi phản ánh'}</span>
-              <ArrowRight size={14} />
+              <ArrowRight size={13} />
             </div>
           </div>
         </div>
       </section>
 
       {/* ── 3. Contact Support Channels Bar ── */}
-      <section className="max-w-6xl mx-auto px-6 py-14">
-        <div className="bg-[#0F1A41] text-white rounded-3xl p-8 md:p-10 shadow-xl border border-[#B9887B]/30">
-          <div className="text-center max-w-2xl mx-auto mb-8">
-            <span className="text-[11px] font-sans font-bold uppercase tracking-[0.25em] text-[#B9887B] block mb-2">
+      <section className="max-w-6xl mx-auto px-6 py-9 md:py-14">
+        <div className="bg-[#0F1A41] text-white rounded-3xl p-5 sm:p-8 md:p-10 shadow-xl border border-[#B9887B]/30">
+          <div className="text-center max-w-2xl mx-auto mb-6 md:mb-8">
+            <span className="text-[11px] font-sans font-bold uppercase tracking-[0.25em] text-[#B9887B] block mb-1.5">
               KÊNH TIẾP NHẬN 24/7
             </span>
-            <h2 className="font-serif text-2xl sm:text-3xl md:text-4xl font-normal leading-[1.2] tracking-tight">
+            <h2 className="font-serif text-xl sm:text-3xl md:text-4xl font-normal leading-[1.2] tracking-tight">
               Kết nối trực tiếp với đội ngũ phụ trách
             </h2>
-            <p className="text-sm sm:text-base text-white/75 mt-2">
+            <p className="text-xs sm:text-base text-white/75 mt-1.5">
               Chúng tôi luôn lắng nghe mọi ý kiến đóng góp và giải quyết vướng mắc nhanh chóng.
             </p>
           </div>
 
-          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6 text-xs font-sans">
-            <div className="bg-white/5 border border-white/10 rounded-2xl p-5 hover:border-[#B9887B]/60 transition-colors">
-              <Phone className="text-[#B9887B] mb-3" size={20} />
-              <div className="text-white/60 mb-1 font-semibold uppercase tracking-wider text-[10px]">TƯ VẤN PHÁT TRIỂN</div>
-              <a href="tel:0878253545" className="text-sm font-bold text-white hover:text-[#B9887B] block">
+          <div className="grid grid-cols-2 lg:grid-cols-4 gap-3 sm:gap-5 text-xs font-sans">
+            <div className="bg-white/5 border border-white/10 rounded-2xl p-3.5 sm:p-5 hover:border-[#B9887B]/60 transition-colors">
+              <Phone className="text-[#B9887B] mb-2 sm:mb-3" size={18} />
+              <div className="text-white/60 mb-1 font-semibold uppercase tracking-wider text-[9.5px] sm:text-[10px]">TƯ VẤN PHÁT TRIỂN</div>
+              <a href="tel:0878253545" className="text-xs sm:text-sm font-bold text-white hover:text-[#B9887B] block">
                 0878 253 545
               </a>
-              <div className="text-white/50 text-[11px] mt-1">Hỗ trợ 08:30 – 18:00 (T2–T7)</div>
+              <div className="text-white/50 text-[10px] sm:text-[11px] mt-1">Hỗ trợ 08:30 – 18:00 (T2–T7)</div>
             </div>
 
-            <div className="bg-white/5 border border-white/10 rounded-2xl p-5 hover:border-[#B9887B]/60 transition-colors">
-              <Mail className="text-[#B9887B] mb-3" size={20} />
-              <div className="text-white/60 mb-1 font-semibold uppercase tracking-wider text-[10px]">HỘP THƯ CHÍNH THỨC</div>
-              <a href="mailto:info@cityhousemore.com" className="text-sm font-bold text-white hover:text-[#B9887B] block truncate">
+            <div className="bg-white/5 border border-white/10 rounded-2xl p-3.5 sm:p-5 hover:border-[#B9887B]/60 transition-colors">
+              <Mail className="text-[#B9887B] mb-2 sm:mb-3" size={18} />
+              <div className="text-white/60 mb-1 font-semibold uppercase tracking-wider text-[9.5px] sm:text-[10px]">HỘP THƯ CHÍNH THỨC</div>
+              <a href="mailto:info@cityhousemore.com" className="text-xs sm:text-sm font-bold text-white hover:text-[#B9887B] block truncate">
                 info@cityhousemore.com
               </a>
-              <div className="text-white/50 text-[11px] mt-1">Phản hồi trong vòng 24 giờ</div>
+              <div className="text-white/50 text-[10px] sm:text-[11px] mt-1">Phản hồi trong vòng 24 giờ</div>
             </div>
 
-            <div className="bg-white/5 border border-white/10 rounded-2xl p-5 hover:border-[#B9887B]/60 transition-colors">
-              <MapPin className="text-[#B9887B] mb-3" size={20} />
-              <div className="text-white/60 mb-1 font-semibold uppercase tracking-wider text-[10px]">TRỤ SỞ CHÍNH</div>
-              <div className="text-sm font-bold text-white leading-tight">
+            <div className="bg-white/5 border border-white/10 rounded-2xl p-3.5 sm:p-5 hover:border-[#B9887B]/60 transition-colors">
+              <MapPin className="text-[#B9887B] mb-2 sm:mb-3" size={18} />
+              <div className="text-white/60 mb-1 font-semibold uppercase tracking-wider text-[9.5px] sm:text-[10px]">TRỤ SỞ CHÍNH</div>
+              <div className="text-xs sm:text-sm font-bold text-white leading-tight">
                 485B Nguyễn Đình Chiểu
               </div>
-              <div className="text-white/50 text-[11px] mt-1">Phường Bàn Cờ, Quận 3, TP.HCM</div>
+              <div className="text-white/50 text-[10px] sm:text-[11px] mt-1">Phường Bàn Cờ, Quận 3, TP.HCM</div>
             </div>
 
-            <div className="bg-white/5 border border-white/10 rounded-2xl p-5 hover:border-[#B9887B]/60 transition-colors">
-              <Clock className="text-[#B9887B] mb-3" size={20} />
-              <div className="text-white/60 mb-1 font-semibold uppercase tracking-wider text-[10px]">THỜI GIAN LÀM VIỆC</div>
-              <div className="text-sm font-bold text-white leading-tight">
+            <div className="bg-white/5 border border-white/10 rounded-2xl p-3.5 sm:p-5 hover:border-[#B9887B]/60 transition-colors">
+              <Clock className="text-[#B9887B] mb-2 sm:mb-3" size={18} />
+              <div className="text-white/60 mb-1 font-semibold uppercase tracking-wider text-[9.5px] sm:text-[10px]">THỜI GIAN LÀM VIỆC</div>
+              <div className="text-xs sm:text-sm font-bold text-white leading-tight">
                 T2 - T6: 8:30 - 18:00
               </div>
-              <div className="text-white/50 text-[11px] mt-1">Thứ Bảy: 8:30 - 12:00</div>
+              <div className="text-white/50 text-[10px] sm:text-[11px] mt-1">Thứ Bảy: 8:30 - 12:00</div>
             </div>
           </div>
         </div>
       </section>
 
       {/* ── 4. Interactive FAQ Section ── */}
-      <section className="max-w-6xl mx-auto px-6 py-12">
-        <div className="text-center max-w-2xl mx-auto mb-10">
-          <span className="text-[11px] font-sans font-bold uppercase tracking-[0.25em] text-[#B9887B] block mb-2">
+      <section className="max-w-6xl mx-auto px-6 py-8 md:py-12">
+        <div className="text-center max-w-2xl mx-auto mb-6 md:mb-10">
+          <span className="text-[11px] font-sans font-bold uppercase tracking-[0.25em] text-[#B9887B] block mb-1.5">
             CÂU HỎI THƯỜNG GẶP (FAQ)
           </span>
           <h2 className="font-serif text-2xl sm:text-3xl md:text-4xl font-normal text-[#0F1A41] leading-[1.2] tracking-tight">
             Giải đáp những thắc mắc phổ biến
           </h2>
-          <p className="text-sm sm:text-base text-[#0F1A41]/75 mt-2">
+          <p className="text-xs sm:text-base text-[#0F1A41]/75 mt-1.5">
             Chọn danh mục bên dưới để lọc nhanh các câu hỏi liên quan đến nhu cầu của bạn.
           </p>
         </div>
 
         {/* Category Filter Pills */}
-        <div className="flex flex-wrap items-center justify-center gap-2 mb-8">
+        <div className="flex sm:flex-wrap sm:items-center sm:justify-center gap-2 mb-6 md:mb-8 overflow-x-auto no-scrollbar -mx-6 px-6 sm:mx-0 sm:px-0 pb-1 sm:pb-0">
           {categoryList.map(cat => (
             <button
               key={cat.id}
               onClick={() => setActiveCategory(cat.id)}
-              className={`px-4 py-2 rounded-full text-xs font-semibold tracking-wider transition-all cursor-pointer ${activeCategory === cat.id
+              className={`px-4 py-2 rounded-full text-xs font-semibold tracking-wider transition-all cursor-pointer whitespace-nowrap shrink-0 ${activeCategory === cat.id
                 ? 'bg-[#0F1A41] text-white shadow-md'
                 : 'bg-white text-[#0F1A41]/70 hover:bg-[#0F1A41]/5 border border-[#0F1A41]/10'
                 }`}
@@ -337,7 +337,7 @@ export default function SupportPage({ onOpenModal }) {
         </div>
 
         {/* FAQ Accordion List */}
-        <div className="space-y-4 max-w-4xl mx-auto">
+        <div className="space-y-3 max-w-4xl mx-auto">
           {filteredFaqs.length > 0 ? (
             filteredFaqs.map((faq, index) => {
               const isOpen = openFaqIndex === index;
@@ -348,19 +348,19 @@ export default function SupportPage({ onOpenModal }) {
                 >
                   <button
                     onClick={() => setOpenFaqIndex(isOpen ? -1 : index)}
-                    className="w-full text-left p-6 flex items-start justify-between gap-4 cursor-pointer hover:bg-[#F4EFEA]/30 transition-colors"
+                    className="w-full text-left p-4 sm:p-6 flex items-start justify-between gap-3 sm:gap-4 cursor-pointer hover:bg-[#F4EFEA]/30 transition-colors"
                   >
-                    <span className="font-serif text-base sm:text-lg font-semibold text-[#0F1A41] pr-2">
+                    <span className="font-serif text-sm sm:text-lg font-semibold text-[#0F1A41] pr-2">
                       {faq.question}
                     </span>
-                    <div className={`w-8 h-8 rounded-full flex items-center justify-center shrink-0 transition-transform ${isOpen ? 'bg-[#B9887B] text-white rotate-180' : 'bg-[#0F1A41]/5 text-[#0F1A41]'
+                    <div className={`w-7 h-7 sm:w-8 sm:h-8 rounded-full flex items-center justify-center shrink-0 transition-transform ${isOpen ? 'bg-[#B9887B] text-white rotate-180' : 'bg-[#0F1A41]/5 text-[#0F1A41]'
                       }`}>
-                      <ChevronDown size={16} />
+                      <ChevronDown size={15} />
                     </div>
                   </button>
 
                   {isOpen && (
-                    <div className="px-6 pb-6 pt-1 text-sm text-[#0F1A41]/80 leading-relaxed border-t border-[#0F1A41]/5">
+                    <div className="px-4 sm:px-6 pb-4 sm:pb-6 pt-1 text-xs sm:text-sm text-[#0F1A41]/80 leading-relaxed border-t border-[#0F1A41]/5">
                       <p>{faq.answer}</p>
                     </div>
                   )}
@@ -368,8 +368,8 @@ export default function SupportPage({ onOpenModal }) {
               );
             })
           ) : (
-            <div className="bg-white rounded-2xl p-12 text-center text-[#0F1A41]/60">
-              <HelpCircle className="mx-auto mb-3 text-[#B9887B]" size={36} />
+            <div className="bg-white rounded-2xl p-10 text-center text-[#0F1A41]/60">
+              <HelpCircle className="mx-auto mb-3 text-[#B9887B]" size={32} />
               <p className="font-semibold text-sm">Không tìm thấy câu hỏi phù hợp với từ khóa "{searchQuery}"</p>
               <button
                 onClick={() => { setSearchQuery(''); setActiveCategory('all'); }}
@@ -383,8 +383,8 @@ export default function SupportPage({ onOpenModal }) {
       </section>
 
       {/* ── 5. Quick Support Ticket Form ── */}
-      <section className="max-w-4xl mx-auto px-6 py-14">
-        <div className="bg-white rounded-3xl p-8 md:p-12 border border-[#0F1A41]/10 shadow-lg">
+      <section className="max-w-4xl mx-auto px-6 py-9 md:py-14">
+        <div className="bg-white rounded-3xl p-5 sm:p-8 md:p-12 border border-[#0F1A41]/10 shadow-lg">
           <div className="text-center max-w-lg mx-auto mb-8">
             <span className="text-[11px] font-sans font-bold uppercase tracking-[0.25em] text-[#B9887B] block mb-2">
               GỬI YÊU CẦU TRỢ GIÚP

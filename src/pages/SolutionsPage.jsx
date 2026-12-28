@@ -575,10 +575,10 @@ export default function SolutionsPage({ onOpenModal }) {
       {/* ══════════════════════════════════════════════════════════
           2. KHÓ KHĂN CỦA CHỦ TÒA NHÀ (Interactive Selector: Thực trạng vs Giải pháp)
       ══════════════════════════════════════════════════════════ */}
-      <section id="challenges" className="scroll-mt-28 py-12 md:py-20 bg-[#F4EFEA] border-b border-[#0F1A41]/10">
+      <section id="challenges" className="scroll-mt-28 py-10 md:py-16 bg-[#F4EFEA] border-b border-[#0F1A41]/10">
         <div className="max-w-[1300px] mx-auto px-6 md:px-8">
           
-          <div className="text-center max-w-2xl mx-auto mb-8 md:mb-10">
+          <div className="text-center max-w-2xl mx-auto mb-6 md:mb-8">
             <p className="font-sans text-[11px] font-bold uppercase tracking-[0.2em] text-[#8A5A3D] mb-2">
               {isEN ? 'DIAGNOSTICS & CHALLENGES' : 'THỰC TRẠNG & THÁCH THỨC'}
             </p>
@@ -591,7 +591,7 @@ export default function SolutionsPage({ onOpenModal }) {
           </div>
 
           {/* Interactive Challenge Selector Pills */}
-          <div className="grid grid-cols-1 sm:grid-cols-2 gap-2.5 sm:gap-3 max-w-2xl mx-auto mb-6 md:mb-8">
+          <div className="grid grid-cols-2 gap-2 sm:gap-3 max-w-2xl mx-auto mb-5 md:mb-8">
             {challengesList.map((item, idx) => {
               const isActive = activeChallengeIndex === idx;
               return (
@@ -599,7 +599,7 @@ export default function SolutionsPage({ onOpenModal }) {
                   key={item.num}
                   type="button"
                   onClick={() => setActiveChallengeIndex(idx)}
-                  className={`w-full px-5 py-2.5 rounded-full text-xs font-semibold transition-all duration-200 flex items-center justify-center gap-2 text-center cursor-pointer ${
+                  className={`w-full px-3 sm:px-5 py-2 sm:py-2.5 rounded-xl sm:rounded-full text-[11px] sm:text-xs font-semibold transition-all duration-200 flex items-center justify-center gap-1.5 sm:gap-2 text-center cursor-pointer ${
                     isActive
                       ? 'bg-[#0F1A41] text-white shadow-md'
                       : 'bg-white text-[#0F1A41]/80 hover:text-[#0F1A41] border border-[#0F1A41]/12 hover:border-[#B9887B]/50'
@@ -608,7 +608,7 @@ export default function SolutionsPage({ onOpenModal }) {
                   <span className={`font-serif font-bold shrink-0 ${isActive ? 'text-[#B9887B]' : 'text-[#8A5A3D]'}`}>
                     {item.num}
                   </span>
-                  <span className="leading-snug">{item.challengeTitle}</span>
+                  <span className="leading-snug line-clamp-2 sm:line-clamp-none">{item.challengeTitle}</span>
                 </button>
               );
             })}
@@ -690,10 +690,10 @@ export default function SolutionsPage({ onOpenModal }) {
       {/* ══════════════════════════════════════════════════════════
           3. NĂNG LỰC THỰC THI (Mỗi con số là một minh chứng)
       ══════════════════════════════════════════════════════════ */}
-      <section className="py-16 md:py-24 bg-[#0F1A41] text-white">
+      <section className="py-10 md:py-16 bg-[#0F1A41] text-white">
         <div className="max-w-[1300px] mx-auto px-6 md:px-8">
           
-          <div className="max-w-2xl mb-14">
+          <div className="max-w-2xl mb-7 md:mb-10">
             <p className="font-sans text-[11px] font-bold uppercase tracking-[0.2em] text-[#B9887B] mb-2">
               {isEN ? 'PROVEN TRACK RECORD' : 'CAM KẾT HIỆU QUẢ'}
             </p>
@@ -707,27 +707,35 @@ export default function SolutionsPage({ onOpenModal }) {
             </p>
           </div>
 
-          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 border-t border-b border-white/12 divide-y sm:divide-y-0 lg:divide-x divide-white/12">
-            {metricsList.map((metric, i) => (
-              <div
-                key={i}
-                className="py-7 sm:py-8 lg:px-7 first:lg:pl-0 last:lg:pr-0 flex flex-col justify-between"
-              >
-                <div>
-                  <div className="font-serif text-3xl sm:text-4xl xl:text-5xl font-light text-[#B9887B] mb-3 flex flex-wrap items-baseline tracking-tight">
-                    <span>{metric.value}</span>
-                    {metric.unit && (
-                      <span className="text-sm sm:text-base font-normal ml-1.5 text-[#B9887B]/85 tracking-normal">
-                        {metric.unit}
-                      </span>
-                    )}
+          <div className="grid grid-cols-2 lg:grid-cols-4 border-t border-b border-white/12">
+            {metricsList.map((metric, i) => {
+              const cellLayout = [
+                i % 2 === 1 ? 'border-l border-white/12 pl-5 sm:pl-7' : 'pr-4 sm:pr-7',
+                i >= 2 ? 'border-t border-white/12 lg:border-t-0' : '',
+                i > 0 ? 'lg:border-l lg:border-white/12' : '',
+                'py-6 sm:py-8 lg:px-7 first:lg:pl-0 last:lg:pr-0 flex flex-col justify-between',
+              ]
+                .filter(Boolean)
+                .join(' ');
+
+              return (
+                <div key={i} className={cellLayout}>
+                  <div>
+                    <div className="font-serif text-2xl sm:text-4xl xl:text-5xl font-light text-[#B9887B] mb-2 sm:mb-3 flex flex-wrap items-baseline tracking-tight">
+                      <span>{metric.value}</span>
+                      {metric.unit && (
+                        <span className="text-xs sm:text-base font-normal ml-1 sm:ml-1.5 text-[#B9887B]/85 tracking-normal">
+                          {metric.unit}
+                        </span>
+                      )}
+                    </div>
+                    <p className="font-sans text-[10px] sm:text-[11px] uppercase tracking-[0.12em] sm:tracking-[0.14em] text-white/75 font-medium leading-relaxed">
+                      {metric.desc}
+                    </p>
                   </div>
-                  <p className="font-sans text-[11px] uppercase tracking-[0.14em] text-white/75 font-medium leading-relaxed">
-                    {metric.desc}
-                  </p>
                 </div>
-              </div>
-            ))}
+              );
+            })}
           </div>
 
         </div>
@@ -736,41 +744,47 @@ export default function SolutionsPage({ onOpenModal }) {
       {/* ══════════════════════════════════════════════════════════
           4. 3 TRỤ CỘT GIẢI PHÁP TÀI SẢN CHI TIẾT
       ══════════════════════════════════════════════════════════ */}
-      <section id="solutions-pillars" className="scroll-mt-28 py-12 md:py-20 bg-[#F4EFEA] border-b border-[#0F1A41]/10">
+      <section id="solutions-pillars" className="scroll-mt-28 py-10 md:py-16 bg-[#F4EFEA] border-b border-[#0F1A41]/10">
         <div className="max-w-[1300px] mx-auto px-6 md:px-8">
           
-          <div className="flex flex-col md:flex-row md:items-end justify-between mb-12 pb-6 border-b border-[#0F1A41]/10 gap-6">
+          <div className="flex flex-col md:flex-row md:items-end justify-between mb-6 md:mb-10 pb-4 md:pb-6 border-b border-[#0F1A41]/10 gap-4">
             <div>
-              <p className="font-sans text-[11px] font-bold uppercase tracking-[0.2em] text-[#8A5A3D] mb-2">
+              <p className="font-sans text-[11px] font-bold uppercase tracking-[0.2em] text-[#8A5A3D] mb-1.5">
                 {isEN ? 'COMPREHENSIVE SERVICE ECOSYSTEM' : 'HỆ THỐNG DỊCH VỤ TOÀN DIỆN'}
               </p>
               <h2 className="font-serif text-2xl sm:text-3xl md:text-4xl font-normal text-[#0F1A41] leading-[1.2] tracking-tight uppercase">
                 {isEN ? 'CITYHOUSE ASSET SOLUTIONS' : 'GIẢI PHÁP TÀI SẢN CITYHOUSE'}
               </h2>
-              <p className="font-sans text-[#0F1A41]/75 mt-2 text-sm sm:text-base max-w-xl font-normal leading-relaxed">
+              <p className="font-sans text-[#0F1A41]/75 mt-1.5 text-xs sm:text-base max-w-xl font-normal leading-relaxed">
                 {isEN
                   ? 'Accompanying property owners from strategic investment decisions to bespoke product development and long-term asset optimization.'
                   : 'Đồng hành cùng Chủ đầu tư từ quyết định đầu tư, phát triển sản phẩm đến khai thác và tối ưu tài sản.'}
               </p>
             </div>
-            <button
-              onClick={() => navigate('/dang-hoat-dong')}
-              className="font-sans inline-flex items-center gap-2 text-[11px] font-bold uppercase tracking-[0.15em] text-[#0F1A41] hover:text-[#8A5A3D] transition-colors cursor-pointer px-5 py-2.5 rounded-full border border-[#0F1A41]/20 hover:border-[#8A5A3D] bg-[#FFFEFB] shadow-2xs"
-            >
-              <span>{isEN ? 'VIEW ALL PROPERTIES' : 'XEM TẤT CẢ DỰ ÁN'}</span>
-              <ArrowRight size={14} />
-            </button>
+            <div className="flex items-center justify-between md:justify-end gap-4 shrink-0">
+              <button
+                onClick={() => navigate('/dang-hoat-dong')}
+                className="font-sans inline-flex items-center gap-2 text-[11px] font-bold uppercase tracking-[0.15em] text-[#0F1A41] hover:text-[#8A5A3D] transition-colors cursor-pointer px-4 sm:px-5 py-2 sm:py-2.5 rounded-full border border-[#0F1A41]/20 hover:border-[#8A5A3D] bg-[#FFFEFB] shadow-2xs"
+              >
+                <span>{isEN ? 'VIEW ALL PROPERTIES' : 'XEM TẤT CẢ DỰ ÁN'}</span>
+                <ArrowRight size={14} />
+              </button>
+              <span className="lg:hidden font-sans text-[10px] font-semibold uppercase tracking-[0.16em] text-[#0F1A41]/45 flex items-center gap-1">
+                <span>{isEN ? 'Swipe' : 'Vuốt'}</span>
+                <ArrowRight size={11} />
+              </span>
+            </div>
           </div>
 
-          <div className="grid grid-cols-1 lg:grid-cols-3 border-t border-[#0F1A41]/15 divide-y lg:divide-y-0 lg:divide-x divide-[#0F1A41]/12 items-stretch">
+          <div className="flex lg:grid lg:grid-cols-3 gap-4 lg:gap-0 overflow-x-auto lg:overflow-visible snap-x snap-mandatory no-scrollbar -mx-6 px-6 lg:mx-0 lg:px-0 lg:border-t lg:border-[#0F1A41]/15 lg:divide-x lg:divide-[#0F1A41]/12 items-stretch">
             {solutionsList.map((sol, index) => (
               <div
                 key={index}
                 onClick={() => navigate(sol.path)}
-                className="py-8 lg:py-10 lg:px-7 flex flex-col justify-between transition-all duration-300 group cursor-pointer"
+                className="w-[82vw] max-w-[330px] sm:w-[54vw] sm:max-w-[380px] lg:w-auto lg:max-w-none shrink-0 snap-start rounded-2xl lg:rounded-none border border-[#0F1A41]/12 lg:border-0 bg-[#FFFEFB] lg:bg-transparent p-4 lg:py-8 lg:px-7 first:lg:pl-0 last:lg:pr-0 flex flex-col justify-between transition-all duration-300 group cursor-pointer"
               >
                 <div className="flex flex-col flex-1">
-                  <div className="relative aspect-[16/10] w-full overflow-hidden bg-[#E9E1D2] mb-6 rounded-xl shrink-0">
+                  <div className="relative aspect-[16/10] w-full overflow-hidden bg-[#E9E1D2] mb-4 lg:mb-5 rounded-xl shrink-0">
                     <img
                       src={sol.image}
                       alt={sol.title}
@@ -781,19 +795,19 @@ export default function SolutionsPage({ onOpenModal }) {
                     </div>
                   </div>
 
-                  <h3 className="font-serif text-xl xl:text-[22px] font-normal text-[#0F1A41] mb-2 group-hover:text-[#8A5A3D] transition-colors leading-snug lg:min-h-[3.5rem] xl:min-h-[1.85rem]">
+                  <h3 className="font-serif text-lg sm:text-xl xl:text-[22px] font-normal text-[#0F1A41] mb-1.5 group-hover:text-[#8A5A3D] transition-colors leading-snug lg:min-h-[3.5rem] xl:min-h-[1.85rem]">
                     {sol.title}
                   </h3>
-                  <p className="font-sans text-[11px] text-[#8A5A3D] font-bold uppercase tracking-[0.14em] leading-relaxed mb-3 lg:min-h-[2.25rem]">
+                  <p className="font-sans text-[10.5px] sm:text-[11px] text-[#8A5A3D] font-bold uppercase tracking-[0.14em] leading-relaxed mb-2 lg:min-h-[2.25rem]">
                     {sol.subtitle}
                   </p>
-                  <p className="font-sans text-sm text-[#0F1A41]/75 leading-relaxed mb-6 font-normal lg:flex-1">
+                  <p className="font-sans text-xs sm:text-sm text-[#0F1A41]/75 leading-relaxed mb-4 lg:mb-5 font-normal lg:flex-1">
                     {sol.desc}
                   </p>
 
-                  <div className="space-y-2 border-t border-[#0F1A41]/10 pt-4 lg:min-h-[5.5rem]">
+                  <div className="space-y-1.5 border-t border-[#0F1A41]/10 pt-3 lg:min-h-[5rem]">
                     {sol.items.map((item, idx) => (
-                      <div key={idx} className="flex items-start gap-2.5 text-xs text-[#0F1A41]/75 font-light leading-relaxed">
+                      <div key={idx} className="flex items-start gap-2 text-xs text-[#0F1A41]/75 font-light leading-relaxed">
                         <span className="w-1 h-1 rounded-full bg-[#B9887B] mt-1.5 shrink-0"></span>
                         <span>{item}</span>
                       </div>
@@ -801,7 +815,7 @@ export default function SolutionsPage({ onOpenModal }) {
                   </div>
                 </div>
 
-                <div className="pt-6 mt-6 border-t border-[#0F1A41]/10 flex items-center justify-between text-[11px] font-bold uppercase tracking-[0.16em] text-[#0F1A41]/75 group-hover:text-[#8A5A3D] transition-colors">
+                <div className="pt-4 mt-4 border-t border-[#0F1A41]/10 flex items-center justify-between text-[11px] font-bold uppercase tracking-[0.16em] text-[#0F1A41]/75 group-hover:text-[#8A5A3D] transition-colors">
                   <span>{isEN ? 'EXPLORE SOLUTION' : 'KHÁM PHÁ GIẢI PHÁP'}</span>
                   <ArrowRight size={14} className="group-hover:translate-x-1 transition-transform" />
                 </div>
@@ -815,7 +829,7 @@ export default function SolutionsPage({ onOpenModal }) {
       {/* ══════════════════════════════════════════════════════════
           5. SỰ CHUYỂN HÓA GIÁ TRỊ (Chuẩn theo cityhousemore.com)
       ══════════════════════════════════════════════════════════ */}
-      <section id="case-studies" className="scroll-mt-28 relative w-full bg-[#F4EFEA] text-[#0F1A41] py-12 md:py-20 font-sans border-t border-[#0F1A41]/10">
+      <section id="case-studies" className="scroll-mt-28 relative w-full bg-[#F4EFEA] text-[#0F1A41] py-10 md:py-16 font-sans border-t border-[#0F1A41]/10">
         <div className="max-w-[1300px] mx-auto px-6 md:px-8">
 
           {/* Section Header with Left Title and Right Tabs */}
@@ -963,55 +977,74 @@ export default function SolutionsPage({ onOpenModal }) {
       {/* ══════════════════════════════════════════════════════════
           6. HỆ SINH THÁI THƯƠNG HIỆU (5 Định vị thương hiệu)
       ══════════════════════════════════════════════════════════ */}
-      <section id="brand-ecosystem" className="scroll-mt-28 py-12 md:py-20 bg-[#0F1A41] text-white">
+      <section id="brand-ecosystem" className="scroll-mt-28 py-10 md:py-14 bg-[#0F1A41] text-white">
         <div className="max-w-[1300px] mx-auto px-6 md:px-8">
-          
-          <div className="text-center max-w-2xl mx-auto mb-14">
-            <p className="font-sans text-[11px] font-bold uppercase tracking-[0.2em] text-[#B9887B] mb-2">
-              {isEN ? '5 PRODUCT LINES' : '5 DÒNG SẢN PHẨM'}
-            </p>
-            <h2 className="font-serif text-2xl sm:text-3xl md:text-4xl font-normal text-white leading-[1.2] tracking-tight uppercase">
-              {isEN ? 'CITYHOUSE BRAND ECOSYSTEM' : 'HỆ SINH THÁI THƯƠNG HIỆU CITYHOUSE'}
-            </h2>
-            <p className="font-sans text-sm sm:text-base text-white/75 mt-3 font-normal leading-relaxed">
-              {isEN
-                ? 'Each product line is distinctly positioned to serve its target guest segment.'
-                : 'Mỗi dòng sản phẩm được định vị rõ ràng để phục vụ từng phân khúc khách hàng.'}
-            </p>
-            <div className="w-12 h-[1px] bg-[#B9887B] mx-auto mt-4"></div>
+
+          <div className="flex flex-col md:flex-row md:items-end justify-between gap-4 mb-6 md:mb-8">
+            <div className="max-w-xl">
+              <p className="font-sans text-[11px] font-bold uppercase tracking-[0.2em] text-[#B9887B] mb-1.5">
+                {isEN ? '5 PRODUCT LINES' : '5 DÒNG SẢN PHẨM'}
+              </p>
+              <h2 className="font-serif text-xl sm:text-2xl md:text-3xl font-normal text-white leading-[1.2] tracking-tight uppercase">
+                {isEN ? 'CITYHOUSE BRAND ECOSYSTEM' : 'HỆ SINH THÁI THƯƠNG HIỆU CITYHOUSE'}
+              </h2>
+              <p className="font-sans text-xs sm:text-sm text-white/70 mt-1.5 font-normal leading-relaxed">
+                {isEN
+                  ? 'Each product line is distinctly positioned to serve its target guest segment.'
+                  : 'Mỗi dòng sản phẩm được định vị rõ ràng để phục vụ từng phân khúc khách hàng.'}
+              </p>
+            </div>
+
+            <div className="flex items-center justify-between md:justify-end gap-4 shrink-0">
+              <button
+                type="button"
+                onClick={() => navigate('/thuong-hieu')}
+                className="font-sans inline-flex items-center gap-2 text-[11px] font-bold uppercase tracking-[0.15em] text-white/85 hover:text-[#B9887B] transition-colors cursor-pointer px-4 py-2 rounded-full border border-white/20 hover:border-[#B9887B]"
+              >
+                <span>{isEN ? 'EXPLORE 5 BRANDS' : 'KHÁM PHÁ 5 THƯƠNG HIỆU'}</span>
+                <ArrowRight size={13} />
+              </button>
+              <span className="lg:hidden font-sans text-[10px] font-semibold uppercase tracking-[0.16em] text-white/45 flex items-center gap-1">
+                <span>{isEN ? 'Swipe' : 'Vuốt'}</span>
+                <ArrowRight size={11} />
+              </span>
+            </div>
           </div>
 
-          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 border-t border-b border-white/12 divide-y sm:divide-y-0 lg:divide-x divide-white/12">
+          <div className="flex lg:grid lg:grid-cols-5 gap-3 lg:gap-0 overflow-x-auto lg:overflow-visible snap-x snap-mandatory no-scrollbar -mx-6 px-6 lg:mx-0 lg:px-0 lg:border-t lg:border-b lg:border-white/12 lg:divide-x lg:divide-white/12">
             {brandList.map((brand) => (
-              <div
+              <button
+                type="button"
                 key={brand.code}
                 onClick={() => navigate('/thuong-hieu')}
-                className="py-7 lg:py-8 lg:px-6 first:lg:pl-0 last:lg:pr-0 flex flex-col justify-between hover:bg-white/[0.02] transition-colors group cursor-pointer"
+                className="text-left w-[64vw] max-w-[230px] lg:w-auto lg:max-w-none shrink-0 snap-start rounded-xl lg:rounded-none border border-white/12 lg:border-0 bg-white/[0.03] lg:bg-transparent p-4 lg:py-5 lg:px-5 first:lg:pl-0 last:lg:pr-0 flex flex-col justify-between hover:bg-white/[0.05] lg:hover:bg-white/[0.02] hover:border-[#B9887B]/50 transition-colors group cursor-pointer"
               >
                 <div>
-                  <div className="flex items-center justify-between mb-4">
-                    <span className="font-serif text-sm font-light text-[#B9887B]/70 group-hover:text-[#B9887B] transition-colors">
+                  <div className="flex items-center justify-between mb-2.5">
+                    <span className="font-serif text-xs font-light text-[#B9887B]/80 group-hover:text-[#B9887B] transition-colors">
                       {brand.code}
                     </span>
-                    <span className="text-[9px] font-sans font-bold uppercase tracking-[0.14em] text-white/50">
+                    <span className="text-[9px] font-sans font-bold uppercase tracking-[0.12em] text-white/45 truncate ml-2">
                       {brand.badge}
                     </span>
                   </div>
-                  <h3 className="font-serif text-2xl font-normal text-white tracking-wide mb-1">
-                    {brand.brand}
-                  </h3>
-                  <div className="font-sans text-[11px] font-medium uppercase tracking-[0.14em] text-[#B9887B] mb-4">
+                  <div className="flex items-center justify-between gap-2 mb-1">
+                    <h3 className="font-serif text-xl font-normal text-white tracking-wide group-hover:text-[#B9887B] transition-colors">
+                      {brand.brand}
+                    </h3>
+                    <ArrowRight
+                      size={13}
+                      className="text-white/35 group-hover:text-[#B9887B] group-hover:translate-x-0.5 transition-all shrink-0"
+                    />
+                  </div>
+                  <div className="font-sans text-[10px] font-medium uppercase tracking-[0.12em] text-[#B9887B] mb-2">
                     {brand.tagline}
                   </div>
                   <p className="font-sans text-xs text-white/70 leading-relaxed font-normal">
                     {brand.desc}
                   </p>
                 </div>
-                <div className="mt-6 flex items-center gap-2 text-[10px] font-bold uppercase tracking-[0.16em] text-white/45 group-hover:text-[#B9887B] transition-colors">
-                  <span>{isEN ? 'Explore Brand' : 'Khám phá'}</span>
-                  <ArrowRight size={12} className="group-hover:translate-x-1 transition-transform" />
-                </div>
-              </div>
+              </button>
             ))}
           </div>
 
@@ -1021,37 +1054,43 @@ export default function SolutionsPage({ onOpenModal }) {
       {/* ══════════════════════════════════════════════════════════
           7. QUI TRÌNH KIẾN TẠO GIÁ TRỊ (3 Bước Thực Hiện)
       ══════════════════════════════════════════════════════════ */}
-      <section className="py-12 md:py-20 bg-[#F4EFEA] border-b border-[#0F1A41]/10">
+      <section className="py-10 md:py-16 bg-[#F4EFEA] border-b border-[#0F1A41]/10">
         <div className="max-w-[1300px] mx-auto px-6 md:px-8">
           
-          <div className="text-center max-w-2xl mx-auto mb-14">
-            <p className="font-sans text-[11px] font-bold uppercase tracking-[0.2em] text-[#8A5A3D] mb-2">
-              {isEN ? 'COLLABORATION ROADMAP' : 'LỘ TRÌNH ĐỒNG HÀNH'}
-            </p>
-            <h2 className="font-serif text-2xl sm:text-3xl md:text-4xl font-normal text-[#0F1A41] leading-[1.2] tracking-tight uppercase">
-              {isEN ? 'Value Creation Process.' : 'Qui trình Kiến tạo giá trị.'}
-            </h2>
-            <p className="font-sans text-xs sm:text-sm text-[#0F1A41]/60 mt-3 font-normal">
-              {isEN ? 'Fiduciary transparency guaranteed at every single milestone' : 'Cam kết minh bạch trong từng giai đoạn'}
-            </p>
+          <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-2 mb-6 md:mb-10">
+            <div>
+              <p className="font-sans text-[11px] font-bold uppercase tracking-[0.2em] text-[#8A5A3D] mb-1.5">
+                {isEN ? 'COLLABORATION ROADMAP' : 'LỘ TRÌNH ĐỒNG HÀNH'}
+              </p>
+              <h2 className="font-serif text-2xl sm:text-3xl md:text-4xl font-normal text-[#0F1A41] leading-[1.2] tracking-tight uppercase">
+                {isEN ? 'Value Creation Process.' : 'Qui trình Kiến tạo giá trị.'}
+              </h2>
+              <p className="font-sans text-xs sm:text-sm text-[#0F1A41]/60 mt-1.5 font-normal">
+                {isEN ? 'Fiduciary transparency guaranteed at every single milestone' : 'Cam kết minh bạch trong từng giai đoạn'}
+              </p>
+            </div>
+            <span className="md:hidden font-sans text-[10px] font-semibold uppercase tracking-[0.16em] text-[#0F1A41]/45 flex items-center gap-1 shrink-0">
+              <span>{isEN ? 'Swipe' : 'Vuốt'}</span>
+              <ArrowRight size={11} />
+            </span>
           </div>
 
-          <div className="grid grid-cols-1 md:grid-cols-3 border-t border-b border-[#0F1A41]/15 divide-y md:divide-y-0 md:divide-x divide-[#0F1A41]/12">
+          <div className="flex md:grid md:grid-cols-3 gap-3.5 md:gap-0 overflow-x-auto md:overflow-visible snap-x snap-mandatory no-scrollbar -mx-6 px-6 md:mx-0 md:px-0 md:border-t md:border-b md:border-[#0F1A41]/15 md:divide-x md:divide-[#0F1A41]/12">
             {processList.map((proc) => (
               <div
                 key={proc.step}
-                className="py-8 md:py-10 md:px-8 first:md:pl-0 last:md:pr-0 flex flex-col justify-between"
+                className="w-[76vw] max-w-[290px] md:w-auto md:max-w-none shrink-0 snap-start rounded-2xl md:rounded-none border border-[#0F1A41]/12 md:border-0 bg-[#FFFEFB] md:bg-transparent p-5 md:py-8 md:px-8 first:md:pl-0 last:md:pr-0 flex flex-col justify-between"
               >
                 <div>
-                  <div className="font-serif text-3xl sm:text-4xl font-light text-[#B9887B] mb-4">
+                  <div className="font-serif text-2xl sm:text-3xl md:text-4xl font-light text-[#B9887B] mb-2.5 md:mb-3">
                     {proc.step}
                   </div>
-                  <h3 className="font-serif text-xl font-normal text-[#0F1A41] mb-4 leading-snug">
+                  <h3 className="font-serif text-lg sm:text-xl font-normal text-[#0F1A41] mb-3 leading-snug">
                     {proc.title}
                   </h3>
-                  <ul className="space-y-2.5 text-sm text-[#0F1A41]/75 font-sans font-normal">
+                  <ul className="space-y-2 text-xs sm:text-sm text-[#0F1A41]/75 font-sans font-normal">
                     {proc.points.map((pt, i) => (
-                      <li key={i} className="flex items-start gap-2.5">
+                      <li key={i} className="flex items-start gap-2">
                         <span className="w-1 h-1 rounded-full bg-[#B9887B] mt-2 shrink-0"></span>
                         <span className="leading-relaxed">{pt}</span>
                       </li>
@@ -1068,46 +1107,51 @@ export default function SolutionsPage({ onOpenModal }) {
       {/* ══════════════════════════════════════════════════════════
           8. PHƯƠNG THỨC HỢP TÁC (3 Mô hình)
       ══════════════════════════════════════════════════════════ */}
-      <section id="partnership" className="scroll-mt-28 py-12 md:py-20 bg-[#F4EFEA] border-b border-[#0F1A41]/10">
+      <section id="partnership" className="scroll-mt-28 py-10 md:py-16 bg-[#F4EFEA] border-b border-[#0F1A41]/10">
         <div className="max-w-[1300px] mx-auto px-6 md:px-8">
           
-          <div className="text-center max-w-2xl mx-auto mb-14">
-            <p className="font-sans text-[11px] font-bold uppercase tracking-[0.2em] text-[#8A5A3D] mb-2">
-              {isEN ? 'SUSTAINABLE PARTNERSHIPS' : 'HỢP TÁC BỀN VỮNG'}
-            </p>
-            <h2 className="font-serif text-2xl sm:text-3xl md:text-4xl font-normal text-[#0F1A41] leading-[1.2] tracking-tight uppercase">
-              {isEN ? 'COOPERATION MODELS' : 'PHƯƠNG THỨC HỢP TÁC'}
-            </h2>
-            <div className="w-12 h-[1px] bg-[#B9887B] mx-auto mt-4"></div>
+          <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-2 mb-6 md:mb-10">
+            <div>
+              <p className="font-sans text-[11px] font-bold uppercase tracking-[0.2em] text-[#8A5A3D] mb-1.5">
+                {isEN ? 'SUSTAINABLE PARTNERSHIPS' : 'HỢP TÁC BỀN VỮNG'}
+              </p>
+              <h2 className="font-serif text-2xl sm:text-3xl md:text-4xl font-normal text-[#0F1A41] leading-[1.2] tracking-tight uppercase">
+                {isEN ? 'COOPERATION MODELS' : 'PHƯƠNG THỨC HỢP TÁC'}
+              </h2>
+            </div>
+            <span className="md:hidden font-sans text-[10px] font-semibold uppercase tracking-[0.16em] text-[#0F1A41]/45 flex items-center gap-1 shrink-0">
+              <span>{isEN ? 'Swipe' : 'Vuốt'}</span>
+              <ArrowRight size={11} />
+            </span>
           </div>
 
-          <div className="grid grid-cols-1 md:grid-cols-3 border-t border-b border-[#0F1A41]/15 divide-y md:divide-y-0 md:divide-x divide-[#0F1A41]/12">
+          <div className="flex md:grid md:grid-cols-3 gap-3.5 md:gap-0 overflow-x-auto md:overflow-visible snap-x snap-mandatory no-scrollbar -mx-6 px-6 md:mx-0 md:px-0 md:border-t md:border-b md:border-[#0F1A41]/15 md:divide-x md:divide-[#0F1A41]/12">
             {partnershipList.map((model) => (
               <div
                 key={model.num}
-                className="py-8 md:py-10 md:px-8 first:md:pl-0 last:md:pr-0 flex flex-col justify-between transition-all duration-300 group"
+                className="w-[80vw] max-w-[310px] md:w-auto md:max-w-none shrink-0 snap-start rounded-2xl md:rounded-none border border-[#0F1A41]/12 md:border-0 bg-[#FFFEFB] md:bg-transparent p-5 md:py-8 md:px-8 first:md:pl-0 last:md:pr-0 flex flex-col justify-between transition-all duration-300 group"
               >
                 <div>
-                  <div className="flex items-center justify-between mb-4">
-                    <span className="font-serif text-2xl font-light text-[#8A5A3D]">
+                  <div className="flex items-center justify-between mb-3">
+                    <span className="font-serif text-xl sm:text-2xl font-light text-[#8A5A3D]">
                       {model.num}
                     </span>
-                    <span className="text-[10px] font-sans font-bold uppercase tracking-[0.16em] text-[#0F1A41]/55">
+                    <span className="text-[10px] font-sans font-bold uppercase tracking-[0.14em] text-[#0F1A41]/55">
                       {model.badge}
                     </span>
                   </div>
 
-                  <h3 className="font-serif text-xl sm:text-2xl font-normal text-[#0F1A41] mb-3 group-hover:text-[#8A5A3D] transition-colors">
+                  <h3 className="font-serif text-lg sm:text-2xl font-normal text-[#0F1A41] mb-2 group-hover:text-[#8A5A3D] transition-colors">
                     {model.name}
                   </h3>
 
-                  <p className="font-sans text-sm text-[#0F1A41]/75 leading-relaxed mb-6 font-normal">
+                  <p className="font-sans text-xs sm:text-sm text-[#0F1A41]/75 leading-relaxed mb-4 md:mb-6 font-normal">
                     {model.desc}
                   </p>
                 </div>
 
-                <div className="pt-5 border-t border-[#0F1A41]/10">
-                  <div className="text-[11px] text-[#8A5A3D] font-medium mb-5">
+                <div className="pt-4 border-t border-[#0F1A41]/10">
+                  <div className="text-[11px] text-[#8A5A3D] font-medium mb-3.5 md:mb-4">
                     ★ {model.highlight}
                   </div>
                   <button
@@ -1128,7 +1172,7 @@ export default function SolutionsPage({ onOpenModal }) {
       {/* ══════════════════════════════════════════════════════════
           9. ĐĂNG KÝ TƯ VẤN GIẢI PHÁP TÀI SẢN (Dedicated Contact Section)
       ══════════════════════════════════════════════════════════ */}
-      <section id="contact-form" className="py-20 md:py-28 bg-[#F4EFEA] text-[#0F1A41] border-t border-[#0F1A41]/10">
+      <section id="contact-form" className="py-12 md:py-20 bg-[#F4EFEA] text-[#0F1A41] border-t border-[#0F1A41]/10">
         <div className="max-w-[1300px] mx-auto px-6 md:px-8">
           <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-12 items-start">
             {/* Left Column: Context & Guarantees */}

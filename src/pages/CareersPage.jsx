@@ -544,34 +544,34 @@ export default function CareersPage({ onOpenModal }) {
       </PageHero>
 
       {/* ── 2. Ecosystem Work: 6 Connecting Roles ── */}
-      <section className="py-16 md:py-24 bg-white text-[#0F1A41] border-b border-[#0F1A41]/10">
+      <section className="py-10 md:py-16 bg-white text-[#0F1A41] border-b border-[#0F1A41]/10">
         <div className="max-w-7xl mx-auto px-6">
-          <div className="text-center max-w-3xl mx-auto mb-14">
-            <p className="eyebrow eyebrow-accent flex items-center justify-center gap-1.5 mb-3">
+          <div className="text-center max-w-3xl mx-auto mb-7 md:mb-10">
+            <p className="eyebrow eyebrow-accent flex items-center justify-center gap-1.5 mb-2">
               <span className="w-2 h-2 rounded-full bg-[#B9887B]"></span>
               HỆ SINH THÁI KHÉP KÍN
             </p>
-            <h2 className="font-serif text-2xl sm:text-3xl md:text-4xl font-normal text-[#0F1A41] leading-[1.2] tracking-tight mb-3">
+            <h2 className="font-serif text-2xl sm:text-3xl md:text-4xl font-normal text-[#0F1A41] leading-[1.2] tracking-tight mb-2">
               Làm việc trong một hệ sinh thái
             </h2>
-            <p className="text-sm sm:text-base text-[#0F1A41]/75 leading-relaxed">
+            <p className="text-xs sm:text-base text-[#0F1A41]/75 leading-relaxed">
               Mỗi vai trò đều kết nối trực tiếp với trải nghiệm khách hàng, vận hành, kinh doanh buồng phòng và hiệu quả gia sản lâu dài.
             </p>
           </div>
 
-          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6">
+          <div className="flex sm:grid sm:grid-cols-2 lg:grid-cols-3 gap-3.5 sm:gap-5 overflow-x-auto sm:overflow-visible snap-x snap-mandatory no-scrollbar -mx-6 px-6 sm:mx-0 sm:px-0 pb-2 sm:pb-0">
             {ECOSYSTEM_ROLES.map((role) => (
               <div
                 key={role.step}
-                className="p-6 rounded-lg bg-[#F4EFEA]/60 border border-[#0F1A41]/10 hover:border-[#B9887B]/50 hover:bg-white hover:shadow-md transition-all duration-300"
+                className="w-[76vw] max-w-[285px] sm:w-auto sm:max-w-none shrink-0 snap-start p-5 rounded-xl bg-[#F4EFEA]/60 border border-[#0F1A41]/10 hover:border-[#B9887B]/50 hover:bg-white hover:shadow-md transition-all duration-300"
               >
-                <span className="text-xs font-sans font-bold text-[#B9887B] tracking-wider block mb-2">
+                <span className="text-[11px] font-sans font-bold text-[#B9887B] tracking-wider block mb-1.5">
                   {role.step} // VAI TRÒ
                 </span>
-                <h3 className="font-serif text-lg sm:text-xl font-semibold text-[#0F1A41] mb-2">
+                <h3 className="font-serif text-base sm:text-xl font-semibold text-[#0F1A41] mb-1.5">
                   {role.title}
                 </h3>
-                <p className="text-sm text-[#0F1A41]/75 leading-relaxed">
+                <p className="text-xs sm:text-sm text-[#0F1A41]/75 leading-relaxed">
                   {role.desc}
                 </p>
               </div>
@@ -581,40 +581,40 @@ export default function CareersPage({ onOpenModal }) {
       </section>
 
       {/* ── 3. Career Roadmap: 5 Progression Steps ── */}
-      <section className="py-16 md:py-24 bg-[#F4EFEA] text-[#0F1A41] border-b border-[#0F1A41]/10">
+      <section className="py-10 md:py-16 bg-[#F4EFEA] text-[#0F1A41] border-b border-[#0F1A41]/10">
         <div className="max-w-7xl mx-auto px-6">
-          <div className="flex flex-col md:flex-row md:items-end justify-between gap-6 mb-14">
+          <div className="flex flex-col md:flex-row md:items-end justify-between gap-3 mb-7 md:mb-10">
             <div>
-              <p className="eyebrow eyebrow-accent flex items-center gap-1.5 mb-3">
+              <p className="eyebrow eyebrow-accent flex items-center gap-1.5 mb-2">
                 <span className="w-2 h-2 rounded-full bg-[#B9887B]"></span>
                 LỘ TRÌNH PHÁT TRIỂN NGHỀ NGHIỆP
               </p>
-              <h2 className="font-serif text-2xl sm:text-3xl md:text-4xl font-normal text-[#0F1A41] leading-[1.2] tracking-tight mb-2">
+              <h2 className="font-serif text-2xl sm:text-3xl md:text-4xl font-normal text-[#0F1A41] leading-[1.2] tracking-tight">
                 Phát triển từng bước qua thực chiến
               </h2>
             </div>
-            <p className="text-sm text-[#0F1A41]/75 max-w-md leading-relaxed self-start md:self-auto">
+            <p className="text-xs sm:text-sm text-[#0F1A41]/75 max-w-md leading-relaxed self-start md:self-auto">
               Không đánh giá qua lý thuyết suông; CityHouse tạo điều kiện để bạn thử thách, học hỏi từ phản hồi thực tế và tự chủ công việc.
             </p>
           </div>
 
-          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 gap-4">
+          <div className="flex sm:grid sm:grid-cols-2 lg:grid-cols-5 gap-3 sm:gap-4 overflow-x-auto sm:overflow-visible snap-x snap-mandatory no-scrollbar -mx-6 px-6 sm:mx-0 sm:px-0 pb-2 sm:pb-0">
             {CAREER_ROADMAP.map((step, idx) => {
               const cardTheme = getCardStepTheme(idx, CAREER_ROADMAP.length, { surface: 'cream' });
               return (
                 <div
                   key={step.step}
-                  className={`p-5 rounded-lg border shadow-xs transition-all flex flex-col justify-between ${cardTheme.card} ${cardTheme.cardHover}`}
+                  className={`w-[68vw] max-w-[250px] sm:w-auto sm:max-w-none shrink-0 snap-start p-4 sm:p-5 rounded-xl border shadow-xs transition-all flex flex-col justify-between ${cardTheme.card} ${cardTheme.cardHover}`}
                 >
                   <div>
-                    <div className={`text-sm font-sans font-bold ${cardTheme.accent} tracking-wider mb-3`}>
+                    <div className={`text-xs sm:text-sm font-sans font-bold ${cardTheme.accent} tracking-wider mb-2`}>
                       BƯỚC {step.step}
                     </div>
-                    <h3 className={`font-serif text-base sm:text-lg font-semibold ${cardTheme.title} mb-2`}>
+                    <h3 className={`font-serif text-base sm:text-lg font-semibold ${cardTheme.title} mb-1.5`}>
                       {step.title}
                     </h3>
                   </div>
-                  <p className={`text-[13px] sm:text-sm ${cardTheme.body} leading-relaxed mt-2`}>
+                  <p className={`text-xs sm:text-sm ${cardTheme.body} leading-relaxed mt-1`}>
                     {step.desc}
                   </p>
                 </div>
@@ -625,34 +625,34 @@ export default function CareersPage({ onOpenModal }) {
       </section>
 
       {/* ── 4. Culture và Working Style ── */}
-      <section className="py-16 md:py-24 bg-white text-[#0F1A41] border-b border-[#0F1A41]/10">
+      <section className="py-10 md:py-16 bg-white text-[#0F1A41] border-b border-[#0F1A41]/10">
         <div className="max-w-7xl mx-auto px-6">
-          <div className="text-center max-w-3xl mx-auto mb-14">
-            <p className="eyebrow eyebrow-accent flex items-center justify-center gap-1.5 mb-3">
+          <div className="text-center max-w-3xl mx-auto mb-7 md:mb-10">
+            <p className="eyebrow eyebrow-accent flex items-center justify-center gap-1.5 mb-2">
               <span className="w-2 h-2 rounded-full bg-[#B9887B]"></span>
               VĂN HÓA LÀM VIỆC TẠI CITYHOUSE
             </p>
-            <h2 className="font-serif text-2xl sm:text-3xl md:text-4xl font-normal text-[#0F1A41] leading-[1.2] tracking-tight mb-3">
+            <h2 className="font-serif text-2xl sm:text-3xl md:text-4xl font-normal text-[#0F1A41] leading-[1.2] tracking-tight mb-2">
               Cách chúng tôi làm việc
             </h2>
-            <p className="text-sm sm:text-base text-[#0F1A41]/75 leading-relaxed">
+            <p className="text-xs sm:text-base text-[#0F1A41]/75 leading-relaxed">
               Chủ động, có trách nhiệm với cam kết và luôn tìm cách làm tốt hơn mỗi ngày.
             </p>
           </div>
 
-          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
+          <div className="grid grid-cols-2 lg:grid-cols-4 gap-3 sm:gap-5">
             {CULTURE_VALUES.map((val) => (
               <div
                 key={val.step}
-                className="p-6 rounded-lg bg-[#F4EFEA]/60 border border-[#0F1A41]/10 hover:bg-white hover:border-[#B9887B]/50 hover:shadow-md transition-all duration-300"
+                className="p-4 sm:p-6 rounded-xl bg-[#F4EFEA]/60 border border-[#0F1A41]/10 hover:bg-white hover:border-[#B9887B]/50 hover:shadow-md transition-all duration-300"
               >
-                <div className="text-xs font-sans font-bold text-[#B9887B] tracking-wider mb-3">
+                <div className="text-[10.5px] sm:text-xs font-sans font-bold text-[#B9887B] tracking-wider mb-1.5 sm:mb-2.5">
                   0{val.step} // NGUYÊN TẮC
                 </div>
-                <h3 className="font-serif text-lg sm:text-xl font-semibold text-[#0F1A41] mb-2">
+                <h3 className="font-serif text-base sm:text-xl font-semibold text-[#0F1A41] mb-1.5">
                   {val.title}
                 </h3>
-                <p className="text-sm text-[#0F1A41]/75 leading-relaxed">
+                <p className="text-xs sm:text-sm text-[#0F1A41]/75 leading-relaxed">
                   {val.desc}
                 </p>
               </div>

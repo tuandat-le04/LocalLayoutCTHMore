@@ -535,12 +535,12 @@ export default function AboutPage({ onOpenModal }) {
       </section>
 
       {/* ── 3. Hành trình CityHouse ── */}
-      <section className="py-16 md:py-24 bg-[#FFFEFB] text-[#0F1A41] border-b border-[#0F1A41]/10">
+      <section className="py-10 md:py-16 bg-[#FFFEFB] text-[#0F1A41] border-b border-[#0F1A41]/10">
         <div className="max-w-7xl mx-auto px-6 md:px-8">
-          <div className="grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-16 items-start">
-            <div className="lg:col-span-6 space-y-7">
+          <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-14 items-start">
+            <div className="lg:col-span-6 space-y-5">
               <div>
-                <p className="text-[11px] font-bold tracking-[0.22em] text-[#B9887B] uppercase mb-3 flex items-center gap-2">
+                <p className="text-[11px] font-bold tracking-[0.22em] text-[#B9887B] uppercase mb-2 flex items-center gap-2">
                   <span className="w-1.5 h-1.5 rotate-45 bg-[#B9887B]"></span>
                   {isEN ? 'CityHouse Journey' : 'Hành trình CityHouse'}
                 </p>
@@ -549,10 +549,10 @@ export default function AboutPage({ onOpenModal }) {
                     ? 'More than a decade alongside hospitality real estate'
                     : 'Hơn một thập kỷ đồng hành cùng bất động sản lưu trú'}
                 </h2>
-                <div className="mt-5 h-[1px] w-12 bg-[#B9887B]/70" />
+                <div className="mt-4 h-[1px] w-12 bg-[#B9887B]/70" />
               </div>
 
-              <div className="space-y-4 text-sm sm:text-[15px] text-[#0F1A41]/75 leading-relaxed font-light">
+              <div className="space-y-3 text-sm sm:text-[15px] text-[#0F1A41]/75 leading-relaxed font-light">
                 <p>
                   {isEN
                     ? 'CityHouse began with hands-on experience in developing and operating hospitality real estate in Ho Chi Minh City.'
@@ -584,7 +584,7 @@ export default function AboutPage({ onOpenModal }) {
                 </p>
               </div>
 
-              <div className="pt-4 border-t border-[#0F1A41]/10 grid grid-cols-1 sm:grid-cols-3 gap-4">
+              <div className="pt-4 border-t border-[#0F1A41]/10 grid grid-cols-3 gap-2.5 sm:gap-4">
                 {[
                   {
                     num: '01',
@@ -600,7 +600,7 @@ export default function AboutPage({ onOpenModal }) {
                   },
                   {
                     num: '03',
-                    vi: 'Khai thác & Quản lý vận hành',
+                    vi: 'Khai thác & Vận hành',
                     en: 'Operations & Management',
                     path: '/giai-phap/khai-thac-van-hanh',
                   },
@@ -609,12 +609,12 @@ export default function AboutPage({ onOpenModal }) {
                     key={cap.num}
                     type="button"
                     onClick={() => navigate(cap.path)}
-                    className="group text-left py-2 transition-colors cursor-pointer"
+                    className="group text-left py-1.5 transition-colors cursor-pointer"
                   >
-                    <span className="font-serif text-sm text-[#B9887B] block mb-1">{cap.num}</span>
-                    <span className="text-xs font-semibold text-[#0F1A41] group-hover:text-[#B9887B] transition-colors leading-snug inline-flex items-center gap-1.5">
+                    <span className="font-serif text-xs sm:text-sm text-[#B9887B] block mb-0.5">{cap.num}</span>
+                    <span className="text-[11px] sm:text-xs font-semibold text-[#0F1A41] group-hover:text-[#B9887B] transition-colors leading-snug inline-flex items-center gap-1">
                       <span>{isEN ? cap.en : cap.vi}</span>
-                      <ArrowRight size={12} className="opacity-0 -translate-x-1 group-hover:opacity-100 group-hover:translate-x-0 transition-all" />
+                      <ArrowRight size={11} className="hidden sm:inline opacity-0 -translate-x-1 group-hover:opacity-100 group-hover:translate-x-0 transition-all shrink-0" />
                     </span>
                   </button>
                 ))}
@@ -625,19 +625,19 @@ export default function AboutPage({ onOpenModal }) {
               {JOURNEY_STEPS.map((step) => (
                 <div
                   key={step.num}
-                  className="py-6 sm:py-7 flex items-start gap-6 sm:gap-8 group"
+                  className="py-4 sm:py-5 flex items-start gap-4 sm:gap-7 group"
                 >
-                  <div className="shrink-0 w-16 pt-0.5">
-                    <span className="font-serif text-2xl sm:text-3xl font-light text-[#B9887B] block leading-none">
+                  <div className="shrink-0 w-14 sm:w-16 pt-0.5">
+                    <span className="font-serif text-xl sm:text-2xl font-light text-[#B9887B] block leading-none">
                       {step.num}
                     </span>
-                    <span className="text-[10px] font-bold uppercase tracking-[0.16em] text-[#0F1A41]/45 mt-2 block">
+                    <span className="text-[9.5px] sm:text-[10px] font-bold uppercase tracking-[0.14em] text-[#0F1A41]/45 mt-1.5 block">
                       {isEN ? step.label.en : step.label.vi}
                     </span>
                   </div>
 
                   <div className="flex-1">
-                    <h3 className="font-serif text-lg sm:text-xl font-normal text-[#0F1A41] mb-2">
+                    <h3 className="font-serif text-base sm:text-xl font-normal text-[#0F1A41] mb-1">
                       {isEN ? step.title.en : step.title.vi}
                     </h3>
                     <p className="text-xs sm:text-sm leading-relaxed text-[#0F1A41]/70 font-light">
@@ -652,58 +652,58 @@ export default function AboutPage({ onOpenModal }) {
       </section>
 
       {/* ── 4. CityHouse hôm nay (An ecosystem built from real operating assets) ── */}
-      <section id="ecosystem" className="scroll-mt-28 py-16 md:py-24 bg-[#0F1A41] text-white border-b border-white/10">
+      <section id="ecosystem" className="scroll-mt-28 py-10 md:py-16 bg-[#0F1A41] text-white border-b border-white/10">
         <div className="max-w-7xl mx-auto px-6 md:px-8">
-          <div className="max-w-3xl mb-14">
-            <p className="text-[11px] font-bold tracking-[0.22em] text-[#B9887B] uppercase mb-3 flex items-center gap-2">
+          <div className="max-w-3xl mb-7 md:mb-10">
+            <p className="text-[11px] font-bold tracking-[0.22em] text-[#B9887B] uppercase mb-2 flex items-center gap-2">
               <span className="w-1.5 h-1.5 rotate-45 bg-[#B9887B]"></span>
               {isEN ? 'CityHouse Today' : 'CityHouse hôm nay'}
             </p>
-            <h2 className="font-serif text-2xl sm:text-3xl md:text-4xl font-normal text-white leading-[1.2] tracking-tight mb-4">
+            <h2 className="font-serif text-2xl sm:text-3xl md:text-4xl font-normal text-white leading-[1.2] tracking-tight mb-3">
               {isEN
                 ? 'An ecosystem built from real operating assets'
                 : 'Một hệ sinh thái được xây dựng từ những tài sản thực'}
             </h2>
-            <p className="text-sm sm:text-base text-white/70 leading-relaxed font-light">
+            <p className="text-xs sm:text-base text-white/70 leading-relaxed font-light">
               {isEN
                 ? "CityHouse does not measure its journey by the number of locations alone. What matters more is the value of the assets under management, the operating performance created and each property's ability to continue growing over time."
                 : 'CityHouse không đo hành trình phát triển chỉ bằng số lượng địa điểm. Điều chúng tôi coi trọng hơn là giá trị bất động sản đang được quản lý, hiệu quả khai thác được tạo ra và khả năng tiếp tục phát triển của mỗi tài sản theo thời gian.'}
             </p>
           </div>
 
-          <div className="grid grid-cols-2 lg:grid-cols-4 border-t border-b border-white/12 divide-y sm:divide-y-0 lg:divide-x divide-white/12">
-            <div className="py-7 sm:py-8 lg:pr-8">
-              <div className="font-serif text-3xl sm:text-4xl lg:text-5xl font-light text-[#B9887B] mb-2.5 tracking-tight">
+          <div className="grid grid-cols-2 lg:grid-cols-4 border-t border-b border-white/12">
+            <div className="py-5 sm:py-7 pr-4 sm:pr-7 lg:pl-0">
+              <div className="font-serif text-2xl sm:text-4xl lg:text-5xl font-light text-[#B9887B] mb-1.5 sm:mb-2.5 tracking-tight">
                 {SYSTEM_METRICS.properties}
               </div>
-              <p className="text-[11px] font-semibold uppercase tracking-[0.16em] text-white/75 leading-relaxed">
+              <p className="text-[10px] sm:text-[11px] font-semibold uppercase tracking-[0.12em] sm:tracking-[0.16em] text-white/75 leading-relaxed">
                 {isEN ? 'Operating Properties' : 'Bất động sản đang hoạt động'}
               </p>
             </div>
 
-            <div className="py-7 sm:py-8 lg:px-8 pl-6 sm:pl-0">
-              <div className="font-serif text-3xl sm:text-4xl lg:text-5xl font-light text-[#B9887B] mb-2.5 tracking-tight">
+            <div className="py-5 sm:py-7 pl-5 sm:pl-7 border-l border-white/12 lg:px-7">
+              <div className="font-serif text-2xl sm:text-4xl lg:text-5xl font-light text-[#B9887B] mb-1.5 sm:mb-2.5 tracking-tight">
                 {isEN ? SYSTEM_METRICS.units.en : SYSTEM_METRICS.units.vi}
               </div>
-              <p className="text-[11px] font-semibold uppercase tracking-[0.16em] text-white/75 leading-relaxed">
+              <p className="text-[10px] sm:text-[11px] font-semibold uppercase tracking-[0.12em] sm:tracking-[0.16em] text-white/75 leading-relaxed">
                 {isEN ? 'Units Across the Portfolio' : 'Units trong hệ thống'}
               </p>
             </div>
 
-            <div className="py-7 sm:py-8 lg:px-8">
-              <div className="font-serif text-3xl sm:text-4xl lg:text-5xl font-light text-[#B9887B] mb-2.5 tracking-tight">
+            <div className="py-5 sm:py-7 pr-4 sm:pr-7 border-t border-white/12 lg:border-t-0 lg:border-l lg:px-7">
+              <div className="font-serif text-2xl sm:text-4xl lg:text-5xl font-light text-[#B9887B] mb-1.5 sm:mb-2.5 tracking-tight">
                 {isEN ? SYSTEM_METRICS.aum.enPlus : '3.800+'}
               </div>
-              <p className="text-[11px] font-semibold uppercase tracking-[0.16em] text-white/75 leading-relaxed">
+              <p className="text-[10px] sm:text-[11px] font-semibold uppercase tracking-[0.12em] sm:tracking-[0.16em] text-white/75 leading-relaxed">
                 {isEN ? 'Billion VND Portfolio AUM' : 'Tỷ VNĐ giá trị tài sản đang quản lý'}
               </p>
             </div>
 
-            <div className="py-7 sm:py-8 lg:pl-8 pl-6 sm:pl-0">
-              <div className="font-serif text-3xl sm:text-4xl lg:text-5xl font-light text-[#B9887B] mb-2.5 tracking-tight">
+            <div className="py-5 sm:py-7 pl-5 sm:pl-7 border-t border-l border-white/12 lg:border-t-0 lg:pr-0 lg:pl-7">
+              <div className="font-serif text-2xl sm:text-4xl lg:text-5xl font-light text-[#B9887B] mb-1.5 sm:mb-2.5 tracking-tight">
                 {isEN ? SYSTEM_METRICS.guests2025.en : SYSTEM_METRICS.guests2025.vi}
               </div>
-              <p className="text-[11px] font-semibold uppercase tracking-[0.16em] text-white/75 leading-relaxed">
+              <p className="text-[10px] sm:text-[11px] font-semibold uppercase tracking-[0.12em] sm:tracking-[0.16em] text-white/75 leading-relaxed">
                 {isEN ? 'Guest Stays in 2025' : 'Lượt khách trong năm 2025'}
               </p>
             </div>
@@ -712,55 +712,61 @@ export default function AboutPage({ onOpenModal }) {
       </section>
 
       {/* ── 5. Đồng hành xuyên suốt vòng đời bất động sản ── */}
-      <section id="lifecycle" className="scroll-mt-28 py-16 md:py-24 bg-[#F4EFEA] text-[#0F1A41] border-b border-[#0F1A41]/10">
+      <section id="lifecycle" className="scroll-mt-28 py-10 md:py-16 bg-[#F4EFEA] text-[#0F1A41] border-b border-[#0F1A41]/10">
         <div className="max-w-7xl mx-auto px-6 md:px-8">
-          <div className="max-w-3xl mb-14">
-            <p className="text-[11px] font-bold tracking-[0.22em] text-[#B9887B] uppercase mb-3 flex items-center gap-2">
-              <span className="w-1.5 h-1.5 rotate-45 bg-[#B9887B]"></span>
-              CityHouse
-            </p>
-            <h2 className="font-serif text-2xl sm:text-3xl md:text-4xl font-normal text-[#0F1A41] leading-[1.2] tracking-tight mb-4">
-              {isEN ? 'Partnering across the real estate lifecycle' : 'Đồng hành xuyên suốt vòng đời bất động sản'}
-            </h2>
-            <p className="text-sm sm:text-base text-[#0F1A41]/75 leading-relaxed font-light">
-              {isEN ? (
-                <>
-                  Not every property requires the same solution. That is why CityHouse approaches each asset from{' '}
-                  <strong className="font-medium text-[#0F1A41]">its own specific equation</strong>.
-                </>
-              ) : (
-                <>
-                  Không phải mọi bất động sản đều cần cùng một giải pháp. Vì vậy, CityHouse tiếp cận mỗi bất động sản từ{' '}
-                  <strong className="font-medium text-[#0F1A41]">bài toán riêng của chính tài sản đó</strong>.
-                </>
-              )}
-            </p>
+          <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-3 mb-6 md:mb-10">
+            <div className="max-w-3xl">
+              <p className="text-[11px] font-bold tracking-[0.22em] text-[#B9887B] uppercase mb-2 flex items-center gap-2">
+                <span className="w-1.5 h-1.5 rotate-45 bg-[#B9887B]"></span>
+                CityHouse
+              </p>
+              <h2 className="font-serif text-2xl sm:text-3xl md:text-4xl font-normal text-[#0F1A41] leading-[1.2] tracking-tight mb-2">
+                {isEN ? 'Partnering across the real estate lifecycle' : 'Đồng hành xuyên suốt vòng đời bất động sản'}
+              </h2>
+              <p className="text-xs sm:text-base text-[#0F1A41]/75 leading-relaxed font-light">
+                {isEN ? (
+                  <>
+                    Not every property requires the same solution. That is why CityHouse approaches each asset from{' '}
+                    <strong className="font-medium text-[#0F1A41]">its own specific equation</strong>.
+                  </>
+                ) : (
+                  <>
+                    Không phải mọi bất động sản đều cần cùng một giải pháp. Vì vậy, CityHouse tiếp cận mỗi bất động sản từ{' '}
+                    <strong className="font-medium text-[#0F1A41]">bài toán riêng của chính tài sản đó</strong>.
+                  </>
+                )}
+              </p>
+            </div>
+            <span className="lg:hidden font-sans text-[10px] font-semibold uppercase tracking-[0.16em] text-[#0F1A41]/45 flex items-center gap-1 shrink-0">
+              <span>{isEN ? 'Swipe' : 'Vuốt'}</span>
+              <ArrowRight size={11} />
+            </span>
           </div>
 
-          <div className="grid grid-cols-1 lg:grid-cols-3 border-t border-[#0F1A41]/15 divide-y lg:divide-y-0 lg:divide-x divide-[#0F1A41]/12">
+          <div className="flex lg:grid lg:grid-cols-3 gap-3.5 lg:gap-0 overflow-x-auto lg:overflow-visible snap-x snap-mandatory no-scrollbar -mx-6 px-6 lg:mx-0 lg:px-0 lg:border-t lg:border-[#0F1A41]/15 lg:divide-x lg:divide-[#0F1A41]/12">
             {LIFECYCLE_PILLARS.map((pillar) => (
               <div
                 key={pillar.num}
                 onClick={() => navigate(pillar.path)}
-                className="py-8 lg:py-10 lg:px-8 first:lg:pl-0 last:lg:pr-0 flex flex-col justify-between cursor-pointer group"
+                className="w-[80vw] max-w-[310px] sm:w-[48vw] lg:w-auto lg:max-w-none shrink-0 snap-start rounded-2xl lg:rounded-none border border-[#0F1A41]/12 lg:border-0 bg-[#FFFEFB] lg:bg-transparent p-5 lg:py-8 lg:px-8 first:lg:pl-0 last:lg:pr-0 flex flex-col justify-between cursor-pointer group"
               >
                 <div>
-                  <span className="font-serif text-2xl font-light text-[#B9887B] block mb-4">
+                  <span className="font-serif text-xl sm:text-2xl font-light text-[#B9887B] block mb-2.5">
                     {pillar.num}
                   </span>
-                  <h3 className="font-serif text-xl sm:text-2xl font-normal text-[#0F1A41] mb-5 group-hover:text-[#8A5A3D] transition-colors">
+                  <h3 className="font-serif text-lg sm:text-2xl font-normal text-[#0F1A41] mb-3.5 group-hover:text-[#8A5A3D] transition-colors">
                     {isEN ? pillar.title.en : pillar.title.vi}
                   </h3>
-                  <ul className="space-y-2.5 text-sm text-[#0F1A41]/75 font-light">
+                  <ul className="space-y-2 text-xs sm:text-sm text-[#0F1A41]/75 font-light">
                     {(isEN ? pillar.items.en : pillar.items.vi).map((item, i) => (
-                      <li key={i} className="flex items-start gap-2.5">
+                      <li key={i} className="flex items-start gap-2">
                         <span className="w-1 h-1 rounded-full bg-[#B9887B] mt-2 shrink-0"></span>
                         <span>{item}</span>
                       </li>
                     ))}
                   </ul>
                 </div>
-                <div className="mt-8 pt-4 border-t border-[#0F1A41]/10 flex items-center justify-between text-[11px] font-bold uppercase tracking-[0.16em] text-[#0F1A41]/70 group-hover:text-[#8A5A3D] transition-colors">
+                <div className="mt-5 pt-3.5 border-t border-[#0F1A41]/10 flex items-center justify-between text-[11px] font-bold uppercase tracking-[0.16em] text-[#0F1A41]/70 group-hover:text-[#8A5A3D] transition-colors">
                   <span>{isEN ? 'Explore scope' : 'Khám phá giải pháp'}</span>
                   <ArrowRight size={14} className="group-hover:translate-x-1 transition-transform" />
                 </div>
@@ -768,7 +774,7 @@ export default function AboutPage({ onOpenModal }) {
             ))}
           </div>
 
-          <p className="mt-12 text-center font-serif italic text-base sm:text-lg text-[#0F1A41]/70">
+          <p className="mt-7 md:mt-10 text-center font-serif italic text-sm sm:text-lg text-[#0F1A41]/70">
             {isEN
               ? 'One asset. One strategy across its lifecycle.'
               : 'Một tài sản. Một chiến lược xuyên suốt vòng đời.'}
@@ -777,50 +783,65 @@ export default function AboutPage({ onOpenModal }) {
       </section>
 
       {/* ── 6. Brand Architecture (5 thương hiệu — 5 chiến lược định vị) ── */}
-      <section id="brand-arch" className="scroll-mt-28 py-16 md:py-24 bg-[#0A1128] text-white border-b border-white/10">
+      <section id="brand-arch" className="scroll-mt-28 py-10 md:py-14 bg-[#0A1128] text-white border-b border-white/10">
         <div className="max-w-7xl mx-auto px-6 md:px-8">
-          <div className="max-w-3xl mb-14">
-            <p className="text-[11px] font-bold tracking-[0.22em] text-[#B9887B] uppercase mb-3 flex items-center gap-2">
-              <span className="w-1.5 h-1.5 rotate-45 bg-[#B9887B]"></span>
-              Brand Architecture
-            </p>
-            <h2 className="font-serif text-2xl sm:text-3xl md:text-4xl font-normal text-white leading-[1.2] tracking-tight mb-4">
-              {isEN ? '5 brands — 5 positioning strategies' : '5 thương hiệu - 5 chiến lược định vị'}
-            </h2>
-            <p className="text-sm sm:text-base text-white/70 leading-relaxed font-light">
-              {isEN
-                ? 'CityHouse has developed a multi-brand architecture so each property can be positioned according to its characteristics, target market and commercial strategy — rather than applying one formula to every asset.'
-                : 'CityHouse phát triển hệ thống đa thương hiệu để lựa chọn định vị phù hợp với đặc tính tài sản, thị trường mục tiêu và chiến lược khai thác — thay vì áp một công thức cho mọi bất động sản.'}
-            </p>
+          <div className="flex flex-col md:flex-row md:items-end justify-between gap-4 mb-6 md:mb-8">
+            <div className="max-w-2xl">
+              <p className="text-[11px] font-bold tracking-[0.22em] text-[#B9887B] uppercase mb-2 flex items-center gap-2">
+                <span className="w-1.5 h-1.5 rotate-45 bg-[#B9887B]"></span>
+                Brand Architecture
+              </p>
+              <h2 className="font-serif text-xl sm:text-3xl md:text-4xl font-normal text-white leading-[1.2] tracking-tight mb-2">
+                {isEN ? '5 brands — 5 positioning strategies' : '5 thương hiệu - 5 chiến lược định vị'}
+              </h2>
+              <p className="text-xs sm:text-sm text-white/70 leading-relaxed font-light">
+                {isEN
+                  ? 'CityHouse has developed a multi-brand architecture so each property can be positioned according to its characteristics, target market and commercial strategy — rather than applying one formula to every asset.'
+                  : 'CityHouse phát triển hệ thống đa thương hiệu để lựa chọn định vị phù hợp với đặc tính tài sản, thị trường mục tiêu và chiến lược khai thác — thay vì áp một công thức cho mọi bất động sản.'}
+              </p>
+            </div>
+            <div className="flex items-center justify-between md:justify-end gap-4 shrink-0">
+              <button
+                type="button"
+                onClick={() => navigate('/thuong-hieu')}
+                className="font-sans inline-flex items-center gap-2 text-[11px] font-bold uppercase tracking-[0.15em] text-white/85 hover:text-[#B9887B] transition-colors cursor-pointer px-4 py-2 rounded-full border border-white/20 hover:border-[#B9887B]"
+              >
+                <span>{isEN ? 'EXPLORE 5 BRANDS' : 'XEM HỆ THƯƠNG HIỆU'}</span>
+                <ArrowRight size={13} />
+              </button>
+              <span className="lg:hidden font-sans text-[10px] font-semibold uppercase tracking-[0.16em] text-white/45 flex items-center gap-1">
+                <span>{isEN ? 'Swipe' : 'Vuốt'}</span>
+                <ArrowRight size={11} />
+              </span>
+            </div>
           </div>
 
-          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 border-t border-b border-white/12 divide-y sm:divide-y-0 lg:divide-x divide-white/12">
+          <div className="flex lg:grid lg:grid-cols-5 gap-3 lg:gap-0 overflow-x-auto lg:overflow-visible snap-x snap-mandatory no-scrollbar -mx-6 px-6 lg:mx-0 lg:px-0 lg:border-t lg:border-b lg:border-white/12 lg:divide-x lg:divide-white/12">
             {BRAND_ARCHITECTURE.map((brand) => (
               <div
                 key={brand.name}
                 onClick={() => navigate('/thuong-hieu')}
-                className="py-7 lg:py-8 lg:px-6 first:lg:pl-0 last:lg:pr-0 flex flex-col justify-between cursor-pointer group hover:bg-white/[0.02] transition-colors"
+                className="w-[64vw] max-w-[235px] lg:w-auto lg:max-w-none shrink-0 snap-start rounded-xl lg:rounded-none border border-white/12 lg:border-0 bg-white/[0.03] lg:bg-transparent p-4 lg:py-5 lg:px-5 first:lg:pl-0 last:lg:pr-0 flex flex-col justify-between cursor-pointer group hover:bg-white/[0.05] lg:hover:bg-white/[0.02] hover:border-[#B9887B]/50 transition-colors"
               >
                 <div>
-                  <span className="font-serif text-sm font-light text-[#B9887B]/70 group-hover:text-[#B9887B] transition-colors block mb-3">
-                    {brand.code}
-                  </span>
-                  <h3 className="font-serif text-2xl font-normal text-white tracking-wide mb-1">{brand.name}</h3>
-                  <div className="text-[11px] font-medium tracking-[0.14em] uppercase text-[#B9887B] mb-4">{brand.quest}</div>
-                  <p className="text-xs sm:text-[13px] text-white/70 leading-relaxed font-light">
+                  <div className="flex items-center justify-between mb-2">
+                    <span className="font-serif text-xs font-light text-[#B9887B]/80 group-hover:text-[#B9887B] transition-colors">
+                      {brand.code}
+                    </span>
+                    <ArrowRight size={13} className="text-white/35 group-hover:text-[#B9887B] group-hover:translate-x-0.5 transition-all" />
+                  </div>
+                  <h3 className="font-serif text-xl font-normal text-white tracking-wide mb-0.5">{brand.name}</h3>
+                  <div className="text-[10px] font-medium tracking-[0.12em] uppercase text-[#B9887B] mb-2">{brand.quest}</div>
+                  <p className="text-xs text-white/70 leading-relaxed font-light">
                     {isEN ? brand.desc.en : brand.desc.vi}
                   </p>
-                </div>
-                <div className="mt-6 flex items-center gap-2 text-[10px] font-bold uppercase tracking-[0.16em] text-white/45 group-hover:text-[#B9887B] transition-colors">
-                  <span>{isEN ? 'Brand Profile' : 'Xem thương hiệu'}</span>
-                  <ArrowRight size={12} className="group-hover:translate-x-1 transition-transform" />
                 </div>
               </div>
             ))}
           </div>
 
-          <div className="mt-10 flex flex-col md:flex-row md:items-baseline gap-2 md:gap-8 pt-2">
-            <h4 className="font-serif italic text-lg text-[#B9887B] shrink-0">
+          <div className="mt-6 md:mt-8 flex flex-col md:flex-row md:items-baseline gap-1.5 md:gap-8">
+            <h4 className="font-serif italic text-base sm:text-lg text-[#B9887B] shrink-0">
               {isEN
                 ? 'A brand is never chosen before the asset.'
                 : 'Thương hiệu không được lựa chọn trước tài sản.'}
@@ -835,35 +856,41 @@ export default function AboutPage({ onOpenModal }) {
       </section>
 
       {/* ── 7. Mô hình khai thác (Serviced Apartment · Aparthotel · Hybrid Hotel) ── */}
-      <section id="models" className="scroll-mt-28 py-16 md:py-24 bg-[#F4EFEA] text-[#0F1A41] border-b border-[#0F1A41]/10">
+      <section id="models" className="scroll-mt-28 py-10 md:py-16 bg-[#F4EFEA] text-[#0F1A41] border-b border-[#0F1A41]/10">
         <div className="max-w-7xl mx-auto px-6 md:px-8">
-          <div className="max-w-3xl mb-14">
-            <p className="text-[11px] font-bold tracking-[0.22em] text-[#B9887B] uppercase mb-3 flex items-center gap-2">
-              <span className="w-1.5 h-1.5 rotate-45 bg-[#B9887B]"></span>
-              {isEN ? 'Operating Models' : 'Mô hình khai thác'}
-            </p>
-            <h2 className="font-serif text-2xl sm:text-3xl md:text-4xl font-normal text-[#0F1A41] leading-[1.2] tracking-tight mb-4">
-              {isEN ? 'One asset — multiple operating possibilities' : 'Một tài sản - nhiều khả năng khai thác'}
-            </h2>
-            <p className="text-sm sm:text-base text-[#0F1A41]/75 leading-relaxed font-light">
-              {isEN
-                ? 'Not every hospitality property should become a hotel. CityHouse evaluates actual market demand to define the most suitable operating structure for each asset.'
-                : 'Không phải mọi bất động sản lưu trú đều nên trở thành khách sạn. CityHouse đánh giá nhu cầu thực tế của từng thị trường để xác lập cấu trúc khai thác phù hợp.'}
-            </p>
+          <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-3 mb-6 md:mb-10">
+            <div className="max-w-3xl">
+              <p className="text-[11px] font-bold tracking-[0.22em] text-[#B9887B] uppercase mb-2 flex items-center gap-2">
+                <span className="w-1.5 h-1.5 rotate-45 bg-[#B9887B]"></span>
+                {isEN ? 'Operating Models' : 'Mô hình khai thác'}
+              </p>
+              <h2 className="font-serif text-2xl sm:text-3xl md:text-4xl font-normal text-[#0F1A41] leading-[1.2] tracking-tight mb-2">
+                {isEN ? 'One asset — multiple operating possibilities' : 'Một tài sản - nhiều khả năng khai thác'}
+              </h2>
+              <p className="text-xs sm:text-base text-[#0F1A41]/75 leading-relaxed font-light">
+                {isEN
+                  ? 'Not every hospitality property should become a hotel. CityHouse evaluates actual market demand to define the most suitable operating structure for each asset.'
+                  : 'Không phải mọi bất động sản lưu trú đều nên trở thành khách sạn. CityHouse đánh giá nhu cầu thực tế của từng thị trường để xác lập cấu trúc khai thác phù hợp.'}
+              </p>
+            </div>
+            <span className="md:hidden font-sans text-[10px] font-semibold uppercase tracking-[0.16em] text-[#0F1A41]/45 flex items-center gap-1 shrink-0">
+              <span>{isEN ? 'Swipe' : 'Vuốt'}</span>
+              <ArrowRight size={11} />
+            </span>
           </div>
 
-          <div className="grid grid-cols-1 md:grid-cols-3 border-t border-b border-[#0F1A41]/15 divide-y md:divide-y-0 md:divide-x divide-[#0F1A41]/12">
+          <div className="flex md:grid md:grid-cols-3 gap-3.5 md:gap-0 overflow-x-auto md:overflow-visible snap-x snap-mandatory no-scrollbar -mx-6 px-6 md:mx-0 md:px-0 md:border-t md:border-b md:border-[#0F1A41]/15 md:divide-x md:divide-[#0F1A41]/12">
             {OPERATING_MODELS.map((model) => (
               <div
                 key={model.title}
-                className="py-8 md:py-10 md:px-8 first:md:pl-0 last:md:pr-0 flex flex-col justify-between"
+                className="w-[78vw] max-w-[300px] md:w-auto md:max-w-none shrink-0 snap-start rounded-2xl md:rounded-none border border-[#0F1A41]/12 md:border-0 bg-[#FFFEFB] md:bg-transparent p-5 md:py-8 md:px-8 first:md:pl-0 last:md:pr-0 flex flex-col justify-between"
               >
                 <div>
-                  <span className="inline-block text-[10px] font-bold tracking-[0.2em] uppercase text-[#B9887B] mb-3">
+                  <span className="inline-block text-[10px] font-bold tracking-[0.2em] uppercase text-[#B9887B] mb-2">
                     {model.since}
                   </span>
-                  <h3 className="font-serif text-xl sm:text-2xl font-normal text-[#0F1A41] mb-3 tracking-wide">{model.title}</h3>
-                  <p className="text-sm text-[#0F1A41]/75 leading-relaxed font-light">
+                  <h3 className="font-serif text-lg sm:text-2xl font-normal text-[#0F1A41] mb-2 tracking-wide">{model.title}</h3>
+                  <p className="text-xs sm:text-sm text-[#0F1A41]/75 leading-relaxed font-light">
                     {isEN ? model.desc.en : model.desc.vi}
                   </p>
                 </div>
@@ -871,7 +898,7 @@ export default function AboutPage({ onOpenModal }) {
             ))}
           </div>
 
-          <blockquote className="mt-10 pl-6 border-l-2 border-[#B9887B] font-serif italic text-base sm:text-xl text-[#0F1A41]/90 max-w-3xl">
+          <blockquote className="mt-7 md:mt-9 pl-4 sm:pl-6 border-l-2 border-[#B9887B] font-serif italic text-sm sm:text-xl text-[#0F1A41]/90 max-w-3xl">
             {isEN
               ? '“The operating model must serve the asset — not force the asset to serve a predefined model.”'
               : '“Mô hình vận hành phải phục vụ tài sản — không phải tài sản phục vụ một mô hình có sẵn.”'}
@@ -880,10 +907,10 @@ export default function AboutPage({ onOpenModal }) {
       </section>
 
       {/* ── 8. Demand Network (300+ Doanh nghiệp & tập đoàn) ── */}
-      <section className="py-16 md:py-24 bg-[#FFFEFB] text-[#0F1A41] border-b border-[#0F1A41]/10">
+      <section className="py-10 md:py-16 bg-[#FFFEFB] text-[#0F1A41] border-b border-[#0F1A41]/10">
         <div className="max-w-7xl mx-auto px-6 md:px-8">
-          <div className="grid grid-cols-1 lg:grid-cols-12 gap-12 items-center">
-            <div className="lg:col-span-5 space-y-5">
+          <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-12 items-center">
+            <div className="lg:col-span-5 space-y-4">
               <p className="text-[11px] font-bold tracking-[0.22em] text-[#B9887B] uppercase flex items-center gap-2">
                 <span className="w-1.5 h-1.5 rotate-45 bg-[#B9887B]"></span>
                 Demand Network
@@ -893,14 +920,14 @@ export default function AboutPage({ onOpenModal }) {
                   ? 'Commercial capabilities built from real market demand'
                   : 'Năng lực khai thác được xây dựng từ thị trường thực'}
               </h2>
-              <p className="text-sm text-[#0F1A41]/75 leading-relaxed font-light">
+              <p className="text-xs sm:text-sm text-[#0F1A41]/75 leading-relaxed font-light">
                 {isEN
                   ? 'Through years of operations, CityHouse has built a corporate client network serving the accommodation needs of professionals, managers, employees and business partners in Ho Chi Minh City.'
                   : 'Qua nhiều năm vận hành, CityHouse xây dựng mạng lưới khách hàng doanh nghiệp phục vụ nhu cầu lưu trú của chuyên gia, quản lý, nhân sự và đối tác tại TP.HCM.'}
               </p>
 
-              <div className="py-5 border-t border-b border-[#0F1A41]/12 flex items-baseline gap-5">
-                <span className="font-serif text-4xl sm:text-5xl font-light text-[#B9887B] shrink-0">300+</span>
+              <div className="py-3.5 sm:py-4 border-t border-b border-[#0F1A41]/12 flex items-baseline gap-4">
+                <span className="font-serif text-3xl sm:text-5xl font-light text-[#B9887B] shrink-0">300+</span>
                 <p className="text-xs sm:text-sm font-medium text-[#0F1A41]/80 leading-relaxed">
                   {isEN
                     ? 'Companies & corporations in the CityHouse client network'
@@ -920,48 +947,48 @@ export default function AboutPage({ onOpenModal }) {
               </p>
             </div>
 
-            <div className="lg:col-span-7 space-y-5">
-              <div className="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 border-t border-l border-[#0F1A41]/10 bg-white">
+            <div className="lg:col-span-7 space-y-4">
+              <div className="grid grid-cols-3 sm:grid-cols-4 border-t border-l border-[#0F1A41]/10 bg-white">
                 {CORPORATE_PARTNER_LOGOS.map((partner) => (
                   <div
                     key={partner.name}
                     title={partner.name}
-                    className="group h-24 sm:h-28 px-4 py-3 border-r border-b border-[#0F1A41]/10 flex items-center justify-center bg-white hover:bg-[#F4EFEA]/45 transition-colors duration-300"
+                    className="group h-16 sm:h-24 px-3 py-2 border-r border-b border-[#0F1A41]/10 flex items-center justify-center bg-white hover:bg-[#F4EFEA]/45 transition-colors duration-300"
                   >
                     <img
                       src={partner.src}
                       alt={partner.name}
                       loading="lazy"
-                      className="max-h-14 w-auto max-w-[85%] object-contain mix-blend-multiply group-hover:scale-105 transition-transform duration-300"
+                      className="max-h-10 sm:max-h-14 w-auto max-w-[85%] object-contain mix-blend-multiply group-hover:scale-105 transition-transform duration-300"
                     />
                   </div>
                 ))}
-                <div className="h-24 sm:h-28 px-4 py-3 border-r border-b border-[#0F1A41]/10 flex flex-col items-center justify-center bg-[#F4EFEA]/65 text-center">
-                  <span className="font-serif text-2xl sm:text-3xl font-light text-[#B9887B] leading-none">
+                <div className="h-16 sm:h-24 px-3 py-2 border-r border-b border-[#0F1A41]/10 flex flex-col items-center justify-center bg-[#F4EFEA]/65 text-center">
+                  <span className="font-serif text-xl sm:text-3xl font-light text-[#B9887B] leading-none">
                     300+
                   </span>
-                  <span className="mt-1.5 font-sans text-[10px] font-semibold tracking-[0.16em] uppercase text-[#0F1A41]/60">
+                  <span className="mt-1 font-sans text-[9px] sm:text-[10px] font-semibold tracking-[0.14em] uppercase text-[#0F1A41]/60">
                     {isEN ? 'Partners' : 'Đối tác'}
                   </span>
                 </div>
               </div>
 
-              <div className="pt-2">
-                <p className="text-[10px] font-semibold tracking-[0.2em] uppercase text-[#0F1A41]/45 mb-3">
+              <div className="pt-1">
+                <p className="text-[10px] font-semibold tracking-[0.2em] uppercase text-[#0F1A41]/45 mb-2.5">
                   {isEN ? 'Distribution & Payment Ecosystem' : 'Hệ sinh thái phân phối & thanh toán'}
                 </p>
-                <div className="grid grid-cols-3 sm:grid-cols-5 border-t border-l border-[#0F1A41]/10 bg-white">
+                <div className="grid grid-cols-5 border-t border-l border-[#0F1A41]/10 bg-white">
                   {ECOSYSTEM_PARTNER_LOGOS.map((partner) => (
                     <div
                       key={partner.name}
                       title={partner.name}
-                      className="group h-16 px-3 py-2 border-r border-b border-[#0F1A41]/10 flex items-center justify-center bg-white hover:bg-[#F4EFEA]/45 transition-colors duration-300"
+                      className="group h-12 sm:h-16 px-2 sm:px-3 py-2 border-r border-b border-[#0F1A41]/10 flex items-center justify-center bg-white hover:bg-[#F4EFEA]/45 transition-colors duration-300"
                     >
                       <img
                         src={partner.src}
                         alt={partner.name}
                         loading="lazy"
-                        className="max-h-9 w-auto max-w-[88%] object-contain mix-blend-multiply group-hover:scale-105 transition-transform duration-300"
+                        className="max-h-6 sm:max-h-9 w-auto max-w-[88%] object-contain mix-blend-multiply group-hover:scale-105 transition-transform duration-300"
                       />
                     </div>
                   ))}
@@ -973,45 +1000,51 @@ export default function AboutPage({ onOpenModal }) {
       </section>
 
       {/* ── 9. Dấu ấn CityHouse (Mỗi tài sản là một bài toán khác nhau) ── */}
-      <section id="track-record" className="scroll-mt-28 py-16 md:py-24 bg-[#F4EFEA] text-[#0F1A41] border-b border-[#0F1A41]/10">
+      <section id="track-record" className="scroll-mt-28 py-10 md:py-16 bg-[#F4EFEA] text-[#0F1A41] border-b border-[#0F1A41]/10">
         <div className="max-w-7xl mx-auto px-6 md:px-8">
-          <div className="max-w-3xl mb-14">
-            <p className="text-[11px] font-bold tracking-[0.22em] text-[#B9887B] uppercase mb-3 flex items-center gap-2">
-              <span className="w-1.5 h-1.5 rotate-45 bg-[#B9887B]"></span>
-              {isEN ? 'CityHouse Track Record' : 'Dấu ấn CityHouse'}
-            </p>
-            <h2 className="font-serif text-2xl sm:text-3xl md:text-4xl font-normal text-[#0F1A41] leading-[1.2] tracking-tight mb-4">
-              {isEN ? 'Every asset presents a different challenge' : 'Mỗi tài sản là một bài toán khác nhau'}
-            </h2>
-            <p className="text-sm sm:text-base text-[#0F1A41]/75 leading-relaxed font-light">
-              {isEN
-                ? "CityHouse's capabilities are reflected not only in the number of properties under operation, but in how we participate and create value at different stages of each asset."
-                : 'Năng lực của CityHouse không chỉ được thể hiện qua số lượng bất động sản đang vận hành, mà qua cách chúng tôi tham gia và tạo giá trị tại từng giai đoạn khác nhau của tài sản.'}
-            </p>
+          <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-3 mb-6 md:mb-10">
+            <div className="max-w-3xl">
+              <p className="text-[11px] font-bold tracking-[0.22em] text-[#B9887B] uppercase mb-2 flex items-center gap-2">
+                <span className="w-1.5 h-1.5 rotate-45 bg-[#B9887B]"></span>
+                {isEN ? 'CityHouse Track Record' : 'Dấu ấn CityHouse'}
+              </p>
+              <h2 className="font-serif text-2xl sm:text-3xl md:text-4xl font-normal text-[#0F1A41] leading-[1.2] tracking-tight mb-2">
+                {isEN ? 'Every asset presents a different challenge' : 'Mỗi tài sản là một bài toán khác nhau'}
+              </h2>
+              <p className="text-xs sm:text-base text-[#0F1A41]/75 leading-relaxed font-light">
+                {isEN
+                  ? "CityHouse's capabilities are reflected not only in the number of properties under operation, but in how we participate and create value at different stages of each asset."
+                  : 'Năng lực của CityHouse không chỉ được thể hiện qua số lượng bất động sản đang vận hành, mà qua cách chúng tôi tham gia và tạo giá trị tại từng giai đoạn khác nhau của tài sản.'}
+              </p>
+            </div>
+            <span className="lg:hidden font-sans text-[10px] font-semibold uppercase tracking-[0.16em] text-[#0F1A41]/45 flex items-center gap-1 shrink-0">
+              <span>{isEN ? 'Swipe' : 'Vuốt'}</span>
+              <ArrowRight size={11} />
+            </span>
           </div>
 
-          <div className="grid grid-cols-1 lg:grid-cols-3 border-t border-[#0F1A41]/15 divide-y lg:divide-y-0 lg:divide-x divide-[#0F1A41]/12">
+          <div className="flex lg:grid lg:grid-cols-3 gap-3.5 lg:gap-0 overflow-x-auto lg:overflow-visible snap-x snap-mandatory no-scrollbar -mx-6 px-6 lg:mx-0 lg:px-0 lg:border-t lg:border-[#0F1A41]/15 lg:divide-x lg:divide-[#0F1A41]/12">
             {TRACK_RECORD_CASES.map((item) => (
               <div
                 key={item.title}
                 onClick={() => navigate(item.path)}
-                className="py-8 lg:py-10 lg:px-8 first:lg:pl-0 last:lg:pr-0 flex flex-col justify-between cursor-pointer group"
+                className="w-[82vw] max-w-[320px] sm:w-[50vw] lg:w-auto lg:max-w-none shrink-0 snap-start rounded-2xl lg:rounded-none border border-[#0F1A41]/12 lg:border-0 bg-[#FFFEFB] lg:bg-transparent p-5 lg:py-8 lg:px-8 first:lg:pl-0 last:lg:pr-0 flex flex-col justify-between cursor-pointer group"
               >
                 <div>
-                  <span className="text-[10px] font-bold uppercase tracking-[0.2em] text-[#B9887B] block mb-2.5">
+                  <span className="text-[10px] font-bold uppercase tracking-[0.2em] text-[#B9887B] block mb-2">
                     Selected Project
                   </span>
-                  <h3 className="font-serif text-xl sm:text-2xl font-normal text-[#0F1A41] mb-3 group-hover:text-[#8A5A3D] transition-colors">
+                  <h3 className="font-serif text-lg sm:text-2xl font-normal text-[#0F1A41] mb-2.5 group-hover:text-[#8A5A3D] transition-colors">
                     {item.title}
                   </h3>
-                  <div className="text-xs font-medium text-[#0F1A41]/80 pb-4 mb-4 border-b border-[#0F1A41]/10 leading-relaxed">
+                  <div className="text-[11px] sm:text-xs font-medium text-[#0F1A41]/80 pb-3 mb-3 border-b border-[#0F1A41]/10 leading-relaxed">
                     {isEN ? item.flow.en : item.flow.vi}
                   </div>
-                  <p className="text-sm text-[#0F1A41]/70 leading-relaxed font-light">
+                  <p className="text-xs sm:text-sm text-[#0F1A41]/70 leading-relaxed font-light">
                     {isEN ? item.desc.en : item.desc.vi}
                   </p>
                 </div>
-                <div className="mt-8 flex items-center gap-2 text-[11px] font-bold uppercase tracking-[0.16em] text-[#0F1A41]/75 group-hover:text-[#8A5A3D] transition-colors">
+                <div className="mt-5 flex items-center gap-2 text-[11px] font-bold uppercase tracking-[0.16em] text-[#0F1A41]/75 group-hover:text-[#8A5A3D] transition-colors">
                   <span>{isEN ? 'View Project' : 'Xem dự án'}</span>
                   <ArrowRight size={14} className="group-hover:translate-x-1 transition-transform" />
                 </div>
@@ -1022,10 +1055,10 @@ export default function AboutPage({ onOpenModal }) {
       </section>
 
       {/* ── 10. Đội ngũ đồng hành & 8 Năng lực cốt lõi ── */}
-      <section id="capabilities" className="scroll-mt-28 py-16 md:py-24 bg-[#FFFEFB] text-[#0F1A41] border-b border-[#0F1A41]/10">
+      <section id="capabilities" className="scroll-mt-28 py-10 md:py-16 bg-[#FFFEFB] text-[#0F1A41] border-b border-[#0F1A41]/10">
         <div className="max-w-7xl mx-auto px-6 md:px-8">
-          <div className="grid grid-cols-1 lg:grid-cols-12 gap-12 items-center mb-16">
-            <div className="lg:col-span-6 space-y-5">
+          <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-12 items-center mb-10 md:mb-12">
+            <div className="lg:col-span-6 space-y-4">
               <p className="text-[11px] font-bold tracking-[0.22em] text-[#B9887B] uppercase flex items-center gap-2">
                 <span className="w-1.5 h-1.5 rotate-45 bg-[#B9887B]"></span>
                 {isEN ? 'Integrated Team' : 'Đội ngũ đồng hành'}
@@ -1033,12 +1066,12 @@ export default function AboutPage({ onOpenModal }) {
               <h2 className="font-serif text-2xl sm:text-3xl md:text-4xl font-normal text-[#0F1A41] leading-[1.2] tracking-tight">
                 {isEN ? 'More than an operator' : 'Không chỉ là một đơn vị vận hành'}
               </h2>
-              <p className="text-sm text-[#0F1A41]/75 leading-relaxed font-light">
+              <p className="text-xs sm:text-sm text-[#0F1A41]/75 leading-relaxed font-light">
                 {isEN
                   ? 'Behind every asset is the coordination of multiple capabilities: market research, product development, design, finance, branding, commercial strategy, revenue management, technology and operations.'
                   : 'Phía sau mỗi tài sản là sự phối hợp giữa nhiều năng lực: nghiên cứu thị trường, phát triển sản phẩm, thiết kế, tài chính, thương hiệu, kinh doanh, quản trị doanh thu, công nghệ và vận hành.'}
               </p>
-              <p className="text-sm text-[#0F1A41]/75 leading-relaxed font-light">
+              <p className="text-xs sm:text-sm text-[#0F1A41]/75 leading-relaxed font-light">
                 {isEN ? (
                   <>
                     The CityHouse team partners with Property Owners from asset direction to development, commercialization and operations management — with one shared objective:{' '}
@@ -1066,12 +1099,12 @@ export default function AboutPage({ onOpenModal }) {
                   loading="lazy"
                 />
                 <div className="absolute inset-0 bg-gradient-to-t from-[#0F1A41]/85 via-[#0F1A41]/20 to-transparent" />
-                <div className="absolute bottom-5 left-5 right-5 text-white">
-                  <div className="inline-flex items-center gap-2 text-[10px] font-bold uppercase tracking-[0.2em] text-[#B9887B] mb-1">
+                <div className="absolute bottom-4 left-4 right-4 sm:bottom-5 sm:left-5 sm:right-5 text-white">
+                  <div className="inline-flex items-center gap-2 text-[9.5px] sm:text-[10px] font-bold uppercase tracking-[0.18em] text-[#B9887B] mb-1">
                     <Building2 size={13} />
                     <span>CH · {isEN ? 'One team – Multiple capabilities – One goal' : 'Một đội ngũ – Nhiều năng lực – Cùng một mục tiêu'}</span>
                   </div>
-                  <p className="font-serif text-base sm:text-lg font-normal">
+                  <p className="font-serif text-sm sm:text-lg font-normal">
                     {isEN
                       ? 'Turning real estate potential into sustainable value.'
                       : 'Biến tiềm năng của bất động sản thành giá trị bền vững.'}
@@ -1082,21 +1115,23 @@ export default function AboutPage({ onOpenModal }) {
           </div>
 
           <div>
-            <h3 className="font-serif text-xl sm:text-2xl font-normal text-[#0F1A41] mb-8">
+            <h3 className="font-serif text-xl sm:text-2xl font-normal text-[#0F1A41] mb-5 md:mb-7">
               {isEN ? 'CityHouse Core Capabilities' : 'Các năng lực cốt lõi của CityHouse'}
             </h3>
-            <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 border-t border-[#0F1A41]/12">
-              {CORE_CAPABILITIES.map(({ title, Icon, desc }) => (
+            <div className="grid grid-cols-2 lg:grid-cols-4 border-t border-[#0F1A41]/12">
+              {CORE_CAPABILITIES.map(({ title, Icon, desc }, idx) => (
                 <div
                   key={title}
-                  className="py-6 sm:pr-6 border-b border-[#0F1A41]/12 flex items-start gap-4 group"
+                  className={`py-4 sm:py-5 border-b border-[#0F1A41]/12 flex flex-col sm:flex-row items-start gap-2.5 sm:gap-4 group ${
+                    idx % 2 === 1 ? 'pl-3.5 sm:pl-6 lg:pl-0 border-l sm:border-l-0 border-[#0F1A41]/10' : 'pr-3.5 sm:pr-6'
+                  }`}
                 >
-                  <div className="shrink-0 w-9 h-9 rounded-full border border-[#0F1A41]/15 flex items-center justify-center text-[#B9887B] group-hover:border-[#B9887B] transition-colors">
-                    <Icon size={16} strokeWidth={1.5} />
+                  <div className="shrink-0 w-8 h-8 sm:w-9 sm:h-9 rounded-full border border-[#0F1A41]/15 flex items-center justify-center text-[#B9887B] group-hover:border-[#B9887B] transition-colors">
+                    <Icon size={15} strokeWidth={1.5} />
                   </div>
                   <div>
-                    <h4 className="font-serif text-base font-medium text-[#0F1A41] mb-1">{title}</h4>
-                    <p className="text-xs sm:text-[13px] text-[#0F1A41]/70 leading-relaxed font-light">
+                    <h4 className="font-serif text-sm sm:text-base font-medium text-[#0F1A41] mb-0.5 sm:mb-1 leading-snug">{title}</h4>
+                    <p className="text-[11px] sm:text-[13px] text-[#0F1A41]/70 leading-relaxed font-light">
                       {isEN ? desc.en : desc.vi}
                     </p>
                   </div>
@@ -1108,47 +1143,47 @@ export default function AboutPage({ onOpenModal }) {
       </section>
 
       {/* ── 11. CityHouse Philosophy & Start with the Asset CTA ── */}
-      <section className="py-16 md:py-24 bg-[#0A1128] text-white border-b border-white/10">
+      <section className="py-10 md:py-16 bg-[#0A1128] text-white border-b border-white/10">
         <div className="max-w-5xl mx-auto px-6 md:px-8 text-center">
-          <p className="text-[11px] font-bold tracking-[0.25em] text-[#B9887B] uppercase mb-3">
+          <p className="text-[11px] font-bold tracking-[0.25em] text-[#B9887B] uppercase mb-2">
             CityHouse Philosophy
           </p>
-          <h2 className="font-serif text-2xl sm:text-3xl md:text-4xl font-normal text-white leading-[1.2] tracking-tight mb-6">
+          <h2 className="font-serif text-2xl sm:text-3xl md:text-4xl font-normal text-white leading-[1.2] tracking-tight mb-4">
             Distinctive Stays, Uniquely Crafted.
           </h2>
-          <p className="text-sm sm:text-base text-white/70 max-w-2xl mx-auto leading-relaxed font-light mb-12">
+          <p className="text-xs sm:text-base text-white/70 max-w-2xl mx-auto leading-relaxed font-light mb-7 md:mb-10">
             {isEN
               ? 'Every asset has a different location, architecture, customer profile — and a different potential.'
               : 'Mỗi tài sản có một vị trí khác nhau, một kiến trúc khác nhau, một nhóm khách hàng khác nhau — và một tiềm năng khác nhau.'}
           </p>
 
-          <div className="grid grid-cols-1 md:grid-cols-2 max-w-3xl mx-auto text-left border-t border-b border-white/12 divide-y md:divide-y-0 md:divide-x divide-white/12 mb-16">
-            <div className="py-7 md:pr-8">
-              <div className="text-[10px] font-bold uppercase tracking-[0.2em] text-white/50 mb-2.5">
+          <div className="grid grid-cols-1 sm:grid-cols-2 max-w-3xl mx-auto text-left border-t border-b border-white/12 divide-y sm:divide-y-0 sm:divide-x divide-white/12 mb-8 md:mb-12">
+            <div className="py-4 sm:py-6 sm:pr-7">
+              <div className="text-[10px] font-bold uppercase tracking-[0.18em] text-white/50 mb-1.5">
                 {isEN ? 'CityHouse does not begin with the question' : 'CityHouse không bắt đầu bằng câu hỏi'}
               </div>
-              <p className="font-serif italic text-lg sm:text-xl text-white/70">
+              <p className="font-serif italic text-base sm:text-xl text-white/70">
                 {isEN ? '“How should we operate this asset?”' : '“Chúng ta sẽ vận hành tài sản này như thế nào?”'}
               </p>
             </div>
-            <div className="py-7 md:pl-8">
-              <div className="text-[10px] font-bold uppercase tracking-[0.2em] text-[#B9887B] mb-2.5">
+            <div className="py-4 sm:py-6 sm:pl-7">
+              <div className="text-[10px] font-bold uppercase tracking-[0.18em] text-[#B9887B] mb-1.5">
                 {isEN ? 'Instead, we begin by asking' : 'Mà bắt đầu bằng câu hỏi'}
               </div>
-              <p className="font-serif italic text-lg sm:text-xl text-white">
+              <p className="font-serif italic text-base sm:text-xl text-white">
                 {isEN ? '“What could this asset become?”' : '“Tài sản này có thể trở thành điều gì?”'}
               </p>
             </div>
           </div>
 
           <div>
-            <p className="text-[11px] font-bold tracking-[0.22em] text-[#B9887B] uppercase mb-3">
+            <p className="text-[11px] font-bold tracking-[0.22em] text-[#B9887B] uppercase mb-2">
               {isEN ? 'Start with the Asset' : 'Bắt đầu từ tài sản'}
             </p>
-            <h3 className="font-serif text-2xl sm:text-3xl font-normal text-white mb-4">
+            <h3 className="font-serif text-xl sm:text-3xl font-normal text-white mb-3">
               {isEN ? "Start with the asset's potential value" : 'Bắt đầu từ giá trị tiềm năng của tài sản'}
             </h3>
-            <p className="text-xs sm:text-sm text-white/70 max-w-2xl mx-auto leading-relaxed font-light mb-8">
+            <p className="text-xs sm:text-sm text-white/70 max-w-2xl mx-auto leading-relaxed font-light mb-6">
               {isEN
                 ? "Whether a property is in the idea stage, under development, already operating or in need of repositioning, CityHouse can work with Property Owners to reassess the asset's current position, market potential and next stage of growth."
                 : 'Dù bất động sản đang ở giai đoạn ý tưởng, phát triển, vận hành hay cần được tái định vị, CityHouse có thể cùng Chủ đầu tư đánh giá lại vị trí hiện tại của tài sản, tiềm năng thị trường và những lựa chọn phát triển tiếp theo.'}

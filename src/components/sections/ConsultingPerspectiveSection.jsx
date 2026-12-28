@@ -27,9 +27,9 @@ export default function ConsultingPerspectiveSection({
   quotePoints = [],
 }) {
   return (
-    <section className="py-16 md:py-24 bg-[#FFFEFB] text-[#0F1A41] border-b border-[#0F1A41]/10 font-sans">
+    <section className="py-10 md:py-16 bg-[#FFFEFB] text-[#0F1A41] border-b border-[#0F1A41]/10 font-sans">
       <div className="max-w-7xl mx-auto px-6 md:px-8">
-        <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-14 items-start">
+        <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-14 items-start">
           {/* Left Column: Editorial Narrative & Hairline Principles */}
           <div className="lg:col-span-6">
             <div className="flex items-center gap-3 font-sans text-[11px] uppercase tracking-[0.22em] text-[#8A5A3D] font-bold mb-3.5">
@@ -45,35 +45,35 @@ export default function ConsultingPerspectiveSection({
 
             <div className="my-5 h-[1px] w-12 bg-[#B9887B]/75" aria-hidden="true" />
 
-            <div className="space-y-3 mb-8 max-w-xl">
-              <p className="text-sm sm:text-[15px] text-[#0F1A41]/72 leading-[1.7] font-light">
+            <div className="space-y-2.5 mb-6">
+              <p className="text-sm sm:text-[15px] text-[#0F1A41]/72 leading-[1.65] font-light">
                 {leadCopy}
               </p>
-              <p className="text-sm sm:text-[15px] text-[#0F1A41]/90 leading-[1.7] font-normal">
+              <p className="text-sm sm:text-[15px] text-[#0F1A41]/90 leading-[1.65] font-normal">
                 {subCopy}
               </p>
             </div>
 
             {itemsLayout === 'grid' ? (
-              <div className="grid grid-cols-1 sm:grid-cols-2 border-t border-[#0F1A41]/12">
+              <div className="grid grid-cols-2 border-t border-[#0F1A41]/12">
                 {items.map((item, idx) => (
                   <div
                     key={item.num || item.title || idx}
-                    className={`py-4 sm:py-5 border-b border-[#0F1A41]/12 group ${
+                    className={`py-3.5 sm:py-5 border-b border-[#0F1A41]/12 group ${
                       idx % 2 === 0
-                        ? 'sm:pr-6 sm:border-r sm:border-[#0F1A41]/12'
-                        : 'sm:pl-6'
+                        ? 'pr-3.5 sm:pr-6 border-r border-[#0F1A41]/12'
+                        : 'pl-3.5 sm:pl-6'
                     }`}
                   >
-                    <div className="flex items-baseline gap-2.5 mb-1.5">
-                      <span className="font-serif text-sm font-light text-[#B9887B] tabular-nums">
+                    <div className="flex items-baseline gap-2 mb-1">
+                      <span className="font-serif text-xs sm:text-sm font-light text-[#B9887B] tabular-nums">
                         {item.num || String(idx + 1).padStart(2, '0')}
                       </span>
-                      <h3 className="font-serif text-[17px] font-medium text-[#0F1A41] group-hover:text-[#8A5A3D] transition-colors">
+                      <h3 className="font-serif text-sm sm:text-[17px] font-medium text-[#0F1A41] group-hover:text-[#8A5A3D] transition-colors leading-snug">
                         {item.title}
                       </h3>
                     </div>
-                    <p className="text-xs sm:text-[13.5px] text-[#0F1A41]/68 leading-relaxed font-light">
+                    <p className="text-[11px] sm:text-[13.5px] text-[#0F1A41]/68 leading-relaxed font-light">
                       {item.desc}
                     </p>
                   </div>
