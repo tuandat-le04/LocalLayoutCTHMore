@@ -8,6 +8,20 @@ import {
   useToast,
 } from '../components/AdminUI.jsx';
 import { BilingualInput } from '../components/BilingualInput.jsx';
+import { adminApi } from '../services/api.js';
+
+const ENDPOINT_MAP = {
+  locations: '/admin/locations',
+  'nearby-places': '/admin/nearby-places',
+  'surrounding-amenities': '/admin/surrounding-amenities',
+  brands: '/admin/brands',
+  tags: '/admin/tags',
+  'article-tags': '/admin/tags',
+  'article-categories': '/admin/tags',
+  amenities: '/admin/amenities',
+  'room-types': '/admin/room-types',
+  partners: '/admin/partners',
+};
 
 const RESOURCE_CONFIG = {
   locations: {
@@ -64,7 +78,7 @@ const RESOURCE_CONFIG = {
   },
 };
 
-export function MasterDataPage({ resourceKey, items, setItems }) {
+export function MasterDataPage({ resourceKey, items, setItems, properties = [] }) {
   const cfg = RESOURCE_CONFIG[resourceKey] || RESOURCE_CONFIG.tags;
   const { addToast } = useToast();
   const [search, setSearch] = useState('');
@@ -117,31 +131,41 @@ export function MasterDataPage({ resourceKey, items, setItems }) {
     setModalOpen(true);
   };
 
-  const handleSave = (e) => {
+  const handleSave = async (e) => {
     e.preventDefault();
-    const isPlainName = resourceKey === 'brands' || resourceKey === 'partners';
-    const nextItem = {
-      id: editing ? editing.id : `${resourceKey}-${Date.now()}`,
-      name: isPlainName ? form.plainName : form.name,
-      slug: form.slug || undefined,
+    const endpoint = ENDPOINT_MAP[resourceKey] || '/admin/tags';
+    const isPlainName = resourceKey === 'brands';
+    const defaultPropId = editing?.propertyId || properties[0]?.id;
+
+    const payload = {
+      name: isPlainName ? form.plainName : resourceKey === 'partners' ? { vi: form.plainName, en: form.plainName } : form.name,
+      ...(form.slug ? { slug: form.slug } : {}),
       ...(resourceKey === 'amenities' ? { type: form.extra1 || 'Property' } : {}),
-      ...(resourceKey === 'partners' ? { group: form.extra1, website: form.extra2, orderIndex: items.length + 1 } : {}),
-      ...(resourceKey === 'brands' ? { tagline: form.bilingualExtra, logo: (form.plainName || 'B').slice(0, 2).toUpperCase() } : {}),
-      ...(resourceKey === 'nearby-places' ? { distance: form.extra1, category: form.extra2, propertyName: 'CityHouse - Soul Kabana' } : {}),
-      ...(resourceKey === 'room-types' ? { area: form.extra1, price: form.extra2, propertyName: 'CityHouse - Soul Kabana' } : {}),
-      ...(resourceKey === 'surrounding-amenities' ? { description: form.bilingualExtra } : {}),
+      ...(resourceKey === 'partners' ? { group: form.extra1 || 'INVESTOR', websiteUrl: form.extra2 || undefined } : {}),
+      ...(resourceKey === 'brands' ? { tagline: form.bilingualExtra } : {}),
+      ...(resourceKey === 'nearby-places' ? { distance: form.extra1, propertyId: defaultPropId } : {}),
+      ...(resourceKey === 'room-types' ? { propertyId: defaultPropId, ...(form.extra2 ? { pricePerNight: Number(form.extra2) || undefined } : {}) } : {}),
       ...(resourceKey === 'tags' ? { type: 'GENERAL' } : {}),
       ...(resourceKey === 'article-tags' ? { type: 'ARTICLE' } : {}),
+      ...(resourceKey === 'article-categories' ? { type: 'ARTICLE_CATEGORY' } : {}),
     };
 
-    if (editing) {
-      setItems((prev) => prev.map((x) => (x.id === editing.id ? { ...x, ...nextItem } : x)));
-      addToast('Đã cập nhật dữ liệu.');
-    } else {
-      setItems((prev) => [nextItem, ...prev]);
-      addToast('Đã thêm mới dữ liệu.');
+    try {
+      if (editing) {
+        const res = await adminApi.put(`${endpoint}/${editing.id}`, payload);
+        const saved = res?.data || { ...editing, ...payload };
+        setItems((prev) => prev.map((x) => (x.id === editing.id ? saved : x)));
+        addToast('Đã cập nhật dữ liệu.');
+      } else {
+        const res = await adminApi.post(endpoint, payload);
+        const created = res?.data || { id: `${resourceKey}-${Date.now()}`, ...payload };
+        setItems((prev) => [created, ...prev]);
+        addToast('Đã thêm mới dữ liệu.');
+      }
+      setModalOpen(false);
+    } catch (err) {
+      addToast(err.message || 'Không thể lưu dữ liệu', 'error');
     }
-    setModalOpen(false);
   };
 
   const columns = [
@@ -338,9 +362,15 @@ export function MasterDataPage({ resourceKey, items, setItems }) {
       <ConfirmDialog
         open={Boolean(deleteTarget)}
         onClose={() => setDeleteTarget(null)}
-        onConfirm={() => {
-          setItems((prev) => prev.filter((x) => x.id !== deleteTarget.id));
-          addToast('Đã xóa bản ghi.');
+        onConfirm={async () => {
+          try {
+            const endpoint = ENDPOINT_MAP[resourceKey] || '/admin/tags';
+            await adminApi.delete(`${endpoint}/${deleteTarget.id}`);
+            setItems((prev) => prev.filter((x) => x.id !== deleteTarget.id));
+            addToast('Đã xóa bản ghi.');
+          } catch (err) {
+            addToast(err.message || 'Không thể xóa bản ghi', 'error');
+          }
         }}
         title="Xác nhận xóa"
         message={`Bạn có chắc muốn xóa "${deleteTarget ? getItemTitle(deleteTarget) : ''}"?`}

@@ -1,5 +1,6 @@
 import React, { useState, useEffect } from 'react';
 import { getLocalizedProjects, getLocalizedProject } from '../../data/projects.js';
+import { fetchPublicProjects, mapApiPropertyToClientProject } from '../../utils/publicApi.js';
 import { ArrowUpRight, MapPin, Star, ChevronRight, X, Quote, Check } from 'lucide-react';
 import LuxuryIcon, { LuxuryCheckBadge } from '../common/LuxuryIcon.jsx';
 import { useNavigation } from '../../context/NavigationContext.jsx';
@@ -9,6 +10,21 @@ export default function Projects({ onContactClick }) {
   const { navigate } = useNavigation();
   const { isEN } = useLanguage();
   const [selectedCaseStudy, setSelectedCaseStudy] = useState(null);
+  const [apiProjects, setApiProjects] = useState(null);
+
+  useEffect(() => {
+    let active = true;
+    fetchPublicProjects({ limit: 3, status: 'ACTIVE' })
+      .then((rows) => {
+        if (active && rows.length > 0) setApiProjects(rows);
+      })
+      .catch(() => {
+        // Fallback to static projects.js when BE is offline
+      });
+    return () => {
+      active = false;
+    };
+  }, []);
 
   useEffect(() => {
     if (!selectedCaseStudy) return;
@@ -27,8 +43,25 @@ export default function Projects({ onContactClick }) {
   }, [selectedCaseStudy]);
 
   // Curate 3 Flagship Projects on HomePage for high visual impact and zero clutter
-  const featuredProjects = getLocalizedProjects(isEN).slice(0, 3);
-  const activeCaseStudy = selectedCaseStudy ? getLocalizedProject(selectedCaseStudy.slug || selectedCaseStudy.id, isEN) : null;
+  const featuredProjects = React.useMemo(() => {
+    if (!apiProjects) return getLocalizedProjects(isEN).slice(0, 3);
+    try {
+      const mapped = apiProjects
+        .filter((p) => p && typeof p === 'object')
+        .slice(0, 3)
+        .map((p) => mapApiPropertyToClientProject(p, isEN));
+      return mapped.length > 0 ? mapped : getLocalizedProjects(isEN).slice(0, 3);
+    } catch (err) {
+      console.error('Failed to map featured API projects:', err);
+      return getLocalizedProjects(isEN).slice(0, 3);
+    }
+  }, [apiProjects, isEN]);
+  const activeCaseStudy = selectedCaseStudy
+    ? apiProjects
+      ? featuredProjects.find((p) => p.slug === selectedCaseStudy.slug || p.id === selectedCaseStudy.id) ||
+        getLocalizedProject(selectedCaseStudy.slug || selectedCaseStudy.id, isEN)
+      : getLocalizedProject(selectedCaseStudy.slug || selectedCaseStudy.id, isEN)
+    : null;
 
   return (
     <section id="projects" className="projects section-pad bg-[#F4EFEA] text-[#0F1A41] font-sans border-t border-[#0F1A41]/5">

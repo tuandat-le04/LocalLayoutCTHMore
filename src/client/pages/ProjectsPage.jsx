@@ -1,6 +1,11 @@
 import React, { useState, useEffect, useRef } from 'react';
 import { projects, getLocalizedProjects } from '../data/projects.js';
-import { ArrowUpRight, Building2, MapPin, Star, Search, X, Check, Eye, RotateCcw, ChevronLeft, ChevronRight, ChevronDown } from 'lucide-react';
+import {
+  fetchPublicProjects,
+  mapApiPropertyToClientProject,
+  sortProjectsByOperationalStatus,
+} from '../utils/publicApi.js';
+import { ArrowUpRight, Building2, MapPin, Star, Search, X, Check, Eye, RotateCcw, ChevronLeft, ChevronRight, ChevronDown, Layers, SlidersHorizontal } from 'lucide-react';
 import { useNavigation } from '../context/NavigationContext.jsx';
 import { useLanguage } from '../context/LanguageContext.jsx';
 import ContactForm from '../components/ContactForm.jsx';
@@ -9,24 +14,95 @@ import PageHero from '../components/PageHero.jsx';
 import HeroStatsStrip from '../components/common/HeroStatsStrip.jsx';
 
 const ITEMS_PER_PAGE = 6;
-const VALID_BRAND_CODES = ['MARK', 'SOUL', 'VIBE', 'TERA', 'NEST', 'OFFICE'];
+const VALID_BRAND_CODES = ['MARK', 'SOUL', 'VIBE', 'TERA', 'NEST', 'OFFICE', 'CITYHOUSE'];
+const VALID_CATEGORIES = ['hotel', 'apartment', 'office'];
+const VALID_STATUSES = ['ACTIVE', 'COMING_SOON', 'CLOSED'];
+
+const normalizeText = (str) =>
+  (str || '')
+    .toLowerCase()
+    .normalize('NFD')
+    .replace(/[\u0300-\u036f]/g, '')
+    .replace(/đ/g, 'd');
+
+function resolveProjectCategory(project) {
+  const cat = String(project?.category || '').toUpperCase();
+  if (cat === 'OFFICE') return 'office';
+  if (cat === 'APARTMENT') return 'apartment';
+  if (cat === 'HOTEL') return 'hotel';
+  const propTypeCat = String(project?.propertyTypeCategory || '').toLowerCase();
+  if (propTypeCat === 'office' || String(project?.brand || '').toUpperCase() === 'OFFICE') return 'office';
+  if (propTypeCat === 'apartment' || propTypeCat === 'complex') return 'apartment';
+  return 'hotel';
+}
+
+function resolveProjectStatus(project) {
+  const st = String(project?.status || 'ACTIVE').toUpperCase();
+  return VALID_STATUSES.includes(st) ? st : 'ACTIVE';
+}
+
+const NAMED_DISTRICT_IDS = ['Quận 1', 'Quận 3', 'Bình Thạnh', 'Phú Nhuận', 'Tân Bình', 'Quận 7', 'Thảo Điền'];
+
+function matchesNamedDistrict(project, targetId) {
+  const d = normalizeText(`${project?.district || ''} ${project?.fullAddress || ''} ${project?.address || ''}`);
+  if (targetId === 'Quận 1') {
+    return d.includes('quan 1') || d.includes('district 1') || /\bq\.?\s*1\b/.test(d) || d.includes('co giang') || d.includes('cau ong lanh') || d.includes('ben thanh');
+  }
+  if (targetId === 'Quận 3') {
+    return d.includes('quan 3') || d.includes('district 3') || /\bq\.?\s*3\b/.test(d);
+  }
+  if (targetId === 'Bình Thạnh') {
+    return d.includes('binh thanh') || d.includes('thanh my tay');
+  }
+  if (targetId === 'Phú Nhuận') {
+    return d.includes('phu nhuan');
+  }
+  if (targetId === 'Tân Bình') {
+    return d.includes('tan binh') || d.includes('tan son nhat') || d.includes('hoang viet');
+  }
+  if (targetId === 'Quận 7') {
+    return d.includes('quan 7') || d.includes('district 7') || /\bq\.?\s*7\b/.test(d);
+  }
+  if (targetId === 'Thảo Điền') {
+    return d.includes('thao dien') || d.includes('quan 2') || d.includes('district 2') || /\bq\.?\s*2\b/.test(d) || d.includes('thu duc');
+  }
+  return d.includes(normalizeText(targetId));
+}
+
+function matchesDistrictFilter(project, targetId) {
+  if (targetId === 'all') return true;
+  if (targetId === 'other') {
+    return !NAMED_DISTRICT_IDS.some((id) => matchesNamedDistrict(project, id));
+  }
+  return matchesNamedDistrict(project, targetId);
+}
 
 export default function ProjectsPage({ onOpenModal }) {
   const { currentSearch, navigate } = useNavigation();
-  const { t, isEN } = useLanguage();
+  const { isEN } = useLanguage();
 
-  const getInitialBrand = () => {
-    const param = new URLSearchParams(currentSearch || window.location.search).get('brand');
-    const upper = param ? param.toUpperCase() : '';
-    return VALID_BRAND_CODES.includes(upper) ? upper : 'all';
+  const getInitialParams = () => {
+    const params = new URLSearchParams(currentSearch || window.location.search);
+    const brandParam = (params.get('brand') || '').toUpperCase();
+    const catParam = (params.get('category') || '').toLowerCase();
+    const statusParam = (params.get('status') || '').toUpperCase();
+    return {
+      brand: VALID_BRAND_CODES.includes(brandParam) ? brandParam : 'all',
+      category: VALID_CATEGORIES.includes(catParam) ? catParam : 'all',
+      status: VALID_STATUSES.includes(statusParam) ? statusParam : 'all',
+    };
   };
 
+  const initialParams = getInitialParams();
   const [selectedDistrict, setSelectedDistrict] = useState('all');
-  const [selectedBrand, setSelectedBrand] = useState(getInitialBrand);
+  const [selectedStatus, setSelectedStatus] = useState(initialParams.status);
+  const [selectedCategory, setSelectedCategory] = useState(initialParams.category);
+  const [selectedBrand, setSelectedBrand] = useState(initialParams.brand);
   const [searchQuery, setSearchQuery] = useState('');
   const [isDistrictOpen, setIsDistrictOpen] = useState(false);
   const [selectedProject, setSelectedProject] = useState(null);
   const [currentPage, setCurrentPage] = useState(1);
+  const [apiProjects, setApiProjects] = useState(null);
   const portfolioSectionRef = useRef(null);
   const filterBarRef = useRef(null);
 
@@ -50,43 +126,103 @@ export default function ProjectsPage({ onOpenModal }) {
   }, []);
 
   useEffect(() => {
-    const param = new URLSearchParams(currentSearch || window.location.search).get('brand');
-    const upper = param ? param.toUpperCase() : '';
-    if (VALID_BRAND_CODES.includes(upper)) {
-      setSelectedBrand(upper);
+    const params = new URLSearchParams(currentSearch || window.location.search);
+    const brandParam = (params.get('brand') || '').toUpperCase();
+    const catParam = (params.get('category') || '').toLowerCase();
+    const statusParam = (params.get('status') || '').toUpperCase();
+    if (VALID_BRAND_CODES.includes(brandParam)) {
+      if (brandParam === 'OFFICE' && apiProjects && !apiProjects.some((p) => String(p?.brand?.name || p?.brand || '').toUpperCase() === 'OFFICE')) {
+        setSelectedCategory('office');
+        setSelectedBrand('all');
+      } else {
+        setSelectedBrand(brandParam);
+      }
     }
-  }, [currentSearch]);
+    if (VALID_CATEGORIES.includes(catParam)) setSelectedCategory(catParam);
+    if (VALID_STATUSES.includes(statusParam)) setSelectedStatus(statusParam);
+  }, [currentSearch, apiProjects]);
 
-  const projectList = getLocalizedProjects(isEN);
+  useEffect(() => {
+    let active = true;
+    fetchPublicProjects({ limit: 100 })
+      .then((rows) => {
+        if (active && rows.length > 0) setApiProjects(rows);
+      })
+      .catch(() => {
+        // Fallback to static projects.js when BE is offline
+      });
+    return () => {
+      active = false;
+    };
+  }, []);
 
-  const districtFilters = [
+  const projectList = React.useMemo(() => {
+    if (!apiProjects) return sortProjectsByOperationalStatus(getLocalizedProjects(isEN));
+    try {
+      const mapped = apiProjects
+        .filter((p) => p && typeof p === 'object')
+        .map((p) => mapApiPropertyToClientProject(p, isEN));
+      return mapped.length > 0
+        ? sortProjectsByOperationalStatus(mapped)
+        : sortProjectsByOperationalStatus(getLocalizedProjects(isEN));
+    } catch (err) {
+      console.error('Failed to map API projects:', err);
+      return sortProjectsByOperationalStatus(getLocalizedProjects(isEN));
+    }
+  }, [apiProjects, isEN]);
+
+  const allDistrictOptions = [
     { id: 'all', label: isEN ? 'All Districts' : 'Tất cả khu vực' },
     { id: 'Quận 1', label: isEN ? 'District 1' : 'Quận 1' },
     { id: 'Quận 3', label: isEN ? 'District 3' : 'Quận 3' },
-    { id: 'Phú Nhuận', label: 'Phú Nhuận' },
+    { id: 'Bình Thạnh', label: isEN ? 'Binh Thanh' : 'Bình Thạnh' },
+    { id: 'Phú Nhuận', label: isEN ? 'Phu Nhuan' : 'Phú Nhuận' },
     { id: 'Tân Bình', label: isEN ? 'Tan Binh' : 'Tân Bình' },
     { id: 'Quận 7', label: isEN ? 'District 7' : 'Quận 7' },
-    { id: 'Thảo Điền', label: isEN ? 'Thao Dien' : 'Thảo Điền' },
+    { id: 'Thảo Điền', label: isEN ? 'Thao Dien · Dist. 2' : 'Thảo Điền · Quận 2' },
+    { id: 'other', label: isEN ? 'Other / Upcoming Areas' : 'Khu vực khác & Sắp công bố' },
   ];
 
-  const brandFilters = [
+  const statusFilters = [
+    { id: 'all', label: isEN ? 'All Statuses' : 'Tất cả trạng thái' },
+    { id: 'ACTIVE', label: isEN ? 'Operational' : 'Đang hoạt động', dotColor: '#10B981' },
+    { id: 'COMING_SOON', label: isEN ? 'Coming Soon' : 'Sắp ra mắt', dotColor: '#B9887B' },
+    { id: 'CLOSED', label: isEN ? 'Completed' : 'Đã hoàn tất', dotColor: '#64748B' },
+  ];
+
+  const categoryFilters = [
+    { id: 'all', label: isEN ? 'All Categories' : 'Tất cả loại hình' },
+    { id: 'hotel', label: isEN ? 'Boutique Hotel' : 'Khách sạn & Boutique' },
+    { id: 'apartment', label: isEN ? 'Serviced Residence' : 'Căn hộ dịch vụ' },
+    { id: 'office', label: isEN ? 'Serviced Office' : 'Văn phòng dịch vụ' },
+  ];
+
+  const allBrandFilters = [
     { id: 'all', label: isEN ? 'All Brands' : 'Tất cả thương hiệu' },
     { id: 'MARK', label: 'MARK', tag: isEN ? 'Ultra Luxury' : 'Siêu sang', color: '#C79A3B', desc: isEN ? 'Ultra-luxury villas and residences catering to elites and diplomatic envoys' : 'Biệt thự và căn hộ siêu sang phục vụ giới tinh hoa và phái đoàn ngoại giao' },
     { id: 'SOUL', label: 'SOUL', tag: 'Boutique', color: '#6E987D', desc: isEN ? 'Boutique hotel rich in heritage experiences and bespoke architecture' : 'Khách sạn boutique đậm đà trải nghiệm di sản và kiến trúc độc bản' },
     { id: 'VIBE', label: 'VIBE', tag: isEN ? 'Lifestyle' : 'Sáng tạo', color: '#B9887B', desc: isEN ? 'Contemporary tropical living and vibrant urban exploration' : 'Không gian sống nhiệt đới đương đại và du lịch đô thị năng động' },
     { id: 'TERA', label: 'TERA', tag: isEN ? 'Long-Stay' : 'Dài hạn', color: '#8A5A3D', desc: isEN ? 'Benchmark serviced residences for expats with high recurring annual leases' : 'Căn hộ dịch vụ chuẩn mực cho expat và hợp đồng thuê năm ổn định' },
     { id: 'NEST', label: 'NEST', tag: 'Studio', color: '#A37367', desc: isEN ? 'Smart compact studios optimizing high occupancy at prime transit hubs' : 'Studio thông minh, tinh gọn tối ưu công suất tại các trục kết nối trung tâm' },
+    { id: 'CITYHOUSE', label: 'CITYHOUSE', tag: isEN ? 'Flagship' : 'Hệ thống', color: '#0F1A41', desc: isEN ? 'Flagship properties, boutique offices, and upcoming developments directly managed under CityHouse More' : 'Các tài sản trọng điểm, văn phòng và dự án mới do CityHouse More trực tiếp phát triển & vận hành' },
     { id: 'OFFICE', label: 'OFFICE', tag: isEN ? 'Office' : 'Văn phòng', color: '#0F1A41', desc: isEN ? 'Boutique serviced offices managed with CityHouse hospitality standards' : 'Hệ thống văn phòng vận hành chuyên nghiệp, ổn định tại khu vực trung tâm' },
   ];
 
-  const isFiltered = selectedDistrict !== 'all' || selectedBrand !== 'all' || searchQuery.trim() !== '';
+  const isFiltered =
+    selectedDistrict !== 'all' ||
+    selectedStatus !== 'all' ||
+    selectedCategory !== 'all' ||
+    selectedBrand !== 'all' ||
+    searchQuery.trim() !== '';
 
   useEffect(() => {
     setCurrentPage(1);
-  }, [selectedDistrict, selectedBrand, searchQuery]);
+  }, [selectedDistrict, selectedStatus, selectedCategory, selectedBrand, searchQuery]);
 
   const handleReset = () => {
     setSelectedDistrict('all');
+    setSelectedStatus('all');
+    setSelectedCategory('all');
     setSelectedBrand('all');
     setSearchQuery('');
     setCurrentPage(1);
@@ -95,48 +231,50 @@ export default function ProjectsPage({ onOpenModal }) {
     }
   };
 
-  const matchesDistrict = (itemDistrict, targetId) => {
-    if (targetId === 'all') return true;
-    const d = (itemDistrict || '').toLowerCase();
-    if (targetId === 'Quận 1') return d.includes('quận 1') || d.includes('district 1') || d === 'q.1' || d === 'q1';
-    if (targetId === 'Quận 3') return d.includes('quận 3') || d.includes('district 3') || d === 'q.3' || d === 'q3';
-    if (targetId === 'Bình Thạnh') return d.includes('bình thạnh') || d.includes('binh thanh');
-    if (targetId === 'Phú Nhuận') return d.includes('phú nhuận') || d.includes('phu nhuan');
-    if (targetId === 'Tân Bình') return d.includes('tân bình') || d.includes('tan binh');
-    if (targetId === 'Quận 7') return d.includes('quận 7') || d.includes('district 7') || d === 'q.7' || d === 'q7';
-    if (targetId === 'Thảo Điền') return d.includes('thảo điền') || d.includes('thao dien');
-    return d.includes(targetId.toLowerCase());
-  };
-
-  const getDistrictCount = (districtId) => {
-    if (districtId === 'all') return projectList.length;
-    return projectList.filter(p => matchesDistrict(p.district, districtId)).length;
-  };
-
-  const getBrandCount = (brandId) => {
-    if (brandId === 'all') return projectList.length;
-    return projectList.filter(p => p.brand === brandId).length;
-  };
-
-  const activeBrandObj = brandFilters.find(b => b.id === selectedBrand);
-
-  const normalizeText = (str) =>
-    (str || '')
-      .toLowerCase()
-      .normalize('NFD')
-      .replace(/[\u0300-\u036f]/g, '')
-      .replace(/đ/g, 'd');
-
-  const filteredProjects = projectList.filter(p => {
-    const matchDistrict = matchesDistrict(p.district, selectedDistrict);
-    const matchBrand = selectedBrand === 'all' || p.brand === selectedBrand;
+  const matchesSearch = (p) => {
     const q = normalizeText(searchQuery.trim());
-    if (!q) return matchDistrict && matchBrand;
+    if (!q) return true;
     const haystack = normalizeText(
-      `${p.name} ${p.address || ''} ${p.district || ''} ${p.brand || ''} ${p.tag || ''} ${p.summary || ''}`
+      `${p.name} ${p.address || ''} ${p.fullAddress || ''} ${p.district || ''} ${p.brand || ''} ${p.propertyType || ''} ${p.tag || ''} ${p.summary || ''} ${p.description || ''}`
     );
-    return matchDistrict && matchBrand && haystack.includes(q);
-  });
+    return haystack.includes(q);
+  };
+
+  const matchesFiltersExcept = (p, excludedKey) => {
+    const matchDist = excludedKey === 'district' || matchesDistrictFilter(p, selectedDistrict);
+    const matchStat = excludedKey === 'status' || selectedStatus === 'all' || resolveProjectStatus(p) === selectedStatus;
+    const matchCat = excludedKey === 'category' || selectedCategory === 'all' || resolveProjectCategory(p) === selectedCategory;
+    const matchBr = excludedKey === 'brand' || selectedBrand === 'all' || p.brand === selectedBrand;
+    return matchDist && matchStat && matchCat && matchBr && matchesSearch(p);
+  };
+
+  const getDistrictCount = (districtId) =>
+    projectList.filter((p) => matchesFiltersExcept(p, 'district') && matchesDistrictFilter(p, districtId)).length;
+
+  const getStatusCount = (statusId) =>
+    projectList.filter((p) => matchesFiltersExcept(p, 'status') && (statusId === 'all' || resolveProjectStatus(p) === statusId)).length;
+
+  const getCategoryCount = (catId) =>
+    projectList.filter((p) => matchesFiltersExcept(p, 'category') && (catId === 'all' || resolveProjectCategory(p) === catId)).length;
+
+  const getBrandCount = (brandId) =>
+    projectList.filter((p) => matchesFiltersExcept(p, 'brand') && (brandId === 'all' || p.brand === brandId)).length;
+
+  const districtFilters = allDistrictOptions.filter(
+    (d) => d.id === 'all' || d.id === selectedDistrict || projectList.some((p) => matchesDistrictFilter(p, d.id))
+  );
+
+  const visibleStatusFilters = statusFilters.filter(
+    (s) => s.id === 'all' || s.id === selectedStatus || projectList.some((p) => resolveProjectStatus(p) === s.id)
+  );
+
+  const visibleBrandFilters = allBrandFilters.filter(
+    (b) => b.id === 'all' || b.id === selectedBrand || projectList.some((p) => p.brand === b.id)
+  );
+
+  const activeBrandObj = allBrandFilters.find((b) => b.id === selectedBrand);
+
+  const filteredProjects = projectList.filter((p) => matchesFiltersExcept(p, null));
 
   const totalPages = Math.max(1, Math.ceil(filteredProjects.length / ITEMS_PER_PAGE));
   const safePage = Math.min(currentPage, totalPages);
@@ -334,45 +472,185 @@ export default function ProjectsPage({ onOpenModal }) {
               </div>
             </div>
 
-            {/* Quick Brand Tabs */}
-            <div className="flex items-center gap-2 overflow-x-auto no-scrollbar pt-1 pb-0.5">
-              <span className="hidden lg:inline-flex items-center gap-1.5 text-[11px] font-semibold uppercase tracking-[0.14em] text-[#0F1A41]/45 mr-1 shrink-0">
-                <Building2 size={13} className="text-[#B9887B]" />
-                {isEN ? 'Brand' : 'Thương hiệu'}
-              </span>
-              {brandFilters.map((b) => {
-                const isSelected = selectedBrand === b.id;
-                const count = getBrandCount(b.id);
-                return (
-                  <button
-                    key={b.id}
-                    type="button"
-                    onClick={() => setSelectedBrand(b.id)}
-                    className={`font-sans text-xs px-3.5 py-2 rounded-full transition-all duration-200 cursor-pointer outline-none flex items-center gap-1.5 border whitespace-nowrap shrink-0 ${
-                      isSelected
-                        ? 'bg-[#0F1A41] text-white border-[#0F1A41] shadow-xs font-semibold'
-                        : 'bg-[#F4EFEA]/50 text-[#0F1A41]/75 border-[#0F1A41]/10 hover:border-[#B9887B]/50 hover:bg-[#F4EFEA] hover:text-[#0F1A41]'
-                    }`}
-                  >
-                    {b.color && (
-                      <span
-                        className="w-2 h-2 rounded-full shrink-0"
-                        style={{ backgroundColor: isSelected ? '#FFFFFF' : b.color }}
-                      ></span>
-                    )}
-                    <span>{b.label}</span>
-                    <span
-                      className={`text-[10.5px] tabular-nums px-1.5 py-0.5 rounded-full font-medium ${
-                        isSelected ? 'bg-white/20 text-white' : 'bg-[#0F1A41]/6 text-[#0F1A41]/55'
-                      }`}
-                    >
-                      {count}
-                    </span>
-                  </button>
-                );
-              })}
+            {/* Structured Category Filter Rows */}
+            <div className="pt-2 space-y-3 border-t border-[#0F1A41]/8">
+              {/* Row 1: Operational Status */}
+              <div className="flex flex-col lg:flex-row lg:items-center gap-2 lg:gap-4">
+                <span className="inline-flex items-center gap-1.5 text-[11px] font-semibold uppercase tracking-[0.14em] text-[#0F1A41]/50 lg:w-32 shrink-0">
+                  <SlidersHorizontal size={13} className="text-[#B9887B]" />
+                  {isEN ? 'Status' : 'Trạng thái'}
+                </span>
+                <div className="flex items-center gap-2 overflow-x-auto no-scrollbar pb-0.5">
+                  {visibleStatusFilters.map((s) => {
+                    const isSelected = selectedStatus === s.id;
+                    const count = getStatusCount(s.id);
+                    return (
+                      <button
+                        key={s.id}
+                        type="button"
+                        onClick={() => setSelectedStatus(s.id)}
+                        className={`font-sans text-xs px-3.5 py-2 rounded-full transition-all duration-200 cursor-pointer outline-none flex items-center gap-1.5 border whitespace-nowrap shrink-0 ${
+                          isSelected
+                            ? 'bg-[#0F1A41] text-white border-[#0F1A41] shadow-xs font-semibold'
+                            : 'bg-[#F4EFEA]/50 text-[#0F1A41]/75 border-[#0F1A41]/10 hover:border-[#B9887B]/50 hover:bg-[#F4EFEA] hover:text-[#0F1A41]'
+                        }`}
+                      >
+                        {s.dotColor && (
+                          <span
+                            className="w-2 h-2 rounded-full shrink-0"
+                            style={{ backgroundColor: isSelected ? '#FFFFFF' : s.dotColor }}
+                          ></span>
+                        )}
+                        <span>{s.label}</span>
+                        <span
+                          className={`text-[10.5px] tabular-nums px-1.5 py-0.5 rounded-full font-medium ${
+                            isSelected ? 'bg-white/20 text-white' : 'bg-[#0F1A41]/6 text-[#0F1A41]/55'
+                          }`}
+                        >
+                          {count}
+                        </span>
+                      </button>
+                    );
+                  })}
+                </div>
+              </div>
+
+              {/* Row 2: Asset Category (Hotel / Apartment / Office) */}
+              <div className="flex flex-col lg:flex-row lg:items-center gap-2 lg:gap-4">
+                <span className="inline-flex items-center gap-1.5 text-[11px] font-semibold uppercase tracking-[0.14em] text-[#0F1A41]/50 lg:w-32 shrink-0">
+                  <Layers size={13} className="text-[#B9887B]" />
+                  {isEN ? 'Category' : 'Loại hình'}
+                </span>
+                <div className="flex items-center gap-2 overflow-x-auto no-scrollbar pb-0.5">
+                  {categoryFilters.map((c) => {
+                    const isSelected = selectedCategory === c.id;
+                    const count = getCategoryCount(c.id);
+                    return (
+                      <button
+                        key={c.id}
+                        type="button"
+                        onClick={() => setSelectedCategory(c.id)}
+                        className={`font-sans text-xs px-3.5 py-2 rounded-full transition-all duration-200 cursor-pointer outline-none flex items-center gap-1.5 border whitespace-nowrap shrink-0 ${
+                          isSelected
+                            ? 'bg-[#0F1A41] text-white border-[#0F1A41] shadow-xs font-semibold'
+                            : 'bg-[#F4EFEA]/50 text-[#0F1A41]/75 border-[#0F1A41]/10 hover:border-[#B9887B]/50 hover:bg-[#F4EFEA] hover:text-[#0F1A41]'
+                        }`}
+                      >
+                        <span>{c.label}</span>
+                        <span
+                          className={`text-[10.5px] tabular-nums px-1.5 py-0.5 rounded-full font-medium ${
+                            isSelected ? 'bg-white/20 text-white' : 'bg-[#0F1A41]/6 text-[#0F1A41]/55'
+                          }`}
+                        >
+                          {count}
+                        </span>
+                      </button>
+                    );
+                  })}
+                </div>
+              </div>
+
+              {/* Row 3: Brand Collection */}
+              <div className="flex flex-col lg:flex-row lg:items-center gap-2 lg:gap-4">
+                <span className="inline-flex items-center gap-1.5 text-[11px] font-semibold uppercase tracking-[0.14em] text-[#0F1A41]/50 lg:w-32 shrink-0">
+                  <Building2 size={13} className="text-[#B9887B]" />
+                  {isEN ? 'Brand' : 'Thương hiệu'}
+                </span>
+                <div className="flex items-center gap-2 overflow-x-auto no-scrollbar pb-0.5">
+                  {visibleBrandFilters.map((b) => {
+                    const isSelected = selectedBrand === b.id;
+                    const count = getBrandCount(b.id);
+                    return (
+                      <button
+                        key={b.id}
+                        type="button"
+                        onClick={() => setSelectedBrand(b.id)}
+                        className={`font-sans text-xs px-3.5 py-2 rounded-full transition-all duration-200 cursor-pointer outline-none flex items-center gap-1.5 border whitespace-nowrap shrink-0 ${
+                          isSelected
+                            ? 'bg-[#0F1A41] text-white border-[#0F1A41] shadow-xs font-semibold'
+                            : 'bg-[#F4EFEA]/50 text-[#0F1A41]/75 border-[#0F1A41]/10 hover:border-[#B9887B]/50 hover:bg-[#F4EFEA] hover:text-[#0F1A41]'
+                        }`}
+                      >
+                        {b.color && (
+                          <span
+                            className="w-2 h-2 rounded-full shrink-0"
+                            style={{ backgroundColor: isSelected ? '#FFFFFF' : b.color }}
+                          ></span>
+                        )}
+                        <span>{b.label}</span>
+                        <span
+                          className={`text-[10.5px] tabular-nums px-1.5 py-0.5 rounded-full font-medium ${
+                            isSelected ? 'bg-white/20 text-white' : 'bg-[#0F1A41]/6 text-[#0F1A41]/55'
+                          }`}
+                        >
+                          {count}
+                        </span>
+                      </button>
+                    );
+                  })}
+                </div>
+              </div>
             </div>
           </div>
+
+          {/* Active Filters Strip */}
+          {isFiltered && (
+            <div className="mt-4 pt-4 border-t border-[#0F1A41]/8 flex flex-wrap items-center gap-2 text-xs font-sans">
+              <span className="text-[11px] font-semibold uppercase tracking-wider text-[#0F1A41]/50 mr-1">
+                {isEN ? 'Active filters:' : 'Đang lọc:'}
+              </span>
+              {selectedStatus !== 'all' && (
+                <button
+                  type="button"
+                  onClick={() => setSelectedStatus('all')}
+                  className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-[#F4EFEA] text-[#0F1A41] border border-[#0F1A41]/12 hover:border-[#B9887B] cursor-pointer"
+                >
+                  <span>{statusFilters.find((s) => s.id === selectedStatus)?.label}</span>
+                  <X size={12} className="text-[#B9887B]" />
+                </button>
+              )}
+              {selectedCategory !== 'all' && (
+                <button
+                  type="button"
+                  onClick={() => setSelectedCategory('all')}
+                  className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-[#F4EFEA] text-[#0F1A41] border border-[#0F1A41]/12 hover:border-[#B9887B] cursor-pointer"
+                >
+                  <span>{categoryFilters.find((c) => c.id === selectedCategory)?.label}</span>
+                  <X size={12} className="text-[#B9887B]" />
+                </button>
+              )}
+              {selectedBrand !== 'all' && (
+                <button
+                  type="button"
+                  onClick={() => setSelectedBrand('all')}
+                  className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-[#F4EFEA] text-[#0F1A41] border border-[#0F1A41]/12 hover:border-[#B9887B] cursor-pointer"
+                >
+                  <span>{activeBrandObj?.label || selectedBrand}</span>
+                  <X size={12} className="text-[#B9887B]" />
+                </button>
+              )}
+              {selectedDistrict !== 'all' && (
+                <button
+                  type="button"
+                  onClick={() => setSelectedDistrict('all')}
+                  className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-[#F4EFEA] text-[#0F1A41] border border-[#0F1A41]/12 hover:border-[#B9887B] cursor-pointer"
+                >
+                  <span>{districtFilters.find((d) => d.id === selectedDistrict)?.label}</span>
+                  <X size={12} className="text-[#B9887B]" />
+                </button>
+              )}
+              {searchQuery.trim() !== '' && (
+                <button
+                  type="button"
+                  onClick={() => setSearchQuery('')}
+                  className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-[#F4EFEA] text-[#0F1A41] border border-[#0F1A41]/12 hover:border-[#B9887B] cursor-pointer"
+                >
+                  <span>"{searchQuery.trim()}"</span>
+                  <X size={12} className="text-[#B9887B]" />
+                </button>
+              )}
+            </div>
+          )}
 
           {/* Curated Brand Insight Strip */}
           {selectedBrand !== 'all' && activeBrandObj && activeBrandObj.desc && (
@@ -398,8 +676,8 @@ export default function ProjectsPage({ onOpenModal }) {
             </h3>
             <p className="text-xs text-[#0F1A41]/70 max-w-md mx-auto mb-6 font-sans leading-relaxed">
               {isEN
-                ? 'No assets match the selected district and brand criteria simultaneously. Please adjust your search filters.'
-                : 'Không có bất động sản nào đáp ứng đồng thời cả khu vực và dòng thương hiệu đã chọn. Quý khách vui lòng điều chỉnh tiêu chí tìm kiếm.'}
+                ? 'No assets match all of your active filter criteria simultaneously. Please adjust or reset your filters.'
+                : 'Không có bất động sản nào đáp ứng đồng thời các tiêu chí lọc hiện tại. Quý khách vui lòng điều chỉnh hoặc đặt lại bộ lọc.'}
             </p>
             <button
               onClick={handleReset}
@@ -421,7 +699,7 @@ export default function ProjectsPage({ onOpenModal }) {
                 className="relative aspect-[4/3] sm:aspect-[16/10] overflow-hidden bg-[#0F1A41] cursor-pointer"
               >
                 <img
-                  src={p.image}
+                  src={p.image || undefined}
                   alt={p.name}
                   className="w-full h-full object-cover transition-transform duration-700 group-hover:scale-105"
                   loading="lazy"
@@ -451,11 +729,21 @@ export default function ProjectsPage({ onOpenModal }) {
                   <span className="font-sans text-[9.5px] sm:text-[10.5px] text-[#B9887B] font-bold uppercase tracking-[0.14em] truncate">
                     {p.brand} <span className="hidden sm:inline">COLLECTION</span>
                   </span>
-                  <span className="font-sans text-[9px] sm:text-[10px] text-[#0F1A41]/60 font-medium uppercase tracking-wider shrink-0">
-                    {p.occupancy
-                      ? (isEN ? p.occupancy : `${p.occupancy}`)
-                      : (isEN ? 'Active' : 'Vận hành')}
-                  </span>
+                  {resolveProjectStatus(p) === 'COMING_SOON' ? (
+                    <span className="inline-flex items-center gap-1 font-sans text-[9px] sm:text-[10px] text-[#8A5A3D] bg-[#F4EFEA] px-2 py-0.5 rounded-full font-semibold uppercase tracking-wider shrink-0">
+                      <span className="w-1.5 h-1.5 rounded-full bg-[#B9887B]"></span>
+                      {isEN ? 'Coming Soon' : 'Sắp ra mắt'}
+                    </span>
+                  ) : resolveProjectStatus(p) === 'CLOSED' ? (
+                    <span className="font-sans text-[9px] sm:text-[10px] text-[#0F1A41]/55 bg-[#0F1A41]/6 px-2 py-0.5 rounded-full font-medium uppercase tracking-wider shrink-0">
+                      {isEN ? 'Completed' : 'Đã hoàn tất'}
+                    </span>
+                  ) : (
+                    <span className="inline-flex items-center gap-1 font-sans text-[9px] sm:text-[10px] text-[#0F1A41]/65 font-medium uppercase tracking-wider shrink-0">
+                      <span className="w-1.5 h-1.5 rounded-full bg-emerald-500"></span>
+                      {p.occupancy || (isEN ? 'Active' : 'Vận hành')}
+                    </span>
+                  )}
                 </div>
 
                 <h3

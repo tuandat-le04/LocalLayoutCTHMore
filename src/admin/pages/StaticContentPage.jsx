@@ -1,4 +1,4 @@
-import React, { useState } from 'react';
+import React, { useState, useEffect } from 'react';
 import { Plus, Pencil, Trash2, Save } from 'lucide-react';
 import {
   AdminPageHeader,
@@ -9,6 +9,7 @@ import {
 } from '../components/AdminUI.jsx';
 import { BilingualInput } from '../components/BilingualInput.jsx';
 import { RichTextEditor } from '../components/RichTextEditor.jsx';
+import { adminApi } from '../services/api.js';
 
 export function StaticContentPage({
   mode,
@@ -18,6 +19,8 @@ export function StaticContentPage({
   setSeoSettings,
   faqs,
   setFaqs,
+  aboutPage,
+  setAboutPage,
 }) {
   const { addToast } = useToast();
   const [modalOpen, setModalOpen] = useState(false);
@@ -26,15 +29,19 @@ export function StaticContentPage({
 
   const [aboutForm, setAboutForm] = useState({
     heroTitle: { vi: 'Về Hệ Thống CityHouse More', en: 'About CityHouse More' },
-    vision: {
-      vi: 'Trở thành đối tác đồng hành chiến lược hàng đầu trong quản lý và phát triển gia sản bất động sản đô thị.',
-      en: 'To become the leading strategic stewardship partner for urban real estate family wealth.',
-    },
-    story: {
-      vi: '<p>Hơn 10 năm kiến tạo chuẩn mực lưu trú và khai thác tài sản bền vững tại Việt Nam...</p>',
-      en: '<p>Over 10 years shaping hospitality and sustainable asset performance in Vietnam...</p>',
-    },
+    vision: { vi: '', en: '' },
+    story: { vi: '', en: '' },
   });
+
+  useEffect(() => {
+    if (aboutPage) {
+      setAboutForm({
+        heroTitle: aboutPage.heroTitle || { vi: '', en: '' },
+        vision: aboutPage.vision || { vi: '', en: '' },
+        story: aboutPage.story || aboutPage.content || { vi: '', en: '' },
+      });
+    }
+  }, [aboutPage]);
 
   const [form, setForm] = useState({});
 
@@ -47,9 +54,15 @@ export function StaticContentPage({
           badge="Đang ẩn trên menu"
         />
         <form
-          onSubmit={(e) => {
+          onSubmit={async (e) => {
             e.preventDefault();
-            addToast('Đã lưu nội dung Trang Giới thiệu.');
+            try {
+              const res = await adminApi.put('/admin/about-page', aboutForm);
+              if (res?.data) setAboutPage?.(res.data);
+              addToast('Đã lưu nội dung Trang Giới thiệu.');
+            } catch (err) {
+              addToast(err.message || 'Không thể lưu Trang Giới thiệu', 'error');
+            }
           }}
           className="bg-white rounded-2xl border border-slate-200/80 p-6 space-y-5 shadow-xs"
         >
@@ -91,11 +104,17 @@ export function StaticContentPage({
       setModalOpen(true);
     };
 
-    const handleSaveSeo = (e) => {
+    const handleSaveSeo = async (e) => {
       e.preventDefault();
-      setSeoSettings((prev) => prev.map((s) => (s.id === editing.id ? { ...s, ...form } : s)));
-      addToast('Đã cập nhật cấu hình SEO.');
-      setModalOpen(false);
+      try {
+        const res = await adminApi.put('/admin/seo-settings', form);
+        const saved = res?.data || { ...editing, ...form };
+        setSeoSettings((prev) => prev.map((s) => (s.id === editing.id ? saved : s)));
+        addToast('Đã cập nhật cấu hình SEO.');
+        setModalOpen(false);
+      } catch (err) {
+        addToast(err.message || 'Không thể lưu cấu hình SEO', 'error');
+      }
     };
 
     return (
@@ -181,16 +200,24 @@ export function StaticContentPage({
       setForm({ ...item });
       setModalOpen(true);
     };
-    const handleSaveFaq = (e) => {
+    const handleSaveFaq = async (e) => {
       e.preventDefault();
-      if (editing) {
-        setFaqs((prev) => prev.map((f) => (f.id === editing.id ? { ...f, ...form } : f)));
-        addToast('Đã cập nhật FAQ.');
-      } else {
-        setFaqs((prev) => [{ id: `faq-${Date.now()}`, ...form }, ...prev]);
-        addToast('Đã thêm FAQ mới.');
+      try {
+        if (editing) {
+          const res = await adminApi.put(`/admin/faqs/${editing.id}`, form);
+          const saved = res?.data || { ...editing, ...form };
+          setFaqs((prev) => prev.map((f) => (f.id === editing.id ? saved : f)));
+          addToast('Đã cập nhật FAQ.');
+        } else {
+          const res = await adminApi.post('/admin/faqs', form);
+          const created = res?.data || { id: `faq-${Date.now()}`, ...form };
+          setFaqs((prev) => [created, ...prev]);
+          addToast('Đã thêm FAQ mới.');
+        }
+        setModalOpen(false);
+      } catch (err) {
+        addToast(err.message || 'Không thể lưu FAQ', 'error');
       }
-      setModalOpen(false);
     };
 
     return (
@@ -309,11 +336,17 @@ export function StaticContentPage({
       >
         <form
           id="static-form"
-          onSubmit={(e) => {
+          onSubmit={async (e) => {
             e.preventDefault();
-            setStaticPages((prev) => prev.map((p) => (p.id === editing.id ? { ...p, ...form, updatedAt: '30/12/2026' } : p)));
-            addToast('Đã cập nhật trang tĩnh.');
-            setModalOpen(false);
+            try {
+              const res = await adminApi.put(`/admin/static-pages/${editing.id}`, form);
+              const saved = res?.data || { ...editing, ...form };
+              setStaticPages((prev) => prev.map((p) => (p.id === editing.id ? saved : p)));
+              addToast('Đã cập nhật trang tĩnh.');
+              setModalOpen(false);
+            } catch (err) {
+              addToast(err.message || 'Không thể lưu trang tĩnh', 'error');
+            }
           }}
           className="space-y-4"
         >

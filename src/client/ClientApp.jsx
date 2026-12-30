@@ -35,6 +35,12 @@ class ErrorBoundary extends React.Component {
     return { hasError: true, error };
   }
 
+  componentDidUpdate(prevProps) {
+    if (this.state.hasError && prevProps.resetKey !== this.props.resetKey) {
+      this.setState({ hasError: false, error: null });
+    }
+  }
+
   componentDidCatch(error, errorInfo) {
     console.error('CityHouse Router Error Boundary caught error:', error, errorInfo);
   }
@@ -50,6 +56,11 @@ class ErrorBoundary extends React.Component {
           <p className="text-xs text-white/70 max-w-md mb-6 leading-relaxed">
             Hệ thống đang được làm mới dữ liệu. Quý khách vui lòng tải lại trang hoặc quay về trang chủ.
           </p>
+          {import.meta.env.DEV && this.state.error?.message && (
+            <pre className="text-left text-[11px] text-red-200 bg-black/40 border border-red-400/30 rounded-xl p-3 mb-6 max-w-xl overflow-auto">
+              {this.state.error.message}
+            </pre>
+          )}
           <button
             onClick={() => {
               this.setState({ hasError: false });
@@ -182,7 +193,7 @@ function MainRouter() {
 
       {/* 2. Main Router Content with Error Protection */}
       <main id="top">
-        <ErrorBoundary>
+        <ErrorBoundary resetKey={currentPath}>
           {renderCurrentPage()}
         </ErrorBoundary>
       </main>

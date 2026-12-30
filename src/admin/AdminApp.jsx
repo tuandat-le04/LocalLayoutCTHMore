@@ -1,9 +1,20 @@
-import React, { useState, useEffect } from 'react';
+import React, { useState, useEffect, useCallback } from 'react';
 import './admin.css';
 import { AdminAuthProvider, useAdminAuth } from './context/AdminAuthContext.jsx';
 import { AdminRouterProvider, useAdminRouter } from './context/AdminRouterContext.jsx';
-import { ToastProvider } from './components/AdminUI.jsx';
+import { ToastProvider, useToast } from './components/AdminUI.jsx';
 import { AdminLayout } from './layouts/AdminLayout.jsx';
+import { adminApi } from './services/api.js';
+import {
+  resolveMediaUrl,
+  normalizeUser,
+  normalizeNotification,
+  normalizeProperty,
+  normalizeGalleryItem,
+  normalizeArticle,
+  normalizeConsultation,
+  normalizeTrashResponse,
+} from './services/adminNormalizers.js';
 
 import { LoginPage } from './pages/LoginPage.jsx';
 import { DashboardPage } from './pages/DashboardPage.jsx';
@@ -17,66 +28,97 @@ import { StaticContentPage } from './pages/StaticContentPage.jsx';
 import { ContactCrmPage } from './pages/ContactCrmPage.jsx';
 import { SystemPage } from './pages/SystemPage.jsx';
 
-import {
-  INITIAL_PROPERTIES,
-  INITIAL_LOCATIONS,
-  INITIAL_NEARBY_PLACES,
-  INITIAL_SURROUNDING_AMENITIES,
-  INITIAL_BRANDS,
-  INITIAL_TAGS,
-  INITIAL_AMENITIES,
-  INITIAL_ROOM_TYPES,
-  INITIAL_GALLERY,
-  INITIAL_PARTNERS,
-  INITIAL_ARTICLE_CATEGORIES,
-  INITIAL_ARTICLES,
-  INITIAL_FAQS,
-  INITIAL_STATIC_PAGES,
-  INITIAL_SEO_SETTINGS,
-  INITIAL_CONSULTATIONS,
-  INITIAL_CONTACT_MESSAGES,
-  INITIAL_SUBSCRIPTIONS,
-  INITIAL_USERS,
-  INITIAL_CUSTOMERS,
-  INITIAL_NOTIFICATIONS,
-  INITIAL_TRANSLATIONS,
-  INITIAL_TRASH,
-  INITIAL_WEBSITE_SETTINGS,
-} from './data/mockAdminData.js';
-
 function AdminShell() {
   const { isAuthenticated, checkingAuth } = useAdminAuth();
   const { pathname, query, navigate } = useAdminRouter();
+  const { addToast } = useToast();
 
-  // Stateful Admin Store (ready to connect to CTH_BE APIs)
-  const [properties, setProperties] = useState(INITIAL_PROPERTIES);
-  const [locations, setLocations] = useState(INITIAL_LOCATIONS);
-  const [nearbyPlaces, setNearbyPlaces] = useState(INITIAL_NEARBY_PLACES);
-  const [surroundingAmenities, setSurroundingAmenities] = useState(INITIAL_SURROUNDING_AMENITIES);
-  const [brands, setBrands] = useState(INITIAL_BRANDS);
-  const [tags, setTags] = useState(INITIAL_TAGS);
-  const [amenities, setAmenities] = useState(INITIAL_AMENITIES);
-  const [roomTypes, setRoomTypes] = useState(INITIAL_ROOM_TYPES);
-  const [gallery, setGallery] = useState(INITIAL_GALLERY);
-  const [partners, setPartners] = useState(INITIAL_PARTNERS);
-  const [articleCategories, setArticleCategories] = useState(INITIAL_ARTICLE_CATEGORIES);
-  const [articles, setArticles] = useState(INITIAL_ARTICLES);
-  const [faqs, setFaqs] = useState(INITIAL_FAQS);
-  const [staticPages, setStaticPages] = useState(INITIAL_STATIC_PAGES);
-  const [seoSettings, setSeoSettings] = useState(INITIAL_SEO_SETTINGS);
-  const [consultations, setConsultations] = useState(INITIAL_CONSULTATIONS);
-  const [messages, setMessages] = useState(INITIAL_CONTACT_MESSAGES);
-  const [subscriptions, setSubscriptions] = useState(INITIAL_SUBSCRIPTIONS);
-  const [users, setUsers] = useState(INITIAL_USERS);
-  const [customers, setCustomers] = useState(INITIAL_CUSTOMERS);
-  const [notifications, setNotifications] = useState(INITIAL_NOTIFICATIONS);
-  const [translations, setTranslations] = useState(INITIAL_TRANSLATIONS);
-  const [trashItems, setTrashItems] = useState(INITIAL_TRASH);
-  const [websiteSettings, setWebsiteSettings] = useState(INITIAL_WEBSITE_SETTINGS);
+  const [dashboardStats, setDashboardStats] = useState(null);
+  const [properties, setProperties] = useState([]);
+  const [locations, setLocations] = useState([]);
+  const [nearbyPlaces, setNearbyPlaces] = useState([]);
+  const [surroundingAmenities, setSurroundingAmenities] = useState([]);
+  const [brands, setBrands] = useState([]);
+  const [tags, setTags] = useState([]);
+  const [amenities, setAmenities] = useState([]);
+  const [roomTypes, setRoomTypes] = useState([]);
+  const [gallery, setGallery] = useState([]);
+  const [partners, setPartners] = useState([]);
+  const [articleCategories, setArticleCategories] = useState([]);
+  const [articles, setArticles] = useState([]);
+  const [faqs, setFaqs] = useState([]);
+  const [staticPages, setStaticPages] = useState([]);
+  const [seoSettings, setSeoSettings] = useState([]);
+  const [aboutPage, setAboutPage] = useState(null);
+  const [consultations, setConsultations] = useState([]);
+  const [messages, setMessages] = useState([]);
+  const [subscriptions, setSubscriptions] = useState([]);
+  const [users, setUsers] = useState([]);
+  const [customers, setCustomers] = useState([]);
+  const [notifications, setNotifications] = useState([]);
+  const [translations, setTranslations] = useState([]);
+  const [trashItems, setTrashItems] = useState([]);
+  const [websiteSettings, setWebsiteSettings] = useState({});
+
+  const loadAllAdminData = useCallback(async () => {
+    const endpoints = [
+      ['/admin/dashboard?year=2026', (d) => setDashboardStats(d || null)],
+      ['/admin/notifications?limit=50', (d) => setNotifications((d || []).map(normalizeNotification))],
+      ['/admin/properties?limit=100', (d) => setProperties((d || []).map(normalizeProperty))],
+      ['/admin/locations', (d) => setLocations(d || [])],
+      ['/admin/nearby-places', (d) => setNearbyPlaces((d || []).map((x) => ({ ...x, imageUrl: resolveMediaUrl(x.imageUrl) })))],
+      ['/admin/surrounding-amenities', (d) => setSurroundingAmenities((d || []).map((x) => ({ ...x, imageUrl: resolveMediaUrl(x.imageUrl) })))],
+      ['/admin/brands', (d) => setBrands((d || []).map((x) => ({ ...x, imageUrl: resolveMediaUrl(x.imageUrl) })))],
+      [
+        '/admin/tags',
+        (d) => {
+          const allTags = d || [];
+          setTags(allTags);
+          setArticleCategories(
+            allTags.filter((t) => String(t.type).toUpperCase().includes('CATEGORY'))
+          );
+        },
+      ],
+      ['/admin/amenities', (d) => setAmenities(d || [])],
+      ['/admin/room-types', (d) => setRoomTypes(d || [])],
+      ['/admin/partners', (d) => setPartners((d || []).map((x) => ({ ...x, logoUrl: resolveMediaUrl(x.logoUrl) })))],
+      ['/admin/gallery', (d) => setGallery((d || []).map(normalizeGalleryItem))],
+      ['/admin/articles?limit=100', (d) => setArticles((d || []).map(normalizeArticle))],
+      ['/admin/faqs', (d) => setFaqs(d || [])],
+      ['/admin/static-pages', (d) => setStaticPages(d || [])],
+      ['/admin/seo-settings', (d) => setSeoSettings(d || [])],
+      ['/admin/about-page', (d) => setAboutPage(d || null)],
+      ['/admin/consultations?limit=100', (d) => setConsultations((d || []).map(normalizeConsultation))],
+      ['/admin/contact-messages?limit=100', (d) => setMessages(d || [])],
+      ['/admin/subscriptions?limit=100', (d) => setSubscriptions(d || [])],
+      ['/admin/users?limit=100', (d) => setUsers((d || []).map(normalizeUser))],
+      ['/admin/customers?limit=100', (d) => setCustomers((d || []).map(normalizeUser))],
+      ['/admin/translations', (d) => setTranslations(d || [])],
+      ['/admin/trash', (d) => setTrashItems(normalizeTrashResponse(d))],
+      ['/admin/settings', (d) => setWebsiteSettings(d || {})],
+    ];
+
+    await Promise.allSettled(
+      endpoints.map(async ([url, setter]) => {
+        try {
+          const res = await adminApi.get(url);
+          setter(res?.data);
+        } catch {
+          // Keep default empty state if an endpoint is restricted by role
+        }
+      })
+    );
+  }, []);
 
   useEffect(() => {
     document.title = 'CityHouse More — Admin Portal';
   }, []);
+
+  useEffect(() => {
+    if (isAuthenticated) {
+      loadAllAdminData();
+    }
+  }, [isAuthenticated, loadAllAdminData]);
 
   useEffect(() => {
     if (!checkingAuth && !isAuthenticated && pathname !== '/admin/login') {
@@ -100,14 +142,56 @@ function AdminShell() {
     setTrashItems((prev) => [item, ...prev]);
   };
 
-  const markNotificationRead = (id) => {
-    setNotifications((prev) =>
-      prev.map((n) => (n.id === id ? { ...n, isRead: true } : n))
-    );
+  const handleYearChange = async (year) => {
+    try {
+      const res = await adminApi.get(`/admin/dashboard?year=${year}`);
+      if (res?.data) setDashboardStats(res.data);
+    } catch (err) {
+      addToast(err.message || 'Không thể tải thống kê theo năm', 'error');
+    }
   };
 
-  const markAllNotificationsRead = () => {
-    setNotifications((prev) => prev.map((n) => ({ ...n, isRead: true })));
+  const markNotificationRead = async (id) => {
+    try {
+      await adminApi.patch(`/admin/notifications/${id}/read`, {});
+      setNotifications((prev) =>
+        prev.map((n) => (n.id === id ? { ...n, isRead: true } : n))
+      );
+    } catch (err) {
+      addToast(err.message || 'Không thể cập nhật thông báo', 'error');
+    }
+  };
+
+  const markAllNotificationsRead = async () => {
+    try {
+      await adminApi.patch('/admin/notifications/read-all', {});
+      setNotifications((prev) => prev.map((n) => ({ ...n, isRead: true })));
+    } catch (err) {
+      addToast(err.message || 'Không thể cập nhật thông báo', 'error');
+    }
+  };
+
+  const handleRestoreTrash = async (item) => {
+    try {
+      const entityType = item.entityType || String(item.type || 'property').toLowerCase();
+      await adminApi.patch(`/admin/trash/${entityType}/${item.id}/restore`, {});
+      setTrashItems((prev) => prev.filter((t) => t.id !== item.id));
+      await loadAllAdminData();
+      addToast('Đã khôi phục dữ liệu thành công.');
+    } catch (err) {
+      addToast(err.message || 'Không thể khôi phục dữ liệu', 'error');
+    }
+  };
+
+  const handlePermanentDeleteTrash = async (item) => {
+    try {
+      const entityType = item.entityType || String(item.type || 'property').toLowerCase();
+      await adminApi.delete(`/admin/trash/${entityType}/${item.id}`);
+      setTrashItems((prev) => prev.filter((t) => t.id !== item.id));
+      addToast('Đã xóa vĩnh viễn khỏi cơ sở dữ liệu.');
+    } catch (err) {
+      addToast(err.message || 'Không thể xóa vĩnh viễn', 'error');
+    }
   };
 
   const badges = {
@@ -127,6 +211,8 @@ function AdminShell() {
           messages={messages}
           customers={customers}
           notifications={notifications}
+          dashboardStats={dashboardStats}
+          onYearChange={handleYearChange}
           onMarkNotificationRead={markNotificationRead}
         />
       );
@@ -158,7 +244,7 @@ function AdminShell() {
       case '/admin/locations':
         return <MasterDataPage resourceKey="locations" items={locations} setItems={setLocations} />;
       case '/admin/nearby-places':
-        return <MasterDataPage resourceKey="nearby-places" items={nearbyPlaces} setItems={setNearbyPlaces} />;
+        return <MasterDataPage resourceKey="nearby-places" items={nearbyPlaces} setItems={setNearbyPlaces} properties={properties} />;
       case '/admin/surrounding-amenities':
         return <MasterDataPage resourceKey="surrounding-amenities" items={surroundingAmenities} setItems={setSurroundingAmenities} />;
       case '/admin/brands':
@@ -167,11 +253,11 @@ function AdminShell() {
         return (
           <MasterDataPage
             resourceKey="tags"
-            items={tags.filter((t) => t.type === 'GENERAL')}
+            items={tags.filter((t) => String(t.type).toUpperCase() === 'GENERAL')}
             setItems={(updater) =>
               setTags((prev) => {
-                const others = prev.filter((t) => t.type !== 'GENERAL');
-                const current = prev.filter((t) => t.type === 'GENERAL');
+                const others = prev.filter((t) => String(t.type).toUpperCase() !== 'GENERAL');
+                const current = prev.filter((t) => String(t.type).toUpperCase() === 'GENERAL');
                 const next = typeof updater === 'function' ? updater(current) : updater;
                 return [...next, ...others];
               })
@@ -182,11 +268,11 @@ function AdminShell() {
         return (
           <MasterDataPage
             resourceKey="article-tags"
-            items={tags.filter((t) => t.type === 'ARTICLE')}
+            items={tags.filter((t) => String(t.type).toUpperCase() === 'ARTICLE')}
             setItems={(updater) =>
               setTags((prev) => {
-                const others = prev.filter((t) => t.type !== 'ARTICLE');
-                const current = prev.filter((t) => t.type === 'ARTICLE');
+                const others = prev.filter((t) => String(t.type).toUpperCase() !== 'ARTICLE');
+                const current = prev.filter((t) => String(t.type).toUpperCase() === 'ARTICLE');
                 const next = typeof updater === 'function' ? updater(current) : updater;
                 return [...next, ...others];
               })
@@ -198,11 +284,11 @@ function AdminShell() {
       case '/admin/amenities':
         return <MasterDataPage resourceKey="amenities" items={amenities} setItems={setAmenities} />;
       case '/admin/room-types':
-        return <MasterDataPage resourceKey="room-types" items={roomTypes} setItems={setRoomTypes} />;
+        return <MasterDataPage resourceKey="room-types" items={roomTypes} setItems={setRoomTypes} properties={properties} />;
       case '/admin/partners':
         return <MasterDataPage resourceKey="partners" items={partners} setItems={setPartners} />;
       case '/admin/gallery':
-        return <GalleryPage gallery={gallery} setGallery={setGallery} />;
+        return <GalleryPage gallery={gallery} setGallery={setGallery} properties={properties} />;
       case '/admin/articles':
         return (
           <ArticlesPage
@@ -230,7 +316,7 @@ function AdminShell() {
           />
         );
       case '/admin/about-page':
-        return <StaticContentPage mode="about-page" />;
+        return <StaticContentPage mode="about-page" aboutPage={aboutPage} setAboutPage={setAboutPage} />;
       case '/admin/faqs':
         return <StaticContentPage mode="faqs" faqs={faqs} setFaqs={setFaqs} />;
       case '/admin/consultations':
@@ -298,8 +384,8 @@ function AdminShell() {
           <SystemPage
             mode="trash"
             trashItems={trashItems}
-            onRestoreTrash={(id) => setTrashItems((prev) => prev.filter((t) => t.id !== id))}
-            onPermanentDeleteTrash={(id) => setTrashItems((prev) => prev.filter((t) => t.id !== id))}
+            onRestoreTrash={handleRestoreTrash}
+            onPermanentDeleteTrash={handlePermanentDeleteTrash}
           />
         );
       case '/admin/settings':
@@ -319,6 +405,8 @@ function AdminShell() {
             messages={messages}
             customers={customers}
             notifications={notifications}
+            dashboardStats={dashboardStats}
+            onYearChange={handleYearChange}
             onMarkNotificationRead={markNotificationRead}
           />
         );

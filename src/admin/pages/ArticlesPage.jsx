@@ -10,6 +10,8 @@ import {
 } from '../components/AdminUI.jsx';
 import { BilingualInput } from '../components/BilingualInput.jsx';
 import { RichTextEditor } from '../components/RichTextEditor.jsx';
+import { adminApi } from '../services/api.js';
+import { normalizeArticle } from '../services/adminNormalizers.js';
 import { ImageUploader } from '../components/ImageUploader.jsx';
 
 export function ArticlesPage({
@@ -63,32 +65,37 @@ export function ArticlesPage({
     setModalOpen(true);
   };
 
-  const handleSave = (e) => {
+  const handleSave = async (e) => {
     e.preventDefault();
-    const cat = categories.find((c) => c.id === form.categoryId);
-    if (editing) {
-      setArticles((prev) =>
-        prev.map((a) =>
-          a.id === editing.id
-            ? { ...a, ...form, categoryName: cat?.name?.vi || a.categoryName }
-            : a
-        )
-      );
-      addToast('Đã cập nhật bài viết.');
-    } else {
-      setArticles((prev) => [
-        {
-          id: `art-${Date.now()}`,
-          ...form,
-          categoryName: cat?.name?.vi || 'Tin tức',
-          publishedAt: form.status === 'PUBLISHED' ? '30/12/2026' : 'Chưa xuất bản',
-          views: 0,
-        },
-        ...prev,
-      ]);
-      addToast('Đã tạo bài viết mới.');
+    const payload = {
+      title: form.title,
+      slug: form.slug || undefined,
+      excerpt: form.excerpt,
+      content: form.content,
+      coverImageUrl: form.coverImageUrl,
+      isPublished: form.status === 'PUBLISHED',
+      categoryIds: form.categoryId ? [form.categoryId] : [],
+      tagIds: form.tagIds || [],
+      seoTitle: form.seoTitle,
+      seoDescription: form.seoDescription,
+    };
+
+    try {
+      if (editing) {
+        const res = await adminApi.put(`/admin/articles/${editing.id}`, payload);
+        const saved = normalizeArticle(res?.data || { ...editing, ...payload });
+        setArticles((prev) => prev.map((a) => (a.id === editing.id ? saved : a)));
+        addToast('Đã cập nhật bài viết.');
+      } else {
+        const res = await adminApi.post('/admin/articles', payload);
+        const created = normalizeArticle(res?.data || { id: `art-${Date.now()}`, ...payload });
+        setArticles((prev) => [created, ...prev]);
+        addToast('Đã tạo bài viết mới.');
+      }
+      setModalOpen(false);
+    } catch (err) {
+      addToast(err.message || 'Không thể lưu bài viết', 'error');
     }
-    setModalOpen(false);
   };
 
   const columns = [
@@ -263,16 +270,22 @@ export function ArticlesPage({
       <ConfirmDialog
         open={Boolean(deleteTarget)}
         onClose={() => setDeleteTarget(null)}
-        onConfirm={() => {
-          setArticles((prev) => prev.filter((a) => a.id !== deleteTarget.id));
-          onMoveToTrash?.({
-            id: `trash-${Date.now()}`,
-            type: 'Article',
-            label: deleteTarget.title?.vi,
-            detail: deleteTarget.categoryName,
-            deletedAt: '30/12/2026',
-          });
-          addToast('Đã chuyển bài viết vào Thùng rác.');
+        onConfirm={async () => {
+          try {
+            await adminApi.delete(`/admin/articles/${deleteTarget.id}`);
+            setArticles((prev) => prev.filter((a) => a.id !== deleteTarget.id));
+            onMoveToTrash?.({
+              id: deleteTarget.id,
+              entityType: 'article',
+              type: 'Article',
+              label: deleteTarget.title?.vi || deleteTarget.slug,
+              detail: deleteTarget.categoryName || deleteTarget.slug,
+              deletedAt: new Date().toISOString(),
+            });
+            addToast('Đã chuyển bài viết vào Thùng rác.');
+          } catch (err) {
+            addToast(err.message || 'Không thể xóa bài viết', 'error');
+          }
         }}
         title="Xóa mềm bài viết"
         message={`Bài viết "${deleteTarget?.title?.vi}" sẽ được chuyển vào Thùng rác.`}

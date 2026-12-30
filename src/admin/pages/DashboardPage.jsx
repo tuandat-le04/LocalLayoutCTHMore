@@ -15,9 +15,15 @@ import {
   ArrowUpRight,
 } from 'lucide-react';
 import { AdminPageHeader, StatCard, StatusBadge } from '../components/AdminUI.jsx';
-import { DASHBOARD_MONTHLY_STATS } from '../data/mockAdminData.js';
 import { useAdminRouter } from '../context/AdminRouterContext.jsx';
 import { useAdminAuth } from '../context/AdminAuthContext.jsx';
+
+const EMPTY_MONTHLY = Array.from({ length: 12 }, (_, idx) => ({
+  month: `T${idx + 1}`,
+  consultations: 0,
+  properties: 0,
+  articles: 0,
+}));
 
 export function DashboardPage({
   properties = [],
@@ -26,6 +32,8 @@ export function DashboardPage({
   messages = [],
   customers = [],
   notifications = [],
+  dashboardStats = null,
+  onYearChange,
   onMarkNotificationRead,
 }) {
   const { navigate } = useAdminRouter();
@@ -33,8 +41,9 @@ export function DashboardPage({
   const [selectedYear, setSelectedYear] = useState('2026');
   const [metric, setMetric] = useState('consultations');
 
+  const monthlyStats = dashboardStats?.monthly?.length ? dashboardStats.monthly : EMPTY_MONTHLY;
   const maxMetricVal = Math.max(
-    ...DASHBOARD_MONTHLY_STATS.map((item) => item[metric] || 1),
+    ...monthlyStats.map((item) => item[metric] || 1),
     1
   );
 
@@ -88,7 +97,10 @@ export function DashboardPage({
           <div className="flex items-center gap-2">
             <select
               value={selectedYear}
-              onChange={(e) => setSelectedYear(e.target.value)}
+              onChange={(e) => {
+                setSelectedYear(e.target.value);
+                onYearChange?.(e.target.value);
+              }}
               className="px-3.5 py-2 text-xs font-semibold bg-white border border-slate-200 rounded-xl focus:outline-none focus:border-[#0F1A41]"
             >
               <option value="2026">Năm 2026</option>
@@ -170,7 +182,7 @@ export function DashboardPage({
           </div>
 
           <div className="h-56 flex items-end gap-2 sm:gap-3 pt-6">
-            {DASHBOARD_MONTHLY_STATS.map((row) => {
+            {monthlyStats.map((row) => {
               const val = row[metric] || 0;
               const pct = Math.max(8, Math.round((val / maxMetricVal) * 100));
               return (

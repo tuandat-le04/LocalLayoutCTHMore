@@ -1,5 +1,6 @@
 import React, { useState, useEffect } from 'react';
 import { projects, getLocalizedProjects, getLocalizedProject } from '../data/projects.js';
+import { fetchPublicProjectBySlug, mapApiPropertyToClientProject } from '../utils/publicApi.js';
 import { SYSTEM_METRICS } from '../data/siteConfig.js';
 import { useNavigation } from '../context/NavigationContext.jsx';
 import { useLanguage } from '../context/LanguageContext.jsx';
@@ -31,8 +32,36 @@ export default function ProjectDetailPage({ slug, onOpenModal }) {
   const { navigate } = useNavigation();
   const { isEN } = useLanguage();
 
+  const [apiProject, setApiProject] = useState(null);
+
+  useEffect(() => {
+    let active = true;
+    setApiProject(null);
+    if (slug) {
+      fetchPublicProjectBySlug(slug)
+        .then((row) => {
+          if (active && row) setApiProject(row);
+        })
+        .catch(() => {
+          // Fallback to static projects.js when BE is offline
+        });
+    }
+    return () => {
+      active = false;
+    };
+  }, [slug]);
+
   // Find project by slug, fuzzy alias, or fallback to first with language support
-  const project = getLocalizedProject(slug, isEN);
+  const fallbackProject = getLocalizedProject(slug, isEN);
+  const project = React.useMemo(() => {
+    if (!apiProject) return fallbackProject;
+    try {
+      return mapApiPropertyToClientProject(apiProject, isEN);
+    } catch (err) {
+      console.error('Failed to map API project detail:', err);
+      return fallbackProject;
+    }
+  }, [apiProject, fallbackProject, isEN]);
 
   const [activeNav, setActiveNav] = useState('overview');
   const [lightboxOpen, setLightboxOpen] = useState(false);
@@ -57,9 +86,11 @@ export default function ProjectDetailPage({ slug, onOpenModal }) {
     return () => window.removeEventListener('keydown', handleKeyDown);
   }, [lightboxOpen, lightboxIndex]);
 
-  const allImages = project.gallery && project.gallery.length > 0
-    ? project.gallery
-    : [project.image, project.interiorImage || project.image];
+  const galleryImages = Array.isArray(project.gallery) ? project.gallery.filter(Boolean) : [];
+  const allImages =
+    galleryImages.length > 0
+      ? galleryImages
+      : [project.image, project.interiorImage || project.image, fallbackProject?.image].filter(Boolean);
 
   const openLightbox = (index) => {
     setLightboxIndex(index);

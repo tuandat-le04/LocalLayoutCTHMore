@@ -8,6 +8,8 @@ import {
   StatusBadge,
   useToast,
 } from '../components/AdminUI.jsx';
+import { adminApi } from '../services/api.js';
+import { normalizeUser } from '../services/adminNormalizers.js';
 
 export function UsersPage({ users, setUsers, mode = 'admin', onMoveToTrash }) {
   const { addToast } = useToast();
@@ -47,36 +49,50 @@ export function UsersPage({ users, setUsers, mode = 'admin', onMoveToTrash }) {
     setModalOpen(true);
   };
 
-  const handleSave = (e) => {
+  const handleSave = async (e) => {
     e.preventDefault();
-    if (editing) {
-      setUsers((prev) => prev.map((u) => (u.id === editing.id ? { ...u, ...form } : u)));
-      addToast('Đã cập nhật tài khoản.');
-    } else {
-      setUsers((prev) => [
-        {
-          id: `usr-${Date.now()}`,
-          ...form,
-          status: 'ACTIVE',
-          createdAt: '30/12/2026',
-        },
-        ...prev,
-      ]);
-      addToast('Đã tạo tài khoản mới.');
+    const payload = {
+      fullName: form.name,
+      email: form.email,
+      phone: form.phone,
+      role: isCustomerMode ? 'GUEST' : form.role,
+    };
+
+    try {
+      if (editing) {
+        const res = await adminApi.put(`/admin/users/${editing.id}`, payload);
+        const saved = normalizeUser(res?.data || { ...editing, ...payload });
+        setUsers((prev) => prev.map((u) => (u.id === editing.id ? saved : u)));
+        addToast('Đã cập nhật tài khoản.');
+      } else {
+        const res = await adminApi.post('/admin/users', payload);
+        const created = normalizeUser(res?.data || { id: `usr-${Date.now()}`, ...payload });
+        setUsers((prev) => [created, ...prev]);
+        addToast('Đã tạo tài khoản mới.');
+      }
+      setModalOpen(false);
+    } catch (err) {
+      addToast(err.message || 'Không thể lưu tài khoản', 'error');
     }
-    setModalOpen(false);
   };
 
-  const handleDelete = (item) => {
-    setUsers((prev) => prev.filter((u) => u.id !== item.id));
-    onMoveToTrash?.({
-      id: `trash-${Date.now()}`,
-      type: 'User',
-      label: item.name,
-      detail: `${item.role || 'GUEST'} · ${item.email}`,
-      deletedAt: '30/12/2026',
-    });
-    addToast('Đã chuyển tài khoản vào Thùng rác.');
+  const handleDelete = async (item) => {
+    try {
+      const endpoint = isCustomerMode ? `/admin/customers/${item.id}` : `/admin/users/${item.id}`;
+      await adminApi.delete(endpoint);
+      setUsers((prev) => prev.filter((u) => u.id !== item.id));
+      onMoveToTrash?.({
+        id: item.id,
+        entityType: 'user',
+        type: 'User',
+        label: item.name,
+        detail: `${item.role || 'GUEST'} · ${item.email}`,
+        deletedAt: new Date().toISOString(),
+      });
+      addToast('Đã chuyển tài khoản vào Thùng rác.');
+    } catch (err) {
+      addToast(err.message || 'Không thể xóa tài khoản', 'error');
+    }
   };
 
   const columns = [

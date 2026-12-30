@@ -1,4 +1,4 @@
-import React, { useState } from 'react';
+import React, { useState, useEffect } from 'react';
 import { Plus, Pencil, Trash2, MapPin, Eye, Layers, Image as ImageIcon, Globe } from 'lucide-react';
 import {
   AdminPageHeader,
@@ -10,6 +10,8 @@ import {
 } from '../components/AdminUI.jsx';
 import { BilingualInput } from '../components/BilingualInput.jsx';
 import { ImageUploader } from '../components/ImageUploader.jsx';
+import { adminApi } from '../services/api.js';
+import { normalizeProperty } from '../services/adminNormalizers.js';
 
 const CATEGORY_LABELS = {
   HOTEL: 'Hotel',
@@ -65,6 +67,33 @@ export function PropertiesPage({
   const [editing, setEditing] = useState(null);
   const [deleteTarget, setDeleteTarget] = useState(null);
   const [form, setForm] = useState(EMPTY_FORM);
+  const [loadingTab, setLoadingTab] = useState(false);
+
+  useEffect(() => {
+    let active = true;
+    setLoadingTab(true);
+    adminApi
+      .get(`/admin/properties?category=${category}&status=${statusFilter}&limit=100`)
+      .then((res) => {
+        if (!active || !Array.isArray(res?.data)) return;
+        const fetched = res.data.map(normalizeProperty);
+        setProperties((prev) => {
+          const others = prev.filter(
+            (p) => !(p.category === category && (!statusFilter || p.status === statusFilter))
+          );
+          return [...fetched, ...others];
+        });
+      })
+      .catch(() => {
+        // Keep existing state if request fails
+      })
+      .finally(() => {
+        if (active) setLoadingTab(false);
+      });
+    return () => {
+      active = false;
+    };
+  }, [category, statusFilter, setProperties]);
 
   const filtered = properties.filter((p) => {
     const matchCat = p.category === category;
@@ -87,7 +116,7 @@ export function PropertiesPage({
     setModalOpen(true);
   };
 
-  const openEdit = (item) => {
+  const openEdit = async (item) => {
     setEditing(item);
     setActiveTab('general');
     setForm({
@@ -95,6 +124,17 @@ export function PropertiesPage({
       ...item,
     });
     setModalOpen(true);
+    try {
+      const res = await adminApi.get(`/admin/properties/${item.id}`);
+      if (res?.data) {
+        setForm({
+          ...EMPTY_FORM,
+          ...normalizeProperty(res.data),
+        });
+      }
+    } catch {
+      // Fallback to list item data
+    }
   };
 
   const toggleId = (field, id) => {
@@ -107,7 +147,7 @@ export function PropertiesPage({
     });
   };
 
-  const handleSave = (e) => {
+  const handleSave = async (e) => {
     e.preventDefault();
     const slug =
       form.slug ||
@@ -118,39 +158,49 @@ export function PropertiesPage({
         .replace(/[^a-z0-9]+/g, '-')
         .replace(/(^-|-$)/g, '');
 
-    if (editing) {
-      setProperties((prev) =>
-        prev.map((p) =>
-          p.id === editing.id ? { ...p, ...form, slug, updatedAt: '30/12/2026' } : p
-        )
-      );
-      addToast('Đã cập nhật thông tin dự án.');
-    } else {
-      setProperties((prev) => [
-        {
-          id: `prop-${Date.now()}`,
-          ...form,
-          slug,
-          roomCount: 0,
-          updatedAt: '30/12/2026',
-        },
-        ...prev,
-      ]);
-      addToast('Đã thêm mới dự án thành công.');
+    const payload = {
+      ...form,
+      slug,
+      addressLine: form.address || form.addressLine || '',
+      images: form.thumbnail ? [form.thumbnail, ...(Array.isArray(form.images) ? form.images.filter((i) => i !== form.thumbnail) : [])] : form.images || [],
+      latitude: form.latitude ? Number(form.latitude) : null,
+      longitude: form.longitude ? Number(form.longitude) : null,
+    };
+
+    try {
+      if (editing) {
+        const res = await adminApi.patch(`/admin/properties/${editing.id}`, payload);
+        const saved = normalizeProperty(res?.data || { ...editing, ...payload });
+        setProperties((prev) => prev.map((p) => (p.id === editing.id ? saved : p)));
+        addToast('Đã cập nhật thông tin dự án.');
+      } else {
+        const res = await adminApi.post('/admin/properties', payload);
+        const created = normalizeProperty(res?.data || { id: `prop-${Date.now()}`, ...payload });
+        setProperties((prev) => [created, ...prev]);
+        addToast('Đã thêm mới dự án thành công.');
+      }
+      setModalOpen(false);
+    } catch (err) {
+      addToast(err.message || 'Không thể lưu dự án', 'error');
     }
-    setModalOpen(false);
   };
 
-  const handleDelete = (item) => {
-    setProperties((prev) => prev.filter((p) => p.id !== item.id));
-    onMoveToTrash?.({
-      id: `trash-${Date.now()}`,
-      type: 'Property',
-      label: item.name?.vi || item.slug,
-      detail: `${item.category} · ${item.address}`,
-      deletedAt: '30/12/2026',
-    });
-    addToast('Đã chuyển dự án vào Thùng rác.');
+  const handleDelete = async (item) => {
+    try {
+      await adminApi.delete(`/admin/properties/${item.id}`);
+      setProperties((prev) => prev.filter((p) => p.id !== item.id));
+      onMoveToTrash?.({
+        id: item.id,
+        entityType: 'property',
+        type: 'Property',
+        label: item.name?.vi || item.slug,
+        detail: `${item.category} · ${item.address || ''}`,
+        deletedAt: new Date().toISOString(),
+      });
+      addToast('Đã chuyển dự án vào Thùng rác.');
+    } catch (err) {
+      addToast(err.message || 'Không thể xóa dự án', 'error');
+    }
   };
 
   const columns = [
@@ -169,8 +219,8 @@ export function PropertiesPage({
             )}
           </div>
           <div>
-            <p className="font-semibold text-[#0F1A41]">{r.name?.vi}</p>
-            <p className="text-xs text-slate-400 line-clamp-1">{r.address}</p>
+            <p className="font-semibold text-[#0F1A41]">{r.name?.vi || r.name?.en || r.slug}</p>
+            <p className="text-xs text-slate-400 line-clamp-1">{r.address || '—'}</p>
           </div>
         </div>
       ),
@@ -183,7 +233,15 @@ export function PropertiesPage({
         return <span className="text-xs font-medium text-slate-700">{b?.name || '—'}</span>;
       },
     },
-    { key: 'scale', label: 'Quy mô', render: (r) => <span className="text-xs">{r.scale || '—'}</span> },
+    {
+      key: 'scale',
+      label: 'Quy mô',
+      render: (r) => (
+        <span className="text-xs">
+          {typeof r.scale === 'object' ? r.scale?.vi || r.scale?.en || '—' : r.scale || '—'}
+        </span>
+      ),
+    },
     { key: 'status', label: 'Trạng thái', render: (r) => <StatusBadge status={r.status} /> },
     { key: 'updatedAt', label: 'Cập nhật', render: (r) => <span className="text-xs text-slate-400">{r.updatedAt}</span> },
     {

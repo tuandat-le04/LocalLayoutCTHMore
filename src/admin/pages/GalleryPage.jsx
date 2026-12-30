@@ -7,8 +7,10 @@ import {
   useToast,
 } from '../components/AdminUI.jsx';
 import { ImageUploader } from '../components/ImageUploader.jsx';
+import { adminApi } from '../services/api.js';
+import { normalizeGalleryItem } from '../services/adminNormalizers.js';
 
-export function GalleryPage({ gallery, setGallery }) {
+export function GalleryPage({ gallery, setGallery, properties = [] }) {
   const { addToast } = useToast();
   const [catFilter, setCatFilter] = useState('ALL');
   const [modalOpen, setModalOpen] = useState(false);
@@ -30,22 +32,45 @@ export function GalleryPage({ gallery, setGallery }) {
     setModalOpen(true);
   };
 
-  const handleSave = (e) => {
+  const handleSave = async (e) => {
     e.preventDefault();
-    if (editing) {
-      setGallery((prev) => prev.map((g) => (g.id === editing.id ? { ...g, ...form } : g)));
-      addToast('Đã cập nhật hình ảnh.');
-    } else {
-      setGallery((prev) => [{ id: `gal-${Date.now()}`, ...form }, ...prev]);
-      addToast('Đã tải lên hình ảnh mới.');
+    const payload = {
+      imageUrl: form.url,
+      caption: form.title,
+      isFeatured: Boolean(form.isFeatured),
+      orderIndex: Number(form.orderIndex) || 0,
+      propertyId: form.propertyId || editing?.propertyId || properties[0]?.id,
+    };
+
+    try {
+      if (editing) {
+        const res = await adminApi.put(`/admin/gallery/${editing.id}`, payload);
+        const saved = normalizeGalleryItem(res?.data || { ...editing, ...payload });
+        setGallery((prev) => prev.map((g) => (g.id === editing.id ? saved : g)));
+        addToast('Đã cập nhật hình ảnh.');
+      } else {
+        const res = await adminApi.post('/admin/gallery', payload);
+        const created = normalizeGalleryItem(res?.data || { id: `gal-${Date.now()}`, ...payload });
+        setGallery((prev) => [created, ...prev]);
+        addToast('Đã tải lên hình ảnh mới.');
+      }
+      setModalOpen(false);
+    } catch (err) {
+      addToast(err.message || 'Không thể lưu hình ảnh', 'error');
     }
-    setModalOpen(false);
   };
 
-  const toggleFeatured = (id) => {
-    setGallery((prev) =>
-      prev.map((g) => (g.id === id ? { ...g, isFeatured: !g.isFeatured } : g))
-    );
+  const toggleFeatured = async (id) => {
+    const target = gallery.find((g) => g.id === id);
+    if (!target) return;
+    try {
+      await adminApi.put(`/admin/gallery/${id}`, { isFeatured: !target.isFeatured });
+      setGallery((prev) =>
+        prev.map((g) => (g.id === id ? { ...g, isFeatured: !g.isFeatured } : g))
+      );
+    } catch (err) {
+      addToast(err.message || 'Không thể cập nhật trạng thái nổi bật', 'error');
+    }
   };
 
   return (
@@ -207,9 +232,14 @@ export function GalleryPage({ gallery, setGallery }) {
       <ConfirmDialog
         open={Boolean(deleteTarget)}
         onClose={() => setDeleteTarget(null)}
-        onConfirm={() => {
-          setGallery((prev) => prev.filter((g) => g.id !== deleteTarget.id));
-          addToast('Đã xóa hình ảnh.');
+        onConfirm={async () => {
+          try {
+            await adminApi.delete(`/admin/gallery/${deleteTarget.id}`);
+            setGallery((prev) => prev.filter((g) => g.id !== deleteTarget.id));
+            addToast('Đã xóa hình ảnh.');
+          } catch (err) {
+            addToast(err.message || 'Không thể xóa hình ảnh', 'error');
+          }
         }}
         title="Xóa hình ảnh"
         message={`Bạn có chắc muốn xóa ảnh "${deleteTarget?.title}"?`}

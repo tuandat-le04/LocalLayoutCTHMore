@@ -1,12 +1,33 @@
-import React from 'react';
-import { UploadCloud, Image as ImageIcon, X } from 'lucide-react';
+import React, { useState } from 'react';
+import { UploadCloud, Image as ImageIcon, X, Loader2 } from 'lucide-react';
+import { adminApi } from '../services/api.js';
+import { useToast } from './AdminUI.jsx';
 
 export function ImageUploader({ label = 'Hình ảnh', value = '', onChange, helperText }) {
-  const handleFileChange = (e) => {
+  const { addToast } = useToast();
+  const [uploading, setUploading] = useState(false);
+
+  const handleFileChange = async (e) => {
     const file = e.target.files?.[0];
     if (!file) return;
-    const objectUrl = URL.createObjectURL(file);
-    onChange(objectUrl);
+    setUploading(true);
+    try {
+      const formData = new FormData();
+      formData.append('file', file);
+      const res = await adminApi.post('/upload/single', formData);
+      const uploadedUrl = res?.data?.url;
+      if (uploadedUrl) {
+        onChange(uploadedUrl);
+        addToast('Tải ảnh lên thành công.');
+      } else {
+        throw new Error('Không nhận được URL ảnh từ máy chủ');
+      }
+    } catch (err) {
+      addToast(err.message || 'Lỗi tải ảnh lên máy chủ', 'error');
+    } finally {
+      setUploading(false);
+      e.target.value = '';
+    }
   };
 
   return (
@@ -41,9 +62,15 @@ export function ImageUploader({ label = 'Hình ảnh', value = '', onChange, hel
               className="flex-1 px-3.5 py-2 text-sm bg-white border border-slate-200 rounded-xl focus:outline-none focus:border-[#0F1A41]"
             />
             <label className="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-700 text-xs font-semibold cursor-pointer shrink-0">
-              <UploadCloud className="w-4 h-4" />
-              Tải ảnh
-              <input type="file" accept="image/*" onChange={handleFileChange} className="hidden" />
+              {uploading ? <Loader2 className="w-4 h-4 animate-spin" /> : <UploadCloud className="w-4 h-4" />}
+              {uploading ? 'Đang tải...' : 'Tải ảnh'}
+              <input
+                type="file"
+                accept="image/*"
+                onChange={handleFileChange}
+                disabled={uploading}
+                className="hidden"
+              />
             </label>
           </div>
           {helperText && <p className="text-[11px] text-slate-400">{helperText}</p>}

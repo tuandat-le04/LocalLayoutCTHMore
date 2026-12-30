@@ -32,11 +32,20 @@
 
 ## 2.1. Công việc tiếp theo (Tích hợp API thật với `CTH_BE`)
 
-- [ ] **Dashboard & Thông báo**: Nối `GET /admin/dashboard`, `GET /admin/notifications` và `PATCH /admin/notifications/*/read` vào `DashboardPage.jsx` & `AdminHeader.jsx`.
-- [ ] **Master Data & Gallery**: Nối `MasterDataPage.jsx` và `GalleryPage.jsx` với `/admin/locations`, `/tags`, `/amenities`, `/brands`, `/surrounding-amenities`, `/room-types`, `/gallery` và `/upload/single`.
-- [ ] **Bất động sản (`PropertiesPage.jsx`)**: Nối CRUD `/admin/properties` và `/admin/nearby-places`.
-- [ ] **Nội dung (`ArticlesPage.jsx`, `StaticContentPage.jsx`)**: Nối CRUD `/admin/articles`, `/faqs`, `/partners`, `/static-pages`, `/about-page`.
-- [ ] **CRM & Hệ thống (`ContactCrmPage.jsx`, `UsersPage.jsx`, `SystemPage.jsx`)**: Nối `/admin/consultations`, `/contact-messages`, `/subscriptions`, `/users`, `/customers`, `/settings`, `/seo-settings`, `/translations`, `/trash`.
+- [x] **Dashboard & Thông báo**: Nối `GET /admin/dashboard`, `GET /admin/notifications` và `PATCH /admin/notifications/*/read` vào `DashboardPage.jsx` & `AdminHeader.jsx`.
+- [x] **Master Data & Gallery**: Nối `MasterDataPage.jsx` và `GalleryPage.jsx` với `/admin/locations`, `/tags`, `/amenities`, `/brands`, `/surrounding-amenities`, `/room-types`, `/gallery` và `/upload/single`.
+- [x] **Bất động sản (`PropertiesPage.jsx`)**: Nối CRUD `/admin/properties` và `/admin/nearby-places`.
+- [x] **Nội dung (`ArticlesPage.jsx`, `StaticContentPage.jsx`)**: Nối CRUD `/admin/articles`, `/faqs`, `/partners`, `/static-pages`, `/about-page`.
+- [x] **CRM & Hệ thống (`ContactCrmPage.jsx`, `UsersPage.jsx`, `SystemPage.jsx`)**: Nối `/admin/consultations`, `/contact-messages`, `/subscriptions`, `/users`, `/customers`, `/settings`, `/seo-settings`, `/translations`, `/trash`.
+
+---
+
+## 2.2. Tích hợp Public API & Theo từng Tab (Client + Admin)
+
+- [x] **Danh mục quản lý tài sản (Tab Admin + Trang chủ/Khách hàng)**:
+  - Admin (`PropertiesPage.jsx`): gọi `GET /admin/properties?category=...&status=...` khi chuyển tab, `GET /admin/properties/:id` khi mở form sửa, và `PATCH /admin/properties/:id` khi cập nhật.
+  - Khách hàng (`publicApi.js`, `Projects.jsx`, `ProjectsPage.jsx`, `ProjectDetailPage.jsx`): gọi `GET /api/v1/projects` và `GET /api/v1/projects/:slug` (tự động fallback về dữ liệu tĩnh `projects.js` nếu BE chưa chạy).
+- [ ] **Các tab còn lại (Master Data, Nội dung/Tin tức, CRM, Hệ thống)**: tinh chỉnh gọi API theo từng tab riêng & kết nối trang chủ khách hàng tương ứng (`insights`, `brands`, `partners`, `contact`, `about`, `settings`).
 
 ---
 

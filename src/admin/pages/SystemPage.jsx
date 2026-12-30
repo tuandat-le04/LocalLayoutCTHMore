@@ -1,4 +1,4 @@
-import React, { useState } from 'react';
+import React, { useState, useEffect } from 'react';
 import { CheckCheck, RotateCcw, Trash2, Save, Pencil } from 'lucide-react';
 import {
   AdminPageHeader,
@@ -8,6 +8,7 @@ import {
   useToast,
 } from '../components/AdminUI.jsx';
 import { BilingualInput } from '../components/BilingualInput.jsx';
+import { adminApi } from '../services/api.js';
 
 export function SystemPage({
   mode,
@@ -26,7 +27,13 @@ export function SystemPage({
   const [search, setSearch] = useState('');
   const [editingTr, setEditingTr] = useState(null);
   const [deleteTarget, setDeleteTarget] = useState(null);
-  const [settingsForm, setSettingsForm] = useState(websiteSettings);
+  const [settingsForm, setSettingsForm] = useState(websiteSettings || {});
+
+  useEffect(() => {
+    if (websiteSettings) {
+      setSettingsForm(websiteSettings);
+    }
+  }, [websiteSettings]);
 
   if (mode === 'notifications') {
     return (
@@ -127,10 +134,21 @@ export function SystemPage({
           footer={
             <button
               type="button"
-              onClick={() => {
-                setTranslations((prev) => prev.map((t) => (t.id === editingTr.id ? editingTr : t)));
-                addToast('Đã cập nhật bản dịch.');
-                setEditingTr(null);
+              onClick={async () => {
+                try {
+                  const res = await adminApi.put('/admin/translations', {
+                    key: editingTr.key,
+                    content: editingTr.content,
+                  });
+                  const saved = res?.data || editingTr;
+                  setTranslations((prev) =>
+                    prev.map((t) => (t.key === editingTr.key ? saved : t))
+                  );
+                  addToast('Đã cập nhật bản dịch.');
+                  setEditingTr(null);
+                } catch (err) {
+                  addToast(err.message || 'Không thể lưu bản dịch', 'error');
+                }
               }}
               className="px-4 py-2 text-sm font-semibold text-white bg-[#0F1A41] rounded-xl cursor-pointer"
             >
@@ -184,10 +202,7 @@ export function SystemPage({
                 <div className="inline-flex items-center gap-1.5">
                   <button
                     type="button"
-                    onClick={() => {
-                      onRestoreTrash(r.id);
-                      addToast(`Đã khôi phục "${r.label}".`);
-                    }}
+                    onClick={() => onRestoreTrash(r)}
                     className="inline-flex items-center gap-1 px-2.5 py-1.5 rounded-lg bg-emerald-50 text-emerald-700 text-xs font-semibold hover:bg-emerald-100 cursor-pointer"
                   >
                     <RotateCcw className="w-3.5 h-3.5" />
@@ -210,10 +225,7 @@ export function SystemPage({
         <ConfirmDialog
           open={Boolean(deleteTarget)}
           onClose={() => setDeleteTarget(null)}
-          onConfirm={() => {
-            onPermanentDeleteTrash(deleteTarget.id);
-            addToast('Đã xóa vĩnh viễn khỏi hệ thống.');
-          }}
+          onConfirm={() => onPermanentDeleteTrash(deleteTarget)}
           title="Xóa vĩnh viễn"
           message={`Dữ liệu "${deleteTarget?.label}" sẽ bị xóa vĩnh viễn và không thể khôi phục.`}
           confirmLabel="Xóa vĩnh viễn"
@@ -231,10 +243,15 @@ export function SystemPage({
       />
 
       <form
-        onSubmit={(e) => {
+        onSubmit={async (e) => {
           e.preventDefault();
-          setWebsiteSettings(settingsForm);
-          addToast('Đã lưu cấu hình Website.');
+          try {
+            const res = await adminApi.put('/admin/settings', settingsForm);
+            setWebsiteSettings(res?.data || settingsForm);
+            addToast('Đã lưu cấu hình Website.');
+          } catch (err) {
+            addToast(err.message || 'Không thể lưu cấu hình Website', 'error');
+          }
         }}
         className="bg-white rounded-2xl border border-slate-200/80 p-6 space-y-5 shadow-xs"
       >

@@ -8,6 +8,7 @@ import {
   StatusBadge,
   useToast,
 } from '../components/AdminUI.jsx';
+import { adminApi } from '../services/api.js';
 
 export function ContactCrmPage({
   mode,
@@ -34,9 +35,14 @@ export function ContactCrmPage({
       return matchSearch && matchStatus;
     });
 
-    const updateStatus = (id, status) => {
-      setConsultations((prev) => prev.map((c) => (c.id === id ? { ...c, status } : c)));
-      addToast('Đã cập nhật trạng thái yêu cầu tư vấn.');
+    const updateStatus = async (id, status) => {
+      try {
+        await adminApi.patch(`/admin/consultations/${id}/status`, { status });
+        setConsultations((prev) => prev.map((c) => (c.id === id ? { ...c, status } : c)));
+        addToast('Đã cập nhật trạng thái yêu cầu tư vấn.');
+      } catch (err) {
+        addToast(err.message || 'Không thể cập nhật trạng thái', 'error');
+      }
     };
 
     return (
@@ -140,16 +146,22 @@ export function ContactCrmPage({
         <ConfirmDialog
           open={Boolean(deleteTarget)}
           onClose={() => setDeleteTarget(null)}
-          onConfirm={() => {
-            setConsultations((prev) => prev.filter((c) => c.id !== deleteTarget.id));
-            onMoveToTrash?.({
-              id: `trash-${Date.now()}`,
-              type: 'Consultation',
-              label: deleteTarget.fullName,
-              detail: `${deleteTarget.propertyType} · ${deleteTarget.phone}`,
-              deletedAt: '30/12/2026',
-            });
-            addToast('Đã chuyển yêu cầu tư vấn vào Thùng rác.');
+          onConfirm={async () => {
+            try {
+              await adminApi.delete(`/admin/consultations/${deleteTarget.id}`);
+              setConsultations((prev) => prev.filter((c) => c.id !== deleteTarget.id));
+              onMoveToTrash?.({
+                id: deleteTarget.id,
+                entityType: 'consultation',
+                type: 'Consultation',
+                label: deleteTarget.fullName,
+                detail: `${deleteTarget.propertyType} · ${deleteTarget.phone}`,
+                deletedAt: new Date().toISOString(),
+              });
+              addToast('Đã chuyển yêu cầu tư vấn vào Thùng rác.');
+            } catch (err) {
+              addToast(err.message || 'Không thể xóa yêu cầu tư vấn', 'error');
+            }
           }}
           title="Xóa mềm yêu cầu tư vấn"
           message={`Chuyển yêu cầu của "${deleteTarget?.fullName}" vào Thùng rác?`}
@@ -163,9 +175,14 @@ export function ContactCrmPage({
       `${m.fullName} ${m.subject} ${m.email}`.toLowerCase().includes(search.toLowerCase())
     );
 
-    const markRead = (id) => {
-      setMessages((prev) => prev.map((m) => (m.id === id ? { ...m, isRead: true } : m)));
-      addToast('Đã đánh dấu đã xử lý.');
+    const markRead = async (id) => {
+      try {
+        await adminApi.patch(`/admin/contact-messages/${id}/read`, {});
+        setMessages((prev) => prev.map((m) => (m.id === id ? { ...m, isRead: true } : m)));
+        addToast('Đã đánh dấu đã xử lý.');
+      } catch (err) {
+        addToast(err.message || 'Không thể đánh dấu đã đọc', 'error');
+      }
     };
 
     return (
@@ -261,9 +278,14 @@ export function ContactCrmPage({
         <ConfirmDialog
           open={Boolean(deleteTarget)}
           onClose={() => setDeleteTarget(null)}
-          onConfirm={() => {
-            setMessages((prev) => prev.filter((m) => m.id !== deleteTarget.id));
-            addToast('Đã xóa tin nhắn.');
+          onConfirm={async () => {
+            try {
+              await adminApi.delete(`/admin/contact-messages/${deleteTarget.id}`);
+              setMessages((prev) => prev.filter((m) => m.id !== deleteTarget.id));
+              addToast('Đã xóa tin nhắn.');
+            } catch (err) {
+              addToast(err.message || 'Không thể xóa tin nhắn', 'error');
+            }
           }}
           title="Xóa tin nhắn"
           message={`Bạn có chắc muốn xóa tin nhắn từ "${deleteTarget?.fullName}"?`}
@@ -337,9 +359,14 @@ export function ContactCrmPage({
       <ConfirmDialog
         open={Boolean(deleteTarget)}
         onClose={() => setDeleteTarget(null)}
-        onConfirm={() => {
-          setSubscriptions((prev) => prev.filter((s) => s.id !== deleteTarget.id));
-          addToast('Đã xóa email đăng ký.');
+        onConfirm={async () => {
+          try {
+            await adminApi.delete(`/admin/subscriptions/${deleteTarget.id}`);
+            setSubscriptions((prev) => prev.filter((s) => s.id !== deleteTarget.id));
+            addToast('Đã xóa email đăng ký.');
+          } catch (err) {
+            addToast(err.message || 'Không thể xóa email đăng ký', 'error');
+          }
         }}
         title="Xóa đăng ký"
         message={`Xóa email "${deleteTarget?.email}" khỏi danh sách?`}
