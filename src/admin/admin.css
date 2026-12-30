@@ -1,0 +1,15 @@
+.admin-root {
+  color: #1e293b;
+}
+
+.admin-root input,
+.admin-root select,
+.admin-root textarea {
+  color: #0f1a41;
+}
+
+.admin-root input::placeholder,
+.admin-root textarea::placeholder {
+  color: #94a3b8;
+  opacity: 1;
+}

@@ -3,7 +3,7 @@ import assert from 'node:assert/strict';
 import fs from 'node:fs';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
-import { isKnownRoute, getSeoForRoute } from '../src/data/seoMetadata.js';
+import { isKnownRoute, getSeoForRoute } from '../src/client/data/seoMetadata.js';
 
 const __dirname = path.dirname(fileURLToPath(import.meta.url));
 const rootDir = path.resolve(__dirname, '..');
@@ -18,9 +18,9 @@ function extractInternalRoutes(source) {
 }
 
 test('All routes declared in Header and Footer resolve to known App.jsx routes', () => {
-  const headerSrc = readProjectFile('src/components/Header.jsx');
-  const footerSrc = readProjectFile('src/components/Footer.jsx');
-  const appSrc = readProjectFile('src/App.jsx');
+  const headerSrc = readProjectFile('src/client/components/Header.jsx');
+  const footerSrc = readProjectFile('src/client/components/Footer.jsx');
+  const appSrc = readProjectFile('src/client/ClientApp.jsx');
 
   const headerRoutes = extractInternalRoutes(headerSrc);
   const footerRoutes = extractInternalRoutes(footerSrc);
@@ -42,7 +42,7 @@ test('All routes declared in Header and Footer resolve to known App.jsx routes',
 });
 
 test('Unknown routes are rejected by isKnownRoute and handled by NotFoundPage in App.jsx', () => {
-  const appSrc = readProjectFile('src/App.jsx');
+  const appSrc = readProjectFile('src/client/ClientApp.jsx');
   assert.equal(isKnownRoute('/khong-ton-tai-xyz'), false);
   assert.equal(isKnownRoute('/random-missing-page'), false);
   assert.ok(appSrc.includes('<NotFoundPage />'), 'App.jsx must render NotFoundPage for default route');
@@ -67,8 +67,8 @@ test('Bilingual SEO metadata updates title and description between VI and EN', (
 
 test('Consultation forms use POST method, shared options, and accessible attributes', () => {
   const formFiles = [
-    'src/components/ContactForm.jsx',
-    'src/components/QuickModal.jsx',
+    'src/client/components/ContactForm.jsx',
+    'src/client/components/QuickModal.jsx',
   ];
 
   for (const file of formFiles) {
@@ -84,7 +84,7 @@ test('Consultation forms use POST method, shared options, and accessible attribu
     assert.ok(/getInterestOptions/.test(src), `${file} must use shared getInterestOptions`);
   }
 
-  const homeSrc = readProjectFile('src/pages/HomePage.jsx');
+  const homeSrc = readProjectFile('src/client/pages/HomePage.jsx');
   assert.ok(/<ContactForm\b/.test(homeSrc), 'HomePage.jsx must render shared <ContactForm />');
   assert.equal(/<form\b/.test(homeSrc), false, 'HomePage.jsx must not duplicate an inline <form>');
 });
